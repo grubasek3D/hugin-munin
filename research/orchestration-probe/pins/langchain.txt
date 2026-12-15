@@ -1,0 +1,17 @@
+# Candidate 5, LangChain's idiomatic path: candidate 4's set, plus langchain with its
+# OpenAI wrapper. langchain 1.5.0 and langchain-openai 1.8.0 are the versions in the
+# langchain repository's main branch as the research read it on 2026-11-15, not checked
+# against the index: the fetch script's --resolve-only shows the index's latest, and a pin
+# the index lacks stops the fetch before anything is downloaded. openai and tiktoken
+# resolve (langchain-openai 1.8.0 asks openai>=2.45.0, tiktoken>=0.7.0).
+langchain==1.5.0
+langchain-openai==1.8.0
+langgraph==1.2.22
+langgraph-checkpoint==4.3.2
+langgraph-checkpoint-postgres==3.2.1
+langgraph-prebuilt==1.1.2
+langgraph-sdk==0.4.14
+langchain-core==1.8.1
+langsmith==0.14.17
+psycopg==3.3.6
+psycopg-binary==3.3.6

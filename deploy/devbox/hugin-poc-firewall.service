@@ -1,0 +1,22 @@
+# The network cut of the hugin_poc Supabase stack (package 0.7): chain HUGIN-POC, entered
+# from DOCKER-USER for the bridge br-hugin-poc. Installed by install-hugin-poc-firewall.sh
+# next to this file; its --uninstall is the back-out.
+[Unit]
+Description=hugin_poc stack: no network beyond its own bridge (HUGIN-POC)
+After=docker.service
+# A restart or stop of Docker restarts or stops this unit too, so a Docker restart
+# reapplies the rules.
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# docker.service counts as started before dockerd has made DOCKER-USER: ordering is not
+# readiness (F-030). The wait has a limit, since a oneshot unit has none by default.
+TimeoutStartSec=180
+ExecStartPre=/usr/local/sbin/hugin-poc-firewall wait
+ExecStart=/usr/local/sbin/hugin-poc-firewall apply
+# No ExecStop: stopping the unit leaves the cut in place. Only the uninstall removes it.
+
+[Install]
+WantedBy=docker.service

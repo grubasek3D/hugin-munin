@@ -1,0 +1,38 @@
+OKOŁOOPERACYJNA KARTA KONTROLNA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Data: 09.03.2026
+Oddział kierujący: Oddział Chorób Wewnętrznych
+Sala operacyjna: 1
+Tryb operacji: pilny
+Rodzaj operacji: nacięcie i wycięcie tkanek martwiczych podudzia lewego, fasciotomia
+Operator: lek. ${chirurg_1}   Asysta: lek. ${chirurg_2}   Anestezjolog: lek. ${anest_2}   Instrumentariuszka: ${instr_1}
+
+I. PRZED ZNIECZULENIEM (godz. 13:45)
+  Tożsamość pacjenta potwierdzona (opaska identyfikacyjna, rozmowa z pacjentem): TAK
+  Miejsce operacji oznaczone: TAK
+  Zgoda na zabieg i znieczulenie: TAK
+  Sprzęt i leki anestezjologiczne sprawdzone: TAK
+  Pulsoksymetr założony i sprawny: TAK
+  Alergie: NIE
+  Trudne drogi oddechowe / ryzyko aspiracji: NIE
+  Ryzyko utraty krwi > 500 ml: TAK — 2 j. KKCz do dyspozycji
+  Podpis koordynatora: [podpis]
+
+II. PRZED NACIĘCIEM SKÓRY (godz. 14:08)
+  Członkowie zespołu przedstawili się z imienia, nazwiska i funkcji: TAK
+  Potwierdzono tożsamość pacjenta, rodzaj zabiegu i miejsce operacji: TAK
+  Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: NIE DOTYCZY (antybiotykoterapia: meropenem 11:05, klindamycyna 8:10)
+  Omówiono możliwe zdarzenia krytyczne (operator, anestezjolog, pielęgniarki): TAK
+  Wyniki badań obrazowych dostępne na sali: TAK
+  Podpis koordynatora: [podpis]
+
+III. PRZED OPUSZCZENIEM SALI OPERACYJNEJ (godz. —)
+  Potwierdzono nazwę wykonanego zabiegu: —
+  Liczba narzędzi, gazików i igieł zgodna: —
+  Materiał histopatologiczny opisany i oznakowany: —
+  Problemy ze sprzętem: —
+  Zalecenia pooperacyjne przekazane: —
+  Podpis koordynatora: —
+
+Koordynator karty: pielęgniarka anestezjologiczna ${piel_anest_1}

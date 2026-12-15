@@ -1,0 +1,57 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Zakład Diagnostyki Obrazowej
+OPISY BADAŃ OBRAZOWYCH
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+OPIS BADANIA
+USG jamy brzusznej
+Zlecający: SOR, lek. ${lekarz_sor_1}
+Pytanie kliniczne: ból w nadbrzuszu promieniujący do pleców, podwyższona lipaza — zapalenie trzustki? kamica żółciowa?
+Data i godzina wykonania badania: 09.09.2026 9:30
+Data i godzina opisu: 09.09.2026 9:45
+Opis:
+Pęcherzyk żółciowy wymiarów 9 x 4 cm, w jego świetle liczne złogi do 14 mm; ściana grubości 3 mm; bez płynu wokół pęcherzyka.
+Przewód żółciowy wspólny szerokości 6 mm, w widocznym odcinku bez złogów.
+Wątroba niepowiększona.
+Trzustka powiększona (głowa 34 mm), hipoechogeniczna, słabo odgraniczona, z cienką warstwą płynu okołotrzustkowego.
+Bez wolnego płynu w jamie otrzewnej.
+Wnioski:
+Kamica pęcherzyka żółciowego. Obraz trzustki odpowiada ostremu zapaleniu. Drogi żółciowe nieposzerzone.
+Opisał: lek. ${radiolog_1}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_1}
+
+OPIS BADANIA
+RTG klatki piersiowej przyłóżkowe (AP)
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_1}
+Pytanie kliniczne: duszność i spadek saturacji w przebiegu ostrego zapalenia trzustki — płyn w jamach opłucnej? zmiany zapalne?
+Data i godzina wykonania badania: 10.09.2026 18:50
+Data i godzina opisu: 10.09.2026 19:20
+Opis:
+Badanie przyłóżkowe w pozycji półsiedzącej, projekcja AP.
+Niewielka ilość płynu w obu jamach opłucnej, więcej po stronie lewej; niedodma u podstawy lewego płuca.
+Bez zmian zapalnych w miąższu płucnym.
+Sylwetka serca niepowiększona.
+Wnioski:
+Niewielki płyn w opłucnej obustronnie i niedodma u podstawy płuca lewego; bez zmian zapalnych miąższu.
+Opisał: lek. ${radiolog_2}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_2}
+
+OPIS BADANIA
+TK jamy brzusznej i miednicy bez kontrastu
+Zlecający: OAiIT, lek. ${anest_2}
+Pytanie kliniczne: ciężkie ostre zapalenie trzustki, narastające ciśnienie śródbrzuszne, bezmocz — zbiorniki płynowe? płyn w jamie otrzewnej?
+Data i godzina wykonania badania: 11.09.2026 8:10
+Data i godzina opisu: 11.09.2026 8:45
+Opis:
+Badanie bez podania kontrastu z powodu ostrego uszkodzenia nerek.
+Trzustka powiększona, niejednorodna, o zatartych zarysach.
+Rozległe ostre okołotrzustkowe zbiorniki płynowe w torbie sieciowej i w lewej przedniej przestrzeni okołonerkowej.
+Duża ilość płynu w jamie otrzewnej.
+Objaw okrągłego brzucha; spłaszczona żyła główna dolna.
+Pętle jelitowe obrzęknięte; bez wolnego gazu w jamie otrzewnej.
+Złogi w pęcherzyku żółciowym.
+Płyn w jamach opłucnej i niedodma u podstaw płuc.
+Wnioski:
+Ciężkie ostre zapalenie trzustki. Cechy mogące odpowiadać nadciśnieniu wewnątrzbrzusznemu.
+Martwicy trzustki nie można ocenić bez kontrastu.
+Opisał: lek. ${radiolog_1}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_1}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 21.09.2026 10:12, wydrukował: ${login_wydruku}

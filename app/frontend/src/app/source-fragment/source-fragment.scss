@@ -1,0 +1,57 @@
+// Imported by src/styles.scss and nested under the host element: see fact-list.ts.
+app-source-fragment {
+  display: block;
+  margin-bottom: 1rem;
+
+  .source-fragment {
+    margin: 0;
+  }
+
+  .source-fragment__caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  .source-fragment__id {
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+
+  .source-fragment__span {
+    color: var(--muted);
+  }
+
+  .source-fragment__text {
+    margin: 0;
+    padding: 0.75rem;
+    max-height: 60vh;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  mark {
+    padding: 0 0.1em;
+    background: var(--mark);
+    color: var(--mark-text);
+    outline: 1px solid var(--mark-line);
+  }
+
+  .source-fragment__cut {
+    color: var(--muted);
+  }
+
+  .source-fragment__problem {
+    color: var(--error);
+    font-weight: 600;
+  }
+}

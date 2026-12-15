@@ -1,0 +1,18 @@
+ZGŁOSZENIE ZDARZENIA NIEPOŻĄDANEGO
+
+Do: pełnomocnik ds. jakości
+Data zgłoszenia: 12.02.2026 14:20
+Data zdarzenia: 12.02.2026
+Miejsce: Oddział Chirurgii Ogólnej
+Pacjent: historia choroby nr ${nr_historii}/2026
+Rodzaj zdarzenia: opóźnienie przyjęcia do OAiIT
+Osoby uczestniczące: lekarz dyżurny Oddziału Chirurgii Ogólnej, pielęgniarki dyżuru nocnego, anestezjolog dyżurny
+Źródło informacji: raport pielęgniarski z dyżuru nocnego 11/12.02.2026 i relacja pielęgniarki dyżurnej
+
+Opis zdarzenia:
+W nocy 11/12.02.2026 doszło do opóźnionego przyjęcia pacjenta w stanie ciężkim do OAiIT. Pacjent w 2. dobie po operacji oczekiwał w Oddziale Chirurgii Ogólnej ok. 2,5 h na wolne stanowisko w OAiIT, pod opieką lekarza dyżurnego i pielęgniarek oddziału. Po przeniesieniu pacjent zmarł w OAiIT.
+
+Działania natychmiastowe: brak
+
+Zgłaszający: pielęgniarka oddziałowa ${piel_oddz}
+[podpis]

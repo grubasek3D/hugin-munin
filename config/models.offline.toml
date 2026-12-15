@@ -1,0 +1,11 @@
+# Model registry for topology 1, one machine with no network: the models of models.toml,
+# reached over the unix socket of the jailed router instead of TCP. This file holds no model
+# of its own: it names models.toml as its base and replaces only the address. The field list
+# is in models.toml. Selected by HUGIN_REGISTRY_PATH; deploy/devbox/hugin-jail sets it, binds
+# the router's socket directory to /run/hugin/model and puts the socket on the allow-list.
+# Same ids, other address: the config version says which one answered.
+base = "models.toml"
+
+# Dev model router on devbox (home-llm-server, home-llm-router-jail.service).
+[address]
+socket = "/run/hugin/model/router.sock"

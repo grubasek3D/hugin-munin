@@ -1,0 +1,10 @@
+SZPITAL TESTOWY — Oddział Chorób Wewnętrznych                       Strona 3 z 5
+HISTORIA CHOROBY nr ${nr_historii}/2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+---------------------------------------------------------------------------------
+15.03.2026
+Stan ogólny średni. Gorączka do 38,9 *C wieczorem. Osłuchowo nad polami płucnymi
+trzeszczenia u podstawy prawej. Zlecono RTG kl. p., morfologię, CRP.
+Zatwierdził: lek. ${lekarz_1}, PWZ ${pwz_1}, 15.03.2026 23:10
+---------------------------------------------------------------------------------
+Wydruk z systemu MEDTEST dnia 20.03.2026 10:12, wydrukował: ${login_wydruku}

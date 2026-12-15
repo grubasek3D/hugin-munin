@@ -1,0 +1,21 @@
+ŹRÓDŁO g3 | doc.karta_goraczkowa | record | grid-render-v1
+<<<
+[g3.L1] [SZPITAL — nazwa fikcyjna]
+[g3.L2] Oddział Chorób Wewnętrznych
+[g3.L3] KARTA GORĄCZKOWA
+[g3.L4] [Transkrypcja karty papierowej]
+[g3.L5] Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[g3.okres] Okres karty: 13.03.2026 6:00 - 16.03.2026 3:30
+[g3.f1] Zlecona częstość pomiarów, zlecenie 1: temp., tętno rano i wieczorem od 13.03.2026
+[g3.t1.c1] 13.03.2026 rano | temp. 36,8 *C; tętno 80 ud./min; stolec 0; uwagi „—”; Podpis piel. ${piel_3_inicjaly}
+[g3.t1.c2] 13.03.2026 wieczór | temp. 37,2 *C; tętno 86 ud./min; stolec +; uwagi „—”; Podpis piel. ${piel_3_inicjaly}
+[g3.t1.c3] 14.03.2026 rano | temp. 36,9 *C; tętno 84 ud./min; stolec 0; uwagi „—”; Podpis piel. ${piel_1_inicjaly}
+[g3.t1.c4] 14.03.2026 wieczór | temp. 37,6 *C; tętno „—”; stolec 0; uwagi „—”; Podpis piel. ${piel_3_inicjaly}
+[g3.t1.c5] 15.03.2026 rano | temp. 37,4 *C; tętno 92 ud./min; stolec „—”; uwagi „—”; Podpis piel. ${piel_1_inicjaly}
+[g3.t1.c6] 15.03.2026 wieczór | temp. [skreślono: 39,4 — powód: pomyłka, wpis w niewłaściwej rubryce; data: 15.03.2026; osoba: piel. ${piel_2_inicjaly}] 38,4 *C; tętno 118 ud./min; stolec 0; uwagi temp. zaznaczona na czerwono; Podpis piel. ${piel_2_inicjaly}
+
+[g3.nm.tetno.202603141700] LUKA not_measured: tętno, zlecenie [g3.f1], runda należna 14.03.2026 17:00, okno do 14.03.2026 23:00; w kolumnach okna „—”: [g3.t1.c4] 14.03.2026 wieczór
+[g3.li.temp] NAJDŁUŻSZY ODSTĘP temp.: 720 min, między [g3.t1.c1] 13.03.2026 rano i [g3.t1.c2] 13.03.2026 wieczór
+[g3.li.tetno] NAJDŁUŻSZY ODSTĘP tętno: 1440 min, między [g3.t1.c3] 14.03.2026 rano i [g3.t1.c5] 15.03.2026 rano
+[g3.li.stolec] NAJDŁUŻSZY ODSTĘP stolec: 1440 min, między [g3.t1.c4] 14.03.2026 wieczór i [g3.t1.c6] 15.03.2026 wieczór
+>>>

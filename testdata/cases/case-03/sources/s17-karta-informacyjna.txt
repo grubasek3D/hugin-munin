@@ -1,0 +1,37 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+KARTA INFORMACYJNA Z LECZENIA SZPITALNEGO
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+HISTORIA CHOROBY nr ${nr_historii}/2026
+Nr księgi głównej: ${nr_ksiegi_glownej}
+Adres: ${pacjent_adres}
+--------------------------------------------------------------------------
+Wiek: 61 lat
+Data przyjęcia: 11.05.2026 10:20
+Tryb przyjęcia: nagły, przez SOR
+Pobyt: Oddział Chirurgii Ogólnej 11.05.2026 - 12.05.2026; Oddział Anestezjologii i Intensywnej Terapii 12.05.2026 - 15.05.2026
+Data i godzina zgonu: 15.05.2026 13:12
+
+Przyczyny zgonu:
+  a) przyczyna bezpośrednia: obrzęk mózgu w przebiegu niedotlenieniowo-niedokrwiennego uszkodzenia mózgu po zatrzymaniu krążenia (G93.1)
+  b) przyczyna wtórna: ostra niewydolność oddechowa z zatrzymaniem krążenia w 1. dobie po operacji u chorego z obturacyjnym bezdechem sennym (J96.0)
+  c) przyczyna wyjściowa: uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego, operowana 11.05.2026 (K42.0)
+
+Rozpoznanie kliniczne: Niedotlenieniowo-niedokrwienne uszkodzenie mózgu po nagłym zatrzymaniu krążenia (G93.1). Ostra niewydolność oddechowa w 1. dobie po operacji (J96.0). Stan po plastyce uwięźniętej przepukliny pępkowej z siatką (11.05.2026). Obturacyjny bezdech senny (G47.3). Otyłość III stopnia (E66.0). Nadciśnienie tętnicze (I10).
+
+Wykonane procedury:
+  53.41 Plastyka przepukliny pępkowej z użyciem protezy — 11.05.2026
+  99.60 Resuscytacja krążeniowo-oddechowa — 12.05.2026
+  96.04 Intubacja dotchawicza — 12.05.2026
+  96.781 Ciągła mechaniczna wentylacja trwająca mniej niż 96 godzin — 12.05.2026 - 15.05.2026
+  87.03 TK głowy bez kontrastu — 12.05.2026, 14.05.2026
+
+Epikryza:
+61-letni pacjent z obturacyjnym bezdechem sennym leczonym CPAP w nocy, otyłością III stopnia (BMI 41,3) i nadciśnieniem tętniczym, przyjęty w trybie nagłym przez SOR do Oddziału Chirurgii Ogólnej z powodu uwięźniętej przepukliny pępkowej z niedrożnością jelita cienkiego (TK jamy brzusznej: pętla jelita cienkiego w worku przepuklinowym, bez cech niedokrwienia ściany jelita). W dniu 11.05.2026 w trybie pilnym wykonano plastykę przepukliny pępkowej z wszyciem siatki polipropylenowej; uwolniona pętla jelita krętego żywotna, bez resekcji. W nocy 11/12.05.2026 w Oddziale Chirurgii Ogólnej wystąpiło nagłe zatrzymanie krążenia w mechanizmie PEA; po skutecznej resuscytacji pacjent przyjęty do OAiIT. W OAiIT wentylowany mechanicznie, przez 24 h w sedacji z kontrolą temperatury, we wlewie noradrenaliny. Po wyłączeniu sedacji bez wybudzenia, z uogólnionymi miokloniami; w TK głowy z 14.05.2026 rozlany obrzęk mózgu z zatarciem granicy istoty szarej i białej. W dniu 15.05.2026, po ocenie rokowania przez dwóch specjalistów anestezjologii i intensywnej terapii, zapadła decyzja o terapii daremnej, przyjęta przez rodzinę. Zgon nastąpił 15.05.2026 o godz. 13:12.
+
+Sekcja zwłok: nie wykonano — ustny sprzeciw żony pacjenta (15.05.2026).
+
+Lekarz kierujący oddziałem: lek. ${ordynator_oait}
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 15.05.2026 14:45
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:12, wydrukował: ${login_wydruku}

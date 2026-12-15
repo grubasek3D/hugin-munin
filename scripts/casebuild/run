@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Run a case-building tool with the backend's Python: run <tool> <case> [options]
+# Example: scripts/casebuild/run check_all case-01
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+py="$here/../../app/backend/.venv/bin/python"
+[ $# -ge 1 ] || { echo "usage: $0 <tool> [args...]" >&2; exit 2; }
+tool="$1"; shift
+exec "$py" "$here/$tool.py" "$@"

@@ -1,0 +1,66 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chirurgii Ogólnej
+KARTA INDYWIDUALNEJ OPIEKI PIELĘGNIARSKIEJ
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Sala/łóżko: s. 6/1
+Okres karty: 11.05.2026 10:45 - 12.05.2026 8:00
+--------------------------------------------------------------------------
+Zmiana dzienna 11.05.2026
+10:45 Pacjent przyjęty do oddziału z SOR: przytomny, logiczny; ból brzucha w okolicy pępka 7/10; przekazany z wkłuciem obwodowym; w SOR otrzymał leki przeciwbólowe i.v. i płyny. Ułożony w s. 6/1, dzwonek w zasięgu ręki.
+10:50 Pomiar: temp. 37,4 *C, tętno 102 ud./min, CTK 154/90 mmHg, odd. 20/min, SpO2 94%, NEWS2 2. Masa ciała 128 kg.
+10:55 Pacjent podpisał oświadczenie upoważniające żonę do uzyskiwania informacji o stanie zdrowia.
+10:55-11:15 Pacjent badany przez lekarza oddziału przy przyjęciu.
+11:20 Zlecenia przedoperacyjne lekarza w karcie zleceń.
+11:35 Założono zgłębnik żołądkowy, uzyskano 350 ml treści zastoinowej.
+11:40 Podłączono NaCl 0,9% 1000 ml i.v. 125 ml/h wg zlecenia.
+11:40-12:05 Konsultacja anestezjologiczna przy łóżku pacjenta.
+12:10 Pacjent podpisał zgodę na zabieg operacyjny.
+12:30 Ból 6/10 — podano drotawerynę 40 mg i.v. wg zlecenia.
+13:30 Przygotowanie do zabiegu: ogolono pole operacyjne.
+13:40 Pomiar przed zabiegiem: temp. 37,3 *C, tętno 98 ud./min, CTK 148/88 mmHg, odd. 18/min, SpO2 95%, ból 6/10, NEWS2 2.
+13:50 Lekarz oddziału odstawił zlecenia Z-04 i Z-05.
+13:55 Pacjent przekazany na Blok Operacyjny z dokumentacją.
+17:55 Powrót z sali pooperacyjnej. Przytomny, tlen 2 l/min przez wąsy donosowe, zgłębnik żołądkowy, cewnik Foleya, opatrunek suchy.
+18:00 Pomiar: temp. 36,6 *C, tętno 88 ud./min, CTK 142/82 mmHg, odd. 16/min, SpO2 95% przy tlenie 2 l/min, ból 5/10, NEWS2 3. Diureza 250 ml.
+18:05 Podłączono PWE 1000 ml i.v.; podano paracetamol 1 g i.v.
+RAPORT PIELĘGNIARSKI
+Pacjent przyjęty z SOR do pilnej operacji przepukliny pępkowej. Przed zabiegiem przytomny, w kontakcie logicznym, ból brzucha 6-7/10.
+Przed przekazaniem na blok zgłębnik żołądkowy i wkłucie obwodowe drożne, płyny i.v. wg zlecenia.
+Po powrocie z bloku operacyjnego stan stabilny; tlenoterapia przez wąsy donosowe, diureza przez cewnik, opatrunek bez przesiąkania.
+Zlecenia lekarskie wykonane.
+Wpisała: piel. ${piel_1}, 11.05.2026 18:50
+
+Zmiana nocna 11/12.05.2026
+19:30 Żona przy pacjencie; przywiozła aparat CPAP używany przez pacjenta w domu, aparat odłożono do szafki przy łóżku.
+20:05 Podano ketoprofen 100 mg i.v.
+20:40 Ból rany 7/10 — podano morfinę 10 mg s.c. wg zlecenia.
+21:30 Lekarz dyżurny przy pacjencie; odstawiono tlen, SpO2 na powietrzu 94%.
+21:45 Żona wyszła ze szpitala.
+22:00 Pomiar bez tlenu: temp. 36,9 *C, tętno 76 ud./min, CTK 130/76 mmHg, odd. 14/min, SpO2 94%, ból 3/10, NEWS2 1. Diureza 200 ml.
+22:05 Podano enoksaparynę 40 mg s.c.
+22:10 Pacjent senny, łatwo nawiązuje kontakt.
+0:05 Podano paracetamol 1 g i.v.
+0:50 Pacjent zgłasza ból rany 6/10 — podano morfinę 10 mg s.c. wg zlecenia.
+2:00 Pomiar: śpi, budzi się na głos, odpowiada na pytania, ponownie zasypia; chrapie. NEWS2 4. Temp. 36,7 *C, tętno 64 ud./min, CTK 124/72 mmHg, odd. 12/min, SpO2 94% bez tlenu, AVPU V. Diureza 150 ml.
+4:20 Wezwana przez pacjenta z łóżka obok: pacjent nieprzytomny, nie reaguje na ból, pojedyncze oddechy, sinica twarzy i warg; SpO2 70%, tętno 44/min.
+4:21 Wezwano zespół resuscytacyjny (2222) i lekarza dyżurnego (444); rozpoczęto wentylację workiem samorozprężalnym z tlenem 15 l/min.
+4:24 Zespół resuscytacyjny przy pacjencie; 4:25 zatrzymanie krążenia — RKO prowadzi zespół (przebieg w karcie interwencji zespołu resuscytacyjnego).
+4:33 Powrót krążenia.
+4:50 Pacjent przewieziony do OAiIT w asyście lekarza dyżurnego, anestezjologa, piel. ${piel_3} i pielęgniarki OAiIT; monitorowany, wentylowany workiem z tlenem. Przekazano kartę zleceń, kartę obserwacji i informację o wykonanych zleceniach.
+RAPORT PIELĘGNIARSKI
+Wieczorem pacjent przytomny, w kontakcie logicznym, zgłaszał ból rany; leki przeciwbólowe i przeciwzakrzepowe podane wg zlecenia.
+Po wizycie lekarza dyżurnego tlenoterapię zakończono. Żona odwiedziła pacjenta wieczorem.
+Przy pomiarze o 2:00 pacjent spał, budził się na głos.
+Nad ranem nagłe zatrzymanie krążenia, krążenie przywrócone przez zespół resuscytacyjny; pacjent przeniesiony do OAiIT.
+Wpisy od 4:20 do 4:50 wprowadziła piel. ${piel_3}.
+Wpisała: piel. ${piel_2}, 12.05.2026 6:50
+
+Zmiana dzienna 12.05.2026
+7:50 Telefon od żony pacjenta: poinformowana, że w nocy mąż miał zatrzymanie krążenia, był reanimowany i przebywa w OAiIT; prosi o kontakt z lekarzem, podano numer telefonu OAiIT.
+8:00 Rzeczy osobiste pacjenta i aparat CPAP przekazano do OAiIT.
+RAPORT PIELĘGNIARSKI
+Pacjent od nocy w OAiIT. Żona poinformowana telefonicznie o przeniesieniu i skierowana do lekarzy OAiIT.
+Rzeczy pacjenta przekazane do OAiIT.
+Wpisała: piel. ${piel_4}, 12.05.2026 8:05
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:05, wydrukował: ${login_wydruku}

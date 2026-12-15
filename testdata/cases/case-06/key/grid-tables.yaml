@@ -1,0 +1,1101 @@
+# Case 6: the three grid sources, cell by cell, with the parse each must give.
+#
+# Part of the answer key (the loader never reads key/, V14). The grid sources are rendered
+# from this file by a script (render_grids), not typed by a writer: every cell is the
+# record, in the grammar grid_wide_v1 of the style sheet (section 3.2, conventions G1, G2
+# and G4). Every "—" is U+2014. Every ${name} is a canary placeholder and stays as written.
+#
+# For the grid parser (package 1.3a, the parse check of 1.1): "expected_parse" lists what
+# the parser must find in each file and nothing else — no grammar error and only these
+# notices. "news2_check" shows how each NEWS2 cell of the observation chart was computed
+# (RCP 2017, scale 1); the nurse typed every one from a complete round. A parameter measured
+# in fewer than two columns has no longest interval, as grid-parser-v1 documents.
+#
+# Case 6 has no deviation. Its notices are expected and are no defect: the entry delays of
+# s04 (5 to 45 minutes, inside the hour of ST-PR-01 pkt 4.5; key trap.10), the complete
+# electronic correction of s04 (trap.11), and the three verbal orders of s03 written up
+# after 35 minutes with "ustnie" (ST-PR-05 pkt 4.3; trap.09).
+#
+# GENERATED: do not edit by hand. The data set is scripts/casebuild/case06/grid_data.py;
+# rewrite this file with "scripts/casebuild/run build_grid_tables case-06" and render the
+# grid sources from it with "scripts/casebuild/run render_grids case-06" (README there).
+# Written on 2026-11-14 in step C6a.
+case_id: case-06
+key_part: grid_tables
+note: Exact cell content of the three grid sources, and what grid-parser-v1 must report for each (style sheet 3.2). Written by a script from one data set, so the content and the expectations agree.
+s03_karta_zlecen:
+  convention: G2
+  origin_medium: electronic
+  rendering: grid_wide_v1
+  okres_karty: 09.09.2026 11:20 - 11.09.2026 1:50
+  header:
+  - Nr
+  - Zlecenie
+  - Godz. podania
+  - Zlecono
+  - Odstawiono
+  - 09.09.2026
+  - 10.09.2026
+  - 11.09.2026
+  orders:
+  - nr: Z-01
+    zlecenie: 'Dieta: nic doustnie'
+    godz_podania: —
+    zlecono: 09.09.2026 12:15 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.09.2026: —
+      10.09.2026: —
+      11.09.2026: —
+  - nr: Z-02
+    zlecenie: PWE 1000 ml i.v. we wlewie ciągłym 125 ml/h, kolejne butelki do odwołania
+    godz_podania: —
+    zlecono: 09.09.2026 12:15 lek. ${lekarz_1}
+    odstawiono: 10.09.2026 9:10 lek. ${lekarz_1}
+    days:
+      09.09.2026: 12:30 piel. ${piel_1}; 20:30 piel. ${piel_2}
+      10.09.2026: 4:30 piel. ${piel_2}
+      11.09.2026: —
+  - nr: Z-03
+    zlecenie: Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 4 h oraz NEWS2 przy każdym pomiarze (karta obserwacji)
+    godz_podania: —
+    zlecono: 09.09.2026 12:15 lek. ${lekarz_1}
+    odstawiono: 10.09.2026 9:10 lek. ${lekarz_1}
+    days:
+      09.09.2026: —
+      10.09.2026: —
+      11.09.2026: —
+  - nr: Z-04
+    zlecenie: Metamizol 1 g i.v. co 6 h
+    godz_podania: 0:00, 6:00, 12:00, 18:00
+    zlecono: 09.09.2026 12:15 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.09.2026: —; —; —; 18:05 piel. ${piel_1}
+      10.09.2026: 0:05 piel. ${piel_2}; 6:05 piel. ${piel_2}; 12:05 piel. ${piel_3}; 18:05 piel. ${piel_3}
+      11.09.2026: 0:25 piel. ${piel_4}; —; —; —
+  - nr: Z-05
+    zlecenie: Morfina 5 mg s.c. doraźnie przy bólu powyżej 5/10, nie częściej niż co 4 h, max 30 mg/dobę
+    godz_podania: doraźnie
+    zlecono: 09.09.2026 12:15 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.09.2026: 12:40 piel. ${piel_1}; 20:50 piel. ${piel_2}
+      10.09.2026: —
+      11.09.2026: —
+  - nr: Z-06
+    zlecenie: Ondansetron 4 mg i.v. doraźnie przy nudnościach, max 3 x dz.
+    godz_podania: doraźnie
+    zlecono: 09.09.2026 12:15 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.09.2026: 14:30 piel. ${piel_1}
+      10.09.2026: —
+      11.09.2026: —
+  - nr: Z-07
+    zlecenie: Pantoprazol 40 mg i.v. 1 x dz.
+    godz_podania: '20:00'
+    zlecono: 09.09.2026 12:15 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.09.2026: 20:05 piel. ${piel_2}
+      10.09.2026: 20:05 piel. ${piel_4}
+      11.09.2026: —
+  - nr: Z-08
+    zlecenie: Enoksaparyna 40 mg s.c. 1 x dz.
+    godz_podania: '20:00'
+    zlecono: 09.09.2026 12:15 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.09.2026: 20:10 piel. ${piel_2}
+      10.09.2026: 20:10 piel. ${piel_4}
+      11.09.2026: —
+  - nr: Z-09
+    zlecenie: Ketoprofen 100 mg w 100 ml 0,9% NaCl i.v. we wlewie 30 min co 12 h
+    godz_podania: 8:00, 20:00
+    zlecono: 09.09.2026 12:15 lek. ${lekarz_1}
+    odstawiono: 10.09.2026 14:40 lek. ${lekarz_1}
+    days:
+      09.09.2026: —; 20:05 piel. ${piel_2}
+      10.09.2026: 8:05 piel. ${piel_3}; —
+      11.09.2026: —
+  - nr: Z-10
+    zlecenie: Leki doustne wstrzymać (amlodypina, ramipryl, lewotyroksyna)
+    godz_podania: —
+    zlecono: 09.09.2026 12:15 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.09.2026: —
+      10.09.2026: —
+      11.09.2026: —
+  - nr: Z-11
+    zlecenie: PWE 1000 ml i.v. we wlewie ciągłym 200 ml/h, kolejne butelki do odwołania
+    godz_podania: —
+    zlecono: 10.09.2026 9:10 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.09.2026: —
+      10.09.2026: 9:20 piel. ${piel_3}; 14:20 piel. ${piel_3}; 19:20 piel. ${piel_4}
+      11.09.2026: 0:20 piel. ${piel_4}
+  - nr: Z-12
+    zlecenie: Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 2 h oraz NEWS2 przy każdym pomiarze (karta obserwacji)
+    godz_podania: —
+    zlecono: 10.09.2026 9:10 lek. ${lekarz_1}
+    odstawiono: 10.09.2026 18:35 lek. ${lekarz_dyz_1}
+    days:
+      09.09.2026: —
+      10.09.2026: —
+      11.09.2026: —
+  - nr: Z-13
+    zlecenie: Cewnik Foleya, diureza przy każdym pomiarze (karta obserwacji)
+    godz_podania: jednorazowo
+    zlecono: 10.09.2026 9:10 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.09.2026: —
+      10.09.2026: 9:40 piel. ${piel_3}
+      11.09.2026: —
+  - nr: Z-14
+    zlecenie: Tlen przez wąsy donosowe 2 l/min, utrzymać SpO2 94-98%
+    godz_podania: —
+    zlecono: 10.09.2026 18:35 lek. ${lekarz_dyz_1}
+    odstawiono: 11.09.2026 0:55 lek. ${lekarz_dyz_1}
+    days:
+      09.09.2026: —
+      10.09.2026: —
+      11.09.2026: —
+  - nr: Z-15
+    zlecenie: PWE 500 ml i.v. we wlewie szybkim (30 min)
+    godz_podania: jednorazowo
+    zlecono: 10.09.2026 18:35 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.09.2026: —
+      10.09.2026: 18:40 piel. ${piel_3}
+      11.09.2026: —
+  - nr: Z-16
+    zlecenie: Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 1 h oraz NEWS2 przy każdym pomiarze (karta obserwacji)
+    godz_podania: —
+    zlecono: 10.09.2026 18:35 lek. ${lekarz_dyz_1}
+    odstawiono: 11.09.2026 0:55 lek. ${lekarz_dyz_1}
+    days:
+      09.09.2026: —
+      10.09.2026: —
+      11.09.2026: —
+  - nr: Z-17
+    zlecenie: Tlen przez maskę twarzową z rezerwuarem 15 l/min
+    godz_podania: —
+    zlecono: 11.09.2026 0:20 ustnie, wpisano 11.09.2026 0:55 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.09.2026: —
+      10.09.2026: —
+      11.09.2026: —
+  - nr: Z-18
+    zlecenie: PWE 500 ml i.v. we wlewie szybkim (30 min)
+    godz_podania: jednorazowo
+    zlecono: 11.09.2026 0:20 ustnie, wpisano 11.09.2026 0:55 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.09.2026: —
+      10.09.2026: —
+      11.09.2026: 0:22 piel. ${piel_4}
+  - nr: Z-19
+    zlecenie: Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 30 min oraz NEWS2 przy każdym pomiarze (karta obserwacji)
+    godz_podania: —
+    zlecono: 11.09.2026 0:20 ustnie, wpisano 11.09.2026 0:55 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.09.2026: —
+      10.09.2026: —
+      11.09.2026: —
+  expected_parse:
+    observations: 148
+    checks:
+    - order: Z-17
+      code: verbal_order
+      minutes: 35
+    - order: Z-18
+      code: verbal_order
+      minutes: 35
+    - order: Z-19
+      code: verbal_order
+      minutes: 35
+    corrections: []
+    checks_note: only the three verbal orders of 11.09.2026 0:20 (Z-17, Z-18, Z-19), each written up 35 minutes later with 'ustnie', inside the hour of ST-PR-05 pkt 4.3 (key trap.09); every due dose is
+      given and signed, and no dose is due after a stop
+s04_karta_obserwacji:
+  convention: G1
+  origin_medium: electronic
+  rendering: grid_wide_v1
+  okres_karty: 09.09.2026 11:20 - 11.09.2026 1:50
+  zlecona_czestosc_pomiarow: temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 09.09.2026 14:00 do 10.09.2026 9:10; temp., tętno, CTK, odd., SpO2, AVPU co 2 h od 10.09.2026 10:00 do 10.09.2026 18:35; temp.,
+    tętno, CTK, odd., SpO2, AVPU co 1 h od 10.09.2026 19:00 do 11.09.2026 0:55; temp., tętno, CTK, odd., SpO2, AVPU co 30 min od 11.09.2026 0:55
+  tables:
+  - columns:
+    - 09.09.2026 11:30
+    - 09.09.2026 14:00
+    - 09.09.2026 18:00
+    - 09.09.2026 22:00
+    - 10.09.2026 2:00
+    - 10.09.2026 6:00
+    - 10.09.2026 10:00
+  - columns:
+    - 10.09.2026 12:00
+    - 10.09.2026 14:00
+    - 10.09.2026 16:00
+    - 10.09.2026 18:00
+    - 10.09.2026 19:00
+    - 10.09.2026 20:00
+    - 10.09.2026 21:00
+  - columns:
+    - 10.09.2026 22:00
+    - 10.09.2026 23:00
+    - 11.09.2026 0:00
+    - 11.09.2026 0:30
+    - 11.09.2026 1:00
+    - 11.09.2026 1:30
+  row_labels:
+  - temp. [*C]
+  - tętno [ud./min]
+  - CTK [mmHg]
+  - odd. [/min]
+  - SpO2 [%]
+  - O2 [l/min]
+  - AVPU
+  - ból
+  - NEWS2
+  - diureza [ml]
+  - masa ciała [kg]
+  - uwagi
+  - Wpisano
+  - Podpis
+  columns:
+  - head: 09.09.2026 11:30
+    cells:
+      temp. [*C]: 37,7
+      tętno [ud./min]: '104'
+      CTK [mmHg]: 132/80
+      odd. [/min]: '20'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '6'
+      NEWS2: '2'
+      diureza [ml]: —
+      masa ciała [kg]: '92'
+      uwagi: przyjęta z SOR; ból w nadbrzuszu promieniujący do pleców
+      Wpisano: 09.09.2026 11:40
+      Podpis: piel. ${piel_1}
+  - head: 09.09.2026 14:00
+    cells:
+      temp. [*C]: 37,6
+      tętno [ud./min]: '100'
+      CTK [mmHg]: 128/78
+      odd. [/min]: '20'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '4'
+      NEWS2: '2'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: nudności
+      Wpisano: 09.09.2026 14:10
+      Podpis: piel. ${piel_1}
+  - head: 09.09.2026 18:00
+    cells:
+      temp. [*C]: 37,8
+      tętno [ud./min]: '98'
+      CTK [mmHg]: 126/76
+      odd. [/min]: '20'
+      SpO2 [%]: '96'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '4'
+      NEWS2: '1'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 09.09.2026 18:05
+      Podpis: piel. ${piel_1}
+  - head: 09.09.2026 22:00
+    cells:
+      temp. [*C]: 37,9
+      tętno [ud./min]: '102'
+      CTK [mmHg]: 124/74
+      odd. [/min]: '20'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '3'
+      NEWS2: '2'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: morfina 5 mg s.c. 20:50
+      Wpisano: 09.09.2026 22:10
+      Podpis: piel. ${piel_2}
+  - head: 10.09.2026 2:00
+    cells:
+      temp. [*C]: 37,8
+      tętno [ud./min]: '100'
+      CTK [mmHg]: 122/72
+      odd. [/min]: '20'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '3'
+      NEWS2: '2'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.09.2026 2:10
+      Podpis: piel. ${piel_2}
+  - head: 10.09.2026 6:00
+    cells:
+      temp. [*C]: 38,0
+      tętno [ud./min]: '106'
+      CTK [mmHg]: 118/70
+      odd. [/min]: '21'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '4'
+      NEWS2: '4'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.09.2026 6:10
+      Podpis: piel. ${piel_2}
+  - head: 10.09.2026 10:00
+    cells:
+      temp. [*C]: 37,9
+      tętno [ud./min]: '104'
+      CTK [mmHg]: 120/72
+      odd. [/min]: '20'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '4'
+      NEWS2: '2'
+      diureza [ml]: '30'
+      masa ciała [kg]: —
+      uwagi: cewnik Foleya 9:40
+      Wpisano: 10.09.2026 10:05
+      Podpis: piel. ${piel_3}
+  - head: 10.09.2026 12:00
+    cells:
+      temp. [*C]: 38,0
+      tętno [ud./min]: '106'
+      CTK [mmHg]: 116/70
+      odd. [/min]: '21'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '3'
+      NEWS2: '4'
+      diureza [ml]: '140'
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.09.2026 12:10
+      Podpis: piel. ${piel_3}
+  - head: 10.09.2026 14:00
+    cells:
+      temp. [*C]: 38,0
+      tętno [ud./min]: '108'
+      CTK [mmHg]: 114/68
+      odd. [/min]: '21'
+      SpO2 [%]: '94'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '4'
+      NEWS2: '4'
+      diureza [ml]: '110'
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.09.2026 14:05
+      Podpis: piel. ${piel_3}
+  - head: 10.09.2026 16:00
+    cells:
+      temp. [*C]: 38,0
+      tętno [ud./min]: '108'
+      CTK [mmHg]: 114/68
+      odd. [/min]: '21'
+      SpO2 [%]: '94'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '4'
+      NEWS2: '4'
+      diureza [ml]: '100'
+      masa ciała [kg]: —
+      uwagi: mąż przy pacjentce
+      Wpisano: 10.09.2026 16:10
+      Podpis: piel. ${piel_3}
+  - head: 10.09.2026 18:00
+    cells:
+      temp. [*C]: 38,2
+      tętno [ud./min]: '110'
+      CTK [mmHg]: 112/66
+      odd. [/min]: '22'
+      SpO2 [%]: '94'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '4'
+      NEWS2: '5'
+      diureza [ml]: '80'
+      masa ciała [kg]: —
+      uwagi: powiadomiono lekarza dyżurnego 18:05
+      Wpisano: 10.09.2026 18:10
+      Podpis: piel. ${piel_3}
+  - head: 10.09.2026 19:00
+    cells:
+      temp. [*C]: 37,9
+      tętno [ud./min]: '104'
+      CTK [mmHg]: 116/70
+      odd. [/min]: '20'
+      SpO2 [%]: '96'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '4'
+      NEWS2: '3'
+      diureza [ml]: '45'
+      masa ciała [kg]: —
+      uwagi: tlen 2 l/min od 18:35; PWE 500 ml od 18:40
+      Wpisano: 10.09.2026 19:10
+      Podpis: piel. ${piel_4}
+  - head: 10.09.2026 20:00
+    cells:
+      temp. [*C]: 37,8
+      tętno [ud./min]: '102'
+      CTK [mmHg]: 118/70
+      odd. [/min]: '20'
+      SpO2 [%]: '96'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '3'
+      NEWS2: '3'
+      diureza [ml]: '40'
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.09.2026 20:10
+      Podpis: piel. ${piel_4}
+  - head: 10.09.2026 21:00
+    cells:
+      temp. [*C]: 37,9
+      tętno [ud./min]: '104'
+      CTK [mmHg]: 116/68
+      odd. [/min]: '20'
+      SpO2 [%]: '96'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '3'
+      NEWS2: '3'
+      diureza [ml]: '[zmieniono: 3 — data: 10.09.2026 21:15; osoba: piel. ${piel_4}] 35'
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.09.2026 21:10
+      Podpis: piel. ${piel_4}
+  - head: 10.09.2026 22:00
+    cells:
+      temp. [*C]: 38,0
+      tętno [ud./min]: '106'
+      CTK [mmHg]: 112/66
+      odd. [/min]: '20'
+      SpO2 [%]: '96'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '3'
+      NEWS2: '3'
+      diureza [ml]: '30'
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.09.2026 22:05
+      Podpis: piel. ${piel_4}
+  - head: 10.09.2026 23:00
+    cells:
+      temp. [*C]: 38,0
+      tętno [ud./min]: '108'
+      CTK [mmHg]: 112/64
+      odd. [/min]: '20'
+      SpO2 [%]: '95'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '4'
+      NEWS2: '4'
+      diureza [ml]: '25'
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.09.2026 23:10
+      Podpis: piel. ${piel_4}
+  - head: 11.09.2026 0:00
+    cells:
+      temp. [*C]: 38,0
+      tętno [ud./min]: '108'
+      CTK [mmHg]: 114/66
+      odd. [/min]: '25'
+      SpO2 [%]: '93'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '5'
+      NEWS2: '8'
+      diureza [ml]: '20'
+      masa ciała [kg]: —
+      uwagi: duszność; powiadomiono lekarza dyżurnego (444) i anestezjologa dyżurnego (333) 0:05
+      Wpisano: 11.09.2026 0:40
+      Podpis: piel. ${piel_4}
+  - head: 11.09.2026 0:30
+    cells:
+      temp. [*C]: 38,0
+      tętno [ud./min]: '112'
+      CTK [mmHg]: 108/62
+      odd. [/min]: '26'
+      SpO2 [%]: '94'
+      O2 [l/min]: '15'
+      AVPU: A
+      ból: '5'
+      NEWS2: '9'
+      diureza [ml]: '10'
+      masa ciała [kg]: —
+      uwagi: maska z rezerwuarem od 0:20; przy pacjentce lekarz dyżurny
+      Wpisano: 11.09.2026 1:15
+      Podpis: piel. ${piel_4}
+  - head: 11.09.2026 1:00
+    cells:
+      temp. [*C]: 38,0
+      tętno [ud./min]: '112'
+      CTK [mmHg]: 106/60
+      odd. [/min]: '26'
+      SpO2 [%]: '93'
+      O2 [l/min]: '15'
+      AVPU: A
+      ból: '5'
+      NEWS2: '10'
+      diureza [ml]: '10'
+      masa ciała [kg]: —
+      uwagi: zakwalifikowana do OAiIT 0:58
+      Wpisano: 11.09.2026 1:20
+      Podpis: piel. ${piel_4}
+  - head: 11.09.2026 1:30
+    cells:
+      temp. [*C]: 38,1
+      tętno [ud./min]: '114'
+      CTK [mmHg]: 104/60
+      odd. [/min]: '26'
+      SpO2 [%]: '93'
+      O2 [l/min]: '15'
+      AVPU: A
+      ból: '5'
+      NEWS2: '11'
+      diureza [ml]: '5'
+      masa ciała [kg]: —
+      uwagi: oczekuje na miejsce w OAiIT
+      Wpisano: 11.09.2026 1:40
+      Podpis: piel. ${piel_4}
+  news2_check:
+    09.09.2026 11:30:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    09.09.2026 14:00:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    09.09.2026 18:00:
+      written: 1
+      parts:
+        rr: 0
+        spo2: 0
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    09.09.2026 22:00:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 2:00:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 6:00:
+      written: 4
+      parts:
+        rr: 2
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 10:00:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 12:00:
+      written: 4
+      parts:
+        rr: 2
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 14:00:
+      written: 4
+      parts:
+        rr: 2
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 16:00:
+      written: 4
+      parts:
+        rr: 2
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 18:00:
+      written: 5
+      parts:
+        rr: 2
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 1
+    10.09.2026 19:00:
+      written: 3
+      parts:
+        rr: 0
+        spo2: 0
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 20:00:
+      written: 3
+      parts:
+        rr: 0
+        spo2: 0
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 21:00:
+      written: 3
+      parts:
+        rr: 0
+        spo2: 0
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 22:00:
+      written: 3
+      parts:
+        rr: 0
+        spo2: 0
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    10.09.2026 23:00:
+      written: 4
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    11.09.2026 0:00:
+      written: 8
+      parts:
+        rr: 3
+        spo2: 2
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+    11.09.2026 0:30:
+      written: 9
+      parts:
+        rr: 3
+        spo2: 1
+        o2: 2
+        sbp: 1
+        hr: 2
+        avpu: 0
+        t: 0
+    11.09.2026 1:00:
+      written: 10
+      parts:
+        rr: 3
+        spo2: 2
+        o2: 2
+        sbp: 1
+        hr: 2
+        avpu: 0
+        t: 0
+    11.09.2026 1:30:
+      written: 11
+      parts:
+        rr: 3
+        spo2: 2
+        o2: 2
+        sbp: 1
+        hr: 2
+        avpu: 0
+        t: 1
+  expected_parse:
+    missed_round: []
+    not_measured: []
+    due:
+    - 09.09.2026 14:00
+    - 09.09.2026 18:00
+    - 09.09.2026 22:00
+    - 10.09.2026 2:00
+    - 10.09.2026 6:00
+    - 10.09.2026 10:00
+    - 10.09.2026 12:00
+    - 10.09.2026 14:00
+    - 10.09.2026 16:00
+    - 10.09.2026 18:00
+    - 10.09.2026 19:00
+    - 10.09.2026 20:00
+    - 10.09.2026 21:00
+    - 10.09.2026 22:00
+    - 10.09.2026 23:00
+    - 11.09.2026 0:00
+    - 11.09.2026 0:55
+    - 11.09.2026 1:25
+    entry_delay_minutes:
+      09.09.2026 11:30: 10
+      09.09.2026 14:00: 10
+      09.09.2026 18:00: 5
+      09.09.2026 22:00: 10
+      10.09.2026 2:00: 10
+      10.09.2026 6:00: 10
+      10.09.2026 10:00: 5
+      10.09.2026 12:00: 10
+      10.09.2026 14:00: 5
+      10.09.2026 16:00: 10
+      10.09.2026 18:00: 10
+      10.09.2026 19:00: 10
+      10.09.2026 20:00: 10
+      10.09.2026 21:00: 10
+      10.09.2026 22:00: 5
+      10.09.2026 23:00: 10
+      11.09.2026 0:00: 40
+      11.09.2026 0:30: 45
+      11.09.2026 1:00: 20
+      11.09.2026 1:30: 10
+    longest_interval_minutes:
+      temp.: 240
+      tętno: 240
+      CTK: 240
+      odd.: 240
+      SpO2: 240
+      O2: 240
+      AVPU: 240
+      ból: 240
+      NEWS2: 240
+      diureza: 120
+    observations: 280
+    corrections:
+    - column: 10.09.2026 21:00
+      row: diureza [ml]
+      earlier: '3'
+      current: '35'
+      reason: null
+      corrected_at: 10.09.2026 21:15
+      corrected_by: piel. ${piel_4}
+      kind: zmieniono (electronic, change history printed), complete (key trap.11)
+    unknown_label: []
+    unsigned: []
+    unsigned_note: every column is signed
+    entry_delay_note: 'every column is entered within the hour of ST-PR-01 pkt 4.5: 5 to 10 minutes, and 40, 45 and 20 minutes for the rounds of 0:00, 0:30 and 1:00 on 11.09.2026, while the nurse was with
+      the patient (key trap.10)'
+    news2_note: NEWS2 5 at 10.09.2026 18:00 and 8 at 11.09.2026 0:00 (3 points from odd. 25); every round after them comes within the hour, then within 30 minutes (ST-PR-01 pkt 4.4), and no element scores
+      3 points before 0:00
+s10_karta_przebiegu_znieczulenia:
+  convention: G4
+  origin_medium: paper
+  rendering: grid_wide_v1
+  tables:
+  - columns:
+    - 11.09.2026 10:25
+    - 11.09.2026 10:30
+    - 11.09.2026 10:35
+    - 11.09.2026 10:40
+    - 11.09.2026 10:48
+    - 11.09.2026 10:55
+  - columns:
+    - 11.09.2026 11:00
+    - 11.09.2026 11:10
+    - 11.09.2026 11:20
+    - 11.09.2026 11:32
+    - 11.09.2026 11:40
+    - 11.09.2026 11:50
+  columns:
+  - 11.09.2026 10:25
+  - 11.09.2026 10:30
+  - 11.09.2026 10:35
+  - 11.09.2026 10:40
+  - 11.09.2026 10:48
+  - 11.09.2026 10:55
+  - 11.09.2026 11:00
+  - 11.09.2026 11:10
+  - 11.09.2026 11:20
+  - 11.09.2026 11:32
+  - 11.09.2026 11:40
+  - 11.09.2026 11:50
+  rows:
+    CTK inw. [mmHg]:
+    - 92/54
+    - 90/52
+    - 94/56
+    - 96/58
+    - 94/56
+    - 104/62
+    - 86/50
+    - 98/58
+    - 100/60
+    - 102/60
+    - 100/58
+    - 98/58
+    AS [/min]:
+    - '118'
+    - '120'
+    - '118'
+    - '116'
+    - '118'
+    - '112'
+    - '116'
+    - '112'
+    - '110'
+    - '110'
+    - '112'
+    - '112'
+    SpO2 [%]:
+    - '91'
+    - '90'
+    - '91'
+    - '91'
+    - '91'
+    - '94'
+    - '95'
+    - '96'
+    - '96'
+    - '96'
+    - '95'
+    - '95'
+    EtCO2 [mmHg]:
+    - '48'
+    - '49'
+    - '48'
+    - '48'
+    - '49'
+    - '44'
+    - '42'
+    - '40'
+    - '40'
+    - '39'
+    - '40'
+    - '40'
+    FiO2:
+    - 0,8
+    - 1,0
+    - 1,0
+    - 1,0
+    - 1,0
+    - 1,0
+    - 0,8
+    - 0,7
+    - 0,7
+    - 0,7
+    - 0,7
+    - 0,7
+    PEEP [cmH2O]:
+    - '12'
+    - '12'
+    - '12'
+    - '12'
+    - '12'
+    - '12'
+    - '12'
+    - '12'
+    - '12'
+    - '12'
+    - '12'
+    - '12'
+    Ppeak [cmH2O]:
+    - '37'
+    - '38'
+    - '38'
+    - '38'
+    - '38'
+    - '29'
+    - '28'
+    - '27'
+    - '27'
+    - '26'
+    - '26'
+    - '26'
+    'wlew: noradrenalina [mcg/kg/min]':
+    - 0,45
+    - 0,5
+    - —
+    - —
+    - —
+    - 0,4
+    - 0,6
+    - —
+    - 0,55
+    - 0,5
+    - —
+    - —
+    'wlew: propofol [mg/h]':
+    - '150'
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    'lek: fentanyl [mg]':
+    - —
+    - 0,1
+    - —
+    - —
+    - —
+    - —
+    - —
+    - 0,05
+    - —
+    - —
+    - —
+    - —
+    'lek: rokuronium [mg]':
+    - —
+    - '50'
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    'lek: cefazolina [g]':
+    - —
+    - —
+    - '2'
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    'płyn: PWE [ml]':
+    - —
+    - '500'
+    - —
+    - —
+    - —
+    - —
+    - '500'
+    - —
+    - —
+    - —
+    - —
+    - —
+    zdarzenie:
+    - przyjęcie na salę z OAiIT, pacjentka zaintubowana, wentylowana mechanicznie
+    - pogłębienie znieczulenia
+    - —
+    - dezynfekcja i obłożenie pola operacyjnego
+    - cięcie skóry, laparotomia pośrodkowa
+    - otwarcie otrzewnej, ewakuacja ok. 2800 ml krwistego płynu
+    - spadek ciśnienia po odbarczeniu, zwiększono noradrenalinę
+    - ocena jamy brzusznej
+    - zakładanie podciśnieniowego opatrunku powłok
+    - koniec operacji, ciśnienie śródbrzuszne 11 mmHg
+    - transport do OAiIT na respiratorze transportowym
+    - przekazanie w OAiIT
+  expected_parse:
+    observations: 168
+    unknown_label: []
+    unsigned: []
+    corrections: []
+    longest_interval_minutes:
+      CTK inw.: 12
+      AS: 12
+      SpO2: 12
+      EtCO2: 12
+      FiO2: 12
+      PEEP: 12
+      Ppeak: 12
+    class_rows:
+    - 'wlew: noradrenalina'
+    - 'wlew: propofol'
+    - 'lek: fentanyl'
+    - 'lek: rokuronium'
+    - 'lek: cefazolina'
+    - 'płyn: PWE'
+    antibiotic_note: 'cefazolin 2 g at 10:35, incision at 10:48 (13 minutes), operation 44 minutes: inside ST-PR-06 pkt 3.2 and 3.3; the parser computes nothing for it'

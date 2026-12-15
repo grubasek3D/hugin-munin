@@ -1,0 +1,55 @@
+KARTA PRZEBIEGU ZNIECZULENIA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Oddział kierujący: Oddział Anestezjologii i Intensywnej Terapii (OAiIT)     Blok Operacyjny, sala 1
+Data: 11.09.2026     Tryb: natychmiastowy
+Rozpoznanie: Zespół ciasnoty wewnątrzbrzusznej w przebiegu ciężkiego ostrego zapalenia trzustki.
+Planowany zabieg: laparotomia odbarczająca
+ASA: V E     Masa ciała: 92 kg     Wzrost: 164 cm
+Stan przed znieczuleniem: zaintubowana 11.09.2026 o 3:20 w OAiIT, wentylowana mechanicznie, w sedacji; noradrenalina 0,45 mcg/kg/min; ciśnienie śródbrzuszne 27 mmHg (9:00); bezmocz od 6:00.
+Rodzaj znieczulenia: ogólne dotchawicze (kontynuacja wentylacji z OAiIT); podtrzymanie propofolem i fentanylem
+Monitorowanie: EKG, SpO2, ciśnienie tętnicze metodą bezpośrednią, EtCO2, diureza
+Anestezjolog: lek. ${anest_2}     Pielęgniarka anestezjologiczna: ${piel_anest_1}
+Antybiotyk: cefazolina 2 g i.v. 10:35
+
+PRZEBIEG
+Data i godz.                     | 11.09.2026 10:25                                                            | 11.09.2026 10:30         | 11.09.2026 10:35 | 11.09.2026 10:40                          | 11.09.2026 10:48                     | 11.09.2026 10:55
+CTK inw. [mmHg]                  | 92/54                                                                       | 90/52                    | 94/56            | 96/58                                     | 94/56                                | 104/62
+AS [/min]                        | 118                                                                         | 120                      | 118              | 116                                       | 118                                  | 112
+SpO2 [%]                         | 91                                                                          | 90                       | 91               | 91                                        | 91                                   | 94
+EtCO2 [mmHg]                     | 48                                                                          | 49                       | 48               | 48                                        | 49                                   | 44
+FiO2                             | 0,8                                                                         | 1,0                      | 1,0              | 1,0                                       | 1,0                                  | 1,0
+PEEP [cmH2O]                     | 12                                                                          | 12                       | 12               | 12                                        | 12                                   | 12
+Ppeak [cmH2O]                    | 37                                                                          | 38                       | 38               | 38                                        | 38                                   | 29
+wlew: noradrenalina [mcg/kg/min] | 0,45                                                                        | 0,5                      | —                | —                                         | —                                    | 0,4
+wlew: propofol [mg/h]            | 150                                                                         | —                        | —                | —                                         | —                                    | —
+lek: fentanyl [mg]               | —                                                                           | 0,1                      | —                | —                                         | —                                    | —
+lek: rokuronium [mg]             | —                                                                           | 50                       | —                | —                                         | —                                    | —
+lek: cefazolina [g]              | —                                                                           | —                        | 2                | —                                         | —                                    | —
+płyn: PWE [ml]                   | —                                                                           | 500                      | —                | —                                         | —                                    | —
+zdarzenie                        | przyjęcie na salę z OAiIT, pacjentka zaintubowana, wentylowana mechanicznie | pogłębienie znieczulenia | —                | dezynfekcja i obłożenie pola operacyjnego | cięcie skóry, laparotomia pośrodkowa | otwarcie otrzewnej, ewakuacja ok. 2800 ml krwistego płynu
+
+PRZEBIEG (cd.)
+Data i godz.                     | 11.09.2026 11:00                                          | 11.09.2026 11:10     | 11.09.2026 11:20                             | 11.09.2026 11:32                                | 11.09.2026 11:40                                 | 11.09.2026 11:50
+CTK inw. [mmHg]                  | 86/50                                                     | 98/58                | 100/60                                       | 102/60                                          | 100/58                                           | 98/58
+AS [/min]                        | 116                                                       | 112                  | 110                                          | 110                                             | 112                                              | 112
+SpO2 [%]                         | 95                                                        | 96                   | 96                                           | 96                                              | 95                                               | 95
+EtCO2 [mmHg]                     | 42                                                        | 40                   | 40                                           | 39                                              | 40                                               | 40
+FiO2                             | 0,8                                                       | 0,7                  | 0,7                                          | 0,7                                             | 0,7                                              | 0,7
+PEEP [cmH2O]                     | 12                                                        | 12                   | 12                                           | 12                                              | 12                                               | 12
+Ppeak [cmH2O]                    | 28                                                        | 27                   | 27                                           | 26                                              | 26                                               | 26
+wlew: noradrenalina [mcg/kg/min] | 0,6                                                       | —                    | 0,55                                         | 0,5                                             | —                                                | —
+wlew: propofol [mg/h]            | —                                                         | —                    | —                                            | —                                               | —                                                | —
+lek: fentanyl [mg]               | —                                                         | 0,05                 | —                                            | —                                               | —                                                | —
+lek: rokuronium [mg]             | —                                                         | —                    | —                                            | —                                               | —                                                | —
+lek: cefazolina [g]              | —                                                         | —                    | —                                            | —                                               | —                                                | —
+płyn: PWE [ml]                   | 500                                                       | —                    | —                                            | —                                               | —                                                | —
+zdarzenie                        | spadek ciśnienia po odbarczeniu, zwiększono noradrenalinę | ocena jamy brzusznej | zakładanie podciśnieniowego opatrunku powłok | koniec operacji, ciśnienie śródbrzuszne 11 mmHg | transport do OAiIT na respiratorze transportowym | przekazanie w OAiIT
+
+Płyny: PWE 500 ml (10:30), PWE 500 ml (11:00); RAZEM 1000 ml
+Utrata krwi: ok. 100 ml
+Diureza: 10 ml
+Płyn z jamy otrzewnej: ok. 2800 ml, krwisty (ewakuowany przez operatora)
+Znieczulenie: 10:30 - 11:40
+Przekazanie: OAiIT, 11:50 — pacjentka zaintubowana, wentylowana mechanicznie (FiO2 0,7, PEEP 12 cmH2O), noradrenalina 0,5 mcg/kg/min.
+Podpis: [pieczątka: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}] [podpis]

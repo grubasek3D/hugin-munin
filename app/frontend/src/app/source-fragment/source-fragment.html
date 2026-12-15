@@ -1,0 +1,21 @@
+<figure class="source-fragment">
+  <figcaption class="source-fragment__caption">
+    <span class="source-fragment__id">{{ fragment().source_id }}</span>
+    @if (title(); as name) {
+      <span class="source-fragment__title">{{ name }}</span>
+    }
+    @if (fragment().highlight; as span) {
+      <span class="source-fragment__span">
+        cytat: znaki {{ span.char_start }}–{{ span.char_end }} z {{ fragment().n_chars }}
+      </span>
+    }
+  </figcaption>
+  @if (highlighted().problem; as problem) {
+    <p class="source-fragment__problem" role="alert">{{ problem }}</p>
+  }
+  @if (highlighted().parts; as parts) {
+    <pre
+      class="source-fragment__text"
+    >@if (fragment().fragment_start > 0) {<span class="source-fragment__cut">[…] </span>}{{ parts.before }}<mark>{{ parts.marked }}</mark>{{ parts.after }}@if (fragment().fragment_end < fragment().n_chars) {<span class="source-fragment__cut"> […]</span>}</pre>
+  }
+</figure>

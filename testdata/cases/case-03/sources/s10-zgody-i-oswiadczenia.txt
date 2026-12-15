@@ -1,0 +1,37 @@
+ZGODY I OŚWIADCZENIA PACJENTA
+Szpital Testowy, Oddział Chirurgii Ogólnej
+
+1. OŚWIADCZENIE PACJENTA O UPOWAŻNIENIU DO UZYSKIWANIA INFORMACJI O STANIE ZDROWIA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[X] upoważniam: ${osoba_bliska_1} (żona), tel. ${osoba_bliska_1_telefon}
+do uzyskiwania informacji o moim stanie zdrowia i o udzielonych mi świadczeniach zdrowotnych.
+[ ] nie upoważniam nikogo
+Oświadczenie składam na podstawie ustawy o prawach pacjenta i Rzeczniku Praw Pacjenta. Upoważnienie mogę w każdej chwili zmienić lub odwołać.
+Data: 11.05.2026, godz. 10:55
+[podpis pacjenta]
+Przyjęła: piel. ${piel_1} [podpis]
+
+2. ZGODA NA ZNIECZULENIE
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Rodzaj znieczulenia: znieczulenie ogólne
+Oświadczam, że zostałem poinformowany przez lekarza anestezjologa o rodzaju znieczulenia, sposobie jego przeprowadzenia i możliwych powikłaniach, w tym o możliwej trudnej intubacji oraz o ryzyku zaburzeń oddychania po operacji związanych z obturacyjnym bezdechem sennym.
+Miałem możliwość zadawania pytań i otrzymałem zrozumiałe odpowiedzi.
+[X] wyrażam zgodę na znieczulenie
+[ ] nie wyrażam zgody
+Data: 11.05.2026, godz. 11:55
+[podpis pacjenta]
+Lekarz anestezjolog: [pieczątka: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}] [podpis]
+
+3. ZGODA NA ZABIEG OPERACYJNY
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Rozpoznanie: uwięźnięta przepuklina pępkowa
+Zabieg: operacja uwięźniętej przepukliny pępkowej, z możliwością wycięcia fragmentu jelita
+Oświadczam, że zostałem poinformowany przez lekarza o rozpoznaniu, celu i przebiegu zabiegu oraz o możliwych powikłaniach (m.in. krwawienie, zakażenie rany, nawrót przepukliny, konieczność ponownej operacji, zgon). Zostałem poinformowany, że w trakcie operacji zakres zabiegu może zostać rozszerzony, jeżeli będzie to konieczne dla ratowania mojego życia lub zdrowia. Miałem możliwość zadawania pytań i otrzymałem zrozumiałe odpowiedzi.
+[X] wyrażam zgodę na wykonanie zabiegu operacyjnego
+[ ] nie wyrażam zgody
+Data: 11.05.2026, godz. 12:10
+[podpis pacjenta]
+Lekarz informujący: [pieczątka: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}] [podpis]

@@ -1,0 +1,100 @@
+[project]
+name = "hugin-munin-backend"
+version = "0.1.0"
+description = "Hugin Munin demonstrator: a mortality-review assistant on a swappable local model."
+authors = [{ name = "Maksymilian Dwornikowski" }]
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "pydantic (>=2.11.0,<3.0.0)",
+    "pydantic-settings (>=2.11.0,<3.0.0)",
+    "httpx (>=0.28.1,<0.29.0)",
+    "python-dotenv (>=1.2.2,<2.0.0)",
+    "pyyaml (>=6.0.3,<7.0.0)",
+    "neo4j (>=6.4,<7.0)",
+    "psycopg[binary] (>=3.3.6,<4.0)",
+    "fastapi (>=0.141.1,<0.142.0)",
+    "uvicorn (>=0.54.0,<0.55.0)",
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.requires-plugins]
+poetry-plugin-export = ">=1.9,<2.0"
+
+[dependency-groups]
+dev = [
+    "pytest (>=8.4.2,<9.0.0)",
+    "pytest-cov (>=7.0.0,<8.0.0)",
+    "pytest-asyncio (>=1.2.0,<2.0.0)",
+    "ruff (>=0.14.0,<0.15.0)",
+    "mypy (>=1.18.2,<2.0.0)",
+    "pre-commit (>=4.3.0,<5.0.0)",
+    "detect-secrets (>=1.5.0,<2.0.0)",
+    "types-pyyaml (>=6.0.12.20260906,<7.0.0.0)",
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+python_files = ["test_*.py"]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--strict-config",
+]
+markers = [
+    "unit: offline, fake provider, no external services (the default gate)",
+    "smoke: needs a reachable model server",
+    "integration: needs the local stores (the Supabase stack, the graph store)",
+    "egress: canary / no-network run, needs the network jail",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+indent-width = 4
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "ANN", "ASYNC", "S", "B", "A", "C4", "DTZ",
+    "T10", "EXE", "ISC", "ICN", "G", "PIE", "PT", "Q", "RET", "SIM", "TID",
+    "ARG", "PTH", "ERA", "PL", "TRY", "RUF",
+]
+ignore = [
+    "S101",    # assert (allowed in tests)
+    "PLR0913", # too many arguments
+    "TRY003",  # long messages outside exception class
+    "TRY300",  # consider moving return to else block
+]
+fixable = ["ALL"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "ANN", "PLR2004", "ARG001", "ARG002", "RUF012"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true

@@ -1,0 +1,28 @@
+SZPITAL TESTOWY                                              Strona 1 z 1
+Oddział Chirurgii Ogólnej
+PROTOKÓŁ OPERACYJNY                Data: 10.02.2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Nr historii choroby: ${nr_historii}/2026
+--------------------------------------------------------------------------
+Operator: lek. ${lekarz_1}   Asysta: lek. ${chirurg_2}
+Instrumentariuszka: ${instr_1}   Anestezjolog: lek. ${anest_1}
+
+Rozpoznanie przedoperacyjne: Niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa (K56.5)
+
+Rodzaj operacji: Laparotomia, uwolnienie zrostów, resekcja odcinkowa jelita krętego z zespoleniem bok do boku
+  54.512 Uwolnienie otrzewnowych zrostów jelitowych metodą otwartą
+  45.623 Resekcja jelita krętego
+  45.91 Zespolenie jelito cienkie-jelito cienkie
+
+Rozpoznanie pooperacyjne: Niedrożność zrostowa jelita cienkiego z niedokrwieniem odcinka jelita krętego w zadzierzgnięciu przez pasmo zrostowe (K56.5)
+
+Wskazania: Niedrożność mechaniczna jelita cienkiego bez poprawy po leczeniu zachowawczym: zastój w zgłębniku ok. 900 ml w ciągu nocy, narastające wzdęcie brzucha, mleczany 2,8 mmol/l. Kwalifikacja do laparotomii w trybie pilnym.
+
+Opis operacji:
+W znieczuleniu ogólnym dotchawiczym, w ułożeniu na plecach. Po odkażeniu i obłożeniu pola operacyjnego cięcie pośrodkowe w nadbrzuszu i podbrzuszu z ominięciem pępka. Po otwarciu jamy otrzewnej niewielka ilość płynu surowiczego w miednicy, bez treści ropnej i jelitowej. Pętle jelita cienkiego poszerzone, wypełnione treścią płynną i gazem. W podbrzuszu prawym, w okolicy blizny po appendektomii, pasmo zrostowe biegnące od krezki jelita krętego do otrzewnej ściennej, pod którym uwięźnięta i zadzierzgnięta pętla dystalnego odcinka jelita krętego. Pasmo przecięto, pozostałe zrosty uwolniono. Po uwolnieniu ok. 40 cm jelita krętego sinoczerwone, bez perystaltyki, bez poprawy zabarwienia po ogrzaniu i odczekaniu; tętnienie naczyń krezki w tym odcinku słabo wyczuwalne. Wykonano resekcję odcinkową ok. 40 cm jelita krętego z odpowiadającą częścią krezki. Ciągłość przewodu pokarmowego odtworzono zespoleniem bok do boku staplerem liniowym; otwór roboczy zamknięto szwem ciągłym, szczelinę krezki zamknięto. Pozostałe jelito cienkie i jelito grube bez zmian. Kontrola hemostazy. Płukanie jamy otrzewnej ciepłym roztworem soli fizjologicznej. Dren do miednicy wyprowadzono przez odrębne nacięcie w prawym dole biodrowym. Liczba gazików i narzędzi zgodna. Powłoki zszyto warstwowo. Opatrunek jałowy.
+
+Załączniki: odcinek jelita krętego (ok. 40 cm) do badania histopatologicznego.
+
+Zatwierdził: lek. ${lekarz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.02.2026 15:10
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:26, wydrukował: ${login_wydruku}

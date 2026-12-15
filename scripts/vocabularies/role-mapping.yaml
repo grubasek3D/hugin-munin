@@ -1,0 +1,204 @@
+# Handling of the eight Brief 3 roles that have no match in roles.yaml.
+# Read by scripts/build-vocabularies.py. The user accepted all eight entries as proposed on
+# 2026-10-26 (status: accepted). A new entry starts as status: proposed until the user
+# decides; change proposal, alias_of or the new-entry fields to overrule. The build applies
+# proposed and accepted entries alike.
+#   proposal: alias  -> brief3_id becomes an alias of alias_of (a roles.yaml role id)
+#   proposal: new    -> a new role entry is added, sourced from Brief 3 section C.1
+# brief3_definition quotes the Brief 3 table row; roles_yaml_candidates quotes the nearest
+# roles.yaml entries that were weighed (the first one is the alias target).
+mapping:
+- brief3_id: role.starszy_lekarz_dyzurny_szpitala
+  status: accepted
+  proposal: new
+  name_pl: Starszy Lekarz Dyżurny Szpitala
+  name_en: senior duty physician of the whole hospital
+  kind: hospital_post
+  reason: A hospital-wide post that coordinates transfers, attested in one regulamin only. roles.yaml
+    role.lekarz_dyzurny is the ward-level physician on duty (what was seen and done during the shift),
+    so an alias would erase the senior, hospital-level scope that gap.dostepnosc_lozka_oait needs. Brief
+    3 itself marks the post local.
+  brief3_definition:
+    name_pl: Starszy Lekarz Dyżurny Szpitala
+    name_en: senior duty physician of the whole hospital
+    grounding: 'One regulamin of a small public hospital; not in the acts. Equivalents under another name:
+      INFERRED'
+    grade: CONFIRMED (local); INFERRED (equivalents)
+  roles_yaml_candidates:
+  - id: role.lekarz_dyzurny
+    name_pl: lekarz dyżurny
+    name_en: physician on duty
+    knows: What was seen and done during the shift; escalation calls received; handover received and given
+      at shift change.
+- brief3_id: role.lekarz_sor
+  status: accepted
+  proposal: new
+  name_pl: lekarz SOR
+  name_en: emergency-department physician
+  kind: hospital_post
+  reason: 'Brief 3 treats the emergency-department physician as the author of the admission part of the
+    chart and a source of gap.wywiad_przedszpitalny. No roles.yaml entry holds that knowledge: role.lekarz_dyzurny
+    is the shift physician (in one regulamin a ward doctor who covers the admission room), role.lekarz_prowadzacy
+    the physician responsible for treatment. Brief 3 grades the role INFERRED, so the user should confirm.'
+  brief3_definition:
+    name_pl: lekarz SOR
+    name_en: emergency-department physician
+    grounding: Implicit in the admission part of the chart (RDM § 16 ust. 1) and in the SOR triage regime
+      (§ 20a); no act defines the title
+    grade: INFERRED
+  roles_yaml_candidates:
+  - id: role.lekarz_dyzurny
+    name_pl: lekarz dyżurny
+    name_en: physician on duty
+    knows: What was seen and done during the shift; escalation calls received; handover received and given
+      at shift change.
+  - id: role.lekarz_prowadzacy
+    name_pl: lekarz prowadzący (lekarz odpowiedzialny za leczenie pacjenta)
+    name_en: attending physician (physician responsible for the patient's treatment)
+    knows: Clinical reasoning at the time, diagnoses, decisions on limitation of treatment, who was consulted,
+      what the family was told. Compares the clinical and autopsy diagnoses (rozp. dok. § 22 ust. 3).
+- brief3_id: role.koordynator_okoloperacyjnej_karty_kontrolnej
+  status: accepted
+  proposal: new
+  name_pl: koordynator okołooperacyjnej karty kontrolnej
+  name_en: coordinator of the perioperative checklist
+  kind: hospital_post
+  reason: RDM par. 18 ust. 4-5 lets the regulamin name any person as coordinator of the perioperative
+    checklist. The post is not tied to the anaesthetist or the operating surgeon, so an alias to either
+    would be wrong.
+  brief3_definition:
+    name_pl: koordynator okołooperacyjnej karty kontrolnej
+    name_en: coordinator of the perioperative checklist
+    grounding: 'RDM § 18 ust. 4-5: a person "określona w regulaminie organizacyjnym podmiotu leczniczego"'
+    grade: CONFIRMED
+  roles_yaml_candidates:
+  - id: role.lekarz_anestezjolog
+    name_pl: lekarz anestezjolog
+    name_en: anaesthetist
+    knows: Anaesthetic record, sedation and analgesia given, intra-operative events, handover to the recovery
+      area.
+  - id: role.lekarz_operator
+    name_pl: lekarz wykonujący zabieg (operator)
+    name_en: operating physician
+    knows: Operative note, planned versus emergency indication, intra-operative findings, post-operative
+      plan, documented palliative intent.
+- brief3_id: role.pielegniarka_odcinkowa
+  status: accepted
+  proposal: alias
+  alias_of: role.pielegniarka_opiekujaca_sie_pacjentem
+  reason: 'Both are the bedside nurse who took the observations and gave the care; a section nurse is
+    that nurse for a defined group of beds. T4 already merged role.pielegniarka_dyzurna into the same
+    entry. Weak point: Brief 3 lists odcinkowa and dyzurna side by side at handover (gap.ustne_przekazanie_pacjenta),
+    and the term rests on one regulamin. The alternative is a new entry.'
+  brief3_definition:
+    name_pl: pielęgniarka odcinkowa
+    name_en: section nurse, looking after a defined group of beds on a shift
+    grounding: The term appears in one hospital's regulamin ("pielęgniarek odcinkowych"); duties are in
+      unpublished "szczegółowe zakresy czynności"; not in any act read
+    grade: CONFIRMED that the term is in use (local); INFERRED for the meaning
+  roles_yaml_candidates:
+  - id: role.pielegniarka_opiekujaca_sie_pacjentem
+    name_pl: pielęgniarka sprawująca opiekę nad pacjentem (pielęgniarka dyżurna)
+    name_en: nurse caring for the patient (nurse on duty)
+    knows: Observations taken and when; what was noticed and reported; care actually given; handover received;
+      patient and family concerns voiced at the bedside.
+  - id: role.pielegniarka_oddzialowa
+    name_pl: pielęgniarka oddziałowa (położna oddziałowa)
+    name_en: ward nurse manager (head nurse)
+    knows: Nursing rota and skill mix on the ward, nursing workload, equipment on the ward, nursing documentation
+      practice, handover routines in nursing.
+- brief3_id: role.sekretarka_medyczna
+  status: accepted
+  proposal: new
+  name_pl: sekretarka medyczna
+  name_en: medical secretary, ward administrative clerk
+  kind: hospital_post
+  reason: An administrative post on the ward with no counterpart in roles.yaml. The nearest administrative
+    entries (HR, medical statistics) have other knowledge. Attested in one regulamin only.
+  brief3_definition:
+    name_pl: sekretarka medyczna
+    name_en: medical secretary, ward administrative clerk
+    grounding: One regulamin, where she answers to the ward nurse manager; no act defines the role
+    grade: CONFIRMED (local); INFERRED elsewhere
+  roles_yaml_candidates:
+  - id: role.kierownik_dzialu_kadr
+    name_pl: kierownik działu kadr i organizacji pracy (kadry, grafiki)
+    name_en: head of HR and work organisation
+    knows: Rotas, contracts, shift patterns, sickness cover, agency staff.
+  - id: role.statystyk_medyczny
+    name_pl: statystyk medyczny
+    name_en: medical statistician
+    knows: How admissions, transfers and deaths are coded in the ward movement data; coding dictionaries.
+- brief3_id: role.ratownik_medyczny
+  status: accepted
+  proposal: new
+  name_pl: ratownik medyczny
+  name_en: paramedic
+  kind: hospital_post
+  reason: The paramedic who brought the patient is named on the KMCR and is the source for gap.wywiad_przedszpitalny.
+    Professionally distinct from the nurse and the physician on duty; usually from the ambulance service,
+    not the hospital.
+  brief3_definition:
+    name_pl: ratownik medyczny
+    name_en: paramedic
+    grounding: RDM § 18 ust. 1; § 46 ust. 1 pkt 11
+    grade: CONFIRMED
+  roles_yaml_candidates:
+  - id: role.pielegniarka_opiekujaca_sie_pacjentem
+    name_pl: pielęgniarka sprawująca opiekę nad pacjentem (pielęgniarka dyżurna)
+    name_en: nurse caring for the patient (nurse on duty)
+    knows: Observations taken and when; what was noticed and reported; care actually given; handover received;
+      patient and family concerns voiced at the bedside.
+  - id: role.lekarz_dyzurny
+    name_pl: lekarz dyżurny
+    name_en: physician on duty
+    knows: What was seen and done during the shift; escalation calls received; handover received and given
+      at shift change.
+- brief3_id: role.diagnosta_laboratoryjny
+  status: accepted
+  proposal: new
+  name_pl: diagnosta laboratoryjny
+  name_en: clinical laboratory scientist
+  kind: hospital_post
+  reason: The person who performed a laboratory test (RDM par. 33 ust. 1 pkt 7). roles.yaml holds no laboratory
+    role; the equipment and IT entries know devices and logs, not who ran the test.
+  brief3_definition:
+    name_pl: diagnosta laboratoryjny
+    name_en: clinical laboratory scientist
+    grounding: RDM § 33 ust. 1 pkt 7 ("oznaczenie osoby wykonującej badanie"); the profession's own act
+      could not be read
+    grade: CONFIRMED (the post in the regulation); UNDETERMINED (the act)
+  roles_yaml_candidates:
+  - id: role.inzynier_biomedyczny
+    name_pl: inżynier biomedyczny (inżynier medyczny; dział aparatury medycznej)
+    name_en: biomedical engineer (medical-equipment service)
+    knows: Equipment inventory, servicing and calibration, device faults and their reporting.
+  - id: role.informatyk_szpitalny
+    name_pl: informatyk (administrator systemu HIS)
+    name_en: hospital IT specialist (administrator of the hospital information system)
+    knows: System configuration, order-entry and alert settings, audit logs, downtime.
+- brief3_id: role.pelnomocnik_do_spraw_praw_pacjenta
+  status: accepted
+  proposal: new
+  name_pl: pełnomocnik do spraw praw pacjenta
+  name_en: patient-rights officer, an optional post
+  kind: hospital_post
+  reason: An optional in-hospital post under UPP art. 40a. role.rzecznik_praw_pacjenta is the external
+    Patient Ombudsman and role.pelnomocnik_ds_jakosci the quality officer; neither handles patient complaints
+    inside the hospital.
+  brief3_definition:
+    name_pl: pełnomocnik do spraw praw pacjenta
+    name_en: patient-rights officer, an optional post
+    grounding: UPP art. 40a ust. 1-2, including "udział w rozpatrywaniu skarg pacjentów"
+    grade: CONFIRMED
+  roles_yaml_candidates:
+  - id: role.rzecznik_praw_pacjenta
+    name_pl: Rzecznik Praw Pacjenta
+    name_en: Patient Ombudsman (external trigger)
+    knows: Informs the hospital of a compensation payout, which starts the art. 67zd analysis duty. Outside
+      the hospital.
+  - id: role.pelnomocnik_ds_jakosci
+    name_pl: pełnomocnik ds. jakości (ds. systemu zarządzania jakością)
+    name_en: quality officer (the assistant's primary user)
+    knows: Runs the quality system day to day; typically the person who would compile the period aggregate
+      and run the review. Candidate scorer of SAC and candidate holder of RCA2-style prioritisation.

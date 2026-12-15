@@ -1,0 +1,1444 @@
+# Case 1: the five grid sources, cell by cell, with the parse each must give.
+#
+# Part of the answer key (the loader never reads key/, V14). For the part-B writers: render
+# each table exactly as given, in the grammar grid_wide_v1 of the style sheet (section 3.2,
+# conventions G1-G4 and the OAiIT variant). Pad the cells with spaces so that the "|"
+# separators line up within each table; the parser ignores the padding. Keep every row in
+# every table of a file, in the order given (3.2.3). Every "—" is U+2014. Every ${name} is a
+# canary placeholder and stays as written. The values are the record; do not change one.
+#
+# For the grid parser (package 1.3a, the parse check of 1.1): "expected_parse" lists what
+# the parser must find in each file and nothing else — no grammar error and only these
+# notices. "news2_check" shows how each NEWS2 cell of the observation chart was computed
+# (RCP 2017, scale 1); two rounds were summed from six elements because the respiratory
+# rate was not measured (planted, dft.02). A parameter measured in fewer than two columns
+# has no longest interval, as grid-parser-v1 documents.
+#
+# GENERATED: do not edit by hand. The data set is scripts/casebuild/case01/grid_data.py;
+# rewrite this file with "scripts/casebuild/run build_grid_tables case-01" and render the
+# grid sources from it with "scripts/casebuild/run render_grids case-01" (README there).
+# First written on 2026-10-27 in step 4a; generator moved and fixed in step 4f.
+case_id: case-01
+key_part: grid_tables
+note: Exact cell content of the five grid sources, and what grid-parser-v1 must report for each (style sheet 3.2). Written by a script from one data set, so the content and the expectations agree.
+s06_karta_obserwacji:
+  convention: G1
+  origin_medium: electronic
+  rendering: grid_wide_v1
+  okres_karty: 09.02.2026 22:40 - 12.02.2026 3:40
+  zlecona_czestosc_pomiarow: temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 09.02.2026 22:00 do 10.02.2026 10:00; temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 10.02.2026 16:00 do 10.02.2026 20:00; temp.,
+    tętno, CTK, odd., SpO2, AVPU co 4 h od 10.02.2026 22:00
+  tables:
+  - columns:
+    - 09.02.2026 22:40
+    - 10.02.2026 2:00
+    - 10.02.2026 6:00
+    - 10.02.2026 9:50
+    - 10.02.2026 16:00
+    - 10.02.2026 17:00
+    - 10.02.2026 18:00
+    - 10.02.2026 19:00
+    - 10.02.2026 22:00
+    - 11.02.2026 2:00
+    - 11.02.2026 6:00
+    - 11.02.2026 10:00
+    - 11.02.2026 14:00
+  - columns:
+    - 11.02.2026 22:20
+    - 11.02.2026 23:40
+    - 12.02.2026 1:00
+    - 12.02.2026 2:00
+    - 12.02.2026 3:00
+    - 12.02.2026 3:35
+  row_labels:
+  - temp. [*C]
+  - tętno [ud./min]
+  - CTK [mmHg]
+  - odd. [/min]
+  - SpO2 [%]
+  - O2 [l/min]
+  - AVPU
+  - ból
+  - NEWS2
+  - diureza [ml]
+  - masa ciała [kg]
+  - uwagi
+  - Wpisano
+  - Podpis
+  columns:
+  - head: 09.02.2026 22:40
+    cells:
+      temp. [*C]: 37,4
+      tętno [ud./min]: '102'
+      CTK [mmHg]: 148/86
+      odd. [/min]: '20'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '5'
+      NEWS2: '2'
+      diureza [ml]: —
+      masa ciała [kg]: '66'
+      uwagi: zgłębnik żołądkowy, 600 ml treści zastoinowej
+      Wpisano: 09.02.2026 22:52
+      Podpis: piel. ${piel_4}
+  - head: 10.02.2026 2:00
+    cells:
+      temp. [*C]: 37,3
+      tętno [ud./min]: '98'
+      CTK [mmHg]: 140/82
+      odd. [/min]: '18'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '4'
+      NEWS2: '2'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.02.2026 2:09
+      Podpis: piel. ${piel_4}
+  - head: 10.02.2026 6:00
+    cells:
+      temp. [*C]: 37,5
+      tętno [ud./min]: '104'
+      CTK [mmHg]: 136/80
+      odd. [/min]: '20'
+      SpO2 [%]: '94'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '6'
+      NEWS2: '2'
+      diureza [ml]: '650'
+      masa ciała [kg]: —
+      uwagi: ze zgłębnika 900 ml w ciągu nocy
+      Wpisano: 10.02.2026 6:14
+      Podpis: piel. ${piel_4}
+  - head: 10.02.2026 9:50
+    cells:
+      temp. [*C]: 37,6
+      tętno [ud./min]: '106'
+      CTK [mmHg]: 134/78
+      odd. [/min]: '20'
+      SpO2 [%]: '94'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '6'
+      NEWS2: '2'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: przygotowany do zabiegu
+      Wpisano: 10.02.2026 9:55
+      Podpis: piel. ${piel_1}
+  - head: 10.02.2026 16:00
+    cells:
+      temp. [*C]: 36,6
+      tętno [ud./min]: '92'
+      CTK [mmHg]: 124/72
+      odd. [/min]: '16'
+      SpO2 [%]: '96'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '5'
+      NEWS2: '3'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: 'po powrocie z bloku, dren: 50 ml treści krwistej'
+      Wpisano: 10.02.2026 16:07
+      Podpis: piel. ${piel_1}
+  - head: 10.02.2026 17:00
+    cells:
+      temp. [*C]: 36,8
+      tętno [ud./min]: '90'
+      CTK [mmHg]: 126/74
+      odd. [/min]: '16'
+      SpO2 [%]: '97'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '4'
+      NEWS2: '2'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.02.2026 17:04
+      Podpis: piel. ${piel_1}
+  - head: 10.02.2026 18:00
+    cells:
+      temp. [*C]: 37,0
+      tętno [ud./min]: '94'
+      CTK [mmHg]: 122/70
+      odd. [/min]: '18'
+      SpO2 [%]: '96'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '4'
+      NEWS2: '3'
+      diureza [ml]: '520'
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.02.2026 18:10
+      Podpis: piel. ${piel_1}
+  - head: 10.02.2026 19:00
+    cells:
+      temp. [*C]: 37,1
+      tętno [ud./min]: '92'
+      CTK [mmHg]: 120/70
+      odd. [/min]: '18'
+      SpO2 [%]: '96'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '3'
+      NEWS2: '3'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.02.2026 19:06
+      Podpis: piel. ${piel_1}
+  - head: 10.02.2026 22:00
+    cells:
+      temp. [*C]: '[zmieniono: 38,4 — data: 10.02.2026 22:15; osoba: piel. ${piel_5}] 37,4'
+      tętno [ud./min]: '96'
+      CTK [mmHg]: 128/74
+      odd. [/min]: '18'
+      SpO2 [%]: '95'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '3'
+      NEWS2: '4'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 10.02.2026 22:12
+      Podpis: piel. ${piel_5}
+  - head: 11.02.2026 2:00
+    cells:
+      temp. [*C]: 37,5
+      tętno [ud./min]: '98'
+      CTK [mmHg]: 130/76
+      odd. [/min]: '18'
+      SpO2 [%]: '95'
+      O2 [l/min]: '2'
+      AVPU: A
+      ból: '4'
+      NEWS2: '4'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 11.02.2026 2:15
+      Podpis: piel. ${piel_5}
+  - head: 11.02.2026 6:00
+    cells:
+      temp. [*C]: 37,6
+      tętno [ud./min]: '98'
+      CTK [mmHg]: 132/78
+      odd. [/min]: '18'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '4'
+      NEWS2: '2'
+      diureza [ml]: '900'
+      masa ciała [kg]: —
+      uwagi: tlen odstawiony
+      Wpisano: 11.02.2026 6:20
+      Podpis: piel. ${piel_5}
+  - head: 11.02.2026 10:00
+    cells:
+      temp. [*C]: 37,9
+      tętno [ud./min]: '104'
+      CTK [mmHg]: 128/76
+      odd. [/min]: —
+      SpO2 [%]: '94'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '6'
+      NEWS2: '2'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 11.02.2026 10:12
+      Podpis: piel. ${piel_2}
+  - head: 11.02.2026 14:00
+    cells:
+      temp. [*C]: 38,2
+      tętno [ud./min]: '112'
+      CTK [mmHg]: 118/70
+      odd. [/min]: —
+      SpO2 [%]: '94'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '7'
+      NEWS2: '4'
+      diureza [ml]: '350'
+      masa ciała [kg]: —
+      uwagi: zgłasza ból brzucha
+      Wpisano: 11.02.2026 14:09
+      Podpis: piel. ${piel_2}
+  - head: 11.02.2026 22:20
+    cells:
+      temp. [*C]: 38,7
+      tętno [ud./min]: '118'
+      CTK [mmHg]: 112/66
+      odd. [/min]: '22'
+      SpO2 [%]: '95'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '6'
+      NEWS2: '6'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: niespokojny, spocony
+      Wpisano: 11.02.2026 22:31
+      Podpis: piel. ${piel_3}
+  - head: 11.02.2026 23:40
+    cells:
+      temp. [*C]: 38,9
+      tętno [ud./min]: '126'
+      CTK [mmHg]: 102/60
+      odd. [/min]: '26'
+      SpO2 [%]: '92'
+      O2 [l/min]: '0'
+      AVPU: A
+      ból: '7'
+      NEWS2: '9'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: duszność, lekarz dyżurny powiadomiony 23:45
+      Wpisano: 12.02.2026 4:35
+      Podpis: piel. ${piel_3}
+  - head: 12.02.2026 1:00
+    cells:
+      temp. [*C]: 39,1
+      tętno [ud./min]: '132'
+      CTK [mmHg]: 88/50
+      odd. [/min]: '30'
+      SpO2 [%]: '93'
+      O2 [l/min]: '10'
+      AVPU: C
+      ból: —
+      NEWS2: '18'
+      diureza [ml]: '40'
+      masa ciała [kg]: —
+      uwagi: lekarz dyżurny przy pacjencie od 0:50, wlew NaCl 0,9%
+      Wpisano: 12.02.2026 1:12
+      Podpis: piel. ${piel_3}
+  - head: 12.02.2026 2:00
+    cells:
+      temp. [*C]: 38,8
+      tętno [ud./min]: '128'
+      CTK [mmHg]: 92/54
+      odd. [/min]: '28'
+      SpO2 [%]: '94'
+      O2 [l/min]: '10'
+      AVPU: C
+      ból: —
+      NEWS2: '14'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: —
+      Wpisano: 12.02.2026 2:20
+      Podpis: piel. ${piel_3}
+  - head: 12.02.2026 3:00
+    cells:
+      temp. [*C]: 38,6
+      tętno [ud./min]: '130'
+      CTK [mmHg]: 84/48
+      odd. [/min]: '30'
+      SpO2 [%]: '93'
+      O2 [l/min]: '10'
+      AVPU: C
+      ból: —
+      NEWS2: '16'
+      diureza [ml]: '30'
+      masa ciała [kg]: —
+      uwagi: anestezjolog przy pacjencie od 2:30, oczekuje na miejsce w OAiIT
+      Wpisano: 12.02.2026 3:10
+      Podpis: piel. ${piel_3}
+  - head: 12.02.2026 3:35
+    cells:
+      temp. [*C]: 38,5
+      tętno [ud./min]: '134'
+      CTK [mmHg]: 80/46
+      odd. [/min]: '32'
+      SpO2 [%]: '91'
+      O2 [l/min]: '10'
+      AVPU: C
+      ból: —
+      NEWS2: '18'
+      diureza [ml]: —
+      masa ciała [kg]: —
+      uwagi: przekazany do OAiIT
+      Wpisano: 12.02.2026 3:38
+      Podpis: piel. ${piel_3}
+  news2_check:
+    09.02.2026 22:40:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: false
+    10.02.2026 2:00:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: false
+    10.02.2026 6:00:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: false
+    10.02.2026 9:50:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: false
+    10.02.2026 16:00:
+      written: 3
+      parts:
+        rr: 0
+        spo2: 0
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: false
+    10.02.2026 17:00:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 0
+        o2: 2
+        sbp: 0
+        hr: 0
+        avpu: 0
+        t: 0
+      incomplete: false
+    10.02.2026 18:00:
+      written: 3
+      parts:
+        rr: 0
+        spo2: 0
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: false
+    10.02.2026 19:00:
+      written: 3
+      parts:
+        rr: 0
+        spo2: 0
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: false
+    10.02.2026 22:00:
+      written: 4
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: false
+    11.02.2026 2:00:
+      written: 4
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 2
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: false
+    11.02.2026 6:00:
+      written: 2
+      parts:
+        rr: 0
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: false
+    11.02.2026 10:00:
+      written: 2
+      parts:
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 1
+        avpu: 0
+        t: 0
+      incomplete: true
+    11.02.2026 14:00:
+      written: 4
+      parts:
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 2
+        avpu: 0
+        t: 1
+      incomplete: true
+    11.02.2026 22:20:
+      written: 6
+      parts:
+        rr: 2
+        spo2: 1
+        o2: 0
+        sbp: 0
+        hr: 2
+        avpu: 0
+        t: 1
+      incomplete: false
+    11.02.2026 23:40:
+      written: 9
+      parts:
+        rr: 3
+        spo2: 2
+        o2: 0
+        sbp: 1
+        hr: 2
+        avpu: 0
+        t: 1
+      incomplete: false
+    12.02.2026 1:00:
+      written: 18
+      parts:
+        rr: 3
+        spo2: 2
+        o2: 2
+        sbp: 3
+        hr: 3
+        avpu: 3
+        t: 2
+      incomplete: false
+    12.02.2026 2:00:
+      written: 14
+      parts:
+        rr: 3
+        spo2: 1
+        o2: 2
+        sbp: 2
+        hr: 2
+        avpu: 3
+        t: 1
+      incomplete: false
+    12.02.2026 3:00:
+      written: 16
+      parts:
+        rr: 3
+        spo2: 2
+        o2: 2
+        sbp: 3
+        hr: 2
+        avpu: 3
+        t: 1
+      incomplete: false
+    12.02.2026 3:35:
+      written: 18
+      parts:
+        rr: 3
+        spo2: 3
+        o2: 2
+        sbp: 3
+        hr: 3
+        avpu: 3
+        t: 1
+      incomplete: false
+  expected_parse:
+    missed_round:
+    - spec: temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 10.02.2026 22:00
+      due: 11.02.2026 18:00
+      window:
+      - 11.02.2026 18:00
+      - 11.02.2026 22:00
+      subtype: no_column
+      last_column_before: 11.02.2026 14:00
+      first_column_after: 11.02.2026 22:20
+    not_measured:
+    - parameter: odd.
+      due: 11.02.2026 10:00
+      window:
+      - 11.02.2026 10:00
+      - 11.02.2026 14:00
+      columns:
+      - 11.02.2026 10:00
+    - parameter: odd.
+      due: 11.02.2026 14:00
+      window:
+      - 11.02.2026 14:00
+      - 11.02.2026 18:00
+      columns:
+      - 11.02.2026 14:00
+    due:
+    - 10.02.2026 2:00
+    - 10.02.2026 6:00
+    - 10.02.2026 16:00
+    - 10.02.2026 17:00
+    - 10.02.2026 18:00
+    - 10.02.2026 19:00
+    - 10.02.2026 22:00
+    - 11.02.2026 2:00
+    - 11.02.2026 6:00
+    - 11.02.2026 10:00
+    - 11.02.2026 14:00
+    - 11.02.2026 18:00
+    - 11.02.2026 22:00
+    - 12.02.2026 2:00
+    entry_delay_minutes:
+      09.02.2026 22:40: 12
+      10.02.2026 2:00: 9
+      10.02.2026 6:00: 14
+      10.02.2026 9:50: 5
+      10.02.2026 16:00: 7
+      10.02.2026 17:00: 4
+      10.02.2026 18:00: 10
+      10.02.2026 19:00: 6
+      10.02.2026 22:00: 12
+      11.02.2026 2:00: 15
+      11.02.2026 6:00: 20
+      11.02.2026 10:00: 12
+      11.02.2026 14:00: 9
+      11.02.2026 22:20: 11
+      11.02.2026 23:40: 295
+      12.02.2026 1:00: 12
+      12.02.2026 2:00: 20
+      12.02.2026 3:00: 10
+      12.02.2026 3:35: 3
+    longest_interval_minutes:
+      temp.: 500
+      tętno: 500
+      CTK: 500
+      odd.: 980
+      SpO2: 500
+      O2: 500
+      AVPU: 500
+      ból: 500
+      NEWS2: 500
+      diureza: 720
+    observations: 266
+    corrections:
+    - column: 10.02.2026 22:00
+      row: temp. [*C]
+      earlier: 38,4
+      current: 37,4
+      reason: null
+      corrected_at: 10.02.2026 22:15
+      corrected_by: piel. ${piel_5}
+      kind: zmieniono (electronic)
+    unknown_label: []
+    unsigned: []
+s07_karta_goraczkowa:
+  convention: G3
+  origin_medium: paper
+  rendering: grid_wide_v1
+  okres_karty: 09.02.2026 22:40 - 12.02.2026 3:40
+  zlecona_czestosc_pomiarow: temp., tętno rano i wieczorem od 09.02.2026
+  columns:
+  - 09.02.2026 rano
+  - 09.02.2026 wieczór
+  - 10.02.2026 rano
+  - 10.02.2026 wieczór
+  - 11.02.2026 rano
+  - 11.02.2026 wieczór
+  - 12.02.2026 rano
+  - 12.02.2026 wieczór
+  rows:
+    temp. [*C]:
+    - —
+    - 37,4
+    - 37,5
+    - '[skreślono: 38,1 — powód: pomyłka, wpis w niewłaściwej rubryce; data: 10.02.2026; osoba: piel. ${piel_5}] 37,1'
+    - 37,6
+    - 38,2
+    - —
+    - —
+    tętno [ud./min]:
+    - —
+    - '102'
+    - '104'
+    - '92'
+    - '98'
+    - '112'
+    - —
+    - —
+    stolec:
+    - —
+    - '0'
+    - '0'
+    - '0'
+    - '0'
+    - '0'
+    - —
+    - —
+    uwagi:
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    Podpis:
+    - —
+    - piel. ${piel_4}
+    - piel. ${piel_4}
+    - piel. ${piel_5}
+    - piel. ${piel_5}
+    - piel. ${piel_2}
+    - —
+    - —
+  expected_parse:
+    due:
+    - 09.02.2026 wieczór
+    - 10.02.2026 rano
+    - 10.02.2026 wieczór
+    - 11.02.2026 rano
+    - 11.02.2026 wieczór
+    missed_round: []
+    not_measured: []
+    observations: 40
+    unsigned:
+    - 09.02.2026 rano
+    - 12.02.2026 rano
+    - 12.02.2026 wieczór
+    unsigned_note: 'pre-printed columns outside the period or before admission, never used: expected, not a defect (trap.05)'
+    corrections:
+    - column: 10.02.2026 wieczór
+      row: temp. [*C]
+      earlier: 38,1
+      current: 37,1
+      reason: pomyłka, wpis w niewłaściwej rubryce
+      corrected_at: 10.02.2026
+      corrected_by: piel. ${piel_5}
+      kind: skreślono (paper), complete
+s05_karta_zlecen:
+  convention: G2
+  origin_medium: electronic
+  rendering: grid_wide_v1
+  okres_karty: 09.02.2026 22:10 - 12.02.2026 3:40
+  header:
+  - Nr
+  - Zlecenie
+  - Godz. podania
+  - Zlecono
+  - Odstawiono
+  - 09.02.2026
+  - 10.02.2026
+  - 11.02.2026
+  - 12.02.2026
+  orders:
+  - nr: Z-01
+    zlecenie: Dieta ścisła (nic doustnie)
+    godz_podania: —
+    zlecono: 09.02.2026 22:10 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: —
+      12.02.2026: —
+  - nr: Z-02
+    zlecenie: Zgłębnik żołądkowy, odbarczanie grawitacyjne, pomiar ilości treści
+    godz_podania: —
+    zlecono: 09.02.2026 22:10 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.02.2026: 22:50 piel. ${piel_4}
+      10.02.2026: —
+      11.02.2026: —
+      12.02.2026: —
+  - nr: Z-03
+    zlecenie: PWE 1000 ml i.v. we wlewie ciągłym 125 ml/h
+    godz_podania: 6:30, 14:30, 22:30
+    zlecono: 09.02.2026 22:10 lek. ${lekarz_dyz_1}
+    odstawiono: 10.02.2026 10:30 lek. ${lekarz_1}
+    days:
+      09.02.2026: —; —; 22:35 piel. ${piel_4}
+      10.02.2026: 6:30 piel. ${piel_4}; —; —
+      11.02.2026: —
+      12.02.2026: —
+  - nr: Z-04
+    zlecenie: Metamizol 1 g i.v. doraźnie przy bólu, max 4 x dz.
+    godz_podania: doraźnie
+    zlecono: 09.02.2026 22:10 lek. ${lekarz_dyz_1}
+    odstawiono: 10.02.2026 15:40 lek. ${lekarz_1}
+    days:
+      09.02.2026: 23:00 piel. ${piel_4}
+      10.02.2026: 5:10 piel. ${piel_4}
+      11.02.2026: —
+      12.02.2026: —
+  - nr: Z-05
+    zlecenie: Paracetamol 1 g i.v. doraźnie przy temp. > 38,0 *C, max 4 x dz.
+    godz_podania: doraźnie
+    zlecono: 09.02.2026 22:10 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: 19:40 piel. ${piel_3}
+      12.02.2026: —
+  - nr: Z-06
+    zlecenie: Pantoprazol 40 mg i.v. 1 x dz.
+    godz_podania: '8:00'
+    zlecono: 09.02.2026 22:10 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: 8:05 piel. ${piel_1}
+      11.02.2026: 8:10 piel. ${piel_2}
+      12.02.2026: —
+  - nr: Z-07
+    zlecenie: 'Insulina krótkodziałająca s.c. doraźnie wg glikemii: 180-250 mg/dl 4 j., powyżej 250 mg/dl 6 j.'
+    godz_podania: doraźnie
+    zlecono: 09.02.2026 22:10 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.02.2026: 23:05 piel. ${piel_4}
+      10.02.2026: 6:15 piel. ${piel_4}
+      11.02.2026: —
+      12.02.2026: —
+  - nr: Z-08
+    zlecenie: Glikemia z krwi włośniczkowej co 6 h
+    godz_podania: 0:00, 6:00, 12:00, 18:00
+    zlecono: 09.02.2026 22:10 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: 0:05 piel. ${piel_4}; 6:10 piel. ${piel_4}; 12:05 nie podano (pacjent na bloku operacyjnym) piel. ${piel_1}; 18:05 piel. ${piel_1}
+      11.02.2026: 0:10 piel. ${piel_5}; 6:05 piel. ${piel_5}; 12:10 piel. ${piel_2}; 18:40 piel. ${piel_2}
+      12.02.2026: 0:15 piel. ${piel_3}; —; —; —
+  - nr: Z-09
+    zlecenie: Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 4 h oraz NEWS2 przy każdym pomiarze (karta obserwacji)
+    godz_podania: —
+    zlecono: 09.02.2026 22:10 lek. ${lekarz_dyz_1}
+    odstawiono: 10.02.2026 10:30 lek. ${lekarz_1}
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: —
+      12.02.2026: —
+  - nr: Z-10
+    zlecenie: 'Na rano: morfologia, CRP, kreatynina, Na, K, glukoza, mleczany'
+    godz_podania: jednorazowo
+    zlecono: 09.02.2026 22:10 lek. ${lekarz_dyz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: 5:50 piel. ${piel_4}
+      11.02.2026: —
+      12.02.2026: —
+  - nr: Z-11
+    zlecenie: Cefazolina 2 g i.v. przed zabiegiem
+    godz_podania: jednorazowo
+    zlecono: 10.02.2026 8:15 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: 10:20 piel. ${piel_1}
+      11.02.2026: —
+      12.02.2026: —
+  - nr: Z-12
+    zlecenie: Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 1 h przez 4 h, następnie co 4 h, oraz NEWS2 przy każdym pomiarze (karta obserwacji)
+    godz_podania: —
+    zlecono: 10.02.2026 15:40 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: —
+      12.02.2026: —
+  - nr: Z-13
+    zlecenie: PWE 1000 ml i.v. we wlewie ciągłym 125 ml/h
+    godz_podania: 6:00, 14:00, 22:00
+    zlecono: 10.02.2026 15:40 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —; —; 22:05 piel. ${piel_5}
+      11.02.2026: 6:10 piel. ${piel_5}; 14:05 piel. ${piel_2}; 22:30 piel. ${piel_3}
+      12.02.2026: —
+  - nr: Z-14
+    zlecenie: '[zmieniono: Metamizol 2 g i.v. co 6 h — data: 10.02.2026 15:52; osoba: lek. ${lekarz_1}] Metamizol 1 g i.v. co 6 h'
+    godz_podania: 0:00, 6:00, 12:00, 18:00
+    zlecono: 10.02.2026 15:40 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —; —; —; 18:05 piel. ${piel_1}
+      11.02.2026: 0:05 piel. ${piel_5}; 6:05 piel. ${piel_5}; 12:05 piel. ${piel_2}; 18:40 piel. ${piel_2}
+      12.02.2026: 0:20 piel. ${piel_3}; —; —; —
+  - nr: Z-15
+    zlecenie: Morfina 5 mg s.c. doraźnie przy bólu NRS > 5, nie częściej niż co 4 h
+    godz_podania: doraźnie
+    zlecono: 10.02.2026 15:40 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: 14:20 piel. ${piel_2}
+      12.02.2026: —
+  - nr: Z-16
+    zlecenie: Ceftriakson 2 g i.v. 1 x dz.
+    godz_podania: '16:00'
+    zlecono: 10.02.2026 15:40 lek. ${lekarz_1}
+    odstawiono: 12.02.2026 1:10 lek. ${lekarz_dyz_2}
+    days:
+      09.02.2026: —
+      10.02.2026: 16:10 piel. ${piel_1}
+      11.02.2026: 16:05 piel. ${piel_2}
+      12.02.2026: —
+  - nr: Z-17
+    zlecenie: Metronidazol 500 mg i.v. co 8 h
+    godz_podania: 6:00, 14:00, 22:00
+    zlecono: 10.02.2026 15:40 lek. ${lekarz_1}
+    odstawiono: 12.02.2026 1:10 lek. ${lekarz_dyz_2}
+    days:
+      09.02.2026: —
+      10.02.2026: —; —; 22:05 piel. ${piel_5}
+      11.02.2026: 6:10 piel. ${piel_5}; 14:10 piel. ${piel_2}; —
+      12.02.2026: —
+  - nr: Z-18
+    zlecenie: Enoksaparyna 40 mg s.c. 1 x dz.
+    godz_podania: '20:00'
+    zlecono: 10.02.2026 15:40 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: 20:05 piel. ${piel_5}
+      11.02.2026: 20:10 piel. ${piel_3}
+      12.02.2026: —
+  - nr: Z-19
+    zlecenie: 'Na rano: morfologia, CRP, kreatynina, Na, K, glukoza'
+    godz_podania: jednorazowo
+    zlecono: 10.02.2026 15:40 lek. ${lekarz_1}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: 5:45 piel. ${piel_5}
+      12.02.2026: —
+  - nr: Z-20
+    zlecenie: NaCl 0,9% 1000 ml i.v. we wlewie szybkim
+    godz_podania: jednorazowo
+    zlecono: 12.02.2026 0:55 ustnie, wpisano 12.02.2026 3:20 lek. ${lekarz_dyz_2}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: —
+      12.02.2026: 1:00 piel. ${piel_3}
+  - nr: Z-21
+    zlecenie: Morfologia, CRP, prokalcytonina, kreatynina, Na, K (cito)
+    godz_podania: jednorazowo
+    zlecono: 12.02.2026 0:55 ustnie, wpisano 12.02.2026 3:20 lek. ${lekarz_dyz_2}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: —
+      12.02.2026: 1:15 piel. ${piel_3}
+  - nr: Z-22
+    zlecenie: Tlen przez maskę z rezerwuarem 10 l/min
+    godz_podania: —
+    zlecono: 12.02.2026 1:10 lek. ${lekarz_dyz_2}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: —
+      12.02.2026: 1:15 piel. ${piel_3}
+  - nr: Z-23
+    zlecenie: Meropenem 1 g i.v. co 8 h, pierwsza dawka natychmiast
+    godz_podania: 1:15, 9:15, 17:15
+    zlecono: 12.02.2026 1:10 lek. ${lekarz_dyz_2}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: —
+      12.02.2026: 2:40 piel. ${piel_3}; —; —
+  - nr: Z-24
+    zlecenie: PWE 1000 ml i.v. we wlewie szybkim
+    godz_podania: jednorazowo
+    zlecono: 12.02.2026 2:35 lek. ${lekarz_dyz_2}
+    odstawiono: —
+    days:
+      09.02.2026: —
+      10.02.2026: —
+      11.02.2026: —
+      12.02.2026: 2:45 piel. ${piel_3}
+  expected_parse:
+    observations: 224
+    checks:
+    - order: Z-08
+      code: recorded_not_given
+      planned: 10.02.2026 12:00
+      reason: pacjent na bloku operacyjnym
+      entry_time: '12:05'
+    - order: Z-17
+      code: not_executed
+      planned: 11.02.2026 22:00
+    - order: Z-20
+      code: verbal_order
+      minutes: 145
+    - order: Z-21
+      code: verbal_order
+      minutes: 145
+    corrections:
+    - order: Z-14
+      cell: Zlecenie
+      earlier: Metamizol 2 g i.v. co 6 h
+      reason: null
+      corrected_at: 10.02.2026 15:52
+      corrected_by: lek. ${lekarz_1}
+      kind: zmieniono (electronic)
+s15_karta_przebiegu_znieczulenia:
+  convention: G4
+  origin_medium: paper
+  rendering: grid_wide_v1
+  tables:
+  - columns:
+    - 10.02.2026 11:05
+    - 10.02.2026 11:10
+    - 10.02.2026 11:20
+    - 10.02.2026 11:35
+    - 10.02.2026 11:40
+    - 10.02.2026 11:45
+    - 10.02.2026 11:50
+    - 10.02.2026 12:05
+    - 10.02.2026 12:20
+    - 10.02.2026 12:35
+    - 10.02.2026 12:50
+    - 10.02.2026 13:05
+  - columns:
+    - 10.02.2026 13:20
+    - 10.02.2026 13:35
+    - 10.02.2026 13:45
+    - 10.02.2026 13:50
+  columns:
+  - 10.02.2026 11:05
+  - 10.02.2026 11:10
+  - 10.02.2026 11:20
+  - 10.02.2026 11:35
+  - 10.02.2026 11:40
+  - 10.02.2026 11:45
+  - 10.02.2026 11:50
+  - 10.02.2026 12:05
+  - 10.02.2026 12:20
+  - 10.02.2026 12:35
+  - 10.02.2026 12:50
+  - 10.02.2026 13:05
+  - 10.02.2026 13:20
+  - 10.02.2026 13:35
+  - 10.02.2026 13:45
+  - 10.02.2026 13:50
+  rows:
+    CTK [mmHg]:
+    - 146/84
+    - 142/82
+    - 140/80
+    - —
+    - 88/50
+    - 104/62
+    - 112/68
+    - 118/70
+    - 114/68
+    - 110/66
+    - 116/70
+    - 120/72
+    - 122/74
+    - 128/76
+    - 138/80
+    - 140/82
+    AS [/min]:
+    - '104'
+    - '102'
+    - '100'
+    - —
+    - '96'
+    - '94'
+    - '98'
+    - '96'
+    - '94'
+    - '92'
+    - '90'
+    - '92'
+    - '90'
+    - '94'
+    - '98'
+    - '96'
+    SpO2 [%]:
+    - '95'
+    - '96'
+    - '99'
+    - —
+    - '99'
+    - '99'
+    - '99'
+    - '99'
+    - '99'
+    - '99'
+    - '99'
+    - '99'
+    - '99'
+    - '99'
+    - '98'
+    - '97'
+    EtCO2 [mmHg]:
+    - —
+    - —
+    - —
+    - —
+    - '35'
+    - '36'
+    - '35'
+    - '36'
+    - '35'
+    - '35'
+    - '36'
+    - '35'
+    - '36'
+    - '34'
+    - —
+    - —
+    FiO2:
+    - —
+    - 1,0
+    - 1,0
+    - 1,0
+    - 0,5
+    - 0,5
+    - 0,5
+    - 0,5
+    - 0,5
+    - 0,5
+    - 0,5
+    - 0,5
+    - 0,5
+    - 0,5
+    - 1,0
+    - —
+    'lek: propofol [mg]':
+    - —
+    - —
+    - —
+    - '120'
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    'lek: fentanyl [mg]':
+    - —
+    - —
+    - —
+    - '[skreślono: 0,2] 0,15'
+    - —
+    - —
+    - —
+    - 0,05
+    - —
+    - —
+    - 0,05
+    - —
+    - —
+    - —
+    - —
+    - —
+    'lek: rokuronium [mg]':
+    - —
+    - —
+    - —
+    - '70'
+    - —
+    - —
+    - —
+    - —
+    - —
+    - '20'
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    'lek: efedryna [mg]':
+    - —
+    - —
+    - —
+    - —
+    - '10'
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    'wlew: propofol [mg/h]':
+    - —
+    - —
+    - —
+    - —
+    - '400'
+    - —
+    - —
+    - —
+    - '350'
+    - —
+    - —
+    - —
+    - —
+    - '0'
+    - —
+    - —
+    'płyn: PWE [ml]':
+    - '500'
+    - —
+    - —
+    - —
+    - —
+    - —
+    - —
+    - '500'
+    - —
+    - —
+    - —
+    - '500'
+    - —
+    - —
+    - —
+    - —
+    zdarzenie:
+    - wejście na salę, monitorowanie
+    - preoksygenacja
+    - —
+    - indukcja RSI, intubacja, rurka 7,5 bez trudności
+    - spadek CTK po indukcji
+    - —
+    - cięcie skóry
+    - —
+    - resekcja odcinka jelita krętego
+    - —
+    - zespolenie bok do boku
+    - —
+    - zamykanie powłok
+    - koniec operacji
+    - ekstubacja
+    - koniec znieczulenia
+  expected_parse:
+    observations: 192
+    unknown_label: []
+    unsigned: []
+    corrections:
+    - column: 10.02.2026 11:35
+      row: 'lek: fentanyl [mg]'
+      earlier: 0,2
+      current: 0,15
+      reason: null
+      corrected_at: null
+      corrected_by: null
+      kind: 'skreślono (paper), defective: no reason, date or person (dft.12)'
+    longest_interval_minutes:
+      CTK: 20
+      AS: 20
+      SpO2: 20
+      EtCO2: 15
+      FiO2: 15
+    class_rows:
+    - 'lek: propofol'
+    - 'lek: fentanyl'
+    - 'lek: rokuronium'
+    - 'lek: efedryna'
+    - 'wlew: propofol'
+    - 'płyn: PWE'
+s17_karta_intensywnej_terapii:
+  convention: G1-OAiIT
+  origin_medium: paper
+  rendering: grid_wide_v1
+  okres_karty: 12.02.2026 3:45 - 12.02.2026 6:55
+  zlecona_czestosc_pomiarow: MAP, tętno, SpO2 co 1 h od 12.02.2026 4:00
+  columns:
+  - 12.02.2026 4:00
+  - 12.02.2026 4:30
+  - 12.02.2026 5:00
+  - 12.02.2026 6:00
+  - 12.02.2026 6:15
+  rows:
+    CTK [mmHg]:
+    - 78/44
+    - —
+    - —
+    - —
+    - —
+    ABP [mmHg]:
+    - —
+    - 84/46
+    - 80/44
+    - 68/36
+    - —
+    MAP [mmHg]:
+    - '55'
+    - '58'
+    - '56'
+    - '47'
+    - —
+    tętno [ud./min]:
+    - '136'
+    - '132'
+    - '138'
+    - '148'
+    - —
+    SpO2 [%]:
+    - '90'
+    - '95'
+    - '93'
+    - '88'
+    - —
+    temp. [*C]:
+    - 38,6
+    - —
+    - 38,9
+    - 39,2
+    - —
+    GCS:
+    - '13'
+    - —
+    - —
+    - —
+    - —
+    wentylacja:
+    - —
+    - SIMV
+    - SIMV
+    - SIMV
+    - worek samorozprężalny
+    FiO2:
+    - —
+    - 0,8
+    - 0,8
+    - 1,0
+    - 1,0
+    PEEP [cmH2O]:
+    - —
+    - '8'
+    - '10'
+    - '10'
+    - —
+    diureza [ml]:
+    - '10'
+    - —
+    - '5'
+    - '0'
+    - —
+    ScvO2 [%]:
+    - —
+    - '62'
+    - —
+    - —
+    - —
+    'wlew: noradrenalina [mcg/kg/min]':
+    - 0,1
+    - 0,3
+    - 0,5
+    - 0,8
+    - —
+    'wlew: propofol [mg/h]':
+    - —
+    - '100'
+    - '100'
+    - '50'
+    - '0'
+    'płyn: PWE [ml]':
+    - '500'
+    - —
+    - '500'
+    - —
+    - —
+    'lek: adrenalina [mg]':
+    - —
+    - —
+    - —
+    - —
+    - '1'
+    uwagi:
+    - przyjęty 3:45, tlen 15 l/min przez maskę z rezerwuarem
+    - intubacja 4:10, cewnik centralny i kaniula tętnicza 4:25, posiewy krwi x2 4:25
+    - —
+    - mleczany 9,8
+    - NZK 6:10, PEA, RKO
+    Podpis:
+    - piel. ${piel_oait_1}
+    - piel. ${piel_oait_1}
+    - piel. ${piel_oait_1}
+    - piel. ${piel_oait_1}
+    - piel. ${piel_oait_1}
+  expected_parse:
+    missed_round: []
+    not_measured: []
+    due:
+    - 12.02.2026 4:00
+    - 12.02.2026 5:00
+    - 12.02.2026 6:00
+    observations: 90
+    unknown_label:
+    - label: ScvO2
+      defect: dft.18 (def.etykieta_spoza_listy, a test of the tool)
+    unsigned: []
+    corrections: []
+    longest_interval_minutes:
+      MAP: 60
+      tętno: 60
+      SpO2: 60
+      ABP: 60
+      temp.: 60
+      wentylacja: 60
+      FiO2: 60
+      PEEP: 60
+      diureza: 60

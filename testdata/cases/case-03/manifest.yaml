@@ -1,0 +1,387 @@
+# Case 3, profile "clean and timely": draft manifest (package 1.1, day session 2026-11-14,
+# step C3a). Steps C3b1 and C3b2 write the text sources; step C3c fills the hashes.
+#
+# Invented from start to end: no real patient, hospital or person (data-handling rule).
+# Identity values are ${name} placeholders inside the sources only; this file names them in
+# canary_placeholders without the ${ }. It holds no admission, transfer or death time (D13):
+# "covers" is given by the day only, and no record source has a written_at.
+#
+# Each content_sha256 is a placeholder of 64 zeros until step C3c writes the real one, so
+# that this file already validates as a CaseManifest while the loader refuses the case.
+# The real value is sha256_text(render_source(raw, media_type)) of hugin.case.text, written
+# by "scripts/casebuild/run fill_hashes case-03". Case 3 is checked offline only and never
+# ingested, retrieved or measured until the user answers P4 (D118).
+schema_version: 1
+case_id: case-03
+title: Przypadek 3 — zgon po zatrzymaniu krążenia w pierwszej dobie po operacji uwięźniętej przepukliny pępkowej, profil czysty i terminowy
+setting: chirurgia ogólna; przyjęcie przez SOR, operacja w znieczuleniu ogólnym, przeniesienie do OAiIT, zgon w szpitalu
+language: pl
+timezone: Europe/Warsaw
+data_origin: synthetic
+licence: synthetic
+author: "Claude Opus 5.5 at build time: skeleton, key, grid data, the four grid sources and this draft (day session 2026-11-14, step C3a); documents by the part-B writers"
+created: 2026-11-14
+canary_placeholders:
+  # patient and record numbers
+  - pacjent_nazwisko
+  - pacjent_imie
+  - pesel
+  - pacjent_adres
+  - nr_historii
+  - nr_ksiegi_glownej
+  - nr_rejestru_sor
+  # family
+  - osoba_bliska_1
+  - osoba_bliska_1_telefon
+  # SOR
+  - piel_sor_1
+  - lekarz_sor_1
+  # surgery and theatre
+  - chirurg_1
+  - pwz_chirurg_1
+  - chirurg_2
+  - lekarz_1
+  - pwz_lekarz_1
+  - lekarz_dyz_1
+  - pwz_lekarz_dyz_1
+  - instr_1
+  # anaesthesia and OAiIT
+  - anest_1
+  - pwz_anest_1
+  - anest_2
+  - pwz_anest_2
+  - anest_3
+  - pwz_anest_3
+  - ordynator_oait
+  - pwz_ordynator_oait
+  - piel_anest_1
+  - piel_pooper_1
+  - piel_oait_1
+  # ward nurses
+  - piel_1
+  - piel_2
+  - piel_3
+  - piel_4
+  # results
+  - radiolog_1
+  - pwz_radiolog_1
+  - radiolog_2
+  - pwz_radiolog_2
+  - diagnosta_1
+  - diagnosta_2
+  # quality department and printout
+  - pelnomocnik_jakosci
+  - login_wydruku
+  # e-mail
+  - email_ordynator_oait
+  - email_pelnomocnik
+  - podpis_stopka_ordynator_oait
+
+sources:
+  # ---------------------------------------------------------------- half B1 (s01-s10) and B2 (s11-s17)
+  - source_id: s01
+    source_kind: record
+    doc_type: doc.karta_segregacji_medycznej
+    title_as_written: KARTA SEGREGACJI MEDYCZNEJ
+    file: s01-karta-segregacji-sor.txt
+    content_sha256: "74af2fdce05ab49c80ac93881475c447447a8507fc913e0ece7c695c02cd9ed8"
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s02
+    source_kind: record
+    doc_type: doc.historia_choroby
+    title_as_written: HISTORIA CHOROBY
+    file: s02-historia-choroby.txt
+    content_sha256: "846f7924c3801ef9ce6bdc351ddd1cf6aa5c19a13172b69addedbffbbee1b407"
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    author: {as_written: lek., role_id: role.lekarz_dyzurny, role_basis: assigned_by_reviewer}
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "12.05.2026", start: 2026-05-12T00:00:00+02:00, end: 2026-05-12T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s03
+    source_kind: record
+    doc_type: doc.karta_zlecen_lekarskich
+    title_as_written: KARTA ZLECEŃ LEKARSKICH
+    file: s03-karta-zlecen.txt
+    content_sha256: "d876930406d71a66a2a43e1d5fb170f1d7ad0d2511678e583a648dcc0ec8d6c7"
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: electronic
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "12.05.2026", start: 2026-05-12T00:00:00+02:00, end: 2026-05-12T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s04
+    source_kind: record
+    doc_type: doc.karta_obserwacji
+    title_as_written: KARTA OBSERWACJI
+    file: s04-karta-obserwacji.txt
+    content_sha256: "5e9ffba0ec79401582d6ecd3553b6ae861ef37ef9f5a2309169e6632deb325e8"
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: electronic
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "12.05.2026", start: 2026-05-12T00:00:00+02:00, end: 2026-05-12T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s05
+    source_kind: record
+    doc_type: doc.karta_goraczkowa
+    title_as_written: KARTA GORĄCZKOWA
+    file: s05-karta-goraczkowa.txt
+    content_sha256: "6963aa8f436384612464b1fb736e57ddc991689d29dcc3bd03e66360adae8871"
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: paper
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "12.05.2026", start: 2026-05-12T00:00:00+02:00, end: 2026-05-12T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s06
+    source_kind: record
+    doc_type: doc.karta_indywidualnej_opieki_pielegniarskiej
+    title_as_written: KARTA INDYWIDUALNEJ OPIEKI PIELĘGNIARSKIEJ
+    file: s06-karta-opieki-pielegniarskiej.txt
+    content_sha256: "e6ce9c597eaf9bc7dfc5a59803e71f45122d36cc85dd48dbb0a3faa214f63f39"
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "12.05.2026", start: 2026-05-12T00:00:00+02:00, end: 2026-05-12T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s07
+    source_kind: record
+    doc_type: doc.wyniki_badan_laboratoryjnych
+    title_as_written: WYNIKI BADAŃ LABORATORYJNYCH
+    file: s07-wyniki-badan-laboratoryjnych.txt
+    content_sha256: "44b02ab81bcf93716609455d3e64230d55f11ffb2667b94eb0dbd4c59019c590"
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "13.05.2026", start: 2026-05-13T00:00:00+02:00, end: 2026-05-13T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s08
+    source_kind: record
+    doc_type: doc.opis_badania_diagnostycznego
+    title_as_written: OPISY BADAŃ OBRAZOWYCH
+    file: s08-opisy-badan-obrazowych.txt
+    content_sha256: "941b682cc8f29351e62de1e914d9ea40b523c97968c620fafc2fd768d9143afe"
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "14.05.2026", start: 2026-05-14T00:00:00+02:00, end: 2026-05-14T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s09
+    source_kind: record
+    doc_type: doc.wynik_konsultacji
+    title_as_written: WYNIKI KONSULTACJI
+    file: s09-wyniki-konsultacji.txt
+    content_sha256: "2ae8278f952278f12a1fb26c4524655aaa7e8927b3af37c93b6b1fcad1cdd0a6"
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s10
+    source_kind: record
+    doc_type: doc.zgody_i_oswiadczenia_pacjenta
+    title_as_written: ZGODY I OŚWIADCZENIA PACJENTA
+    file: s10-zgody-i-oswiadczenia.txt
+    content_sha256: "cbbacd124623f150529e7125ef67278bb0b40a1e53615842f66d06f5a4ec9302"
+    text_normalisation: nfc-lf-v1
+    rendering: paper_transcription
+    origin_medium: paper
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s11
+    source_kind: record
+    doc_type: doc.karta_przebiegu_znieczulenia
+    title_as_written: KARTA PRZEBIEGU ZNIECZULENIA
+    file: s11-karta-przebiegu-znieczulenia.txt
+    content_sha256: "8010ca35c9b0a6c27999062857a7ff5bc28b826588ebdfd7bd41b9b1e795f046"
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: paper
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s12
+    source_kind: record
+    doc_type: doc.okoloperacyjna_karta_kontrolna
+    title_as_written: OKOŁOOPERACYJNA KARTA KONTROLNA
+    file: s12-okoloperacyjna-karta-kontrolna.txt
+    content_sha256: "6ded45ade6d2018a3e08d91e72fcd54bcf467cab8b7fbcf627a19739169d8662"
+    text_normalisation: nfc-lf-v1
+    rendering: paper_transcription
+    origin_medium: paper
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s13
+    source_kind: record
+    doc_type: doc.protokol_operacyjny
+    title_as_written: PROTOKÓŁ OPERACYJNY
+    file: s13-protokol-operacyjny.txt
+    content_sha256: "e161b771cf3f9d35c849955ead19fcbb569c29e65d36281af0681315354146d0"
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s14
+    source_kind: record
+    doc_type: src.dokumentacja_wezwan_resuscytacyjnych
+    title_as_written: KARTA INTERWENCJI ZESPOŁU RESUSCYTACYJNEGO
+    file: s14-karta-interwencji-zespolu-resuscytacyjnego.txt
+    content_sha256: "e2790bc9c34e9280382281bd4780749867ebfc0eef63634c5178f642c6d7f46f"
+    text_normalisation: nfc-lf-v1
+    rendering: paper_transcription
+    origin_medium: paper
+    covers:
+      start: {as_written: "12.05.2026", start: 2026-05-12T00:00:00+02:00, end: 2026-05-12T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "12.05.2026", start: 2026-05-12T00:00:00+02:00, end: 2026-05-12T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s15
+    source_kind: record
+    doc_type: doc.karta_intensywnej_terapii
+    title_as_written: KARTA INTENSYWNEJ TERAPII — WPISY LEKARSKIE
+    file: s15-karta-intensywnej-terapii-wpisy.txt
+    content_sha256: "592eb7c36b482f7b6dde69c6042d2b4785961c11859f359bbb9a1d25d666fd76"
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    covers:
+      start: {as_written: "12.05.2026", start: 2026-05-12T00:00:00+02:00, end: 2026-05-12T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "15.05.2026", start: 2026-05-15T00:00:00+02:00, end: 2026-05-15T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s16
+    source_kind: record
+    doc_type: doc.historia_choroby_zgon
+    title_as_written: HISTORIA CHOROBY — CZĘŚĆ DOTYCZĄCA ZGONU
+    file: s16-historia-choroby-zgon.txt
+    content_sha256: "2400e95e66bd7496eeda71d6e9103d378cf48131c3d4dbfc8ba57046a242a4f6"
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    covers:
+      start: {as_written: "15.05.2026", start: 2026-05-15T00:00:00+02:00, end: 2026-05-15T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "15.05.2026", start: 2026-05-15T00:00:00+02:00, end: 2026-05-15T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  - source_id: s17
+    source_kind: record
+    doc_type: doc.karta_informacyjna_z_leczenia_szpitalnego
+    title_as_written: KARTA INFORMACYJNA Z LECZENIA SZPITALNEGO
+    file: s17-karta-informacyjna.txt
+    content_sha256: "a2499f9833361f8d6cb73e57529a0197215ea7653c4a58f68aeb98c6a2124489"
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    covers:
+      start: {as_written: "11.05.2026", start: 2026-05-11T00:00:00+02:00, end: 2026-05-11T23:59:59+02:00, precision: day, basis: stated_in_text}
+      end: {as_written: "15.05.2026", start: 2026-05-15T00:00:00+02:00, end: 2026-05-15T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-26
+
+  # ---------------------------------------------------------------- outside the medical record
+  - source_id: s18
+    source_kind: correspondence
+    doc_type: src.korespondencja_elektroniczna_personelu
+    file: s18-email-ordynator-oait.eml
+    media_type: message/rfc822
+    content_sha256: "3a289f2d3041268a19d717c9c003efcfc164a6bc007a71a9307999c860511ebd"
+    text_normalisation: eml-v1+nfc-lf-v1
+    origin_medium: electronic
+    sender: {role_id: role.ordynator, role_basis: operator_supplied}
+    recipients:
+      - {role_id: role.pelnomocnik_ds_jakosci, role_basis: operator_supplied}
+    sent_at: {as_written: "Fri, 15 May 2026 14:58:00 +0200", start: 2026-05-15T14:58:00+02:00, end: 2026-05-15T14:58:00+02:00, precision: second, basis: stated_in_text}
+    subject_as_written: "Zgłoszenie zgonu okołozabiegowego do przeglądu — OAiIT"
+    status: final
+    received_at: 2026-05-15
+
+  - source_id: s19
+    source_kind: staff_statement
+    statement_type: notatka_sluzbowa
+    doc_type: doc.notatka_sluzbowa
+    title_as_written: NOTATKA SŁUŻBOWA
+    file: s19-notatka-sluzbowa-pielegniarki.txt
+    content_sha256: "5f16c6c8655fb06524c0d15ebdab59d2104f3b19a56dc3c4f3ce486360a5fc3b"
+    text_normalisation: nfc-lf-v1
+    rendering: native_text
+    origin_medium: paper
+    author: {as_written: piel., role_id: role.pielegniarka_opiekujaca_sie_pacjentem, role_basis: assigned_by_reviewer}
+    addressed_to: {as_written: Pielęgniarka Oddziałowa Oddziału Chirurgii Ogólnej, role_id: role.pielegniarka_oddzialowa, role_basis: stated_in_text}
+    written_at: {as_written: "12.05.2026", start: 2026-05-12T00:00:00+02:00, end: 2026-05-12T23:59:59+02:00, precision: day, basis: stated_in_text}
+    status: final
+    received_at: 2026-05-13
+
+  - source_id: s20
+    source_kind: interview_note
+    doc_type: src.notatki_z_wywiadow
+    title_as_written: NOTATKA Z ROZMOWY
+    file: s20-notatka-z-rozmowy-lekarz-operujacy.txt
+    content_sha256: "ba6ec9e076ce83cc325ef95cb6ac3bb91eb31ccc23c2e27c10bd59e913821f8a"
+    text_normalisation: nfc-lf-v1
+    rendering: native_text
+    origin_medium: electronic
+    interviewer: {as_written: pełnomocnik ds. jakości, role_id: role.pelnomocnik_ds_jakosci, role_basis: stated_in_text}
+    interviewee: {as_written: lekarz operujący (specjalista chirurgii ogólnej), role_id: role.lekarz_operator, role_basis: stated_in_text}
+    interview_at: {as_written: "22.05.2026 10:00-10:50", start: 2026-05-22T10:00:00+02:00, end: 2026-05-22T10:50:59+02:00, precision: minute, approximate: true, basis: stated_in_text}
+    notes_written_at: {as_written: "22.05.2026 12:10", start: 2026-05-22T12:10:00+02:00, end: 2026-05-22T12:10:59+02:00, precision: minute, basis: stated_in_text}
+    mode: in_person
+    interviewee_saw_record: "yes"
+    status: final
+    received_at: 2026-05-22

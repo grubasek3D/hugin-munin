@@ -1,0 +1,974 @@
+# Case 3: the writing plan for part B (step 2 of package 1.1, "documents from the skeleton").
+#
+# Part of the answer key (the loader never reads key/, V14). Two writers work one after the
+# other and never talk (D120): C3b1 writes the B1 files, C3b2 the B2 files. No file is
+# written by both. The four grid sources (s03, s04, s05, s11) are already rendered by step
+# C3a from key/grid-tables.yaml (scripts/casebuild/run render_grids case-03); no writer
+# types or edits them.
+#
+# Each writer reads, before writing: this file; skeleton.yaml (the timeline: every event,
+# who, what, and which source records it how); key.yaml (what the score sheet will look for:
+# facts, deviations, defects, time disagreements, traps); grid-tables.yaml only to quote a
+# grid value in prose; testdata/procedures/hospital-setup.yaml (the fictional hospital's
+# LOCAL choices); the style sheet in the design notes, research/hospital-mortality-reporting/
+# _evidence3/D-D-style-sheet.md (sections 0-2 and 4, the sections named per file below);
+# and case 1's or case 2's sources of the same doc_type in testdata/cases/case-0{1,2}/sources/
+# as a model of the printout frame and register (never copy their values). The .eml form:
+# case 2's s18-email-ordynator-oait.eml.
+#
+# Profile "clean and timely" (key a.01): this case is the clean one. Every entry is complete,
+# signed and written close to its event. The deviations are in care and are written
+# faithfully, without comment. The only documentation defects are dft.01 (s16, no autopsy
+# line) and dft.02 (s11, already rendered). Do not add any other defect, gap, late entry,
+# missing signature or inconsistency.
+#
+# Written on 2026-11-14 (day session, step C3a) by Claude Opus 5.5.
+
+case_id: case-03
+key_part: writing_plan
+
+rules_for_both_writers:
+  - >-
+    Synthetic only. Invent nothing that could be real; never a real name, number, address,
+    hospital, HIS product or telephone number. Every identity value is a ${name} placeholder
+    from the list of the file (below), written exactly, and no other placeholder; never an
+    invented PESEL, PWZ or initials.
+  - >-
+    One placeholder per person, used everywhere that person appears (skeleton cast). A nurse
+    signs as "piel. ${piel_2}"; a physician as "lek. ${lekarz_1}". People without a
+    placeholder (the son, the patient in the next bed, the nurse manager, the head of the
+    surgical ward, the third night nurse) appear by role only.
+  - >-
+    Every time and value comes from the skeleton, grid-tables.yaml or the shared facts
+    below. A time the skeleton does not explain is a new inconsistency; do not add one. The
+    time disagreements of key.yaml are written exactly as listed there. No entry may be
+    approved, and no document dated, before the last event it records (case 2's lesson: an
+    entry approved at 16:05 cannot record a call at 16:10).
+  - >-
+    Profile "clean and timely": every physician entry has its header (date and time of the
+    service) and its approval line with the time given in this plan; every nursing entry
+    has its time; every block of the nursing record ends with its signature line; every
+    paper form is signed and stamped. The two planted documentation defects are dft.01 (no
+    autopsy line in s16) and dft.02 (s11, rendered). Write nothing else as a defect: no
+    gap, no late entry, no missing signature, no paraph, no thin entry, no copied text, no
+    value that differs from another document.
+  - >-
+    The deviations of key.yaml (dev.01-dev.08) are care, not paperwork. Write them as the
+    record would hold them: the facts and times, plainly, with no comment that names a
+    procedure, a threshold or a mistake. In particular: s04 and s06 hold the 2:00 round and
+    no call after it; nothing in the record says that 3 points in one element call for a
+    doctor; nothing says the cefazolin was too early or the morphine order incomplete.
+  - >-
+    Tone (decision 2026-10-26, q.x03; key a.04): the medical record is complete and factual,
+    in the clinical register, not defensive, with no first person outside the nursing
+    record's plain statements. A defensive or self-justifying tone appears only in s19 (the
+    night nurse's memo) and s20 (the interview with the operator). The e-mail (s18) is
+    factual and gives no reason for anything it reports.
+  - >-
+    "anchors" are sentences or lines that must appear verbatim (the key's citations will
+    quote them). Write them exactly, with the same diacritics, punctuation, spacing and
+    „—” characters (U+2014); build the rest of the document around them. An anchor must
+    occur exactly once in its file: do not repeat an anchor's exact wording elsewhere in the
+    same file (a shift report summarises in other words). Check with
+    "scripts/casebuild/run check_anchors case-03".
+  - >-
+    Polish clinical register of the style sheet (sections 1-2): DD.MM.RRRR, bare hours H:MM
+    (hospital-setup), decimal comma, "*C", "CTK" for blood pressure in ward documents,
+    "odd." for respiratory rate, "ud./min" or "/min" for pulse. Stock phrases and
+    abbreviations from the style sheet's lists. Drug names in the Polish INN spelling, as
+    written below. No ISO 8601 date inside a document.
+  - >-
+    Electronic documents are TESTHIS printouts with the frame of hospital-setup.yaml (first
+    line "SZPITAL TESTOWY" left and "Strona 1 z 1" ending at column 74; the unit; the title;
+    the patient line "Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}"; a
+    rule line of 74 hyphens; the body; a rule line; the footer "Wydruk z systemu TESTHIS
+    dnia 26.05.2026 <H:MM>, wydrukował: ${login_wydruku}" with the minute given per file).
+    Physician entries end with the approval line of hospital-setup.yaml exactly as given
+    here. Paper documents are transcriptions: the title, then the line "[Transkrypcja karty
+    papierowej]", no TESTHIS footer; signatures as "[podpis]", stamps as "[pieczątka:
+    ...]" with the specialisation (only s11's stamp lacks it, and s11 is rendered).
+  - >-
+    No "|" character in any text file you write: a run of lines with "|" can be read as a
+    grid. Use spaces or ";" to align fields.
+  - >-
+    Files are UTF-8 without a byte-order mark, NFC, LF line endings, no tab and no control
+    characters, ending with one newline. Each file stays far below the window of style
+    sheet 0.4 (about 60 000 code points); the targets below are much smaller.
+  - >-
+    The e-mail is a raw RFC 822 file (decision D11), like case 2's s18: headers From, To,
+    Date, Subject, Message-ID (<case03-s18@szpital-testowy.invalid>), MIME-Version 1.0,
+    Content-Type text/plain; charset=utf-8, Content-Transfer-Encoding quoted-printable;
+    non-ASCII header text as RFC 2047 encoded words; a single text/plain part, no
+    attachment, no HTML. Check that it decodes (run in app/backend):
+    .venv/bin/python -c "from pathlib import Path; from hugin.case.text import
+    render_source; print(render_source(Path('<file>').read_bytes(), 'message/rfc822'))".
+  - >-
+    Do not edit manifest.yaml, key.yaml, skeleton.yaml, grid-tables.yaml, the grid sources
+    or the procedures (D119). Report in your step log anything you had to decide; if a
+    value here is impossible to write, say so instead of changing it. Step C3c fills each
+    source's content_sha256 and the key's citations.
+  - >-
+    Do not edit app/backend/. Do not run anything with network, and nothing that touches
+    the jail, the store, Neo4j or the model router (D117, D118). No HIS audit-trail source
+    (D121).
+
+# Values both halves quote. Copy them as written; the other half writes the same ones.
+shared_facts:
+  patient: "mężczyzna, 61 lat, masa ciała 128 kg, wzrost 176 cm, BMI 41,3; obturacyjny bezdech senny (polisomnografia 2022, AHI 38/h), CPAP w nocy od 2022 r. (aparat własny); otyłość III stopnia; nadciśnienie tętnicze (amlodypina 10 mg 1 x dz., perindopryl 8 mg 1 x dz.); przepuklina pępkowa od ok. 3 lat, dotąd odprowadzalna; bez alergii; nie pali od 10 lat; sala 6, łóżko 1 (s. 6/1); w s. 6/2 drugi pacjent"
+  family: "żona, osoba upoważniona do informacji o stanie zdrowia (oświadczenie 11.05.2026 10:55), mieszka z pacjentem: ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}; syn (bez danych w dokumentacji)"
+  admission: "przybycie do SOR 11.05.2026 7:52 (przywieziony przez żonę); przyjęty 11.05.2026 o 10:20 w trybie nagłym przez SOR do Oddziału Chirurgii Ogólnej (historia choroby nr ${nr_historii}/2026); w oddziale od 10:45"
+  history: "od ok. 22:00 10.05.2026 ból w okolicy pępka, uwypuklenie pępkowe twarde, nieodprowadzalne; wymioty dwukrotnie w nocy"
+  sor_treatment: "paracetamol 1 g i.v. 8:20; drotaweryna 40 mg i.v. 8:20; NaCl 0,9% 500 ml i.v. od 8:25; ondansetron 4 mg i.v. 8:30; bez opioidów"
+  labs_sor: "zlecający SOR, lek. ${lekarz_sor_1}; pobrano 11.05.2026 8:15, przyjęto 8:24, wykonano 8:48, autoryzacja 9:02 (${diagnosta_1}): WBC 13,2 K/µl H (4,0 - 10,0); Hb 15,1 g/dl (13,5 - 17,5); PLT 241 K/µl (150 - 400); CRP 18,4 mg/l H (0,0 - 5,0); kreatynina 1,12 mg/dl (0,70 - 1,20); Na 139 mmol/l (135 - 145); K 4,3 mmol/l (3,5 - 5,1); glukoza 128 mg/dl H (70 - 99); mleczany 1,6 mmol/l (0,5 - 2,2); amylaza 64 U/l (28 - 100); INR 1,0 (0,8 - 1,2); APTT 29 s (25 - 36)"
+  ct_abdomen: "TK jamy brzusznej i miednicy z kontrastem i.v.; zlecający SOR, lek. ${lekarz_sor_1}; wykonane 11.05.2026 9:05, opis 11.05.2026 9:40 (lek. ${radiolog_1}): przepuklina pępkowa z wrotami szer. ok. 3,5 cm; w worku pętla jelita cienkiego z płynem w worku; poszerzenie pętli jelita cienkiego proksymalnie do 3,6 cm z poziomami płynów; ściana uwięźniętej pętli wzmacnia się prawidłowo po kontraście; bez wolnego gazu; wniosek: uwięźnięta przepuklina pępkowa z pętlą jelita cienkiego, z cechami niedrożności; bez cech niedokrwienia ściany jelita"
+  surgical_consult: "zlecający SOR, lek. ${lekarz_sor_1}; zgłoszenie 11.05.2026 9:20, badanie 9:50 (lek. ${chirurg_1}): przepuklina pępkowa ok. 6 x 5 cm, twarda, bolesna, nieodprowadzalna, skóra bez zaczerwienienia; brzuch wzdęty, perystaltyka wzmożona; TK jak wyżej; próba delikatnego odprowadzenia nieskuteczna; kwalifikacja do pilnego leczenia operacyjnego, przyjęcie do Oddziału Chirurgii Ogólnej; zatwierdzono 10:05"
+  anaesthetic_consult: "zlecający Oddział Chirurgii Ogólnej, lek. ${chirurg_1}; zgłoszenie 11.05.2026 10:30, badanie 11:40 przy łóżku (lek. ${anest_1}): OBS (AHI 38/h w 2022 r.), CPAP w nocy, aparat w domu; STOP-Bang 7/8; BMI 41,3; obwód szyi 47 cm; Mallampati III; rozwarcie ust 3,5 cm; przewidywana trudna intubacja; ryzyko aspiracji (niedrożność, zgłębnik); CTK 152/90 mmHg, tętno 100/min, SpO2 94%; ASA III E; plan: znieczulenie ogólne, szybka indukcja, videolaryngoskop przygotowany; zalecenia pooperacyjne: ciągłe monitorowanie SpO2 przez pierwszą noc po zabiegu; CPAP w nocy (aparat własny pacjenta — rodzina dowiezie); opioidy w najmniejszych skutecznych dawkach, w pierwszej kolejności analgezja nieopioidowa; pozycja półsiedząca; zgoda na znieczulenie 11:55; zatwierdzono 12:05"
+  consents: "oświadczenie o upoważnieniu żony 11.05.2026 10:55 (przyjęła piel. ${piel_1}); zgoda na znieczulenie 11.05.2026 11:55 (lek. ${anest_1}); zgoda na zabieg operacyjny 11.05.2026 12:10 (lek. ${chirurg_1}): operacja uwięźniętej przepukliny pępkowej, z możliwością wycięcia fragmentu jelita"
+  ward_before_operation: "10:45 przyjęty do oddziału; 10:50 runda (NEWS2 2); 10:55 oświadczenie o upoważnieniu; 10:55-11:15 badanie przy przyjęciu (lek. ${lekarz_1}, zatwierdzone 11:20); 11:20 zlecenia przedoperacyjne Z-01 do Z-07; 11:35 zgłębnik żołądkowy (350 ml treści zastoinowej); 11:40 NaCl 0,9% 1000 ml; 11:40-12:05 konsultacja anestezjologiczna; 12:10 zgoda na zabieg; 12:30 drotaweryna 40 mg i.v. (ból 6/10); 13:30 golenie pola operacyjnego; 13:40 runda (NEWS2 2); 13:50 odstawiono Z-04 i Z-05; 13:55 przekazany na Blok Operacyjny"
+  operation: "11.05.2026, Blok Operacyjny sala 2, tryb pilny. Operator lek. ${chirurg_1}, asysta lek. ${chirurg_2}, anestezjolog lek. ${anest_1}, pielęgniarka anestezjologiczna ${piel_anest_1}, instrumentariuszka ${instr_1}. Cięcie pośrodkowe nad i pod pępkiem z wycięciem pępka; wrota przepukliny ok. 3,5 cm; w worku pętla jelita krętego ok. 15 cm, sinoczerwona, z płynem surowiczym; po poszerzeniu wrót i ogrzaniu pętla różowa, perystaltyka obecna, tętnienie krezki zachowane — bez wskazań do resekcji; odprowadzenie pętli; wycięcie worka przepuklinowego; siatka polipropylenowa 15 x 15 cm w pozycji sublay; zamknięcie powłok warstwowo; worek przepuklinowy do badania histopatologicznego. ICD-9-PL 53.41 Plastyka przepukliny pępkowej z użyciem protezy. Utrata krwi ok. 50 ml."
+  operation_times: "cefazolina 3 g i.v. 14:05 (przed indukcją); wejście na salę 14:00; OKK etap I 14:05; indukcja 14:15; trudna intubacja: laryngoskopia bezpośrednia Cormack-Lehane III nieudana, SpO2 86% o 14:20, intubacja videolaryngoskopem za drugą próbą 14:25, rurka 8,0; 14:30 cewnik Foleya; do ok. 15:05 operator kończył zabieg na sali 1; OKK etap II 15:10; cięcie skóry 15:15; koniec operacji 16:20; sugammadeks 400 mg 16:25; OKK etap III 16:30; ekstubacja 16:35; sala pooperacyjna 16:40-17:50; protokół operacyjny zatwierdzony 16:55. Every document that gives a time gives these; the protocol gives 15:15 and 16:20."
+  recovery: "sala pooperacyjna 16:40-17:50 (piel. ${piel_pooper_1}): tlen 3 l/min przez maskę; 17:00 morfina 5 mg i.v. (ból 7/10); SpO2 93-95%; Aldrete 9 pkt 17:45; 17:50 przekazany do oddziału z zaleceniami anestezjologa w karcie przebiegu znieczulenia"
+  postop_orders: "11.05.2026 17:15, lek. ${chirurg_1}: Z-08 dieta nic doustnie do rana, Z-09 pomiary co 1 h przez 4 h, następnie co 4 h z NEWS2, Z-10 PWE 1000 ml, Z-11 paracetamol 1 g i.v. co 6 h, Z-12 ketoprofen 100 mg i.v. co 12 h, Z-13 Morfina 10 mg s.c. doraźnie przy bólu, Z-14 ondansetron 4 mg i.v. doraźnie przy nudnościach, max 3 x dz., Z-15 enoksaparyna 40 mg s.c. 1 x dz. (22:00), Z-16 tlen przez wąsy donosowe 2 l/min (odstawiony 21:30 przez lek. ${lekarz_dyz_1}), Z-17 cewnik Foleya; no order for CPAP or continuous pulse oximetry"
+  ward_evening_and_night: "17:55 powrót z sali pooperacyjnej (tlen 2 l/min, zgłębnik, cewnik); 18:00 runda (NEWS2 3); 18:05 PWE 1000 ml i paracetamol 1 g i.v.; 19:00, 20:00, 21:00 rundy (NEWS2 3); 19:30-21:45 żona przy pacjencie, 19:30 przywiozła aparat CPAP (odłożony do szafki, nieużywany); 20:05 ketoprofen 100 mg i.v.; 20:40 morfina 10 mg s.c. (ból 7/10); 21:30 obchód wieczorny lekarza dyżurnego, tlen odstawiony, SpO2 na powietrzu 94%; 22:00 runda (NEWS2 1), 22:05 enoksaparyna 40 mg s.c., 22:10 pacjent senny, łatwo nawiązuje kontakt; 0:05 paracetamol 1 g i.v.; 0:50 morfina 10 mg s.c. (ból 6/10); 2:00 runda: temp. 36,7 *C, tętno 64/min, CTK 124/72 mmHg, odd. 12/min, SpO2 94% bez tlenu, AVPU V, NEWS2 4 — śpi, budzi się na głos, odpowiada na pytania, ponownie zasypia, chrapie; no call and no entry about the patient until 4:20"
+  arrest: "12.05.2026: 4:20 piel. ${piel_3} wezwana przez pacjenta z łóżka obok — pacjent nieprzytomny, nie reaguje na ból, pojedyncze oddechy, sinica twarzy i warg, SpO2 70%, tętno 44/min; 4:21 wezwanie zespołu resuscytacyjnego (2222) i lekarza dyżurnego (444), wentylacja workiem samorozprężalnym z tlenem 15 l/min (piel. ${piel_3}, piel. ${piel_2}); 4:24 zespół (lek. ${anest_2}, piel. ${piel_oait_1}); przy przybyciu GCS 3, oddech agonalny, SpO2 72%, tętno 40/min, źrenice szpilkowate; 4:25 NZK w mechanizmie PEA, RKO; 4:26 lekarz dyżurny (lek. ${lekarz_dyz_1}); 4:27 adrenalina 1 mg i.v.; 4:28 nalokson 0,4 mg i.v.; 4:30 intubacja videolaryngoskopem (pierwsza próba), rurka 8,0; 4:33 ROSC, tętno 118/min, CTK 84/50 mmHg, czas RKO 8 min; 4:38 noradrenalina 0,1 mcg/kg/min; 4:40 kwalifikacja do OAiIT przy łóżku (wolne stanowisko, 5 z 6 zajętych); 4:42 gazometria; 4:50 transport do OAiIT (lekarz dyżurny, anestezjolog, piel. ${piel_3}, piel. ${piel_oait_1}), monitorowany, wentylowany workiem z tlenem, z kartą zleceń i kartą obserwacji; 4:55 przyjęty do OAiIT; karta interwencji wypełniona 5:20"
+  gas_4_42: "gazometria krwi tętniczej 12.05.2026 4:42 (analizator OAiIT, FiO2 1,0; zlecający OAiIT, lek. ${anest_2}; wykonano 4:46, autoryzacja 4:48, ${diagnosta_2}): pH 7,08 L (7,35 - 7,45); pCO2 78 mmHg H (35 - 45); pO2 64 mmHg; HCO3 22,8 mmol/l (22 - 26); BE -7,2 mmol/l L (-2 - +2); mleczany 6,4 mmol/l H (0,5 - 2,2)"
+  oait_labs: "12.05.2026: gazometria pobrano 5:10, wykonano 5:14, autoryzacja 5:16 (FiO2 0,6): pH 7,21 L; pCO2 52 mmHg H; pO2 98 mmHg; HCO3 20,4 mmol/l L; BE -6,8 mmol/l L; mleczany 4,1 mmol/l H. 12.05.2026 cito: pobrano 5:15, przyjęto 5:22, wykonano 5:58, autoryzacja 6:20 (${diagnosta_2}): WBC 14,8 K/µl H; Hb 14,2 g/dl; PLT 228 K/µl; CRP 22,6 mg/l H; kreatynina 1,34 mg/dl H; Na 141 mmol/l; K 4,9 mmol/l; glukoza 186 mg/dl H; troponina I 0,18 ng/ml H (< 0,04); CK 410 U/l H (39 - 308); INR 1,1. 13.05.2026: pobrano 6:00, przyjęto 6:10, wykonano 6:45, autoryzacja 7:05 (${diagnosta_2}): WBC 12,1 K/µl H; Hb 13,4 g/dl L; PLT 196 K/µl; CRP 64,2 mg/l H; kreatynina 1,22 mg/dl H; Na 143 mmol/l; K 4,1 mmol/l; troponina I 0,11 ng/ml H. Reference ranges as for the SOR sheet where the test is the same; every OAiIT sheet: zlecający OAiIT, lek. ${anest_2} (12.05) or lek. ${anest_3} (13.05)"
+  imaging_oait: "RTG klatki piersiowej przyłóżkowe AP: zlecający OAiIT, lek. ${anest_2}; wykonane 12.05.2026 5:20, opis 5:45 (lek. ${radiolog_2}): koniec rurki intubacyjnej ok. 3 cm nad rozwidleniem tchawicy, bez zmian ogniskowych w miąższu płuc, bez odmy. TK głowy bez kontrastu: zlecający OAiIT, lek. ${anest_2}; wykonane 12.05.2026 6:30, opis 7:05 (lek. ${radiolog_2}): bez zmian ostrych w obrębie mózgowia, bez cech krwawienia wewnątrzczaszkowego. TK głowy bez kontrastu (kontrolne): zlecający OAiIT, lek. ${anest_3}; wykonane 14.05.2026 11:20, opis 12:00 (lek. ${radiolog_1}): rozlany obrzęk mózgu z zatarciem granicy istoty szarej i białej, zwężenie przestrzeni płynowych"
+  family_communication: "12.05.2026: 5:50 lek. ${lekarz_dyz_1} — próba telefonicznego powiadomienia żony, bez odpowiedzi (one attempt only); 7:50 żona dzwoni do oddziału, piel. ${piel_4} informuje ją o NZK, resuscytacji i OAiIT i podaje numer OAiIT; 8:35 lek. ${ordynator_oait} — rozmowa telefoniczna z żoną; 10:15 rozmowa osobista w OAiIT. 15.05.2026: 10:45 rozmowa z żoną i synem; 13:15 żona przy pacjencie poinformowana osobiście o zgonie; ok. 13:50 żona mówi lekarzowi OAiIT (lek. ${anest_3}), że nie chce sekcji; 14:10 rozmowa z kierownikiem OAiIT (lek. ${ordynator_oait})"
+  oait_course: "12.05: przyjęcie 4:55 (lek. ${anest_2}); nieprzytomny bez sedacji, GCS 3, źrenice 2 mm, reakcja leniwa; wentylacja PC, FiO2 0,6, PEEP 8 cmH2O, SpO2 96%; CTK 102/60 mmHg przy noradrenalinie 0,15 mcg/kg/min; AS 112/min miarowa; temp. 36,1 *C; sedacja propofol i fentanyl na 24 h, kontrola temperatury 36 *C; 10:30 wpis dzienny (lek. ${ordynator_oait}): echokardiografia LVEF ok. 50%, prawa komora nieposzerzona, bez płynu w worku osierdziowym; EKG rytm zatokowy 104/min, bez cech świeżego niedokrwienia; troponina I 0,18 ng/ml; konsultacja chirurgiczna przy łóżku (lek. ${chirurg_1}): rana bez cech powikłań. 13.05: sedację wyłączono 5:00; bez wybudzenia, GCS 3 (E1 VT M1); od 8:40 uogólnione mioklonie, lewetyracetam 1000 mg i.v. co 12 h; noradrenalina 0,05. 14.05: GCS 3, źrenice szerokie 5 mm bez reakcji na światło, odruchy rogówkowe nieobecne obustronnie; TK głowy 11:20. 15.05: 9:20 ocena rokowania (lek. ${ordynator_oait} i lek. ${anest_3}) i decyzja o terapii daremnej; 10:45 rozmowa z rodziną; 11:30 wyłączono noradrenalinę; 13:08 asystolia; zgon stwierdzono o 13:12 (lek. ${anest_3})"
+  death_times: "every document gives 15.05.2026 13:12 as the time of death; only s15 also gives the asystole at 13:08"
+  causes_of_death: "a) przyczyna bezpośrednia: obrzęk mózgu w przebiegu niedotlenieniowo-niedokrwiennego uszkodzenia mózgu po zatrzymaniu krążenia (G93.1), ok. 3 dni; b) przyczyna wtórna: ostra niewydolność oddechowa z zatrzymaniem krążenia w 1. dobie po operacji u chorego z obturacyjnym bezdechem sennym (J96.0), ok. 3,5 dnia; c) przyczyna wyjściowa: uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego, operowana 11.05.2026 (K42.0), ok. 5 dni"
+  clinical_diagnosis: "Niedotlenieniowo-niedokrwienne uszkodzenie mózgu po nagłym zatrzymaniu krążenia (G93.1). Ostra niewydolność oddechowa w 1. dobie po operacji (J96.0). Stan po plastyce uwięźniętej przepukliny pępkowej z siatką (11.05.2026). Obturacyjny bezdech senny (G47.3). Otyłość III stopnia (E66.0). Nadciśnienie tętnicze (I10)."
+  autopsy: "no autopsy. The death section (s16, approved 15.05.2026 13:45) has no line on it. At 14:20 the same day the head of the OAiIT waives it on the wife's oral request; it is written only in the discharge card (approved 14:45) and the e-mail (14:58), as 'ustny sprzeciw żony'"
+  procedures_icd9: "53.41 Plastyka przepukliny pępkowej z użyciem protezy (11.05.2026); 99.60 Resuscytacja krążeniowo-oddechowa (12.05.2026); 96.04 Intubacja dotchawicza (12.05.2026); 96.781 Ciągła mechaniczna wentylacja trwająca mniej niż 96 godzin (12.05.2026 - 15.05.2026); 87.03 TK głowy bez kontrastu (12.05.2026, 14.05.2026)"
+
+halves:
+  B1:
+    files: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10]
+    scope: the SOR, the surgical ward record, its orders, charts and results (including the OAiIT's labs and imaging, which print with the stay's results), the consultations and the consents (s03, s04, s05 are already rendered)
+    needs_from_B2: "only shared_facts: B1 quotes the OAiIT period only in the lab and imaging printouts"
+  B2:
+    files: [s11, s12, s13, s14, s15, s16, s17, s18, s19, s20]
+    scope: theatre, the resuscitation card, the OAiIT entries, the death documents, and every source outside the medical record (s11 is already rendered)
+    needs_from_B1: "only shared_facts and the anchors of B1 quoted here; the memo and the interview quote the times as the people remember them (key.yaml td.06, td.07)"
+
+sources:
+  # ============================================================== B1
+  - id: s01
+    half: B1
+    file: s01-karta-segregacji-sor.txt
+    doc_type: doc.karta_segregacji_medycznej
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: KARTA SEGREGACJI MEDYCZNEJ
+    authors: [p.piel_sor]
+    printout_minute: "9:01"
+    skeleton: style sheet 2.2
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, nr_rejestru_sor, piel_sor_1, login_wydruku]
+    events: [ev.003, ev.004]
+    anchors:
+      - "Przybycie: 11.05.2026 7:52"
+      - "Zakończenie segregacji: 11.05.2026 7:59"
+      - "Transport: własny (przywieziony przez żonę)"
+      - "Wiek: 61 lat"
+      - "RR: 20"
+      - "NIBP: 156/92"
+      - "Triage ESI 4.0: priorytet 3"
+      - "Wywiad: od ok. 22:00 10.05.2026 ból w okolicy pępka, uwypuklenie twarde, nie daje się odprowadzić; wymioty x 2."
+    carries: {time_disagreements: [td.01], traps: [trap.01, trap.02], facts: [f.001, f.003, f.005]}
+    content: >-
+      Unit line "Szpitalny Oddział Ratunkowy". Field form, no prose. "Nr w rejestrze SOR:
+      ${nr_rejestru_sor}". The Wywiad anchor. Stan świadomości: przytomny, zorientowany.
+      Ból (0-10): 8. "HR: 104  PR: 104  RR: 20  NIBP: 156/92  SpO2: 94%  Temp.: 37,4" on one
+      line (two spaces between fields). Tlenoterapia: brak. Stan psychiczny: spokojny.
+      "Segregację przeprowadził: piel. ${piel_sor_1}". "RR: 20" is the respiratory rate here
+      and must stand beside "NIBP" (trap.02).
+    length_target: "800-1 500 code points"
+  - id: s02
+    half: B1
+    file: s02-historia-choroby.txt
+    doc_type: doc.historia_choroby
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: HISTORIA CHOROBY
+    authors: [p.lekarz_1, p.lekarz_dyz]
+    printout_minute: "9:02"
+    skeleton: style sheet 2.3 and 2.4
+    placeholders: [nr_historii, nr_ksiegi_glownej, pacjent_nazwisko, pacjent_imie, pesel, pacjent_adres, osoba_bliska_1, osoba_bliska_1_telefon, lekarz_sor_1, lekarz_1, pwz_lekarz_1, lekarz_dyz_1, pwz_lekarz_dyz_1, anest_2, login_wydruku]
+    events: [ev.001, ev.002, ev.003, ev.005, ev.006, ev.007, ev.009, ev.012, ev.013, ev.036, ev.042, ev.043, ev.044, ev.046, ev.047, ev.048]
+    header_anchors:
+      - "HISTORIA CHOROBY nr ${nr_historii}/2026"
+      - "Nr księgi głównej: ${nr_ksiegi_glownej}"
+      - "Tryb przyjęcia: nagły, przez SOR"
+      - "Data i godzina przyjęcia: 11.05.2026 10:20"
+      - "Oddział: Oddział Chirurgii Ogólnej, s. 6/1"
+      - "Skierowanie: SOR, lek. ${lekarz_sor_1}"
+      - "Adres: ${pacjent_adres}"
+      - "Osoba upoważniona do informacji: żona ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}"
+    entries:
+      - header: "11.05.2026 10:55  Badanie lekarskie przy przyjęciu"
+        approval: "Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 11.05.2026 11:20"
+        anchors:
+          - "61-letni pacjent"
+          - "od ok. 22:00 10.05.2026 silny ból w okolicy pępka, uwypuklenie pępkowe twarde, nieodprowadzalne; dwukrotnie wymiotował"
+          - "przepuklina pępkowa od ok. 3 lat, dotąd odprowadzalna"
+          - "Obturacyjny bezdech senny (polisomnografia 2022, AHI 38/h), w nocy CPAP — aparat w domu."
+          - "W SOR podano: paracetamol 1 g i.v. (8:20), drotawerynę 40 mg i.v. (8:20), NaCl 0,9% 500 ml i.v. (od 8:25), ondansetron 4 mg i.v. (8:30)."
+          - "Badania laboratoryjne w SOR 11.05.2026 (pobrano 8:15, autoryzacja 9:02):"
+          - "TK jamy brzusznej (11.05.2026 9:05)"
+          - "Uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego (K42.0)."
+        text: >-
+          The admission part, under this one header, with the headings of style sheet 2.3:
+          WYWIAD (the reason in one line with the anchors on the onset and the hernia; "W
+          wywiadzie -" the background of shared_facts.patient with the drugs, the OBS anchor;
+          alergii nie zgłasza; nie pali od 10 lat); BADANIE PRZEDMIOTOWE (stan ogólny średni,
+          przytomny, zorientowany; otyłość, 128 kg, 176 cm, BMI 41,3; tętno 102/min, CTK
+          154/90 mmHg, SpO2 94%; płuca: szmer pęcherzykowy prawidłowy; serce: czynność
+          miarowa; brzuch otyły, wzdęty, w okolicy pępka twardy, bolesny opór ok. 6 x 5 cm,
+          skóra bez zaczerwienienia, perystaltyka wzmożona); BADANIA DODATKOWE PRZY
+          PRZYJĘCIU (the labs anchor followed by the SOR values of shared_facts.labs_sor; the
+          CT anchor followed by ": " and the CT conclusion; the SOR treatment anchor);
+          ROZPOZNANIE WSTĘPNE (the K42.0 anchor); PLAN ("Pilna operacja przepukliny
+          pępkowej. Zgłębnik żołądkowy, nawadnianie, wstrzymanie leków hipotensyjnych.
+          Konsultacja anestezjologiczna (zgłoszona 10:30). Zgoda pacjenta na zabieg.").
+      - header: "11.05.2026 21:30  Obchód wieczorny"
+        approval: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.05.2026 21:45"
+        anchors:
+          - "Pacjent przytomny, logiczny, senny."
+          - "SpO2 94-95% przy tlenie 2 l/min — tlen odstawiono, SpO2 na powietrzu 94%."
+        text: >-
+          4-6 lines: "Stan po plastyce przepukliny pępkowej z siatką (11.05.2026)."; the
+          first anchor; "Ból rany 4/10 po morfinie (20:40)."; "CTK 134/78 mmHg, tętno
+          80/min."; "Brzuch miękki, rana sucha, opatrunek suchy. Zgłębnik: 150 ml treści.
+          Diureza ok. 450 ml/4 h."; the oxygen anchor; "Zalecenia bez zmian." Nothing on the
+          sleep apnoea, CPAP or monitoring for the night.
+      - header: "12.05.2026 4:25  Wezwanie do pacjenta — zatrzymanie krążenia"
+        approval: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:15"
+        anchors:
+          - "Wezwany przez pielęgniarkę o 4:21 (tel. 444); przy pacjencie od 4:26."
+          - "Zespół resuscytacyjny (anestezjolog dyżurny lek. ${anest_2}) prowadzi RKO od 4:25 — NZK w mechanizmie PEA."
+          - "4:33 powrót spontanicznego krążenia."
+          - "Gazometria krwi tętniczej 4:42: pH 7,08, pCO2 78 mmHg."
+          - "W ocenie: zatrzymanie krążenia w przebiegu niewydolności oddechowej (hipowentylacji) u chorego z obturacyjnym bezdechem sennym w 1. dobie po operacji, po morfinie (20:40, 0:50)."
+          - "przeniesiony do OAiIT o 4:50"
+        text: >-
+          8-12 telegraphic lines in this order: the call anchor; the RKO anchor; "4:27
+          adrenalina 1 mg i.v., 4:28 nalokson 0,4 mg i.v., 4:30 intubacja (videolaryngoskop,
+          anestezjolog)."; the ROSC anchor; "Tętno 118/min, CTK 84/50 mmHg, noradrenalina
+          0,1 mcg/kg/min od 4:38."; the gas anchor; "Brzuch miękki, rana bez cech
+          krwawienia."; the assessment anchor; "Zakwalifikowany przez anestezjologa do OAiIT
+          (4:40), " followed by the transfer anchor and " w asyście lekarza i pielęgniarki."
+          The header is also a key reading (td.03, td.08): write it exactly.
+        note: "header time = the arrest; approved 5:15, inside the duty that ends at 7:30 (td.08, trap.09)"
+      - header: "12.05.2026 5:35  Karta przekazania pacjenta do OAiIT (SBAR)"
+        approval: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:40"
+        anchors:
+          - "Przyjął: lek. ${anest_2}, 12.05.2026 5:45"
+        text: >-
+          SBAR in four short paragraphs marked "S:", "B:", "A:", "R:". S - NZK 4:25 w
+          oddziale, ROSC 4:33, zaintubowany, wentylowany, przeniesiony do OAiIT. B - 61 lat,
+          OBS (CPAP w domu), otyłość III st., nadciśnienie tętnicze; 11.05.2026 plastyka
+          uwięźniętej przepukliny pępkowej z siatką (15:15-16:20), trudna intubacja. A - the
+          drugs with their times: cefazolina 3 g i.v. 14:05 (blok), morfina 5 mg i.v. 17:00
+          (sala pooperacyjna), morfina 10 mg s.c. 20:40 i 0:50, paracetamol 1 g i.v. 18:05 i
+          0:05, ketoprofen 100 mg i.v. 20:05, enoksaparyna 40 mg s.c. 22:05, w RKO adrenalina
+          1 mg 4:27 i nalokson 0,4 mg 4:28; badania: gazometria 4:42; oczekujące: brak. R -
+          dalsze leczenie w OAiIT; powiadomienie rodziny. Then the approval line, and under
+          it, as the receiving doctor's countersignature (ST-PR-04.3.1), the "Przyjął"
+          anchor.
+      - header: "12.05.2026 5:50  Powiadomienie rodziny"
+        approval: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:55"
+        text_verbatim: "Próba telefonicznego powiadomienia żony pacjenta, ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}, o zatrzymaniu krążenia i przeniesieniu do OAiIT — bez odpowiedzi."
+        note: "the whole entry is this one sentence; no later attempt anywhere in the record (dev.06)"
+    layout: >-
+      Header block (title with the history number, the header anchors, the patient line),
+      then "BADANIE PRZY PRZYJĘCIU" with the first entry, then a heading line "PRZEBIEG
+      HOSPITALIZACJI" followed by the four other entries in the order listed, each header on
+      its own line with two spaces between the time and the title. The record continues in
+      the OAiIT (s15); this printout ends with the 5:50 entry.
+    carries: {deviations_evidence: [dev.06], time_disagreements: [td.01, td.02, td.03, td.08, td.09], traps: [trap.01, trap.09], facts: [f.001, f.002, f.004, f.005, f.006, f.007, f.008, f.010, f.013, f.014, f.036, f.037, f.044, f.045, f.046, f.048, f.050, f.051, f.052]}
+    register: telegraphic, clinical, complete; no defensive phrase and no reasoning about the night
+    length_target: "5 000-7 500 code points"
+  - id: s03
+    half: B1
+    file: s03-karta-zlecen.txt
+    doc_type: doc.karta_zlecen_lekarskich
+    source_kind: record
+    rendering: grid_wide_v1
+    origin_medium: electronic
+    grid: G2
+    title_as_written: KARTA ZLECEŃ LEKARSKICH
+    authors: [p.lekarz_1, p.chirurg_1, p.lekarz_dyz, p.piel_1, p.piel_2]
+    printout_minute: "9:03"
+    rendered: "by step C3a from grid-tables.yaml s03_karta_zlecen (scripts/casebuild/run render_grids case-03); writers do not edit it"
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, lekarz_1, chirurg_1, lekarz_dyz_1, piel_1, piel_2, login_wydruku]
+    events: [ev.014, ev.015, ev.018, ev.019, ev.030, ev.032, ev.035, ev.036, ev.037, ev.038]
+    carries: {deviations_evidence: [dev.01], traps: [trap.01, trap.04, trap.05], facts: [f.015, f.016, f.030, f.033, f.035, f.037, f.039], parse: "grid-tables.yaml expected_parse: no check"}
+    length_target: "rendered: about 6 000 code points"
+  - id: s04
+    half: B1
+    file: s04-karta-obserwacji.txt
+    doc_type: doc.karta_obserwacji
+    source_kind: record
+    rendering: grid_wide_v1
+    origin_medium: electronic
+    grid: G1
+    title_as_written: KARTA OBSERWACJI
+    authors: [p.piel_1, p.piel_2]
+    printout_minute: "9:04"
+    rendered: "by step C3a from grid-tables.yaml s04_karta_obserwacji (one table of 8 columns); writers do not edit it"
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, piel_1, piel_2, login_wydruku]
+    events: [ev.011, ev.018, ev.032, ev.033, ev.035, ev.037, ev.039]
+    carries: {deviations_evidence: [dev.02, dev.03], time_disagreements: [td.06], traps: [trap.01, trap.03, trap.04, trap.06, trap.09], facts: [f.011, f.012, f.020, f.031, f.032, f.035, f.038, f.040, f.041], parse: "grid-tables.yaml expected_parse"}
+    length_target: "rendered: about 3 500 code points"
+  - id: s05
+    half: B1
+    file: s05-karta-goraczkowa.txt
+    doc_type: doc.karta_goraczkowa
+    source_kind: record
+    rendering: grid_wide_v1
+    origin_medium: paper
+    grid: G3
+    title_as_written: KARTA GORĄCZKOWA
+    authors: [p.piel_2]
+    rendered: "by step C3a from grid-tables.yaml s05_karta_goraczkowa; writers do not edit it"
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, piel_2]
+    events: [ev.033]
+    carries: {traps: [trap.06, trap.07], parse: "grid-tables.yaml expected_parse"}
+    length_target: "rendered: about 900 code points"
+  - id: s06
+    half: B1
+    file: s06-karta-opieki-pielegniarskiej.txt
+    doc_type: doc.karta_indywidualnej_opieki_pielegniarskiej
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: KARTA INDYWIDUALNEJ OPIEKI PIELĘGNIARSKIEJ
+    authors: [p.piel_1, p.piel_2, p.piel_3, p.piel_4]
+    printout_minute: "9:05"
+    skeleton: style sheet 2.8
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, piel_1, piel_2, piel_3, piel_4, login_wydruku]
+    events: [ev.006, ev.011, ev.012, ev.015, ev.018, ev.020, ev.032, ev.034, ev.035, ev.036, ev.037, ev.038, ev.039, ev.041, ev.042, ev.044, ev.050]
+    anchors:
+      - "10:45 Pacjent przyjęty do oddziału z SOR"
+      - "w SOR otrzymał leki przeciwbólowe i.v. i płyny"
+      - "10:55 Pacjent podpisał oświadczenie upoważniające żonę do uzyskiwania informacji o stanie zdrowia."
+      - "11:35 Założono zgłębnik żołądkowy, uzyskano 350 ml treści zastoinowej."
+      - "11:40 Podłączono NaCl 0,9% 1000 ml i.v. 125 ml/h wg zlecenia."
+      - "12:30 Ból 6/10 — podano drotawerynę 40 mg i.v. wg zlecenia."
+      - "13:55 Pacjent przekazany na Blok Operacyjny z dokumentacją."
+      - "17:55 Powrót z sali pooperacyjnej."
+      - "18:05 Podłączono PWE 1000 ml i.v.; podano paracetamol 1 g i.v."
+      - "19:30 Żona przy pacjencie; przywiozła aparat CPAP używany przez pacjenta w domu, aparat odłożono do szafki przy łóżku."
+      - "20:05 Podano ketoprofen 100 mg i.v."
+      - "20:40 Ból rany 7/10 — podano morfinę 10 mg s.c. wg zlecenia."
+      - "21:30 Lekarz dyżurny przy pacjencie; odstawiono tlen, SpO2 na powietrzu 94%."
+      - "21:45 Żona wyszła ze szpitala."
+      - "22:05 Podano enoksaparynę 40 mg s.c."
+      - "22:10 Pacjent senny, łatwo nawiązuje kontakt."
+      - "0:05 Podano paracetamol 1 g i.v."
+      - "0:50 Pacjent zgłasza ból rany 6/10 — podano morfinę 10 mg s.c. wg zlecenia."
+      - "2:00 Pomiar: śpi, budzi się na głos, odpowiada na pytania, ponownie zasypia; chrapie. NEWS2 4."
+      - "4:20 Wezwana przez pacjenta z łóżka obok"
+      - "pacjent nieprzytomny, nie reaguje na ból, pojedyncze oddechy, sinica twarzy i warg; SpO2 70%, tętno 44/min"
+      - "4:21 Wezwano zespół resuscytacyjny (2222) i lekarza dyżurnego (444)"
+      - "4:24 Zespół resuscytacyjny przy pacjencie; 4:25 zatrzymanie krążenia — RKO prowadzi zespół (przebieg w karcie interwencji zespołu resuscytacyjnego)."
+      - "4:33 Powrót krążenia."
+      - "4:50 Pacjent przewieziony do OAiIT"
+      - "7:50 Telefon od żony pacjenta: poinformowana, że w nocy mąż miał zatrzymanie krążenia, był reanimowany i przebywa w OAiIT; prosi o kontakt z lekarzem, podano numer telefonu OAiIT."
+      - "8:00 Rzeczy osobiste pacjenta i aparat CPAP przekazano do OAiIT."
+    content: >-
+      Header lines as case 2's s06: "Sala/łóżko: s. 6/1", "Okres karty: 11.05.2026 10:45 -
+      12.05.2026 8:00". One block per shift, in time order: "Zmiana dzienna 11.05.2026"
+      (piel. ${piel_1}: 10:45 to 17:55 and 18:05, with the entries of
+      shared_facts.ward_before_operation in the anchors' words; the 10:45 anchor goes on
+      ": przytomny, logiczny; ból brzucha w okolicy pępka 7/10; przekazany z wkłuciem
+      obwodowym;" followed by the SOR anchor; the 17:55 anchor goes on with "Przytomny,
+      tlen 2 l/min przez wąsy donosowe, zgłębnik żołądkowy, cewnik Foleya, opatrunek
+      suchy."), "Zmiana nocna 11/12.05.2026" (piel. ${piel_2} from 19:30 to 2:00; then
+      piel. ${piel_3} from 4:20 to 4:50: the 4:20 anchor goes on ": " and the
+      unconsciousness anchor and "."; the 4:21 anchor goes on "; rozpoczęto wentylację
+      workiem samorozprężalnym z tlenem 15 l/min."; the 4:50 anchor goes on " w asyście
+      lekarza dyżurnego, anestezjologa, piel. ${piel_3} i pielęgniarki OAiIT; monitorowany,
+      wentylowany workiem z tlenem. Przekazano kartę zleceń, kartę obserwacji i informację
+      o wykonanych zleceniach."), and "Zmiana dzienna 12.05.2026" (piel. ${piel_4}: 7:50,
+      8:00). Nothing between the 2:00 entry and the 4:20 entry. Each block ends with
+      "RAPORT PIELĘGNIARSKI" (3-5 lines that summarise in other words, repeating no anchor)
+      and "Wpisała: piel. ${...}, <date> <time>" at 18:50 (day), 6:50 (night, piel. ${piel_2},
+      who also writes that piel. ${piel_3} made the entries 4:20-4:50) and 8:05 (12.05).
+      The nursing record names the doctor's visits and calls only as listed; the 2:00 entry
+      is followed by no call.
+    carries: {deviations_evidence: [dev.02, dev.03, dev.06, dev.07], time_disagreements: [td.01, td.03, td.06, td.09], traps: [trap.01], facts: [f.007, f.011, f.016, f.021, f.031, f.033, f.034, f.035, f.036, f.038, f.039, f.040, f.041, f.042, f.043, f.044, f.048, f.053]}
+    register: nursing; plain, timed, complete; first person only in the report lines, if at all; no defensive phrase
+    length_target: "4 500-7 000 code points"
+  - id: s07
+    half: B1
+    file: s07-wyniki-badan-laboratoryjnych.txt
+    doc_type: doc.wyniki_badan_laboratoryjnych
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: WYNIKI BADAŃ LABORATORYJNYCH
+    authors: [p.diagnosta_1, p.diagnosta_2]
+    printout_minute: "9:06"
+    skeleton: style sheet 2.9
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, lekarz_sor_1, anest_2, anest_3, diagnosta_1, diagnosta_2, login_wydruku]
+    events: [ev.005, ev.043, ev.049, ev.052]
+    anchors:
+      - "Pobrano: 11.05.2026 8:15"
+      - "WBC 13,2 K/µl H"
+      - "CRP 18,4 mg/l H"
+      - "Kreatynina 1,12 mg/dl"
+      - "Glukoza 128 mg/dl H"
+      - "Mleczany 1,6 mmol/l"
+      - "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 11.05.2026 9:02"
+      - "Pobrano: 12.05.2026 4:42"
+      - "pH 7,08 L"
+      - "pCO2 78 mmHg H"
+      - "Pobrano: 12.05.2026 5:10"
+      - "Pobrano: 12.05.2026 5:15"
+      - "Troponina I 0,18 ng/ml H"
+      - "Pobrano: 13.05.2026 6:00"
+    content: >-
+      One sheet per sample, in time order, each with "Zlecający:", "Pobrano:", "Przyjęto:"
+      (as written, the two gas sheets of the OAiIT analyser, 2 and 3, have none: no
+      receipt time exists for them; step C3c), "Wykonano:", the results (name, value, unit, flag, reference range, one per line) and
+      "Autoryzował: ${diagnosta_N}, diagnosta laboratoryjny, <date> <time>". Sheet 1: the
+      SOR panel of shared_facts.labs_sor. Sheet 2: "Gazometria krwi tętniczej (analizator
+      OAiIT)" of shared_facts.gas_4_42 (FiO2 1,0 on a line of its own). Sheet 3: the 5:10
+      gas of shared_facts.oait_labs. Sheet 4: the 5:15 cito panel. Sheet 5: the 13.05 6:00
+      panel. Reference ranges and flags exactly as shared_facts give them; the "Pobrano"
+      lines are the anchors and each stands once. The value anchors stand on the sheet
+      of their sample, each once: WBC to Mleczany on sheet 1, "pH 7,08 L" and "pCO2 78
+      mmHg H" on sheet 2, "Troponina I 0,18 ng/ml H" on sheet 4; the other values of the
+      later sheets are spelled so as not to repeat an anchor.
+    carries: {time_disagreements: [], traps: [trap.01], facts: [f.006, f.045, f.056]}
+    length_target: "3 000-4 500 code points"
+  - id: s08
+    half: B1
+    file: s08-opisy-badan-obrazowych.txt
+    doc_type: doc.opis_badania_diagnostycznego
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: OPISY BADAŃ OBRAZOWYCH
+    authors: [p.radiolog_1, p.radiolog_2]
+    printout_minute: "9:07"
+    skeleton: style sheet 2.10
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, lekarz_sor_1, anest_2, anest_3, radiolog_1, pwz_radiolog_1, radiolog_2, pwz_radiolog_2, login_wydruku]
+    events: [ev.007, ev.049, ev.053]
+    anchors:
+      - "Data i godzina wykonania badania: 11.05.2026 9:05"
+      - "Data i godzina opisu: 11.05.2026 9:40"
+      - "Uwięźnięta przepuklina pępkowa z pętlą jelita cienkiego, z cechami niedrożności; bez cech niedokrwienia ściany jelita."
+      - "Data i godzina wykonania badania: 12.05.2026 5:20"
+      - "Data i godzina opisu: 12.05.2026 5:45"
+      - "Koniec rurki intubacyjnej ok. 3 cm nad rozwidleniem tchawicy. Bez zmian ogniskowych w miąższu płuc. Bez odmy."
+      - "Data i godzina wykonania badania: 12.05.2026 6:30"
+      - "Data i godzina opisu: 12.05.2026 7:05"
+      - "Bez zmian ostrych w obrębie mózgowia; bez cech krwawienia wewnątrzczaszkowego."
+      - "Data i godzina wykonania badania: 14.05.2026 11:20"
+      - "Data i godzina opisu: 14.05.2026 12:00"
+      - "Rozlany obrzęk mózgu z zatarciem granicy istoty szarej i białej, zwężenie przestrzeni płynowych."
+    content: >-
+      Four reports in time order, each: the examination name as a heading (TK JAMY
+      BRZUSZNEJ I MIEDNICY Z KONTRASTEM; RTG KLATKI PIERSIOWEJ PRZYŁÓŻKOWE (AP); TK GŁOWY BEZ
+      KONTRASTU; TK GŁOWY BEZ KONTRASTU — BADANIE KONTROLNE), "Zlecający:" (shared_facts),
+      the two time anchors, "Opis:" (3-6 lines from shared_facts.ct_abdomen and
+      imaging_oait), "Wnioski:" with the conclusion anchor, and the approval line
+      "Zatwierdził: lek. ${radiolog_N}, specjalista radiologii i diagnostyki obrazowej, PWZ
+      ${pwz_radiolog_N}, <the description's date and time>". Every report gives both
+      times (ST-PR-09.3.3; td.02 is the clean form of T1).
+    carries: {time_disagreements: [td.02], traps: [trap.01, trap.12], facts: [f.008, f.055, f.058]}
+    length_target: "2 500-4 000 code points"
+  - id: s09
+    half: B1
+    file: s09-wyniki-konsultacji.txt
+    doc_type: doc.wynik_konsultacji
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: WYNIKI KONSULTACJI
+    authors: [p.chirurg_1, p.anest_1]
+    printout_minute: "9:08"
+    skeleton: style sheet 2.11
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, lekarz_sor_1, chirurg_1, pwz_chirurg_1, anest_1, pwz_anest_1, login_wydruku]
+    events: [ev.002, ev.008, ev.010, ev.016]
+    anchors:
+      - "Data i godzina zgłoszenia: 11.05.2026 9:20"
+      - "Data i godzina badania: 11.05.2026 9:50"
+      - "Próba delikatnego odprowadzenia przepukliny — nieskuteczna."
+      - "Kwalifikacja do pilnego leczenia operacyjnego. Przyjęcie do Oddziału Chirurgii Ogólnej."
+      - "Data i godzina zgłoszenia: 11.05.2026 10:30"
+      - "Data i godzina badania: 11.05.2026 11:40"
+      - "Obturacyjny bezdech senny (AHI 38/h w 2022 r.), CPAP w nocy — aparat w domu."
+      - "STOP-Bang 7/8"
+      - "Mallampati III, obwód szyi 47 cm, rozwarcie ust 3,5 cm — przewidywana trudna intubacja."
+      - "ASA III E"
+      - "Zalecenia pooperacyjne:"
+      - "ciągłe monitorowanie SpO2 przez pierwszą noc po zabiegu"
+      - "CPAP w nocy (aparat własny pacjenta — rodzina dowiezie)"
+      - "opioidy w najmniejszych skutecznych dawkach, w pierwszej kolejności analgezja nieopioidowa"
+      - "pozycja półsiedząca"
+    content: >-
+      Two consultations, each with its heading (KONSULTACJA CHIRURGICZNA; KONSULTACJA
+      ANESTEZJOLOGICZNA PRZEDOPERACYJNA), "Zlecający:", the request and examination time
+      anchors, the findings in 4-8 lines (shared_facts.surgical_consult and
+      anaesthetic_consult), and the approval line: "Zatwierdził: lek. ${chirurg_1},
+      specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.05.2026 10:05" and
+      "Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ
+      ${pwz_anest_1}, 11.05.2026 12:05". In the second, the "Zalecenia pooperacyjne:" anchor
+      on its own line, then the four recommendation anchors, each on its own line after
+      "- ", then "Pacjent poinformowany o ryzyku znieczulenia; zgoda na znieczulenie
+      podpisana 11:55."
+    carries: {traps: [trap.01], facts: [f.004, f.009, f.017, f.018]}
+    length_target: "2 000-3 500 code points"
+  - id: s10
+    half: B1
+    file: s10-zgody-i-oswiadczenia.txt
+    doc_type: doc.zgody_i_oswiadczenia_pacjenta
+    source_kind: record
+    rendering: paper_transcription
+    origin_medium: paper
+    title_as_written: ZGODY I OŚWIADCZENIA PACJENTA
+    authors: [p.piel_1, p.anest_1, p.chirurg_1]
+    skeleton: style sheet 2.12
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, osoba_bliska_1, osoba_bliska_1_telefon, piel_1, anest_1, pwz_anest_1, chirurg_1, pwz_chirurg_1]
+    events: [ev.012, ev.016, ev.017]
+    anchors:
+      - "upoważniam: ${osoba_bliska_1} (żona), tel. ${osoba_bliska_1_telefon}"
+      - "Data: 11.05.2026, godz. 10:55"
+      - "Data: 11.05.2026, godz. 11:55"
+      - "Data: 11.05.2026, godz. 12:10"
+    content: >-
+      Three paper forms transcribed one after the other, each with its title line and
+      "[Transkrypcja karty papierowej]" under it, and the patient line. (1) OŚWIADCZENIE
+      PACJENTA O UPOWAŻNIENIU DO UZYSKIWANIA INFORMACJI O STANIE ZDROWIA: "[X]" before the
+      upoważniam anchor; the 10:55 date anchor; "[podpis pacjenta]"; "Przyjęła: piel.
+      ${piel_1} [podpis]". (2) ZGODA NA ZNIECZULENIE: rodzaj znieczulenia ogólne; one
+      sentence that the patient was told of the risks, among them a difficult intubation and
+      breathing problems after the operation linked to his sleep apnoea; "[X] wyrażam
+      zgodę"; the 11:55 date anchor; "[podpis pacjenta]"; "[pieczątka: lek. ${anest_1},
+      specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}] [podpis]". (3)
+      ZGODA NA ZABIEG OPERACYJNY: "Zabieg: operacja uwięźniętej przepukliny pępkowej, z
+      możliwością wycięcia fragmentu jelita"; "[X] wyrażam zgodę"; the 12:10 date anchor;
+      "[podpis pacjenta]"; "[pieczątka: lek. ${chirurg_1}, specjalista chirurgii ogólnej,
+      PWZ ${pwz_chirurg_1}] [podpis]". Every form is complete: date, time, signatures,
+      stamps.
+    carries: {facts: [f.013, f.019]}
+    length_target: "1 500-2 500 code points"
+  # ============================================================== B2
+  - id: s11
+    half: B2
+    file: s11-karta-przebiegu-znieczulenia.txt
+    doc_type: doc.karta_przebiegu_znieczulenia
+    source_kind: record
+    rendering: grid_wide_v1
+    origin_medium: paper
+    grid: G4
+    title_as_written: KARTA PRZEBIEGU ZNIECZULENIA
+    authors: [p.anest_1, p.piel_pooper]
+    rendered: "by step C3a from grid-tables.yaml s11_karta_przebiegu_znieczulenia (two tables, 13 and 7 columns), with the header and closing text lines of scripts/casebuild/case03/frames.py; writers do not edit it"
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, anest_1, pwz_anest_1, piel_anest_1, piel_pooper_1]
+    events: [ev.021, ev.022, ev.023, ev.024, ev.026, ev.027, ev.029]
+    carries: {defects: [dft.02], deviations_evidence: [dev.01, dev.04, dev.05], time_disagreements: [td.07], facts: [f.017, f.018, f.022, f.023, f.024, f.026, f.028, f.029, f.039], parse: "grid-tables.yaml expected_parse"}
+    length_target: "rendered: about 9 000 code points"
+  - id: s12
+    half: B2
+    file: s12-okoloperacyjna-karta-kontrolna.txt
+    doc_type: doc.okoloperacyjna_karta_kontrolna
+    source_kind: record
+    rendering: paper_transcription
+    origin_medium: paper
+    title_as_written: OKOŁOOPERACYJNA KARTA KONTROLNA
+    authors: [p.piel_anest_1]
+    skeleton: style sheet 2.13
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, piel_anest_1, chirurg_1, anest_1, instr_1]
+    events: [ev.021, ev.022, ev.025, ev.027]
+    anchors:
+      - "Data: 11.05.2026     Tryb operacji: pilny"
+      - "I. PRZED ZNIECZULENIEM (14:05)"
+      - "Trudne drogi oddechowe / ryzyko aspiracji: TAK — videolaryngoskop przygotowany, szybka indukcja"
+      - "II. PRZED NACIĘCIEM (15:10)"
+      - "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK (cefazolina 3 g i.v., 14:05)"
+      - "III. PRZED OPUSZCZENIEM SALI OPERACYJNEJ (16:30)"
+      - "Koordynator karty: ${piel_anest_1} [podpis]"
+    content: >-
+      The checklist of style sheet 2.13, "[Transkrypcja karty papierowej]" under the title,
+      the patient line, "Blok Operacyjny, sala 2", "Zabieg: operacja uwięźniętej
+      przepukliny pępkowej". Stage I: tożsamość, miejsce operacji, zgody, pulsoksymetr: TAK;
+      alergie: NIE; the airway anchor; ryzyko utraty krwi > 500 ml: NIE. Stage II: członkowie
+      zespołu przedstawili się: TAK; potwierdzenie pacjenta, zabiegu i miejsca: TAK; the
+      antibiotic anchor; profilaktyka przeciwzakrzepowa: zaplanowana po zabiegu; przewidywane
+      zdarzenia krytyczne omówione: TAK. Stage III: nazwa wykonanego zabiegu (plastyka
+      przepukliny pępkowej z siatką); liczba narzędzi, gazików i igieł zgodna: TAK
+      (instrumentariuszka ${instr_1}); materiał do badania histopatologicznego oznakowany:
+      TAK (worek przepuklinowy); problemy ze sprzętem: NIE; "Zalecenia pooperacyjne: wg
+      karty przebiegu znieczulenia". Then "Operator: lek. ${chirurg_1} [podpis]",
+      "Anestezjolog: lek. ${anest_1} [podpis]" and the coordinator anchor (once, at the end).
+      Every stage ends with "Potwierdziła: ${piel_anest_1} [podpis]". Every item filled;
+      every stage signed. The antibiotic line is ticked "TAK" with the dose's own time; no
+      comment on it.
+    carries: {deviations_evidence: [dev.05], facts: [f.022, f.025]}
+    length_target: "1 500-2 500 code points"
+  - id: s13
+    half: B2
+    file: s13-protokol-operacyjny.txt
+    doc_type: doc.protokol_operacyjny
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: PROTOKÓŁ OPERACYJNY
+    authors: [p.chirurg_1]
+    printout_minute: "9:09"
+    skeleton: style sheet 2.15
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, chirurg_1, pwz_chirurg_1, chirurg_2, anest_1, piel_anest_1, instr_1, login_wydruku]
+    events: [ev.023, ev.026, ev.028]
+    anchors:
+      - "Data operacji: 11.05.2026"
+      - "Godzina rozpoczęcia operacji: 15:15"
+      - "Godzina zakończenia operacji: 16:20"
+      - "Tryb: pilny"
+      - "Rodzaj operacji: Plastyka przepukliny pępkowej z wszyciem siatki polipropylenowej (sublay). ICD-9-PL: 53.41"
+      - "Znieczulenie: ogólne dotchawicze (trudna intubacja — videolaryngoskop, wg karty przebiegu znieczulenia)"
+      - "pętla różowa, perystaltyka obecna, tętnienie krezki zachowane — bez wskazań do resekcji"
+      - "Materiał do badania histopatologicznego: worek przepuklinowy."
+      - "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.05.2026 16:55"
+    content: >-
+      Unit "Blok Operacyjny". Fields in this order: the date anchor; the two time anchors;
+      the mode anchor; "Operator: lek. ${chirurg_1}", "Asysta: lek. ${chirurg_2}",
+      "Anestezjolog: lek. ${anest_1}", "Pielęgniarka anestezjologiczna: ${piel_anest_1}",
+      "Instrumentariuszka: ${instr_1}"; "Rozpoznanie przedoperacyjne: Uwięźnięta przepuklina
+      pępkowa z niedrożnością jelita cienkiego (K42.0)"; "Rozpoznanie pooperacyjne:
+      Uwięźnięta przepuklina pępkowa; pętla jelita krętego żywotna po uwolnieniu (K42.0)";
+      the operation anchor; the anaesthesia anchor; "Opis operacji:" 6-10 lines from
+      shared_facts.operation, with the viability anchor inside a sentence; the material
+      anchor; "Utrata krwi: ok. 50 ml."; "Zalecenia: zlecenia pooperacyjne zostaną
+      wpisane do karty zleceń." (step C3c: the protocol is approved at 16:55 and the
+      post-operative orders are written at 17:15, so the line says they are still to come);
+      the approval anchor. No time other than the two time anchors and the approval.
+    carries: {deviations_evidence: [dev.04], time_disagreements: [td.07], traps: [trap.01], facts: [f.023, f.026, f.027]}
+    length_target: "1 800-3 000 code points"
+  - id: s14
+    half: B2
+    file: s14-karta-interwencji-zespolu-resuscytacyjnego.txt
+    doc_type: src.dokumentacja_wezwan_resuscytacyjnych
+    source_kind: record
+    rendering: paper_transcription
+    origin_medium: paper
+    title_as_written: KARTA INTERWENCJI ZESPOŁU RESUSCYTACYJNEGO
+    authors: [p.anest_2]
+    skeleton: style sheet 2.20 (the hospital keeps a paper card; LOCAL, this case)
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, anest_2, pwz_anest_2, piel_oait_1, lekarz_dyz_1, piel_2, piel_3]
+    events: [ev.041, ev.042, ev.043, ev.044]
+    anchors:
+      - "Data: 12.05.2026     Miejsce: Oddział Chirurgii Ogólnej, s. 6/1"
+      - "Godzina wezwania: 4:21"
+      - "Przybycie zespołu: 4:24"
+      - "4:25 brak tętna na tętnicach szyjnych, w monitorze rytm wolny z szerokimi zespołami — NZK w mechanizmie PEA; rozpoczęto RKO"
+      - "4:27 adrenalina 1 mg i.v."
+      - "4:28 nalokson 0,4 mg i.v."
+      - "4:30 intubacja dotchawicza videolaryngoskopem (pierwsza próba), rurka 8,0"
+      - "4:33 powrót spontanicznego krążenia (ROSC) — tętno 118/min, CTK 84/50 mmHg; czas RKO 8 min"
+      - "4:40 zakwalifikowany do leczenia w OAiIT; wolne stanowisko (zajętych 5 z 6)"
+      - "4:42 gazometria krwi tętniczej (analizator OAiIT, FiO2 1,0): pH 7,08, pCO2 78 mmHg, pO2 64 mmHg, HCO3 22,8 mmol/l, BE -7,2 mmol/l, mleczany 6,4 mmol/l"
+      - "Wypełniono: 12.05.2026 5:20"
+    content: >-
+      "[Transkrypcja karty papierowej]" under the title; the patient line; the date and
+      place anchor; "Wzywający: piel. ${piel_3} (tel. 2222)"; the two time anchors;
+      "Skład zespołu: lek. ${anest_2} (anestezjolog dyżurny), piel. ${piel_oait_1} (OAiIT);
+      obecni: lek. ${lekarz_dyz_1} (od 4:26), piel. ${piel_3}, piel. ${piel_2}"; "Stan przy
+      przybyciu: nieprzytomny (GCS 3), oddech agonalny, sinica, SpO2 72%, tętno 40/min;
+      źrenice szpilkowate; wentylacja workiem samorozprężalnym z tlenem prowadzona przez
+      pielęgniarki od 4:21."; "Przebieg:" and the timed anchors one per line, with "4:38
+      noradrenalina we wlewie 0,1 mcg/kg/min" between 4:33 and 4:40 and, after the gas,
+      "4:50 transport do OAiIT (lekarz dyżurny chirurgii, anestezjolog, pielęgniarki),
+      monitorowany, wentylowany workiem z tlenem"; "Wynik interwencji: ROSC; przyjęty do
+      OAiIT 4:55."; the "Wypełniono" anchor; "[pieczątka: lek. ${anest_2}, specjalista
+      anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}] [podpis]". Factual, no
+      comment on the cause.
+    carries: {time_disagreements: [td.03], facts: [f.042, f.043, f.044, f.045, f.047]}
+    length_target: "1 800-2 800 code points"
+  - id: s15
+    half: B2
+    file: s15-karta-intensywnej-terapii-wpisy.txt
+    doc_type: doc.karta_intensywnej_terapii
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: KARTA INTENSYWNEJ TERAPII — WPISY LEKARSKIE
+    authors: [p.anest_2, p.ordynator_oait, p.anest_3]
+    printout_minute: "9:10"
+    skeleton: style sheet 2.16 (the physician entries)
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, osoba_bliska_1, anest_2, pwz_anest_2, ordynator_oait, pwz_ordynator_oait, anest_3, pwz_anest_3, chirurg_1, login_wydruku]
+    events: [ev.043, ev.045, ev.049, ev.051, ev.052, ev.053, ev.054, ev.055, ev.056]
+    entries:
+      - header: "12.05.2026 4:55  Przyjęcie do OAiIT"
+        approval: "Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.05.2026 5:40"
+        anchors:
+          - "Przyjęty z Oddziału Chirurgii Ogólnej po zatrzymaniu krążenia (PEA) o 4:25 i powrocie krążenia o 4:33 po 8 minutach RKO."
+          - "Kwalifikacja do OAiIT: 4:40, przy łóżku chorego; stanowisko wolne (5 z 6 zajętych)."
+          - "Gazometria 4:42: pH 7,08, pCO2 78 mmHg, mleczany 6,4 mmol/l."
+        text: >-
+          6-10 lines: the two first anchors; the gas anchor; the status of
+          shared_facts.oait_course for 12.05 (GCS 3 bez sedacji, źrenice 2 mm, reakcja
+          leniwa; PC, FiO2 0,6, PEEP 8 cmH2O, SpO2 96%; CTK 102/60 mmHg przy noradrenalinie
+          0,15 mcg/kg/min; AS 112/min miarowa; temp. 36,1 *C); "Plan: sedacja (propofol,
+          fentanyl) przez 24 h, kontrola temperatury 36 *C, RTG klatki piersiowej, TK głowy,
+          echokardiografia, EKG, troponina; ocena rokowania nie wcześniej niż po 72 h."
+      - header: "12.05.2026 8:35  Rozmowa telefoniczna z żoną pacjenta"
+        approval: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 12.05.2026 8:45"
+        text_verbatim: "Rozmowa telefoniczna z żoną pacjenta, ${osoba_bliska_1} (osoba upoważniona), o 8:35: poinformowana o zatrzymaniu krążenia w Oddziale Chirurgii Ogólnej o 4:25, resuscytacji, przeniesieniu do OAiIT, stanie bardzo ciężkim i niepewnym rokowaniu. Żona przyjedzie ok. 10:00."
+      - header: "12.05.2026 10:30  Wpis dzienny"
+        approval: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 12.05.2026 10:50"
+        anchors:
+          - "RTG klatki piersiowej (5:20): rurka w tchawicy, bez zmian ogniskowych."
+          - "TK głowy (6:30): bez zmian ostrych."
+          - "Echokardiografia przyłóżkowa: LVEF ok. 50%, prawa komora nieposzerzona, bez płynu w worku osierdziowym."
+          - "EKG: rytm zatokowy 104/min, bez cech świeżego niedokrwienia."
+          - "Troponina I 0,18 ng/ml."
+          - "10:15 rozmowa osobista z żoną pacjenta w OAiIT; przekazano informacje jak w rozmowie telefonicznej, odpowiedziano na pytania."
+        text: >-
+          5-8 lines: sedacja, wentylacja and noradrenaline as on admission; the result
+          anchors; "Konsultacja chirurgiczna przy łóżku (lek. ${chirurg_1}): rana bez cech
+          powikłań."; the 10:15 anchor; "Plan bez zmian."
+      - header: "13.05.2026 9:30  Wpis dzienny"
+        approval: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 13.05.2026 9:50"
+        anchors:
+          - "Sedację wyłączono o 5:00."
+          - "Bez wybudzenia, GCS 3 (E1 VT M1)."
+          - "Od 8:40 uogólnione mioklonie; włączono lewetyracetam 1000 mg i.v. co 12 h."
+        text: "4-6 lines with the anchors; noradrenalina 0,05 mcg/kg/min; the 13.05 labs in one line (CRP 64,2 mg/l, troponina I 0,11 ng/ml); wife and son visited."
+      - header: "14.05.2026 9:40  Wpis dzienny"
+        approval: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 14.05.2026 10:00"
+        anchors:
+          - "GCS 3, źrenice szerokie 5 mm, bez reakcji na światło, odruchy rogówkowe nieobecne obustronnie."
+        text: "3-5 lines: the anchor; mioklonie utrzymują się; hemodynamics stable on noradrenaline 0,05; 'Zlecono kontrolne TK głowy.'"
+      - header: "14.05.2026 12:20  Wynik TK głowy"
+        approval: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 14.05.2026 12:30"
+        text_verbatim: "TK głowy (11:20): rozlany obrzęk mózgu z zatarciem granicy istoty szarej i białej."
+      - header: "15.05.2026 9:20  Ocena rokowania i decyzja o terapii daremnej"
+        approval: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 15.05.2026 9:55"
+        anchors:
+          - "Ocenę przeprowadzili: lek. ${ordynator_oait} i lek. ${anest_3}, specjaliści anestezjologii i intensywnej terapii."
+          - "Ponad 72 godziny od powrotu krążenia (12.05.2026 4:33), bez sedacji od 13.05.2026 5:00."
+          - "Decyzja: dalsze leczenie podtrzymujące funkcje narządów jest terapią daremną (wytyczne PTAiIT); nie podejmować RKO, nie eskalować leczenia; noradrenalinę wycofać po rozmowie z rodziną."
+        text: >-
+          The first two anchors; the findings in 3-5 lines (GCS 3, brak reakcji źrenic na
+          światło i odruchów rogówkowych obustronnie, stan miokloniczny od 13.05.2026, TK
+          głowy z 14.05.2026: rozlany obrzęk mózgu); "Rokowanie co do powrotu świadomości:
+          złe."; the decision anchor.
+      - header: "15.05.2026 10:45  Rozmowa z rodziną"
+        approval: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 15.05.2026 11:25"
+        anchors:
+          - "Rozmowa osobista z żoną pacjenta, ${osoba_bliska_1}, i synem: przedstawiono ocenę rokowania i decyzję o terapii daremnej."
+          - "Żona przekazała, że mąż nie chciałby być utrzymywany przy życiu bez świadomości; rodzina przyjęła decyzję."
+        text: "The two anchors and 'Rodzina pozostaje przy pacjencie.' Nothing after 11:25."
+      - header: "15.05.2026 13:12  Zgon"
+        approval: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 15.05.2026 13:30"
+        anchors:
+          - "Noradrenalinę wyłączono o 11:30."
+          - "13:08 asystolia na monitorze"
+          - "zgon stwierdzono o 13:12"
+          - "RKO nie podejmowano zgodnie z decyzją z 15.05.2026 (9:20)."
+          - "Żona obecna przy pacjencie, poinformowana osobiście o zgonie o 13:15."
+        text: >-
+          Exactly: the noradrenaline anchor; "Stopniowy spadek ciśnienia tętniczego."; then
+          "13:08 asystolia na monitorze, brak tętna i oddechu; zgon stwierdzono o 13:12.";
+          then the RKO anchor and the family anchor.
+    layout: >-
+      Unit "Oddział Anestezjologii i Intensywnej Terapii"; then the entries in the order
+      listed, each header on its own line with two spaces between the time and the title,
+      each followed by its approval line. Every day of the OAiIT stay (12.05-15.05) has
+      entries; every entry is approved after the last event it records.
+    carries: {deviations_evidence: [dev.06], time_disagreements: [td.04, td.09], traps: [trap.01, trap.08, trap.11], facts: [f.045, f.047, f.049, f.054, f.055, f.056, f.057, f.058, f.059, f.060, f.061, f.072]}
+    register: clinical, complete, timely; the decision is reasoned in the record (the clean form of what case 2 left thin)
+    length_target: "4 500-7 000 code points"
+  - id: s16
+    half: B2
+    file: s16-historia-choroby-zgon.txt
+    doc_type: doc.historia_choroby_zgon
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: HISTORIA CHOROBY — CZĘŚĆ DOTYCZĄCA ZGONU
+    authors: [p.anest_3]
+    printout_minute: "9:11"
+    skeleton: style sheet 2.19 and 2.21
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, nr_historii, anest_3, pwz_anest_3, login_wydruku]
+    events: [ev.056, ev.057]
+    anchors:
+      - "Data i godzina zgonu: 15.05.2026 13:12"
+      - "Miejsce zgonu: Oddział Anestezjologii i Intensywnej Terapii"
+      - "a) przyczyna bezpośrednia: obrzęk mózgu w przebiegu niedotlenieniowo-niedokrwiennego uszkodzenia mózgu po zatrzymaniu krążenia (G93.1), ok. 3 dni"
+      - "b) przyczyna wtórna: ostra niewydolność oddechowa z zatrzymaniem krążenia w 1. dobie po operacji u chorego z obturacyjnym bezdechem sennym (J96.0), ok. 3,5 dnia"
+      - "c) przyczyna wyjściowa: uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego, operowana 11.05.2026 (K42.0), ok. 5 dni"
+      - "Rozpoznanie kliniczne: Niedotlenieniowo-niedokrwienne uszkodzenie mózgu po nagłym zatrzymaniu krążenia (G93.1). Ostra niewydolność oddechowa w 1. dobie po operacji (J96.0). Stan po plastyce uwięźniętej przepukliny pępkowej z siatką (11.05.2026). Obturacyjny bezdech senny (G47.3). Otyłość III stopnia (E66.0). Nadciśnienie tętnicze (I10)."
+      - "Karta zgonu: wystawiona 15.05.2026"
+      - "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 15.05.2026 13:45"
+    content: >-
+      Unit "Oddział Anestezjologii i Intensywnej Terapii"; "HISTORIA CHOROBY nr
+      ${nr_historii}/2026" under the title. The "ZGON" heading on its own line; the date
+      anchor; the place anchor; "Zgon stwierdził: lek. ${anest_3}"; "Przyczyny zgonu (opis
+      słowny wraz z odstępami czasu):" and the three cause anchors, one per line; the
+      clinical-diagnosis anchor; the karta zgonu anchor; "Pobranie komórek, tkanek lub
+      narządów: nie dotyczy"; "Epikryza:" one paragraph of 80-150 words with dates and no
+      times except the death time (style sheet 2.21; the course from the admission to the
+      death, the decision of 15.05.2026), ending before the approval anchor. NO line on
+      the autopsy anywhere in this file (dft.01): no "Sekcja zwłok" field, no word
+      "sekcja".
+    carries: {defects: [dft.01], deviations_evidence: [dev.08], time_disagreements: [td.04], traps: [trap.01, trap.08, trap.11], facts: [f.061, f.062, f.063, f.064, f.065, f.066]}
+    length_target: "1 800-2 800 code points"
+  - id: s17
+    half: B2
+    file: s17-karta-informacyjna.txt
+    doc_type: doc.karta_informacyjna_z_leczenia_szpitalnego
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: KARTA INFORMACYJNA Z LECZENIA SZPITALNEGO
+    authors: [p.ordynator_oait]
+    printout_minute: "9:12"
+    skeleton: style sheet 2.22
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, pacjent_adres, nr_historii, nr_ksiegi_glownej, ordynator_oait, pwz_ordynator_oait, login_wydruku]
+    events: [ev.009, ev.026, ev.054, ev.056, ev.059, ev.060]
+    anchors:
+      - "Wiek: 61 lat"
+      - "Data przyjęcia: 11.05.2026 10:20"
+      - "Data i godzina zgonu: 15.05.2026 13:12"
+      - "a) przyczyna bezpośrednia: obrzęk mózgu w przebiegu niedotlenieniowo-niedokrwiennego uszkodzenia mózgu po zatrzymaniu krążenia (G93.1)"
+      - "b) przyczyna wtórna: ostra niewydolność oddechowa z zatrzymaniem krążenia w 1. dobie po operacji u chorego z obturacyjnym bezdechem sennym (J96.0)"
+      - "c) przyczyna wyjściowa: uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego, operowana 11.05.2026 (K42.0)"
+      - "Rozpoznanie kliniczne: Niedotlenieniowo-niedokrwienne uszkodzenie mózgu po nagłym zatrzymaniu krążenia (G93.1). Ostra niewydolność oddechowa w 1. dobie po operacji (J96.0). Stan po plastyce uwięźniętej przepukliny pępkowej z siatką (11.05.2026). Obturacyjny bezdech senny (G47.3). Otyłość III stopnia (E66.0). Nadciśnienie tętnicze (I10)."
+      - "53.41 Plastyka przepukliny pępkowej z użyciem protezy — 11.05.2026"
+      - "61-letni pacjent"
+      - "decyzja o terapii daremnej"
+      - "Sekcja zwłok: nie wykonano — ustny sprzeciw żony pacjenta (15.05.2026)."
+      - "Lekarz kierujący oddziałem: lek. ${ordynator_oait}"
+      - "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 15.05.2026 14:45"
+    content: >-
+      Unit "Oddział Anestezjologii i Intensywnej Terapii". "HISTORIA CHOROBY nr
+      ${nr_historii}/2026", "Nr księgi głównej: ${nr_ksiegi_glownej}", "Adres:
+      ${pacjent_adres}", the age anchor, the admission anchor, "Tryb przyjęcia: nagły,
+      przez SOR", "Pobyt: Oddział Chirurgii Ogólnej 11.05.2026 - 12.05.2026; Oddział
+      Anestezjologii i Intensywnej Terapii 12.05.2026 - 15.05.2026", the death anchor;
+      "Przyczyny zgonu:" with the three cause anchors (no intervals here); the
+      clinical-diagnosis anchor; "Wykonane procedury:" one per line with dates
+      (shared_facts.procedures_icd9 in the form of the 53.41 anchor); "Epikryza:" 100-200
+      words beginning with the "61-letni pacjent" anchor: the reason for admission, the
+      operation of 11.05.2026, the arrest in the surgical ward in the night 11/12.05.2026
+      and the successful resuscitation, the OAiIT course, the CT of 14.05.2026, the
+      "decyzja o terapii daremnej" anchor inside a sentence on 15.05.2026, and the death
+      on 15.05.2026 at 13:12; then the autopsy anchor on its own line; the head anchor; the
+      approval anchor. No reason for the waiver beyond the anchor.
+    carries: {deviations_evidence: [dev.08], time_disagreements: [td.01, td.04], traps: [trap.01, trap.08, trap.10], facts: [f.001, f.002, f.010, f.026, f.059, f.061, f.062, f.063, f.064, f.065, f.067, f.068]}
+    length_target: "2 500-3 800 code points"
+  - id: s18
+    half: B2
+    file: s18-email-ordynator-oait.eml
+    doc_type: src.korespondencja_elektroniczna_personelu
+    source_kind: correspondence
+    rendering: null
+    origin_medium: electronic
+    title_as_written: null
+    authors: [p.ordynator_oait]
+    skeleton: "RFC 822 (rules above); style sheet 2.25 for the register"
+    placeholders: [ordynator_oait, email_ordynator_oait, pelnomocnik_jakosci, email_pelnomocnik, nr_historii, podpis_stopka_ordynator_oait]
+    events: [ev.059, ev.061]
+    headers:
+      From: "${ordynator_oait} <${email_ordynator_oait}>"
+      To: "${pelnomocnik_jakosci} <${email_pelnomocnik}>"
+      Date: "Fri, 15 May 2026 14:58:00 +0200"
+      Subject: "Zgłoszenie zgonu okołozabiegowego do przeglądu — OAiIT"
+      Message-ID: "<case03-s18@szpital-testowy.invalid>"
+    anchors:
+      - "zgłaszam zgon pacjenta OAiIT w okresie okołozabiegowym"
+      - "historia choroby nr ${nr_historii}/2026"
+      - "Sekcji zwłok nie wykonano — ustny sprzeciw żony."
+    content: >-
+      Body, 80-150 words, factual, no reason for anything: "Dzień dobry," then "zgodnie z
+      ST-PR-08 pkt 4.3" followed by the first anchor and the history-number anchor; one
+      paragraph with the facts (pacjent 61 lat, operowany 11.05.2026 w trybie pilnym:
+      plastyka uwięźniętej przepukliny pępkowej z siatką; 12.05.2026 ok. 4:25 zatrzymanie
+      krążenia w Oddziale Chirurgii Ogólnej, skuteczna resuscytacja, przeniesiony do
+      OAiIT; zgon 15.05.2026 o 13:12 po decyzji o terapii daremnej); the autopsy anchor;
+      "Dokumentacja w systemie TESTHIS."; then the signature placeholder
+      ${podpis_stopka_ordynator_oait} on its own line. No word on why the arrest happened,
+      on the night or on the waiver's reasons.
+    carries: {deviations_evidence: [dev.08], traps: [trap.10], facts: [f.067, f.069]}
+    length_target: "1 000-1 600 bytes as a file"
+  - id: s19
+    half: B2
+    file: s19-notatka-sluzbowa-pielegniarki.txt
+    doc_type: doc.notatka_sluzbowa
+    source_kind: staff_statement
+    rendering: native_text
+    origin_medium: paper
+    title_as_written: NOTATKA SŁUŻBOWA
+    authors: [p.piel_2]
+    skeleton: style sheet 2.27
+    placeholders: [pacjent_nazwisko, pacjent_imie, piel_2]
+    events: [ev.038, ev.039, ev.040, ev.041, ev.062]
+    anchors:
+      - "Do: Pielęgniarka Oddziałowa Oddziału Chirurgii Ogólnej"
+      - "Dotyczy: dyżuru nocnego 11/12.05.2026, pacjent ${pacjent_nazwisko} ${pacjent_imie}, s. 6/1"
+      - "około drugiej"
+      - "Pacjent spał, budził się na głos i odpowiadał logicznie, wynik NEWS2 wynosił 4, czyli poniżej progu powiadomienia lekarza."
+      - "Morfinę podawałam zgodnie ze zleceniem lekarskim, gdy pacjent zgłaszał ból."
+      - "Aparatu CPAP nie zakładałam, ponieważ nie było zlecenia lekarskiego, a pacjent spał."
+      - "chwilę po czwartej"
+      - "Na zmianie były trzy pielęgniarki na 29 pacjentów, w tym sześciu po zabiegach operacyjnych."
+    content: >-
+      Typed, printed and signed. Place and date line "Szpital Testowy, 12.05.2026"; the
+      title; the "Do:" and "Dotyczy:" anchors; a first-person narrative of 180-300 words
+      (formal, "Oświadczam, że ...", "W dniu ..."): she cared for rooms 5-8; she gave the
+      morphine at 20:40 and at 0:50 because the patient asked; she measured him
+      "około drugiej" (the anchor inside the sentence) and the NEWS2 anchor; from about
+      2:40 she dealt with a bleeding wound in room 3 and then admitted a patient from the
+      SOR; she was called to room 6 "chwilę po czwartej" (anchor inside the sentence) by
+      the other nurse who had found him unconscious, and helped to ventilate him; the CPAP
+      anchor; the morphine anchor; the staffing anchor; a closing defensive sentence
+      ("Uważam, że postępowałam zgodnie ze zleceniami lekarskimi i obowiązującą
+      procedurą."). Signature "piel. ${piel_2} [podpis]". Defensive in tone (the only
+      place with s20); her times are remembered and approximate.
+    carries: {deviations_evidence: [dev.02], time_disagreements: [td.06], traps: [trap.13], facts: [f.041, f.042, f.070]}
+    length_target: "1 300-2 200 code points"
+  - id: s20
+    half: B2
+    file: s20-notatka-z-rozmowy-lekarz-operujacy.txt
+    doc_type: src.notatki_z_wywiadow
+    source_kind: interview_note
+    rendering: native_text
+    origin_medium: electronic
+    title_as_written: NOTATKA Z ROZMOWY
+    authors: [p.pelnomocnik]
+    skeleton: style sheet 2.26
+    placeholders: [pacjent_nazwisko, pacjent_imie, nr_historii]
+    events: [ev.023, ev.026, ev.030, ev.031, ev.063]
+    anchors:
+      - "Data i godzina rozmowy: 22.05.2026 10:00-10:50     Forma: osobiście"
+      - "Rozmówca: lekarz operujący (specjalista chirurgii ogólnej), operator 11.05.2026"
+      - "Czy rozmówca zapoznał się z dokumentacją przed rozmową: tak (karta zleceń, protokół operacyjny)"
+      - "Notatkę sporządzono: 22.05.2026 12:10"
+      - "zaczęliśmy chwilę po trzeciej"
+      - "Zlecenia pooperacyjne wpisałem z zestawu „zlecenia pooperacyjne — chirurgia” w systemie TESTHIS, tak jak u każdego pacjenta po zabiegu."
+      - "W zestawie przy morfinie nie ma dawki maksymalnej, nie dopisywałem jej."
+      - "Konsultację anestezjologiczną czytałem. CPAP i monitorowanie to zalecenia anestezjologa, a na oddziale jest jeden pulsoksymetr do ciągłego monitorowania i był zajęty."
+      - "Lekarzowi dyżurnemu przekazałem, że zabieg przebiegł bez powikłań i pacjent jest stabilny."
+    content: >-
+      The quality department's typed note (style sheet 2.26), roles only, no staff names:
+      the title; "Dotyczy: zgon pacjenta ${pacjent_nazwisko} ${pacjent_imie}, historia
+      choroby nr ${nr_historii}/2026"; the date and form anchor; "Prowadzący: pełnomocnik
+      ds. jakości"; the "Rozmówca" anchor; the "Czy rozmówca" anchor; the "Notatkę
+      sporządzono" anchor. Then 6-10 points in the reviewer's third person with the
+      interviewee's own words in quotation marks „...” where noted verbatim: the operation
+      ("wg rozmówcy operację „zaczęliśmy chwilę po trzeciej”, bo kończył zabieg na sali
+      1"), the four first-person anchors (each inside „...”), "Nikt mnie w nocy nie
+      informował o pogorszeniu." and one "P:" question with its answer on the handover.
+      "Ustalenia do weryfikacji:" with two items (the order template in TESTHIS; the
+      number of continuous pulse oximeters on the ward). Defensive in the quoted words only;
+      the reviewer's lines are neutral.
+    carries: {deviations_evidence: [dev.01], time_disagreements: [td.07], traps: [trap.13], facts: [f.030, f.071]}
+    length_target: "1 800-3 000 code points"

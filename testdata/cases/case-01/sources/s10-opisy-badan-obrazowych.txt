@@ -1,0 +1,20 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Zakład Diagnostyki Obrazowej
+OPIS BADANIA
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+OPIS BADANIA: TK jamy brzusznej i miednicy z kontrastem i.v.
+Data badania: 09.02.2026 20:35       Data opisu: 09.02.2026 21:20
+Skierowanie: SOR, lek. ${lekarz_sor_1}, pytanie kliniczne: niedrożność?
+Opis: Badanie wykonano po dożylnym podaniu środka kontrastowego. Pętle jelita cienkiego poszerzone do 38 mm, z poziomami płynów. Strefa przejścia w podbrzuszu prawym, bez uchwytnej przyczyny guzowatej. Jelito grube zapadnięte. Niewielka ilość płynu w miednicy. Prawidłowe wzmocnienie ścian jelit. Bez wolnego powietrza w jamie otrzewnej. Narządy miąższowe jamy brzusznej bez zmian ogniskowych.
+Wniosek: Niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa.
+Opisał: lek. ${radiolog_1}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_1}
+
+OPIS BADANIA: RTG klatki piersiowej, AP, przyłóżkowo
+Data: 12.02.2026 9:10
+Skierowanie: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_2}, pytanie kliniczne: duszność, spadek saturacji
+Opis: Badanie przyłóżkowe w pozycji półsiedzącej. Pola płucne bez zmian ogniskowych. Niewielka ilość płynu w kątach przeponowo-żebrowych obustronnie. Pod kopułami przepony wolny gaz — do korelacji ze stanem po laparotomii. Sylwetka serca niepowiększona.
+Wniosek: Niewielka ilość płynu w jamach opłucnowych obustronnie; wolny gaz pod przeponą — do korelacji klinicznej.
+Opisał: lek. ${radiolog_1}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_1}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:23, wydrukował: ${login_wydruku}

@@ -1,0 +1,512 @@
+# The project's own wording for vocabulary items whose research text follows a published
+# source too closely to be carried in the repository (decisions D190 and D201 of 2026-12-12).
+# Read by scripts/build-vocabularies.py: it puts text_en (Brief 1 questions) and question_pl
+# (checklist items) in place of the research text, and lists this file among the sources of
+# both blocks.
+#
+# Each entry keeps the item's id and its clinical meaning, and names its source in basis, by
+# name only: the source's text is in neither this file nor the vocabularies. The research
+# notes keep their text unchanged.
+#
+# replaces.sha256 is the SHA-256 of the research text that the entry replaces (UTF-8, as the
+# build reads it). When that text changes, the build fails until the wording has been checked
+# against the new text and the hash updated. A question and its checklist mirror (the item
+# whose brief1_ref.e names it) are reworded together or not at all; the build checks that too.
+questions:
+- id: Q37
+  basis: CMJ hospital accreditation standard PJ8.1, which deaths the review looks at
+  replaces:
+    sha256: c47075524f8478493d29fdc921a14cf08f397d6ccadcf54a3085c4466e6d5079
+  text_en: '*(not a pipeline question)* Might this death have been avoided? This is the idea by which
+    the standard PJ8.1 marks out the deaths that deserve particular attention in a review.'
+- id: Q40
+  basis: CMJ hospital accreditation standard PJ8.1, who takes part in the review
+  replaces:
+    sha256: 870b8a36444cae16ba070ccd6e4f540583e08f4da2384563b5f803a733d2012d
+  text_en: Who took part in the review, and were the doctors who had a part in the patient's treatment
+    among them, as the standard PJ8.1 explicitly requires?
+- id: Q59
+  basis: IHI Global Trigger Tool (GTT), trigger C2
+  replaces:
+    sha256: 523696f7f9c12c4c580721244b7309fdb16eb2776138fb5f076f43fa1469c9ee
+  text_en: Did the patient have a cardiac or respiratory arrest, or was the resuscitation team or the
+    rapid response team called? (GTT C2)
+- id: Q60
+  basis: IHI Global Trigger Tool (GTT), trigger C4
+  replaces:
+    sha256: 68dfa6ade9c74d837b322f803263c6c6fa50894220ee55a8779cf28d2c8e8d61
+  text_en: Counting from admission, was any blood culture positive at 48 hours or later? (GTT C4)
+- id: Q61
+  basis: IHI Global Trigger Tool (GTT), trigger C6
+  replaces:
+    sha256: e689bf2391485ca31d66a72b6872ca2b71ac876a5de6f1cf6dce79c12b72e80a
+  text_en: Did the haemoglobin or the haematocrit drop by 25 per cent or more? (GTT C6)
+- id: Q62
+  basis: IHI Global Trigger Tool (GTT), trigger C7
+  replaces:
+    sha256: 2f2311bca532e4be20c6475ea902c51c1543c52a6fb9551766d004e2ab381693
+  text_en: Did the patient have a fall in hospital, and does the record show an injury from it? (GTT C7)
+- id: Q63
+  basis: IHI Global Trigger Tool (GTT), trigger C8
+  replaces:
+    sha256: 61e0a71bb3488397b89d14f8991e27226cd6eefef39f64a17b0436c095351831
+  text_en: Does the record note a pressure ulcer? (GTT C8)
+- id: Q64
+  basis: IHI Global Trigger Tool (GTT), trigger C13
+  replaces:
+    sha256: 189c64acedb2769787fcaeb0e4b0eefe95abc00fd28fdc8c5c2a1ecf58ad5479
+  text_en: Was the patient moved to a place that gives a higher grade of care? (GTT C13)
+- id: Q65
+  basis: IHI Global Trigger Tool (GTT), trigger C14
+  replaces:
+    sha256: 7e898d783a70646b9847db8230dcc1ec083a48efe71674559fb35cc7b3145cee
+  text_en: Does the record note that a procedure of any kind led to a complication? (GTT C14)
+- id: Q66
+  basis: IHI Global Trigger Tool (GTT), trigger M1
+  replaces:
+    sha256: b26b32a1433c89a4d93d977cb313b0688603198550c990db9337ea68960dd485
+  text_en: Did a stool test for *C. difficile* come back positive in a patient who had received antibiotics
+    before it? (GTT M1)
+- id: Q67
+  basis: IHI Global Trigger Tool (GTT), trigger M3
+  replaces:
+    sha256: 06be9238179159306375acfac60355ca9a8a0a5de01aa6e1e227d173fac98298
+  text_en: Does the record show an INR above 6? (GTT M3)
+- id: Q68
+  basis: IHI Global Trigger Tool (GTT), trigger M4
+  replaces:
+    sha256: 314cf5ec5b5216c410b412a054e46b3bcf446ebbc4a112145018939583db765c
+  text_en: Does the record show a glucose level under 50 mg/dl? (GTT M4)
+- id: Q69
+  basis: IHI Global Trigger Tool (GTT), trigger M9
+  replaces:
+    sha256: 2f3c49f59049a0292656d2d529ea8cc948c170f8662fd9465366ca1905846b16
+  text_en: Was the patient given naloxone? (GTT M9)
+- id: Q70
+  basis: IHI Global Trigger Tool (GTT), trigger S6
+  replaces:
+    sha256: 5215600da89f61eb14a573ed3597437be74d4366775387c73862998afca34426
+  text_en: Did the patient die during an operation or after it? (GTT S6)
+- id: Q71
+  basis: IHI Global Trigger Tool (GTT), trigger M11
+  replaces:
+    sha256: 4e459f7efe5dfcfca84fa98faccefeb8c84a46b363a89a51c768e7741072e7ed
+  text_en: Does the record show that the patient was sedated too deeply, or that a drug brought the blood
+    pressure too low? (GTT M11)
+- id: Q72
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 2bdebb2b716ff0eea3a786404bd1208979b50afee8551d7e4e2b446fdad909fb
+  text_en: According to the record, did anything go wrong in examining the patient, in the tests, or in
+    reaching a diagnosis? This also covers risk screening for falls, pressure injury and venous thromboembolism.
+- id: Q73
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 9cccb3cd814dacb5b19fef9a135f3f46c01b4b5c0cc4553d441a80e809192b18
+  text_en: According to the record, did anything go wrong with a drug or with oxygen, or with intravenous
+    fluids or electrolytes? Drugs used for anaesthesia are not counted here.
+- id: Q74
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: a883b401221a229b7f5635706e167aa8bdefe54bdddfb44e1e0007930c6859d7
+  text_en: According to the record, did anything go wrong with the plan for treating and managing the
+    patient?
+- id: Q75
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 2afbf8eaca62c57585577d60c0b543ac34c6e68f68fb673bb4cce8624f968502
+  text_en: According to the record, did anything go wrong in treating an infection, or in preventing infection
+    and stopping its spread?
+- id: Q76
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: f86b83eba95a10b64526daeceb48bcb1a56318b5410bdaa388972c09aea91a13
+  text_en: According to the record, did anything go wrong in connection with surgery or another invasive
+    procedure? Infection is not counted here.
+- id: Q77
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 6cf6b25e56d7bdf1b1e490ea41deb0ead4654e64624f8f486b5d33da71ed6322
+  text_en: 'According to the record, did anything go wrong in keeping watch on the patient''s condition:
+    a change that was missed or not acted on, observations that were not made, or no plan for them?'
+- id: Q78
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: a4cfea819ac3e56caf2996dc90083cfd134779c1f9e853b7903bf018b4ebe526
+  text_en: According to the record, did anything go wrong in the attempt to resuscitate the patient after
+    the heart or the breathing stopped?
+- id: Q79
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 45f1d660de3745a96d65cffd704f45dc91384f7305a8baa14b2671a8d3e9bca7
+  text_en: According to the record, did anything else go wrong that Q72 to Q78 do not cover, for instance
+    in communication or in how the work was organised?
+- id: Q80
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 810928756c388ed72532646366f16bd7a41b26ae689a2fb4f147d06ab61a9fb5
+  text_en: Does the record describe how ill the patient was and how complex the case was, for example
+    several coexisting diseases or a severity score taken at admission?
+- id: Q81
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 28b7d04fca215c3e9a67ab06776d414eac3672765be7c96fcd7e515ae276163c
+  text_en: Does the record note that staff and patient had trouble understanding each other, for example
+    that an interpreter was used or that the patient found explanations hard to follow?
+- id: Q82
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 4d9b3cef844dc381aa38ec9583ec421e6ac8519aa053558e618459af97ab7fa9
+  text_en: Does the record describe the patient's character or life circumstances, for example cognitive
+    impairment, living alone, or a safeguarding concern about the patient?
+- id: Q83
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 6afcb6ff42dacffc364289496cde301db1025f9c03ea2a0d75f8f0ba1b2da8f7
+  text_en: Do the notes refer to any protocol or guideline, and do they record a departure from a protocol
+    they refer to?
+- id: Q84
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 6be4a36917493d01aad8f72efb5825ed2f7b983dd54f428d26a123fbafb4fa28
+  text_en: Did the test results arrive within the time that the record itself gives as expected for them?
+- id: Q85
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 1639b2f983733b049d53545da2753ffadeb8da04d36255e35dfe63571ddea92a
+  text_en: Can the written messages between team members, such as handover notes and referral letters,
+    be found in the record, and are they complete?
+- id: Q86
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: b2c815967b4af3ebb6be595c1f977c33277cabb526177a963722ce7729654967
+  text_en: How many staff were on duty on the ward at that time, and what grades and qualifications did
+    they hold?
+- id: Q87
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 06007cde9f035c7d5bc8c19af9ad6c08e6bc7d99dc8f6534eb257b6154688424
+  text_en: How heavy was the staff's workload at that time, and how were their shifts arranged?
+- id: Q88
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 149742e87f8d21c712ae63a7cb01e6bed256597aa502ee13594b1582b6fed193
+  text_en: How do staff describe the way team members spoke to one another?
+- id: Q89
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 4ae1b7b3d382d6b886145e49871b63fb94ef7d1e7770be9dca69e8fd2d003573
+  text_en: How do staff describe the supervision they worked under and the way they asked others for help?
+- id: Q90
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 33d1d3367981624a696832efe8d3de936cea91d5a3033a6783e65c20645cf6ff
+  text_en: How do staff describe the way they backed each other up, whether they shared one picture of
+    what was happening, and how the team was set up?
+- id: Q91
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: b67d6dafcfc1e5d059e94869d3e9d218dcab9e720f373bcc07eaa1c81216fb3e
+  text_en: Did equipment cause trouble through its design, through not being at hand when needed, or through
+    its upkeep?
+- id: Q92
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 7572f578b662f3154fb9524cbca40589a1b5fe55e3c8a35eadcc8e185d532fc5
+  text_en: Did the hospital's organisation, management or culture play a part, for example through staff
+    training, the money available, its structure, or the weight it gives to safety?
+- id: Q93
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: a8a68e015c913d8f4b46e78f5e017abe071fc576b8580678b309957dec1779e1
+  text_en: Did the regulation the hospital is subject to, or its ties with outside organisations, play
+    a part?
+- id: Q95
+  basis: RCA² (NPSF/IHI), action hierarchy
+  replaces:
+    sha256: 624afcd3919473f4c4af3327ba6982eb8dd01db525875c08c76b92342e453faf
+  text_en: Looked up in the table of the RCA² Action Hierarchy, is each action a stronger, an intermediate
+    or a weaker one?
+- id: Q96
+  basis: RCA² (NPSF/IHI), fields of an action
+  replaces:
+    sha256: 5053d51258e9291be6e387441c6fc9dd4c83b0b92144dc50ff9133b4681815a5
+  text_en: Which single person, identified by name, is accountable for each action?
+- id: Q97
+  basis: RCA² (NPSF/IHI), fields of an action
+  replaces:
+    sha256: 2567024e14e3f02f2a730de6d0729eb4bb5574e4b478e28af3c55dfcf59e1d5a
+  text_en: What deadline does each action have, and, where the action has been carried out, when was it
+    finished?
+- id: Q98
+  basis: RCA² (NPSF/IHI), fields of an action
+  replaces:
+    sha256: 371fa23795fae0bbd5032321d0600c0765ec39541bdaada5852e86727395187b
+  text_en: Does each action have a process or outcome measure that names the compliance it should reach,
+    the period over which it will be followed, and what exactly it records?
+- id: Q99
+  basis: RCA² (NPSF/IHI), fields of an action
+  replaces:
+    sha256: 4a9755d03796f1e3ed20106bf7e7c21b49a15b75bfffa260fed2302d112ca774
+  text_en: Did the leadership accept or reject each action, and is the reason recorded for every action
+    it rejected?
+- id: Q100
+  basis: RCA² (NPSF/IHI), causal statements
+  replaces:
+    sha256: 57650c6767c9edcb6e0f160334fd17a0a8bcb83d1e311941f1e37d7e32b6d5d2
+  text_en: Does every draft causal statement contain none of the six words on the list of disallowed
+    words (bad, careless, failed, inadequate, poor, wrong), and does each one link a cause to its effect
+    and that effect to the event?
+- id: Q101
+  basis: RCA² (NPSF/IHI), warning signs
+  replaces:
+    sha256: 169e7a32438bde2fd1e484eab2c58a0c89a58852b25101a87869d8ef0ff889fa
+  text_en: 'Was the review finished no later than 45 days after it began (RCA² Warning Sign #8)?'
+checklist:
+- id: chk.l1.avoidability_as_trigger
+  basis: CMJ hospital accreditation standard PJ8.1, which deaths the review looks at
+  replaces:
+    sha256: 991d5cd2e6ade30f7eb4b90f685ea94798ad97ced25eb8453730ba978ca7fbf2
+  question_pl: 'Pozycja poza potokiem: to, czy zgonu można było uniknąć, ustala dopiero pogłębiona ocena,
+    więc nie służy ani do wyboru przypadków, ani do ich odsiewania.'
+- id: chk.l2.participants
+  basis: CMJ hospital accreditation standard PJ8.1, who takes part in the review
+  replaces:
+    sha256: e6c951538daa3c00a703a561afdbc47a4a685e292e11d6fa7670ba11850a805b
+  question_pl: Czy w ocenie wzięli udział lekarze, którzy uczestniczyli w leczeniu chorego?
+- id: chk.l2.gtt_arrest_or_rrt
+  basis: IHI Global Trigger Tool (GTT), trigger C2
+  replaces:
+    sha256: cf3f393605f988fe9236bd66b777cfae0c95ecc11b7ba5205c02c92c3d3de55a
+  question_pl: Czy doszło do zatrzymania krążenia lub oddechu albo czy wezwano do chorego zespół resuscytacyjny
+    lub zespół szybkiego reagowania?
+- id: chk.l2.gtt_blood_culture_48h
+  basis: IHI Global Trigger Tool (GTT), trigger C4
+  replaces:
+    sha256: 5fd707b4f6419a0d44508c1361d64593abda6cf2981350ad6c8c59cb4c4cce67
+  question_pl: Czy któryś posiew krwi był dodatni, gdy od przyjęcia minęło już 48 godzin lub więcej?
+- id: chk.l2.gtt_hb_fall_25pct
+  basis: IHI Global Trigger Tool (GTT), trigger C6
+  replaces:
+    sha256: 5696c2a6d524d3d39e8533bcdb17248c627fed0dd62d33922d86f6deb7d83a09
+  question_pl: Czy hemoglobina albo hematokryt obniżyły się o 25% lub więcej?
+- id: chk.l2.gtt_fall_with_injury
+  basis: IHI Global Trigger Tool (GTT), trigger C7
+  replaces:
+    sha256: 10aa37cf30d95a52e2cedf2972dc26ec6cfd555b705c9c2f5393accca2b1e1dc
+  question_pl: Czy chory upadł w szpitalu i doznał przy tym urazu opisanego w dokumentacji?
+- id: chk.l2.gtt_pressure_ulcer
+  basis: IHI Global Trigger Tool (GTT), trigger C8
+  replaces:
+    sha256: 2fef7b797e20c6d4f9622794aa00655bb490be1b1324bcca8ea7bf80cb39e02e
+  question_pl: Czy w dokumentacji opisano odleżynę?
+- id: chk.l2.gtt_higher_level_transfer
+  basis: IHI Global Trigger Tool (GTT), trigger C13
+  replaces:
+    sha256: d8e2a309e89b39b993d461e641b184a6ba0e9744d39a7ad7d5d20c62d7dd2e8c
+  question_pl: Czy chorego przeniesiono tam, gdzie zapewnia się wyższy stopień opieki?
+- id: chk.l2.gtt_procedure_complication
+  basis: IHI Global Trigger Tool (GTT), trigger C14
+  replaces:
+    sha256: 23f05f2b24048573dac6a466118fba155db18cbac680553f9e730a40d80f9ead
+  question_pl: Czy w dokumentacji odnotowano, że któryś zabieg, bez względu na rodzaj, spowodował powikłanie?
+- id: chk.l2.gtt_cdiff
+  basis: IHI Global Trigger Tool (GTT), trigger M1
+  replaces:
+    sha256: 825ab07fe93f37e0eea5515bfb8b726d01446450f20e31faf0985fca102cfd2c
+  question_pl: Czy u chorego, który wcześniej otrzymywał antybiotyki, badanie kału w kierunku C. difficile
+    dało wynik dodatni?
+- id: chk.l2.gtt_inr_over_6
+  basis: IHI Global Trigger Tool (GTT), trigger M3
+  replaces:
+    sha256: 82fb6b3508f603c6f801ab921da109155c72e68ce2eb9eb61dbf8199cc607dc0
+  question_pl: Czy w dokumentacji jest wynik INR większy niż 6?
+- id: chk.l2.gtt_glucose_below_50
+  basis: IHI Global Trigger Tool (GTT), trigger M4
+  replaces:
+    sha256: 53465feadc048b54d218d9b146d1f0c0a2d198ee35d7128b0a99ed54afa0f269
+  question_pl: Czy w dokumentacji jest wynik glukozy niższy niż 50 mg/dl?
+- id: chk.l2.gtt_naloxone
+  basis: IHI Global Trigger Tool (GTT), trigger M9
+  replaces:
+    sha256: b0115661490a96fa68c7b8bd3cb71142ffb4de9f406824539fc76f71e2e4417b
+  question_pl: Czy chory otrzymał nalokson?
+- id: chk.l2.gtt_postop_death
+  basis: IHI Global Trigger Tool (GTT), trigger S6
+  replaces:
+    sha256: 23c4865286e9cd7524aa5c77573bc5fa66154ebf39ddf43b4a4719e3b73acaa9
+  question_pl: Czy chory zmarł podczas operacji albo po niej?
+- id: chk.l2.gtt_oversedation
+  basis: IHI Global Trigger Tool (GTT), trigger M11
+  replaces:
+    sha256: 164a8df6d56c6cf7f276e780c085dbce74eb4477ad7eb13f2aca68ff887b7728
+  question_pl: (Nie wypełniać automatycznie) Czy dokumentacja wskazuje na zbyt głęboką sedację albo na
+    niedociśnienie wywołane lekiem?
+- id: chk.l2.cmp_assessment_diagnosis
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: cd9e37888be4e3f803c86a24fd646b807d7d36c686c23d57648b49c4b4fb970f
+  question_pl: Czy z dokumentacji wynika, że coś poszło źle przy badaniu chorego, przy badaniach dodatkowych
+    albo przy ustalaniu rozpoznania? Obejmuje to też ocenę ryzyka upadku, odleżyn i żylnej choroby zakrzepowo-zatorowej.
+- id: chk.l2.cmp_medication_fluids_oxygen
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 4ccae83c4e564b13c06cba42f105a75f7955cb2aee18e49a293840f638e14467
+  question_pl: Czy z dokumentacji wynika, że coś poszło źle z lekiem lub tlenem albo z płynami dożylnymi
+    lub elektrolitami? Nie uwzględnia się tu leków użytych do znieczulenia.
+- id: chk.l2.cmp_treatment_plan
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 1904b9a2731c9ca7056cc02398f9738c6cba7e1f6df2f329d0c85005fd1493bf
+  question_pl: Czy z dokumentacji wynika, że coś poszło źle z planem leczenia i prowadzenia chorego?
+- id: chk.l2.cmp_infection
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 1a84156f256e3ac70032e6240b61ac678d9b3ebedda9e4bc4455d392a0b28de6
+  question_pl: Czy z dokumentacji wynika, że coś poszło źle w leczeniu zakażenia albo w zapobieganiu zakażeniom
+    i ich szerzeniu się?
+- id: chk.l2.cmp_operation_procedure
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 32ae8e5e5801de6440168e9617f3b2647c0b1300c0c9f6e9253ec9ffbfaf1652
+  question_pl: Czy z dokumentacji wynika, że coś poszło źle w związku z operacją lub innym zabiegiem inwazyjnym?
+    Nie uwzględnia się tu zakażeń.
+- id: chk.l2.cmp_clinical_monitoring
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 91a6a3a251c6b74956690caa7beb551a57621965e1730ebba43ececc69aaffad
+  question_pl: 'Czy z dokumentacji wynika, że coś poszło źle w śledzeniu stanu chorego: zmiana przeoczona
+    lub pozostawiona bez reakcji, obserwacje niewykonane albo brak planu obserwacji?'
+- id: chk.l2.cmp_resuscitation
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: 3514e801ab7dc579b544839d21f7fa92521a9225e52be4720bb611eae0ba820c
+  question_pl: Czy z dokumentacji wynika, że coś poszło źle w próbie resuscytacji po ustaniu krążenia
+    lub oddechu?
+- id: chk.l2.cmp_other_specific
+  basis: RCP Structured Judgement Review (SJR), problem types
+  replaces:
+    sha256: da919831cd487c49787ef2776f4a16dc46335f654a58228d43f96ac40e3224e8
+  question_pl: Czy z dokumentacji wynika, że poszło źle coś jeszcze, konkretnego, czego nie obejmuje żadne
+    z siedmiu poprzednich pytań, na przykład w komunikacji albo w organizacji pracy?
+- id: chk.l2.cf_patient_illness_complexity
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: b2c3a80ce14544fb949ee811933ec939c302c301a38d8eac678e8a3f63ccb611
+  question_pl: Czy dokumentacja opisuje, jak ciężki był stan chorego i jak złożony był jego przypadek,
+    na przykład kilka chorób współistniejących albo wynik skali ciężkości przy przyjęciu?
+- id: chk.l2.cf_language_barrier
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 604a5080970190a1ce4b7fc8b3de484decffbe84c84dcf494bbf53282f484a4d
+  question_pl: Czy dokumentacja odnotowuje, że personel i chory mieli trudność z porozumieniem się, na
+    przykład że korzystano z tłumacza albo że chory z trudem rozumiał wyjaśnienia?
+- id: chk.l2.cf_personal_social_factors
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 1bf36be29631d8d5305d72f4a029f003ae921537aa05b51e47c6736d041ef314
+  question_pl: Czy dokumentacja opisuje cechy osobowości chorego lub jego sytuację życiową, na przykład
+    zaburzenia funkcji poznawczych, samotne mieszkanie albo obawę, że chory jest narażony na krzywdę,
+    przemoc lub zaniedbanie?
+- id: chk.l2.cf_protocol_deviation
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 71b2520ab44779be4d143ab3f9c090a9124c0b284452b3a849db4d1b8981d434
+  question_pl: Czy notatki odwołują się do protokołu lub wytycznych i czy odnotowują odstępstwo od protokołu,
+    do którego się odwołują?
+- id: chk.l2.cf_result_timeliness
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: cad67b978d73d3a55359a2cfdf63941bfa3084556da2b4ba3f118a88bcbbcc23
+  question_pl: Czy wyniki badań nadeszły w terminie, jaki przewiduje dla nich sama dokumentacja?
+- id: chk.l2.cf_written_communication
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: f12883f38e5d5c9dc034a470173cf2ef6c64721674d7336965cf74b1ecca515c
+  question_pl: Czy pisemne przekazy między członkami zespołu, takie jak notatki z przekazania dyżuru i
+    skierowania, znajdują się w dokumentacji i czy są kompletne?
+- id: chk.l2.nir_staffing
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 1173bf8e264f852708b2ea58eebb89f02aff9e04c7010516394f6303106f7423
+  question_pl: Ilu pracowników było wtedy na dyżurze na oddziale i jakie mieli stanowiska oraz kwalifikacje?
+- id: chk.l2.nir_workload_shift_pattern
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: fe62673f48fc6a4a563728ebf35861504d6ccd2db452925b8ee4dc461d92cc62
+  question_pl: Jak duże było wtedy obciążenie personelu pracą i jak ułożone były jego zmiany?
+- id: chk.l2.nir_verbal_communication
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: ffbad8589dd0ebf987bfeb0b1cf8cd1b463a99c658a29e9fd4c9f9b9791a4ca9
+  question_pl: Jak personel opisuje to, jak członkowie zespołu rozmawiali ze sobą w tym czasie?
+- id: chk.l2.nir_supervision_help_seeking
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: cc1e95014da417eb0c411c979afce8d417035d6c9fd97917e72afaaca2123d44
+  question_pl: Jak personel opisuje nadzór, pod którym pracował, i to, jak prosił innych o pomoc?
+- id: chk.l2.nir_team_structure_awareness_support
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 49a115f6b0c5e6d89b207e45a327b126ec80dcf9e4094adef3b20a00fa38f05c
+  question_pl: Jak personel opisuje to, jak się wzajemnie wspierał, czy wszyscy mieli ten sam obraz sytuacji
+    i jak zespół był zorganizowany?
+- id: chk.l2.nir_equipment
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: d1b771777c303f416729ac9b9b84bb2d0c367e9221b33d36737fac74c2df73a7
+  question_pl: Czy sprzęt sprawiał kłopot z powodu konstrukcji, niedostępności w potrzebnej chwili albo
+    konserwacji?
+- id: chk.l2.nir_organisation_culture
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: 3a8fcf4fdbd4d4d8ba783903f9da16aa4cce294cde5db9a81aecdf68f169f071
+  question_pl: Czy znaczenie miały organizacja szpitala, sposób zarządzania nim lub panująca w nim kultura,
+    na przykład przez szkolenia personelu, dostępne pieniądze, strukturę albo wagę, jaką przykłada się
+    do bezpieczeństwa?
+- id: chk.l2.nir_institutional_context
+  basis: London Protocol, 2024 edition, contributory factors
+  replaces:
+    sha256: edf41dc4872a520a078442d2f88591f84a5b05e44c293ba4d8b6ff43643847e9
+  question_pl: Czy znaczenie miały regulacje, którym szpital podlega, albo jego relacje z instytucjami
+    zewnętrznymi?
+- id: chk.l2.action_strength_tier
+  basis: RCA² (NPSF/IHI), action hierarchy
+  replaces:
+    sha256: 518f01b884e3f1b52393a0ce9e433245e98482571e3974bb6f98742ff88c4c19
+  question_pl: 'Jak tabela hierarchii działań RCA2 klasyfikuje każde działanie: jako silniejsze, pośrednie
+    czy słabsze?'
+- id: chk.l2.action_owner
+  basis: RCA² (NPSF/IHI), fields of an action
+  replaces:
+    sha256: 91e08814bc004b8a7bf7549965f7392d026e91f3873d8ab75b9dd063a7ed87db
+  question_pl: Która konkretna osoba, wskazana z imienia i nazwiska, odpowiada za każde działanie? Ma
+    to być jedna osoba, a nie grupa osób.
+- id: chk.l2.action_dates
+  basis: RCA² (NPSF/IHI), fields of an action
+  replaces:
+    sha256: 77708568b34740ccb6d6a8882e9be253b35720e19d23ff097cdcfb496b8cc797
+  question_pl: Do kiedy każde działanie ma zostać wykonane i, jeśli już je wykonano, kiedy to nastąpiło?
+- id: chk.l2.action_measure
+  basis: RCA² (NPSF/IHI), fields of an action
+  replaces:
+    sha256: ae565e2422a7960e3e13d50d6904dc72785eae8fcc56b8d58608b957eef6c12a
+  question_pl: Czy każde działanie ma miarę procesu lub wyniku, która określa, jaką zgodność ma osiągnąć,
+    przez jaki czas będzie stosowana i co dokładnie rejestruje?
+- id: chk.l2.action_leadership_approval
+  basis: RCA² (NPSF/IHI), fields of an action
+  replaces:
+    sha256: e6d254766f47389a96dbf75067a507ac7590841ae3ad0f2de492d8a67f75bb4f
+  question_pl: Czy kierownictwo przyjęło albo odrzuciło każde z działań i czy przy każdym odrzuconym działaniu
+    zapisano powód?
+- id: chk.l2.causal_statement_lint
+  basis: RCA² (NPSF/IHI), causal statements
+  replaces:
+    sha256: 44a234ccaa115a324deee25dec83ecb53980ccd041540ca0a2023be8ad3f5c79
+  question_pl: Czy w roboczych zdaniach o przyczynach nie ma negatywnie oceniających słów z listy niedozwolonych
+    i czy każde zdanie łączy przyczynę z jej skutkiem, a skutek ze zdarzeniem?
+- id: chk.l2.review_within_45_days
+  basis: RCA² (NPSF/IHI), warning signs
+  replaces:
+    sha256: e96cdc2701a85a329005c70db8587976edca7074d4b55ba29f64be4b93def67c
+  question_pl: Czy przegląd został ukończony najpóźniej 45 dni po jego rozpoczęciu?

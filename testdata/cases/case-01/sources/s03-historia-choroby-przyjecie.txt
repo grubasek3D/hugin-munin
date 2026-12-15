@@ -1,0 +1,58 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chirurgii Ogólnej
+HISTORIA CHOROBY
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Nr historii choroby: ${nr_historii}/2026
+Część 1 z 2
+Nr księgi głównej: ${nr_ksiegi_glownej}
+--------------------------------------------------------------------------
+Tryb przyjęcia: nagły, przez SOR
+Data i godzina przyjęcia: 09.02.2026 22:10
+Oddział: Oddział Chirurgii Ogólnej, s. 7/2
+
+WYWIAD
+76-letni pacjent przywieziony przez ZRM z domu z powodu bólów brzucha. Od 07.02.2026 bóle brzucha o charakterze kolki, od 08.02.2026 wymioty, zatrzymanie gazów i stolca.
+W wywiadzie - nadciśnienie tętnicze (amlodypina 5 mg 1 x dz.), cukrzyca typu 2 (metformina 850 mg 2 x dz.), przewlekła choroba nerek (kreatynina ok. 1,5 mg/dl).
+Stan po appendektomii (1978). Alergii nie zgłasza. Nie pali. Mieszka z żoną, samodzielny.
+
+BADANIE PRZEDMIOTOWE
+Stan ogólny średni. Masa ciała 66 kg.
+Przytomny, zorientowany auto- i allopsychicznie, kontakt logiczny.
+Skóra blada, sucha, bez wybroczyn. Język suchy, obłożony.
+Węzły chłonne obwodowe niepowiększone. Głowa i szyja bez zmian.
+Klatka piersiowa symetryczna. Osłuchowo nad polami płucnymi szmer pęcherzykowy prawidłowy, bez zmian osłuchowych.
+Tony serca czyste, AS miarowa, przyspieszona.
+Brzuch wzdęty, bolesny rozlanie, bez objawów otrzewnowych, perystaltyka metaliczna. Blizna po appendektomii w prawym dole biodrowym. Wrota przepuklinowe wolne.
+Per rectum: bańka odbytnicy pusta, bez krwi na rękawiczce.
+Kończyny bez obrzęków. Objawy oponowe ujemne.
+
+BADANIA DODATKOWE PRZY PRZYJĘCIU
+Badania laboratoryjne w SOR (pobrano 19:15, autoryzacja 20:05):
+WBC 13,8 K/µl — leukocytoza.
+Hb 15,9 g/dl, PLT 310 K/µl — w normie.
+CRP 38,2 mg/l — podwyższone.
+Kreatynina 1,48 mg/dl — na poziomie wyjściowym przy przewlekłej chorobie nerek.
+Na 133 mmol/l, K 3,4 mmol/l — nieznaczna hiponatremia i hipokaliemia.
+Glukoza 214 mg/dl — hiperglikemia.
+Mleczany 2,1 mmol/l — nieznacznie podwyższone.
+TK jamy brzusznej i miednicy z kontrastem i.v. (wykonane 09.02.2026 20:35, opis 21:20): pętle jelita cienkiego poszerzone do 38 mm z poziomami płynów, strefa przejścia w podbrzuszu prawym, jelito grube zapadnięte, niewielka ilość płynu w miednicy, prawidłowe wzmocnienie ścian, bez wolnego powietrza. Wniosek: niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa — w TK bez cech niedokrwienia.
+
+UZASADNIENIE PRZYJĘCIA
+Niedrożność mechaniczna jelita cienkiego wymagająca leczenia szpitalnego: próba leczenia zachowawczego, w razie braku poprawy leczenie operacyjne.
+
+ROZPOZNANIE WSTĘPNE
+Niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa (K56.5)
+Rozpoznania współistniejące: Nadciśnienie tętnicze (I10); cukrzyca typu 2 (E11.9); przewlekła choroba nerek (N18.3)
+
+ZALECENIA / PLAN
+1. Leczenie zachowawcze: zgłębnik żołądkowy z odbarczaniem, dieta ścisła, płyny i.v.
+2. Wstrzymać metforminę. Glikemia co 6 h, insulina wg schematu.
+3. Leczenie przeciwbólowe doraźnie, pantoprazol i.v.
+4. Pomiary parametrów co 4 h z oceną NEWS2.
+5. Na rano: morfologia, CRP, kreatynina, Na, K, glukoza, mleczany.
+6. Kontrola kliniczna za 12 h. Przy braku poprawy kwalifikacja do laparotomii.
+Zlecenia w karcie zleceń.
+
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 09.02.2026 23:15
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:13, wydrukował: ${login_wydruku}

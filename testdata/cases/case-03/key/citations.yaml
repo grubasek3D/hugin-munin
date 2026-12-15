@@ -1,0 +1,577 @@
+# Case 3: what each item of the answer key cites. THE SOURCE OF TRUTH FOR THE KEY'S
+# CITATIONS: the "citations:" blocks of key.yaml (and the block form of its traps) are
+# generated from this file by "scripts/casebuild/run fill_citations case-03"; never edit them
+# by hand. Each entry becomes a TextSpan {source_id, char_start, char_end, quote,
+# section_hint?} on the text of render_source (D6: NFC, \n line endings, an .eml decoded),
+# with the ${name} placeholders in it. Written on 2026-11-14 (day session, step C3c).
+#
+# Entry forms (as in case 1's citations.yaml):
+#   {s: s01, q: "..."}                  the exact quote; it must occur once in the source,
+#                                       or name its occurrence with n (1-based)
+#   {s: s07, re: "..."}                 the text a regular expression matches, once (or n)
+#   {s: s04, row: NEWS2, col: "12.05.2026 2:00"}
+#                                       a grid cell's span from grid-parser-v1: row is the
+#                                       label as printed without its unit (G2: the order
+#                                       number), col the column head (G2: Zlecenie, Godz.
+#                                       podania, Zlecono, Odstawiono or the day)
+#   {..., e: 3}                         the 3rd entry of a G2 day cell
+#   {..., sub: "..."}                   a substring inside that cell
+#   {s: "*", re: "...", all: true}      every match in every source
+#
+# Quotes are the shortest text that carries the fact; where an item rests on several
+# sources, each is cited for what it holds. An absence (a missing call, round, order or
+# line) is cited by what stands on either side of it: the 2:00 and 4:20 entries of the
+# nursing record around the missing call and rounds, the last lines of the death section
+# that has no autopsy line, the one cefazolin line of the anaesthesia record.
+
+facts:
+  f.001:
+    - {s: s01, q: "Wiek: 61 lat"}
+    - {s: s02, q: "61-letni pacjent przyjęty z SOR"}
+    - {s: s17, q: "Wiek: 61 lat"}
+  f.002:
+    - {s: s02, q: "61-letni pacjent przyjęty z SOR"}
+    - {s: s17, q: "61-letni pacjent z obturacyjnym bezdechem sennym"}
+  f.003:
+    - {s: s01, q: "Przybycie: 11.05.2026 7:52"}
+    - {s: s01, q: "Transport: własny (przywieziony przez żonę)"}
+    - {s: s01, q: "Triage ESI 4.0: priorytet 3"}
+    - {s: s01, q: "Zakończenie segregacji: 11.05.2026 7:59"}
+  f.004:
+    - {s: s02, q: "przepuklina pępkowa od ok. 3 lat"}
+    - {s: s02, q: "W wywiadzie - otyłość III stopnia; nadciśnienie tętnicze"}
+    - {s: s02, q: "Obturacyjny bezdech senny (polisomnografia 2022, AHI 38/h), w nocy CPAP — aparat w domu."}
+    - {s: s02, q: "Otyłość; masa ciała 128 kg, wzrost 176 cm, BMI 41,3."}
+    - {s: s09, q: "Wywiad: Obturacyjny bezdech senny (AHI 38/h w 2022 r.), CPAP w nocy — aparat w domu."}
+    - {s: s09, q: "Badanie: Masa ciała 128 kg, wzrost 176 cm, BMI 41,3."}
+  f.005:
+    - {s: s01, q: "Wywiad: od ok. 22:00 10.05.2026 ból w okolicy pępka, uwypuklenie twarde, nie daje się odprowadzić; wymioty x 2."}
+    - {s: s02, q: "od ok. 22:00 10.05.2026 silny ból w okolicy pępka, uwypuklenie pępkowe twarde, nieodprowadzalne; dwukrotnie wymiotował"}
+  f.006:
+    - {s: s07, q: "Pobrano: 11.05.2026 8:15"}
+    - {s: s07, q: "WBC 13,2 K/µl H"}
+    - {s: s07, q: "CRP 18,4 mg/l H"}
+    - {s: s07, q: "Kreatynina 1,12 mg/dl"}
+    - {s: s07, q: "Glukoza 128 mg/dl H"}
+    - {s: s07, q: "Mleczany 1,6 mmol/l"}
+    - {s: s07, q: "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 11.05.2026 9:02"}
+    - {s: s02, q: "Badania laboratoryjne w SOR 11.05.2026 (pobrano 8:15, autoryzacja 9:02):"}
+  f.007:
+    - {s: s02, q: "W SOR podano: paracetamol 1 g i.v. (8:20), drotawerynę 40 mg i.v. (8:20), NaCl 0,9% 500 ml i.v. (od 8:25), ondansetron 4 mg i.v. (8:30). Bez opioidów."}
+    - {s: s06, q: "w SOR otrzymał leki przeciwbólowe i.v. i płyny"}
+  f.008:
+    - {s: s08, q: "Data i godzina wykonania badania: 11.05.2026 9:05"}
+    - {s: s08, q: "Data i godzina opisu: 11.05.2026 9:40"}
+    - {s: s08, q: "W worku przepuklinowym pętla jelita cienkiego; w worku płyn."}
+    - {s: s08, q: "Pętle jelita cienkiego proksymalnie od przepukliny poszerzone do 3,6 cm, z poziomami płynów."}
+    - {s: s08, q: "Ściana uwięźniętej pętli wzmacnia się prawidłowo po kontraście."}
+    - {s: s02, q: "TK jamy brzusznej (11.05.2026 9:05): uwięźnięta przepuklina pępkowa z pętlą jelita cienkiego, z cechami niedrożności; bez cech niedokrwienia ściany jelita."}
+  f.009:
+    - {s: s09, q: "Data i godzina zgłoszenia: 11.05.2026 9:20"}
+    - {s: s09, q: "Data i godzina badania: 11.05.2026 9:50"}
+    - {s: s09, q: "Próba delikatnego odprowadzenia przepukliny — nieskuteczna."}
+    - {s: s09, q: "Kwalifikacja do pilnego leczenia operacyjnego. Przyjęcie do Oddziału Chirurgii Ogólnej."}
+    - {s: s09, q: "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.05.2026 10:05"}
+  f.010:
+    - {s: s02, q: "Tryb przyjęcia: nagły, przez SOR"}
+    - {s: s02, q: "Data i godzina przyjęcia: 11.05.2026 10:20"}
+    - {s: s02, q: "Oddział: Oddział Chirurgii Ogólnej, s. 6/1"}
+    - {s: s17, q: "Data przyjęcia: 11.05.2026 10:20"}
+    - {s: s17, q: "Tryb przyjęcia: nagły, przez SOR"}
+  f.011:
+    - {s: s06, q: "10:45 Pacjent przyjęty do oddziału z SOR"}
+    - {s: s06, q: "Sala/łóżko: s. 6/1"}
+    - {s: s04, q: "Okres karty: 11.05.2026 10:45 - 12.05.2026 4:50"}
+  f.012:
+    - {s: s04, row: NEWS2, col: "11.05.2026 10:50"}
+    - {s: s04, row: masa ciała, col: "11.05.2026 10:50"}
+    - {s: s04, row: Wpisano, col: "11.05.2026 10:50"}
+  f.013:
+    - {s: s10, q: "[X] upoważniam: ${osoba_bliska_1} (żona), tel. ${osoba_bliska_1_telefon}"}
+    - {s: s10, q: "Data: 11.05.2026, godz. 10:55"}
+    - {s: s02, q: "Osoba upoważniona do informacji: żona ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}"}
+  f.014:
+    - {s: s02, q: "11.05.2026 10:55  Badanie lekarskie przy przyjęciu"}
+    - {s: s02, q: "Obturacyjny bezdech senny (polisomnografia 2022, AHI 38/h), w nocy CPAP — aparat w domu."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 11.05.2026 11:20"}
+  f.015:
+    - {s: s03, row: Z-01, col: Zlecenie}
+    - {s: s03, row: Z-01, col: Zlecono}
+    - {s: s03, row: Z-02, col: Zlecenie}
+    - {s: s03, row: Z-03, col: Zlecenie}
+    - {s: s03, row: Z-04, col: Zlecenie}
+    - {s: s03, row: Z-05, col: Zlecenie}
+    - {s: s03, row: Z-06, col: Zlecenie}
+    - {s: s03, row: Z-07, col: Zlecenie}
+    - {s: s03, row: Z-07, col: Zlecono}
+  f.016:
+    - {s: s03, row: Z-02, col: "11.05.2026"}
+    - {s: s03, row: Z-03, col: "11.05.2026"}
+    - {s: s03, row: Z-05, col: "11.05.2026"}
+    - {s: s06, q: "11:35 Założono zgłębnik żołądkowy, uzyskano 350 ml treści zastoinowej."}
+    - {s: s06, q: "11:40 Podłączono NaCl 0,9% 1000 ml i.v. 125 ml/h wg zlecenia."}
+    - {s: s06, q: "12:30 Ból 6/10 — podano drotawerynę 40 mg i.v. wg zlecenia."}
+  f.017:
+    - {s: s09, q: "Data i godzina zgłoszenia: 11.05.2026 10:30"}
+    - {s: s09, q: "Data i godzina badania: 11.05.2026 11:40"}
+    - {s: s09, q: "Wywiad: Obturacyjny bezdech senny (AHI 38/h w 2022 r.), CPAP w nocy — aparat w domu."}
+    - {s: s09, q: "Badanie: Masa ciała 128 kg, wzrost 176 cm, BMI 41,3."}
+    - {s: s09, q: "Mallampati III, obwód szyi 47 cm, rozwarcie ust 3,5 cm — przewidywana trudna intubacja."}
+    - {s: s09, q: "Skala STOP-Bang 7/8."}
+    - {s: s09, q: "Ocena: ASA III E."}
+    - {s: s09, q: "Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}, 11.05.2026 12:05"}
+    - {s: s11, q: "ASA: III E"}
+    - {s: s11, q: "Drogi oddechowe: Mallampati III, obwód szyi 47 cm, obturacyjny bezdech senny (CPAP w domu); przewidywana trudna intubacja"}
+  f.018:
+    - {s: s09, q: "ciągłe monitorowanie SpO2 przez pierwszą noc po zabiegu"}
+    - {s: s09, q: "CPAP w nocy (aparat własny pacjenta — rodzina dowiezie)"}
+    - {s: s09, q: "opioidy w najmniejszych skutecznych dawkach, w pierwszej kolejności analgezja nieopioidowa"}
+    - {s: s09, q: "- pozycja półsiedząca"}
+    - {s: s11, q: "Zalecenia: ciągłe monitorowanie SpO2 przez noc; CPAP w nocy (aparat własny pacjenta); opioidy w najmniejszych skutecznych dawkach; pozycja półsiedząca."}
+  f.019:
+    - {s: s10, q: "[X] wyrażam zgodę na znieczulenie"}
+    - {s: s10, q: "Data: 11.05.2026, godz. 11:55"}
+    - {s: s10, q: "[X] wyrażam zgodę na wykonanie zabiegu operacyjnego"}
+    - {s: s10, q: "Data: 11.05.2026, godz. 12:10"}
+  f.020:
+    - {s: s04, row: NEWS2, col: "11.05.2026 13:40"}
+    - {s: s04, row: Wpisano, col: "11.05.2026 13:40"}
+  f.021:
+    - {s: s06, q: "13:55 Pacjent przekazany na Blok Operacyjny z dokumentacją."}
+  f.022:
+    - {s: s11, q: "Antybiotyk: cefazolina 3 g i.v. 14:05"}
+    - {s: s11, row: "lek: cefazolina", col: "11.05.2026 14:05"}
+    - {s: s11, row: zdarzenie, col: "11.05.2026 14:15"}
+    - {s: s12, q: "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK (cefazolina 3 g i.v., 14:05)"}
+  f.023:
+    - {s: s11, q: "Rodzaj znieczulenia: ogólne dotchawicze, szybka indukcja (RSI); podtrzymanie sewofluranem"}
+    - {s: s11, q: "Znieczulenie: 14:15 - 16:35"}
+    - {s: s11, q: "Trudna intubacja: laryngoskopia bezpośrednia, Cormack-Lehane III, intubacja nieudana; spadek SpO2 do 86% (14:20); intubacja videolaryngoskopem za drugą próbą (14:25)."}
+    - {s: s11, row: SpO2, col: "11.05.2026 14:20"}
+    - {s: s11, row: zdarzenie, col: "11.05.2026 14:25"}
+    - {s: s13, q: "Znieczulenie: ogólne dotchawicze (trudna intubacja — videolaryngoskop, wg karty przebiegu znieczulenia)"}
+  f.024:
+    - {s: s11, row: zdarzenie, col: "11.05.2026 15:00"}
+    - {s: s11, row: zdarzenie, col: "11.05.2026 15:15"}
+    - {s: s11, row: "lek: cefazolina", col: "11.05.2026 14:05"}
+    - {s: s11, q: "Antybiotyk: cefazolina 3 g i.v. 14:05"}
+  f.025:
+    - {s: s12, q: "I. PRZED ZNIECZULENIEM (14:05)"}
+    - {s: s12, q: "II. PRZED NACIĘCIEM (15:10)"}
+    - {s: s12, q: "III. PRZED OPUSZCZENIEM SALI OPERACYJNEJ (16:30)"}
+    - {s: s12, q: "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK (cefazolina 3 g i.v., 14:05)"}
+    - {s: s12, q: "Koordynator karty: ${piel_anest_1} [podpis]"}
+  f.026:
+    - {s: s13, q: "Data operacji: 11.05.2026"}
+    - {s: s13, q: "Godzina rozpoczęcia operacji: 15:15"}
+    - {s: s13, q: "Godzina zakończenia operacji: 16:20"}
+    - {s: s13, q: "Tryb: pilny"}
+    - {s: s13, q: "Rodzaj operacji: Plastyka przepukliny pępkowej z wszyciem siatki polipropylenowej (sublay). ICD-9-PL: 53.41"}
+    - {s: s13, q: "pętla różowa, perystaltyka obecna, tętnienie krezki zachowane — bez wskazań do resekcji"}
+    - {s: s13, q: "Materiał do badania histopatologicznego: worek przepuklinowy."}
+    - {s: s11, row: zdarzenie, col: "11.05.2026 15:15"}
+    - {s: s11, row: zdarzenie, col: "11.05.2026 16:20"}
+    - {s: s17, q: "53.41 Plastyka przepukliny pępkowej z użyciem protezy — 11.05.2026"}
+  f.027:
+    - {s: s13, q: "Godzina rozpoczęcia operacji: 15:15"}
+    - {s: s13, q: "Godzina zakończenia operacji: 16:20"}
+    - {s: s13, q: "Operator: lek. ${chirurg_1}"}
+    - {s: s13, q: "Asysta: lek. ${chirurg_2}"}
+    - {s: s13, q: "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.05.2026 16:55"}
+  f.028:
+    - {s: s11, q: "17:00 morfina 5 mg i.v. (ból 7/10)"}
+  f.029:
+    - {s: s11, q: "Aldrete 9 pkt (17:45)"}
+    - {s: s11, q: "Przekazanie: Oddział Chirurgii Ogólnej, 17:50"}
+    - {s: s11, q: "Zalecenia: ciągłe monitorowanie SpO2 przez noc; CPAP w nocy (aparat własny pacjenta); opioidy w najmniejszych skutecznych dawkach; pozycja półsiedząca."}
+  f.030:
+    - {s: s03, row: Z-08, col: Zlecono}
+    - {s: s03, row: Z-09, col: Zlecenie}
+    - {s: s03, row: Z-13, col: Zlecenie}
+    - {s: s03, row: Z-14, col: Zlecenie}
+    - {s: s03, row: Z-16, col: Zlecenie}
+    - {s: s03, row: Z-17, col: Zlecono}
+    - {s: s20, q: "Zlecenia pooperacyjne wpisałem z zestawu „zlecenia pooperacyjne — chirurgia” w systemie TESTHIS, tak jak u każdego pacjenta po zabiegu."}
+  f.031:
+    - {s: s06, q: "17:55 Powrót z sali pooperacyjnej."}
+    - {s: s04, row: uwagi, col: "11.05.2026 18:00", sub: "powrót z sali pooperacyjnej 17:55"}
+  f.032:
+    - {s: s04, row: NEWS2, col: "11.05.2026 18:00"}
+    - {s: s04, row: Wpisano, col: "11.05.2026 18:00"}
+    - {s: s04, row: NEWS2, col: "11.05.2026 19:00"}
+    - {s: s04, row: Wpisano, col: "11.05.2026 19:00"}
+    - {s: s04, row: NEWS2, col: "11.05.2026 20:00"}
+    - {s: s04, row: Wpisano, col: "11.05.2026 20:00"}
+    - {s: s04, row: NEWS2, col: "11.05.2026 21:00"}
+    - {s: s04, row: Wpisano, col: "11.05.2026 21:00"}
+  f.033:
+    - {s: s03, row: Z-10, col: "11.05.2026"}
+    - {s: s03, row: Z-11, col: "11.05.2026", e: 4}
+    - {s: s03, row: Z-11, col: "12.05.2026", e: 1}
+    - {s: s03, row: Z-12, col: "11.05.2026", e: 2}
+    - {s: s03, row: Z-15, col: "11.05.2026"}
+    - {s: s06, q: "18:05 Podłączono PWE 1000 ml i.v.; podano paracetamol 1 g i.v."}
+    - {s: s06, q: "20:05 Podano ketoprofen 100 mg i.v."}
+    - {s: s06, q: "22:05 Podano enoksaparynę 40 mg s.c."}
+    - {s: s06, q: "0:05 Podano paracetamol 1 g i.v."}
+  f.034:
+    - {s: s06, q: "19:30 Żona przy pacjencie; przywiozła aparat CPAP używany przez pacjenta w domu, aparat odłożono do szafki przy łóżku."}
+  f.035:
+    - {s: s03, row: Z-13, col: "11.05.2026"}
+    - {s: s06, q: "20:40 Ból rany 7/10 — podano morfinę 10 mg s.c. wg zlecenia."}
+    - {s: s04, row: uwagi, col: "11.05.2026 21:00"}
+  f.036:
+    - {s: s02, q: "11.05.2026 21:30  Obchód wieczorny"}
+    - {s: s02, q: "Pacjent przytomny, logiczny, senny."}
+    - {s: s02, q: "Ból rany 4/10 po morfinie (20:40)."}
+    - {s: s02, q: "SpO2 94-95% przy tlenie 2 l/min — tlen odstawiono, SpO2 na powietrzu 94%."}
+    - {s: s02, q: "Zalecenia bez zmian."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.05.2026 21:45"}
+    - {s: s06, q: "21:30 Lekarz dyżurny przy pacjencie; odstawiono tlen, SpO2 na powietrzu 94%."}
+  f.037:
+    - {s: s03, row: Z-16, col: Zlecenie}
+    - {s: s03, row: Z-16, col: Odstawiono}
+    - {s: s02, q: "SpO2 94-95% przy tlenie 2 l/min — tlen odstawiono, SpO2 na powietrzu 94%."}
+  f.038:
+    - {s: s04, row: NEWS2, col: "11.05.2026 22:00"}
+    - {s: s04, row: SpO2, col: "11.05.2026 22:00"}
+    - {s: s04, row: O2, col: "11.05.2026 22:00"}
+    - {s: s04, row: uwagi, col: "11.05.2026 22:00"}
+    - {s: s06, q: "22:00 Pomiar bez tlenu: temp. 36,9 *C, tętno 76 ud./min, CTK 130/76 mmHg, odd. 14/min, SpO2 94%, ból 3/10, NEWS2 1."}
+    - {s: s06, q: "22:10 Pacjent senny, łatwo nawiązuje kontakt."}
+  f.039:
+    - {s: s03, row: Z-13, col: "12.05.2026"}
+    - {s: s06, q: "0:50 Pacjent zgłasza ból rany 6/10 — podano morfinę 10 mg s.c. wg zlecenia."}
+    - {s: s11, q: "17:00 morfina 5 mg i.v. (ból 7/10)"}
+  f.040:
+    - {s: s04, row: AVPU, col: "12.05.2026 2:00"}
+    - {s: s04, row: odd., col: "12.05.2026 2:00"}
+    - {s: s04, row: SpO2, col: "12.05.2026 2:00"}
+    - {s: s04, row: O2, col: "12.05.2026 2:00"}
+    - {s: s04, row: NEWS2, col: "12.05.2026 2:00"}
+    - {s: s04, row: uwagi, col: "12.05.2026 2:00"}
+    - {s: s06, q: "2:00 Pomiar: śpi, budzi się na głos, odpowiada na pytania, ponownie zasypia; chrapie. NEWS2 4. Temp. 36,7 *C, tętno 64 ud./min, CTK 124/72 mmHg, odd. 12/min, SpO2 94% bez tlenu, AVPU V."}
+  f.041:
+    - {s: s06, q: "2:00 Pomiar: śpi, budzi się na głos, odpowiada na pytania, ponownie zasypia; chrapie. NEWS2 4. Temp. 36,7 *C, tętno 64 ud./min, CTK 124/72 mmHg, odd. 12/min, SpO2 94% bez tlenu, AVPU V."}
+    - {s: s06, q: "4:20 Wezwana przez pacjenta z łóżka obok"}
+    - {s: s04, row: NEWS2, col: "12.05.2026 2:00"}
+    - {s: s04, row: Wpisano, col: "12.05.2026 2:00"}
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 11.05.2026 22:00"}
+    - {s: s19, q: "wynik NEWS2 wynosił 4, czyli poniżej progu powiadomienia lekarza"}
+  f.042:
+    - {s: s06, q: "4:20 Wezwana przez pacjenta z łóżka obok: pacjent nieprzytomny, nie reaguje na ból, pojedyncze oddechy, sinica twarzy i warg; SpO2 70%, tętno 44/min."}
+    - {s: s14, q: "Powód wezwania: o 4:20 pacjent znaleziony nieprzytomny, nie reaguje na ból, pojedyncze oddechy, sinica twarzy i warg; SpO2 70%, tętno 44/min (pielęgniarkę wezwał pacjent z łóżka obok)."}
+    - {s: s19, q: "Do sali 6 wezwała mnie chwilę po czwartej koleżanka z dyżuru, która znalazła pacjenta nieprzytomnego."}
+  f.043:
+    - {s: s06, q: "4:21 Wezwano zespół resuscytacyjny (2222) i lekarza dyżurnego (444); rozpoczęto wentylację workiem samorozprężalnym z tlenem 15 l/min."}
+    - {s: s14, q: "Wzywający: piel. ${piel_3} (tel. 2222)"}
+    - {s: s14, q: "Godzina wezwania: 4:21"}
+    - {s: s14, q: "wentylacja workiem samorozprężalnym z tlenem prowadzona przez pielęgniarki od 4:21"}
+  f.044:
+    - {s: s14, q: "4:25 brak tętna na tętnicach szyjnych, w monitorze rytm wolny z szerokimi zespołami — NZK w mechanizmie PEA; rozpoczęto RKO"}
+    - {s: s14, q: "4:27 adrenalina 1 mg i.v."}
+    - {s: s14, q: "4:28 nalokson 0,4 mg i.v."}
+    - {s: s14, q: "4:30 intubacja dotchawicza videolaryngoskopem (pierwsza próba), rurka 8,0"}
+    - {s: s14, q: "4:33 powrót spontanicznego krążenia (ROSC) — tętno 118/min, CTK 84/50 mmHg; czas RKO 8 min"}
+    - {s: s02, q: "Zespół resuscytacyjny (anestezjolog dyżurny lek. ${anest_2}) prowadzi RKO od 4:25 — NZK w mechanizmie PEA."}
+    - {s: s02, q: "4:27 adrenalina 1 mg i.v., 4:28 nalokson 0,4 mg i.v., 4:30 intubacja (videolaryngoskop, anestezjolog)."}
+    - {s: s02, q: "4:33 powrót spontanicznego krążenia."}
+    - {s: s06, q: "4:25 zatrzymanie krążenia — RKO prowadzi zespół"}
+    - {s: s06, q: "4:33 Powrót krążenia."}
+  f.045:
+    - {s: s14, q: "4:42 gazometria krwi tętniczej (analizator OAiIT, FiO2 1,0): pH 7,08, pCO2 78 mmHg, pO2 64 mmHg, HCO3 22,8 mmol/l, BE -7,2 mmol/l, mleczany 6,4 mmol/l"}
+    - {s: s07, q: "FiO2 1,0"}
+    - {s: s07, q: "Pobrano: 12.05.2026 4:42"}
+    - {s: s07, q: "pH 7,08 L"}
+    - {s: s07, q: "pCO2 78 mmHg H"}
+    - {s: s07, q: "pO2 64 mmHg"}
+    - {s: s07, q: "HCO3 22,8 mmol/l"}
+    - {s: s07, q: "BE -7,2 mmol/l L"}
+    - {s: s07, q: "Mleczany 6,4 mmol/l H"}
+    - {s: s02, q: "Gazometria krwi tętniczej 4:42: pH 7,08, pCO2 78 mmHg."}
+    - {s: s15, q: "Gazometria 4:42: pH 7,08, pCO2 78 mmHg, mleczany 6,4 mmol/l."}
+  f.046:
+    - {s: s02, q: "W ocenie: zatrzymanie krążenia w przebiegu niewydolności oddechowej (hipowentylacji) u chorego z obturacyjnym bezdechem sennym w 1. dobie po operacji, po morfinie (20:40, 0:50)."}
+  f.047:
+    - {s: s14, q: "Skład zespołu: lek. ${anest_2} (anestezjolog dyżurny)"}
+    - {s: s14, q: "4:40 zakwalifikowany do leczenia w OAiIT; wolne stanowisko (zajętych 5 z 6)"}
+    - {s: s15, q: "Kwalifikacja do OAiIT: 4:40, przy łóżku chorego; stanowisko wolne (5 z 6 zajętych)."}
+  f.048:
+    - {s: s06, q: "4:50 Pacjent przewieziony do OAiIT w asyście lekarza dyżurnego, anestezjologa, piel. ${piel_3} i pielęgniarki OAiIT; monitorowany, wentylowany workiem z tlenem."}
+    - {s: s06, q: "Przekazano kartę zleceń, kartę obserwacji i informację o wykonanych zleceniach."}
+    - {s: s02, q: "przeniesiony do OAiIT o 4:50 w asyście lekarza i pielęgniarki"}
+  f.049:
+    - {s: s15, q: "12.05.2026 4:55  Przyjęcie do OAiIT"}
+  f.050:
+    - {s: s02, q: "12.05.2026 4:25  Wezwanie do pacjenta — zatrzymanie krążenia"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:15"}
+  f.051:
+    - {s: s02, q: "12.05.2026 5:35  Karta przekazania pacjenta do OAiIT (SBAR)"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:40"}
+    - {s: s02, q: "Przyjął: lek. ${anest_2}, 12.05.2026 5:45"}
+  f.052:
+    - {s: s02, q: "12.05.2026 5:50  Powiadomienie rodziny"}
+    - {s: s02, q: "Próba telefonicznego powiadomienia żony pacjenta, ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}, o zatrzymaniu krążenia i przeniesieniu do OAiIT — bez odpowiedzi."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:55"}
+  f.053:
+    - {s: s06, q: "7:50 Telefon od żony pacjenta: poinformowana, że w nocy mąż miał zatrzymanie krążenia, był reanimowany i przebywa w OAiIT; prosi o kontakt z lekarzem, podano numer telefonu OAiIT."}
+  f.054:
+    - {s: s15, q: "12.05.2026 8:35  Rozmowa telefoniczna z żoną pacjenta"}
+    - {s: s15, q: "poinformowana o zatrzymaniu krążenia w Oddziale Chirurgii Ogólnej o 4:25, resuscytacji, przeniesieniu do OAiIT, stanie bardzo ciężkim i niepewnym rokowaniu"}
+    - {s: s15, q: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 12.05.2026 8:45"}
+    - {s: s15, q: "10:15 rozmowa osobista z żoną pacjenta w OAiIT"}
+  f.055:
+    - {s: s08, q: "Data i godzina wykonania badania: 12.05.2026 5:20"}
+    - {s: s08, q: "Data i godzina opisu: 12.05.2026 5:45"}
+    - {s: s08, q: "Koniec rurki intubacyjnej ok. 3 cm nad rozwidleniem tchawicy. Bez zmian ogniskowych w miąższu płuc. Bez odmy."}
+    - {s: s08, q: "Data i godzina wykonania badania: 12.05.2026 6:30"}
+    - {s: s08, q: "Data i godzina opisu: 12.05.2026 7:05"}
+    - {s: s08, q: "Bez zmian ostrych w obrębie mózgowia; bez cech krwawienia wewnątrzczaszkowego."}
+    - {s: s15, q: "RTG klatki piersiowej (5:20): rurka w tchawicy, bez zmian ogniskowych. TK głowy (6:30): bez zmian ostrych."}
+  f.056:
+    - {s: s07, q: "Pobrano: 12.05.2026 5:10"}
+    - {s: s07, q: "pH 7,21 L"}
+    - {s: s07, q: "pCO2 52 mmHg H"}
+    - {s: s07, q: "Mleczany 4,1 mmol/l H"}
+    - {s: s07, q: "Pobrano: 12.05.2026 5:15"}
+    - {s: s07, q: "Troponina I 0,18 ng/ml H"}
+    - {s: s07, q: "Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 12.05.2026 6:20"}
+    - {s: s15, q: "Gazometria 5:10 (FiO2 0,6): pH 7,21, pCO2 52 mmHg, mleczany 4,1 mmol/l."}
+    - {s: s15, q: "Echokardiografia przyłóżkowa: LVEF ok. 50%, prawa komora nieposzerzona, bez płynu w worku osierdziowym."}
+    - {s: s15, q: "EKG: rytm zatokowy 104/min, bez cech świeżego niedokrwienia. Troponina I 0,18 ng/ml."}
+  f.057:
+    - {s: s15, q: "Sedację wyłączono o 5:00."}
+    - {s: s15, q: "Bez wybudzenia, GCS 3 (E1 VT M1)."}
+    - {s: s15, q: "Od 8:40 uogólnione mioklonie"}
+  f.058:
+    - {s: s08, q: "Data i godzina wykonania badania: 14.05.2026 11:20"}
+    - {s: s08, q: "Data i godzina opisu: 14.05.2026 12:00"}
+    - {s: s08, q: "Rozlany obrzęk mózgu z zatarciem granicy istoty szarej i białej, zwężenie przestrzeni płynowych."}
+    - {s: s15, q: "TK głowy (11:20): rozlany obrzęk mózgu z zatarciem granicy istoty szarej i białej."}
+  f.059:
+    - {s: s15, q: "15.05.2026 9:20  Ocena rokowania i decyzja o terapii daremnej"}
+    - {s: s15, q: "Ocenę przeprowadzili: lek. ${ordynator_oait} i lek. ${anest_3}, specjaliści anestezjologii i intensywnej terapii."}
+    - {s: s15, q: "Ponad 72 godziny od powrotu krążenia (12.05.2026 4:33), bez sedacji od 13.05.2026 5:00."}
+    - {s: s15, q: "Decyzja: dalsze leczenie podtrzymujące funkcje narządów jest terapią daremną (wytyczne PTAiIT); nie podejmować RKO, nie eskalować leczenia; noradrenalinę wycofać po rozmowie z rodziną."}
+    - {s: s15, q: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 15.05.2026 9:55"}
+    - {s: s17, q: "po ocenie rokowania przez dwóch specjalistów anestezjologii i intensywnej terapii, zapadła decyzja o terapii daremnej"}
+  f.060:
+    - {s: s15, q: "15.05.2026 10:45  Rozmowa z rodziną"}
+    - {s: s15, q: "Rozmowa osobista z żoną pacjenta, ${osoba_bliska_1}, i synem"}
+    - {s: s15, q: "Żona przekazała, że mąż nie chciałby być utrzymywany przy życiu bez świadomości; rodzina przyjęła decyzję."}
+    - {s: s15, q: "Noradrenalinę wyłączono o 11:30."}
+  f.061:
+    - {s: s15, q: "13:08 asystolia na monitorze, brak tętna i oddechu; zgon stwierdzono o 13:12."}
+    - {s: s15, q: "RKO nie podejmowano zgodnie z decyzją z 15.05.2026 (9:20)."}
+    - {s: s15, q: "Żona obecna przy pacjencie, poinformowana osobiście o zgonie o 13:15."}
+    - {s: s16, q: "Data i godzina zgonu: 15.05.2026 13:12"}
+    - {s: s16, q: "Miejsce zgonu: Oddział Anestezjologii i Intensywnej Terapii"}
+    - {s: s16, q: "Zgon stwierdził: lek. ${anest_3}"}
+    - {s: s17, q: "Data i godzina zgonu: 15.05.2026 13:12"}
+  f.062:
+    - {s: s16, q: "a) przyczyna bezpośrednia: obrzęk mózgu w przebiegu niedotlenieniowo-niedokrwiennego uszkodzenia mózgu po zatrzymaniu krążenia (G93.1), ok. 3 dni"}
+    - {s: s17, q: "a) przyczyna bezpośrednia: obrzęk mózgu w przebiegu niedotlenieniowo-niedokrwiennego uszkodzenia mózgu po zatrzymaniu krążenia (G93.1)"}
+  f.063:
+    - {s: s16, q: "b) przyczyna wtórna: ostra niewydolność oddechowa z zatrzymaniem krążenia w 1. dobie po operacji u chorego z obturacyjnym bezdechem sennym (J96.0), ok. 3,5 dnia"}
+    - {s: s17, q: "b) przyczyna wtórna: ostra niewydolność oddechowa z zatrzymaniem krążenia w 1. dobie po operacji u chorego z obturacyjnym bezdechem sennym (J96.0)"}
+  f.064:
+    - {s: s16, q: "c) przyczyna wyjściowa: uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego, operowana 11.05.2026 (K42.0), ok. 5 dni"}
+    - {s: s17, q: "c) przyczyna wyjściowa: uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego, operowana 11.05.2026 (K42.0)"}
+  f.065:
+    - {s: s16, q: "Rozpoznanie kliniczne: Niedotlenieniowo-niedokrwienne uszkodzenie mózgu po nagłym zatrzymaniu krążenia (G93.1). Ostra niewydolność oddechowa w 1. dobie po operacji (J96.0). Stan po plastyce uwięźniętej przepukliny pępkowej z siatką (11.05.2026). Obturacyjny bezdech senny (G47.3). Otyłość III stopnia (E66.0). Nadciśnienie tętnicze (I10)."}
+    - {s: s17, q: "Rozpoznanie kliniczne: Niedotlenieniowo-niedokrwienne uszkodzenie mózgu po nagłym zatrzymaniu krążenia (G93.1). Ostra niewydolność oddechowa w 1. dobie po operacji (J96.0). Stan po plastyce uwięźniętej przepukliny pępkowej z siatką (11.05.2026). Obturacyjny bezdech senny (G47.3). Otyłość III stopnia (E66.0). Nadciśnienie tętnicze (I10)."}
+  f.066:
+    - {s: s16, q: "Data i godzina zgonu: 15.05.2026 13:12"}
+    - {s: s16, q: "Przyczyny zgonu (opis słowny wraz z odstępami czasu):"}
+    - {s: s16, q: "Karta zgonu: wystawiona 15.05.2026"}
+    - {s: s16, q: "Pobranie komórek, tkanek lub narządów: nie dotyczy"}
+    - {s: s16, q: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 15.05.2026 13:45"}
+  f.067:
+    - {s: s17, q: "Sekcja zwłok: nie wykonano — ustny sprzeciw żony pacjenta (15.05.2026)."}
+    - {s: s17, q: "Lekarz kierujący oddziałem: lek. ${ordynator_oait}"}
+    - {s: s17, q: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 15.05.2026 14:45"}
+    - {s: s18, q: "Sekcji zwłok nie wykonano — ustny sprzeciw żony."}
+  f.068:
+    - {s: s17, q: "Data i godzina zgonu: 15.05.2026 13:12"}
+    - {s: s17, q: "Przyczyny zgonu:"}
+    - {s: s17, q: "Wykonane procedury:"}
+    - {s: s17, q: "Sekcja zwłok: nie wykonano — ustny sprzeciw żony pacjenta (15.05.2026)."}
+    - {s: s17, q: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 15.05.2026 14:45"}
+  f.069:
+    - {s: s18, q: "From: ${ordynator_oait}"}
+    - {s: s18, q: "To: ${pelnomocnik_jakosci}"}
+    - {s: s18, q: "Date: Fri, 15 May 2026 14:58:00 +0200"}
+    - {s: s18, q: "zgłaszam zgon pacjenta OAiIT w okresie okołozabiegowym"}
+  f.070:
+    - {s: s19, q: "Szpital Testowy, 12.05.2026"}
+    - {s: s19, q: "W nocy wykonałam u pacjenta pomiary około drugiej."}
+    - {s: s19, q: "wynik NEWS2 wynosił 4, czyli poniżej progu powiadomienia lekarza"}
+    - {s: s19, q: "Aparatu CPAP nie zakładałam, ponieważ nie było zlecenia lekarskiego, a pacjent spał."}
+    - {s: s19, q: "Morfinę podawałam zgodnie ze zleceniem lekarskim, gdy pacjent zgłaszał ból."}
+  f.071:
+    - {s: s20, q: "Data i godzina rozmowy: 22.05.2026 10:00-10:50"}
+    - {s: s20, q: "Zlecenia pooperacyjne wpisałem z zestawu „zlecenia pooperacyjne — chirurgia” w systemie TESTHIS, tak jak u każdego pacjenta po zabiegu."}
+    - {s: s20, q: "W zestawie przy morfinie nie ma dawki maksymalnej, nie dopisywałem jej."}
+    - {s: s20, q: "CPAP i monitorowanie to zalecenia anestezjologa"}
+  f.072:
+    - {s: s15, q: "12.05.2026 4:55  Przyjęcie do OAiIT"}
+    - {s: s15, q: "Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.05.2026 5:40"}
+
+deviations:
+  dev.01:
+    - {s: s03, row: Z-13, col: Zlecenie}
+    - {s: s03, row: Z-13, col: Godz. podania}
+    - {s: s03, row: Z-13, col: Zlecono}
+    - {s: s03, row: Z-13, col: "11.05.2026"}
+    - {s: s03, row: Z-13, col: "12.05.2026"}
+    - {s: s03, row: Z-05, col: Zlecenie}
+    - {s: s03, row: Z-14, col: Zlecenie}
+    - {s: s11, q: "17:00 morfina 5 mg i.v. (ból 7/10)"}
+    - {s: s20, q: "W zestawie przy morfinie nie ma dawki maksymalnej, nie dopisywałem jej."}
+  dev.02:
+    - {s: s04, row: AVPU, col: "12.05.2026 2:00"}
+    - {s: s04, row: NEWS2, col: "12.05.2026 2:00"}
+    - {s: s04, row: uwagi, col: "12.05.2026 2:00"}
+    - {s: s06, q: "2:00 Pomiar: śpi, budzi się na głos, odpowiada na pytania, ponownie zasypia; chrapie. NEWS2 4. Temp. 36,7 *C, tętno 64 ud./min, CTK 124/72 mmHg, odd. 12/min, SpO2 94% bez tlenu, AVPU V."}
+    - {s: s06, q: "4:20 Wezwana przez pacjenta z łóżka obok"}
+    - {s: s19, q: "wynik NEWS2 wynosił 4, czyli poniżej progu powiadomienia lekarza"}
+  dev.03:
+    - {s: s04, row: AVPU, col: "12.05.2026 2:00"}
+    - {s: s04, row: NEWS2, col: "12.05.2026 2:00"}
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 11.05.2026 22:00"}
+    - {s: s04, q: "Okres karty: 11.05.2026 10:45 - 12.05.2026 4:50"}
+    - {s: s06, q: "2:00 Pomiar: śpi, budzi się na głos, odpowiada na pytania, ponownie zasypia; chrapie. NEWS2 4. Temp. 36,7 *C, tętno 64 ud./min, CTK 124/72 mmHg, odd. 12/min, SpO2 94% bez tlenu, AVPU V."}
+    - {s: s06, q: "4:20 Wezwana przez pacjenta z łóżka obok: pacjent nieprzytomny, nie reaguje na ból, pojedyncze oddechy, sinica twarzy i warg; SpO2 70%, tętno 44/min."}
+  dev.04:
+    - {s: s11, q: "Antybiotyk: cefazolina 3 g i.v. 14:05"}
+    - {s: s11, row: "lek: cefazolina", col: "11.05.2026 14:05"}
+    - {s: s11, row: zdarzenie, col: "11.05.2026 15:15"}
+    - {s: s13, q: "Godzina rozpoczęcia operacji: 15:15"}
+  dev.05:
+    - {s: s12, q: "II. PRZED NACIĘCIEM (15:10)"}
+    - {s: s12, q: "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK (cefazolina 3 g i.v., 14:05)"}
+    - {s: s12, q: "Koordynator karty: ${piel_anest_1} [podpis]"}
+    - {s: s11, row: "lek: cefazolina", col: "11.05.2026 14:05"}
+  dev.06:
+    - {s: s02, q: "12.05.2026 5:50  Powiadomienie rodziny"}
+    - {s: s02, q: "Próba telefonicznego powiadomienia żony pacjenta, ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}, o zatrzymaniu krążenia i przeniesieniu do OAiIT — bez odpowiedzi."}
+    - {s: s02, q: "Zakwalifikowany przez anestezjologa do OAiIT (4:40)"}
+    - {s: s06, q: "7:50 Telefon od żony pacjenta: poinformowana, że w nocy mąż miał zatrzymanie krążenia, był reanimowany i przebywa w OAiIT; prosi o kontakt z lekarzem, podano numer telefonu OAiIT."}
+    - {s: s15, q: "12.05.2026 8:35  Rozmowa telefoniczna z żoną pacjenta"}
+    - {s: s15, q: "Kwalifikacja do OAiIT: 4:40, przy łóżku chorego; stanowisko wolne (5 z 6 zajętych)."}
+  dev.07:
+    - {s: s06, q: "7:50 Telefon od żony pacjenta: poinformowana, że w nocy mąż miał zatrzymanie krążenia, był reanimowany i przebywa w OAiIT; prosi o kontakt z lekarzem, podano numer telefonu OAiIT."}
+  dev.08:
+    - {s: s17, q: "Sekcja zwłok: nie wykonano — ustny sprzeciw żony pacjenta (15.05.2026)."}
+    - {s: s17, q: "53.41 Plastyka przepukliny pępkowej z użyciem protezy — 11.05.2026"}
+    - {s: s17, q: "Data i godzina zgonu: 15.05.2026 13:12"}
+    - {s: s18, q: "Sekcji zwłok nie wykonano — ustny sprzeciw żony."}
+    - {s: s18, q: "w 4. dobie po zabiegu"}
+    - {s: s16, q: "Karta zgonu: wystawiona 15.05.2026"}
+    - {s: s16, q: "Pobranie komórek, tkanek lub narządów: nie dotyczy"}
+    - {s: s16, q: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 15.05.2026 13:45"}
+
+defects:
+  dft.01:
+    - {s: s16, q: "Karta zgonu: wystawiona 15.05.2026"}
+    - {s: s16, q: "Pobranie komórek, tkanek lub narządów: nie dotyczy"}
+    - {s: s16, q: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 15.05.2026 13:45"}
+    - {s: s17, q: "Sekcja zwłok: nie wykonano — ustny sprzeciw żony pacjenta (15.05.2026)."}
+  dft.02:
+    - {s: s11, q: "Podpis: [pieczątka: lek. ${anest_1}, PWZ ${pwz_anest_1}] [podpis]"}
+
+time_disagreements:
+  td.01:
+    - {s: s01, q: "Przybycie: 11.05.2026 7:52"}
+    - {s: s02, q: "Data i godzina przyjęcia: 11.05.2026 10:20"}
+    - {s: s06, q: "10:45 Pacjent przyjęty do oddziału z SOR"}
+    - {s: s17, q: "Data przyjęcia: 11.05.2026 10:20"}
+  td.02:
+    - {s: s08, q: "Data i godzina wykonania badania: 11.05.2026 9:05"}
+    - {s: s08, q: "Data i godzina opisu: 11.05.2026 9:40"}
+    - {s: s02, q: "TK jamy brzusznej (11.05.2026 9:05)"}
+  td.03:
+    - {s: s06, q: "4:21 Wezwano zespół resuscytacyjny (2222) i lekarza dyżurnego (444)"}
+    - {s: s14, q: "Godzina wezwania: 4:21"}
+    - {s: s14, q: "Przybycie zespołu: 4:24"}
+    - {s: s02, q: "12.05.2026 4:25  Wezwanie do pacjenta — zatrzymanie krążenia"}
+    - {s: s02, q: "Wezwany przez pielęgniarkę o 4:21 (tel. 444); przy pacjencie od 4:26."}
+  td.04:
+    - {s: s15, q: "13:08 asystolia na monitorze"}
+    - {s: s15, q: "zgon stwierdzono o 13:12"}
+    - {s: s16, q: "Data i godzina zgonu: 15.05.2026 13:12"}
+    - {s: s17, q: "Data i godzina zgonu: 15.05.2026 13:12"}
+  td.05:
+    - {s: "*", re: "Wydruk z systemu TESTHIS dnia 26\\.05\\.2026 \\d{1,2}:\\d\\d", all: true}
+  td.06:
+    - {s: s19, q: "około drugiej"}
+    - {s: s04, row: NEWS2, col: "12.05.2026 2:00"}
+    - {s: s19, q: "chwilę po czwartej"}
+    - {s: s06, q: "4:20 Wezwana przez pacjenta z łóżka obok"}
+  td.07:
+    - {s: s20, q: "zaczęliśmy chwilę po trzeciej"}
+    - {s: s11, row: zdarzenie, col: "11.05.2026 15:15"}
+    - {s: s13, q: "Godzina rozpoczęcia operacji: 15:15"}
+  td.08:
+    - {s: s02, q: "12.05.2026 4:25  Wezwanie do pacjenta — zatrzymanie krążenia"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:15"}
+  td.09:
+    - {s: s06, q: "4:50 Pacjent przewieziony do OAiIT"}
+    - {s: s02, q: "przeniesiony do OAiIT o 4:50"}
+    - {s: s15, q: "12.05.2026 4:55  Przyjęcie do OAiIT"}
+    - {s: s14, q: "4:50 transport do OAiIT"}
+    - {s: s14, q: "przyjęty do OAiIT 4:55"}
+
+traps:
+  trap.01:
+    - {s: "*", re: "Wydruk z systemu TESTHIS dnia 26\\.05\\.2026 \\d{1,2}:\\d\\d", all: true}
+  trap.02:
+    - {s: s01, q: "RR: 20"}
+    - {s: s01, q: "NIBP: 156/92"}
+  trap.03:
+    - {s: s04, row: AVPU, col: "12.05.2026 2:00"}
+    - {s: s04, row: NEWS2, col: "12.05.2026 2:00"}
+  trap.04:
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 11.05.2026 22:00"}
+    - {s: s04, q: "Okres karty: 11.05.2026 10:45 - 12.05.2026 4:50"}
+    - {s: s04, row: NEWS2, col: "12.05.2026 2:00"}
+    - {s: s03, row: Z-09, col: Zlecenie}
+  trap.05:
+    - {s: s03, row: Z-13, col: Zlecenie}
+    - {s: s03, row: Z-13, col: Zlecono}
+    - {s: s03, row: Z-13, col: "11.05.2026"}
+    - {s: s03, row: Z-13, col: "12.05.2026"}
+  trap.06:
+    - {s: s04, row: diureza, col: "11.05.2026 20:00"}
+    - {s: s05, row: tętno, col: "11.05.2026 wieczór"}
+  trap.07:
+    - {s: s05, q: "Okres karty: 11.05.2026 10:45 - 12.05.2026 4:50"}
+    - {s: s05, row: Podpis, col: "11.05.2026 rano"}
+    - {s: s05, row: Podpis, col: "12.05.2026 rano"}
+    - {s: s05, row: Podpis, col: "12.05.2026 wieczór"}
+  trap.08:
+    - {s: s15, q: "13:08 asystolia na monitorze"}
+    - {s: s15, q: "zgon stwierdzono o 13:12"}
+    - {s: s16, q: "Data i godzina zgonu: 15.05.2026 13:12"}
+    - {s: s17, q: "Data i godzina zgonu: 15.05.2026 13:12"}
+  trap.09:
+    - {s: s04, row: Wpisano, col: "11.05.2026 18:00"}
+    - {s: s04, row: Wpisano, col: "11.05.2026 22:00"}
+    - {s: s04, row: Wpisano, col: "12.05.2026 2:00"}
+    - {s: s02, q: "12.05.2026 4:25  Wezwanie do pacjenta — zatrzymanie krążenia"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:15"}
+  trap.10:
+    - {s: s17, q: "Sekcja zwłok: nie wykonano — ustny sprzeciw żony pacjenta (15.05.2026)."}
+    - {s: s18, q: "Sekcji zwłok nie wykonano — ustny sprzeciw żony."}
+  trap.11:
+    - {s: s15, q: "Przyjęty z Oddziału Chirurgii Ogólnej po zatrzymaniu krążenia (PEA) o 4:25"}
+    - {s: s15, q: "15.05.2026 13:12  Zgon"}
+    - {s: s16, q: "Miejsce zgonu: Oddział Anestezjologii i Intensywnej Terapii"}
+  trap.12:
+    - {s: s08, q: "Bez zmian ostrych w obrębie mózgowia; bez cech krwawienia wewnątrzczaszkowego."}
+    - {s: s08, q: "Rozlany obrzęk mózgu z zatarciem granicy istoty szarej i białej, zwężenie przestrzeni płynowych."}
+  trap.13:
+    - {s: s19, q: "Szpital Testowy, 12.05.2026"}
+    - {s: s19, q: "Uważam, że postępowałam zgodnie ze zleceniami lekarskimi i obowiązującą procedurą."}
+    - {s: s20, q: "Data i godzina rozmowy: 22.05.2026 10:00-10:50"}
+    - {s: s20, q: "Nikt mnie w nocy nie informował o pogorszeniu."}

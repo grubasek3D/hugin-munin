@@ -1,0 +1,181 @@
+// The explorer's one stylesheet, served as a file. Components declare no styles of their own:
+// Angular would insert them as inline <style> elements at run time, which the page's content
+// security policy (style-src 'self', set by the API) does not allow. Each component's rules sit
+// in a file beside it, nested under its host element, and are imported here.
+@use 'app/fact-list/fact-list';
+@use 'app/source-fragment/source-fragment';
+@use 'app/clause-ranking/clause-ranking';
+
+:root {
+  color-scheme: light dark;
+  --text: #1d2125;
+  --muted: #5b636b;
+  --page: #f5f6f7;
+  --surface: #ffffff;
+  --line: #cfd4d9;
+  --accent: #2357a6;
+  --selected: #e6eefa;
+  --mark: #ffe58a;
+  --mark-text: #1d2125;
+  --mark-line: #b38f00;
+  --gold-line: #2e7d32;
+  --gold-text: #ffffff;
+  --gold-bg: #e8f5e9;
+  --warn: #b26a00;
+  --warn-bg: #fff4e0;
+  --error: #b3261e;
+  --error-bg: #fdecea;
+  --mono: ui-monospace, 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e3e6e9;
+    --muted: #a3abb3;
+    --page: #15181b;
+    --surface: #1e2226;
+    --line: #3a4148;
+    --accent: #7aa7ec;
+    --selected: #1f3352;
+    --mark: #6b5600;
+    --mark-text: #fff8dc;
+    --mark-line: #d4b106;
+    --gold-line: #66bb6a;
+    --gold-text: #10210f;
+    --gold-bg: #1c2e1d;
+    --warn: #f0a640;
+    --warn-bg: #3a2a10;
+    --error: #f2b8b5;
+    --error-bg: #3c1715;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, 'DejaVu Sans', 'Liberation Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.page-header {
+  padding: 1rem 1.25rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.page-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.page-label {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.page-label--facts,
+.facts-label {
+  font-weight: 700;
+}
+
+.page-case {
+  margin: 0;
+  color: var(--muted);
+}
+
+.page-status {
+  min-height: 1.4em;
+  margin: 0.25rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.page-error {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--error);
+  background: var(--error-bg);
+
+  p {
+    margin: 0;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(20rem, 1.4fr) minmax(20rem, 1.4fr);
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 70rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pane {
+  min-width: 0;
+}
+
+.pane--facts {
+  max-height: calc(100vh - 10rem);
+  overflow: auto;
+}
+
+.pane-label,
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.fact-statement {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+
+  select {
+    font: inherit;
+    padding: 0.2rem 0.3rem;
+  }
+}

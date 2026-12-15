@@ -1,0 +1,75 @@
+@let c = clauses();
+<p class="clause-ranking__origin">
+  Klauzule z zapisanego przebiegu arkusza wyszukiwania, nie z wyszukiwania na żywo; zapytaniami były
+  zdania klucza. Przebieg <code class="clause-ranking__run">{{ c.run_id }}</code>, wariant
+  <code class="clause-ranking__variant">{{ c.variant }}</code>, wyszukiwanie {{ search() }}, top
+  {{ c.k }}.
+</p>
+@if (!c.searched) {
+  <p class="clause-ranking__not-searched">
+    Klucz nie przypisuje temu faktowi klauzuli procedury, więc przebieg go nie wyszukiwał.
+  </p>
+} @else {
+  <p class="clause-ranking__gold-ids">
+    Złote klauzule klucza:
+    @for (id of c.gold_clause_ids; track id) {
+      <code>{{ id }}</code>{{ $last ? '' : ', ' }}
+    }
+  </p>
+  @if (c.gold_rank; as rank) {
+    <dl class="clause-ranking__ranks">
+      <div>
+        <dt [attr.title]="clauseRule">Ranga klauzuli</dt>
+        <dd class="clause-ranking__clause-rank">{{ rank.clause_rank ?? 'brak' }}</dd>
+      </div>
+      <div>
+        <dt [attr.title]="chunkRule">Ranga fragmentu (ścisła)</dt>
+        <dd class="clause-ranking__chunk-rank">{{ rank.chunk_rank ?? 'brak' }}</dd>
+      </div>
+    </dl>
+    <p class="clause-ranking__rules">
+      Ranga klauzuli: {{ clauseRule }} Ranga fragmentu (ścisła): {{ chunkRule }} Obie liczone do
+      głębokości {{ rank.depth }}; „brak” znaczy: nie znaleziona w tej głębokości.
+    </p>
+  }
+  @if (missed()) {
+    <p class="clause-ranking__missed">
+      Złota klauzula poza top {{ c.k }}:
+      @if (c.gold_rank?.clause_rank; as clauseRank) {
+        ranga klauzuli {{ clauseRank }}.
+      } @else {
+        nie znaleziona do głębokości {{ c.gold_rank?.depth }}.
+      }
+    </p>
+  }
+  <ol class="clause-ranking__hits">
+    @for (hit of c.hits; track hit.rank) {
+      <li class="clause-ranking__hit" [class.clause-ranking__hit--gold]="hit.gold">
+        <p class="clause-ranking__hit-head">
+          <span class="clause-ranking__rank">#{{ hit.rank }}</span>
+          {{ hit.doc_code }}, fragment {{ hit.chunk_no }}, odległość {{ distance(hit.distance) }}
+          @if (hit.gold) {
+            <strong class="gold-mark">wskazuje złotą klauzulę</strong>
+          }
+        </p>
+        @for (clause of hit.clauses; track clause.clause_id) {
+          <article class="clause" [class.clause--gold]="clause.gold">
+            <h4 class="clause__head">
+              <code class="clause__id">{{ clause.clause_id }}</code>
+              {{ clause.procedure_title }} — {{ clause.section_heading }}
+              @if (clause.gold) {
+                <strong class="gold-mark">złota klauzula klucza</strong>
+              }
+            </h4>
+            <p class="clause__text">{{ clause.text }}</p>
+          </article>
+        }
+      </li>
+    }
+  </ol>
+}
+<details class="clause-ranking__about">
+  <summary>Skąd zapytania i teksty klauzul</summary>
+  <p>Zapytania (z manifestu przebiegu): {{ c.query_source }}</p>
+  <p>Teksty klauzul: {{ c.clause_text_source }}</p>
+</details>

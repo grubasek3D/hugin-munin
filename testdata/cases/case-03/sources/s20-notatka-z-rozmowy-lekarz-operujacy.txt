@@ -1,0 +1,19 @@
+NOTATKA Z ROZMOWY
+Dotyczy: zgon pacjenta ${pacjent_nazwisko} ${pacjent_imie}, historia choroby nr ${nr_historii}/2026
+Data i godzina rozmowy: 22.05.2026 10:00-10:50     Forma: osobiście
+Prowadzący: pełnomocnik ds. jakości
+Rozmówca: lekarz operujący (specjalista chirurgii ogólnej), operator 11.05.2026
+Czy rozmówca zapoznał się z dokumentacją przed rozmową: tak (karta zleceń, protokół operacyjny)
+Notatkę sporządzono: 22.05.2026 12:10
+
+- Rozmówca operował pacjenta 11.05.2026 w trybie pilnym. Wg rozmówcy operację „zaczęliśmy chwilę po trzeciej”, bo wcześniej kończył zabieg na sali 1. Rozmówca podał, że do jego przyjścia pacjentem na sali 2 zajmował się zespół anestezjologiczny z asystą.
+- Wg rozmówcy operacja przebiegła bez powikłań chirurgicznych: pętla jelita była żywotna, resekcja nie była potrzebna.
+- O zleceniach pooperacyjnych rozmówca powiedział: „Zlecenia pooperacyjne wpisałem z zestawu „zlecenia pooperacyjne — chirurgia” w systemie TESTHIS, tak jak u każdego pacjenta po zabiegu.”
+- Zapytany o zlecenie morfiny doraźnie przy bólu, rozmówca odpowiedział: „W zestawie przy morfinie nie ma dawki maksymalnej, nie dopisywałem jej.”
+- Zapytany o zalecenia z konsultacji anestezjologicznej (CPAP w nocy, ciągłe monitorowanie SpO2), rozmówca odpowiedział: „Konsultację anestezjologiczną czytałem. CPAP i monitorowanie to zalecenia anestezjologa, a na oddziale jest jeden pulsoksymetr do ciągłego monitorowania i był zajęty.”
+- P: Jakie informacje o pacjencie przekazał rozmówca lekarzowi dyżurnemu po operacji? Rozmówca: „Lekarzowi dyżurnemu przekazałem, że zabieg przebiegł bez powikłań i pacjent jest stabilny.”
+- O nocy 11/12.05.2026 rozmówca powiedział: „Nikt mnie w nocy nie informował o pogorszeniu.”
+
+Ustalenia do weryfikacji:
+1. Treść zestawu „zlecenia pooperacyjne — chirurgia” w systemie TESTHIS, w tym wiersz morfiny.
+2. Liczba pulsoksymetrów do ciągłego monitorowania w Oddziale Chirurgii Ogólnej i ich wykorzystanie w nocy 11/12.05.2026.

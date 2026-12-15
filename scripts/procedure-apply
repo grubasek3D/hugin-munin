@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# The procedure-change path, step 3 (plan 1.2, D148): apply accepted proposals of
+# testdata/procedures/proposals/ without renumbering, then rebuild the retrieval
+# indexes, rerun the retrieval sheet, check every case and report the key items.
+#   scripts/procedure-apply --check      every proposal checked, nothing changed
+#   scripts/procedure-apply --dry-run    the edit and the steps, nothing done
+#   scripts/procedure-apply              every accepted proposal, for real
+# Details: python module hugin.retrieval.proposal_apply; the root README.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+backend="$here/../app/backend"
+export PYTHONPATH="$backend${PYTHONPATH:+:$PYTHONPATH}"
+exec "$backend/.venv/bin/python" -m hugin.retrieval.proposal_apply "$@"

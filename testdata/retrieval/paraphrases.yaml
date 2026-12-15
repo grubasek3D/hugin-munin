@@ -1,0 +1,165 @@
+# Paraphrase query set for the retrieval sheet (retrieval 7b).
+# Author model: Claude Sonnet 5.5 (claude-sonnet-5-5), 2026-10-27.
+# Written from testdata/procedures/ST-*.md only. The case sources, keys
+# and case-build tools were not read, so the wording is independent of
+# the case author's.
+#
+# Format (proposed here; retrieval-v1 section 7 gives none for this set).
+# Smallest shape a runner and a key reader need:
+#   queries: list of
+#     id:     unique, p-NN for paraphrases, n-NN for hard negatives
+#     kind:   paraphrase | hard_negative
+#     text:   the query, as a fact extracted from a hospital document
+#     gold:   clause ids (any one is a hit, as for the fact set); for a
+#             hard negative the clause that governs its situation
+#     confusable_with: hard negatives only, a near clause on the same
+#             topic that must not outrank the gold
+# Scoring: every query, negatives included, counts in recall and MRR
+# (hit rule 7.3). The sheet adds one line: the share of hard negatives
+# where confusable_with ranks above the gold.
+# Content is synthetic (M14).
+
+queries:
+  - id: p-01
+    kind: paraphrase
+    text: "NEWS2 = 6 o 10:00, lekarz dyżurny powiadomiony, przy łóżku o 10:20"
+    gold: [ST-PR-01.5.2]
+
+  - id: p-02
+    kind: paraphrase
+    text: "RR 28, SpO2 89%, RR skurczowe 85/50, NEWS2 8, pielęgniarka dzwoni na 333"
+    gold: [ST-PR-01.5.3]
+
+  - id: p-03
+    kind: paraphrase
+    text: "Pomiary parametrów co 4 h w dobie 1 i 2 po operacji"
+    gold: [ST-PR-01.4.1]
+
+  - id: p-04
+    kind: paraphrase
+    text: "Wynik NEWS2 policzony bez pomiaru temperatury, brak kompletu siedmiu elementów"
+    gold: [ST-PR-01.4.3]
+
+  - id: p-05
+    kind: paraphrase
+    text: "Rodzina zgłosiła niepokój o stan pacjenta, NEWS2 2, lekarza powiadomiono"
+    gold: [ST-PR-01.5.7]
+
+  - id: p-06
+    kind: paraphrase
+    text: "Hipotensja 80/45, mleczany 4,8 mmol/l, podejrzenie wstrząsu septycznego o 2:10"
+    gold: [ST-PR-02.2.2, ST-PR-02.2.3]
+
+  - id: p-07
+    kind: paraphrase
+    text: "Antybiotyk dożylny podany po 55 min od rozpoznania wstrząsu septycznego"
+    gold: [ST-PR-02.3.3]
+
+  - id: p-08
+    kind: paraphrase
+    text: "Brak antybiotyku w apteczce oddziałowej w nocy, pobrano z apteczki OAiIT"
+    gold: [ST-PR-02.5.1, ST-RO-01.4.2]
+
+  - id: p-09
+    kind: paraphrase
+    text: "Konsultacja anestezjologiczna zgłoszona o 3:15 przez telefon, pacjent w stanie zagrożenia życia"
+    gold: [ST-PR-03.2.2, ST-PR-03.2.3]
+
+  - id: p-10
+    kind: paraphrase
+    text: "Anestezjolog na bloku operacyjnym, nie może przybyć, podał przewidywany czas"
+    gold: [ST-PR-03.2.4]
+
+  - id: p-11
+    kind: paraphrase
+    text: "Zakwalifikowany do OAiIT, brak wolnego łóżka, czeka w oddziale już 90 min"
+    gold: [ST-PR-03.3.2, ST-PR-03.3.3]
+
+  - id: p-12
+    kind: paraphrase
+    text: "Karta przekazania SBAR podpisana przez lekarza przyjmującego o 14:30"
+    gold: [ST-PR-04.2.1, ST-PR-04.3.1]
+
+  - id: p-13
+    kind: paraphrase
+    text: "Przekazanie z sali pooperacyjnej na oddział po ocenie w skali Aldrete"
+    gold: [ST-PR-04.4.1]
+
+  - id: p-14
+    kind: paraphrase
+    text: "Zlecenie ustne na adrenalinę w trakcie resuscytacji, wpisane do karty po 40 min"
+    gold: [ST-PR-05.4.3, ST-PR-05.4.1]
+
+  - id: p-15
+    kind: paraphrase
+    text: "Pierwsza dawka ceftriaksonu zlecona 'od razu' o 8:00, podana o 8:50"
+    gold: [ST-PR-05.3.3]
+
+  - id: p-16
+    kind: paraphrase
+    text: "OKK, pozycja o profilaktyce antybiotykowej zaznaczona TAK bez sprawdzenia godziny podania"
+    gold: [ST-PR-06.2.4]
+
+  - id: p-17
+    kind: paraphrase
+    text: "Cefazolina 2 g i.v. przed resekcją jelita grubego, masa ciała 125 kg"
+    gold: [ST-PR-06.3.1]
+
+  - id: p-18
+    kind: paraphrase
+    text: "Rodzinę poinformowano telefonicznie o przeniesieniu do OAiIT 3 godziny po decyzji"
+    gold: [ST-PR-07.2.2]
+
+  - id: p-19
+    kind: paraphrase
+    text: "Godzina zgonu 4:12, resuscytację zakończono 4:05, w dokumentach dwie różne godziny"
+    gold: [ST-PR-08.2.2]
+
+  - id: p-20
+    kind: paraphrase
+    text: "Rodzina ustnie prosiła o odstąpienie od sekcji, brak pisemnego sprzeciwu"
+    gold: [ST-PR-08.3.3]
+
+  - id: p-21
+    kind: paraphrase
+    text: "Wpis lekarza dyżurnego niezatwierdzony w TESTHIS po zakończeniu dyżuru"
+    gold: [ST-PR-09.3.1, ST-PR-09.2.2]
+
+  - id: p-22
+    kind: paraphrase
+    text: "Dyżur medyczny w dzień roboczy 15:05-7:30, jeden anestezjolog dyżurny, tel. 333"
+    gold: [ST-RO-01.2.1, ST-RO-01.2.4]
+
+  # Hard negatives: gold is the clause that governs the situation (for a
+  # fact that breaks a clause, the clause it breaks). confusable_with is a
+  # near clause on the same topic (other threshold, role or condition)
+  # that a weak embedder may rank first.
+  - id: n-01
+    kind: hard_negative
+    text: "NEWS2 6, lekarz dyżurny przy łóżku w 15 minut od wezwania"
+    gold: [ST-PR-01.5.2]  # NEWS2 5-6: 30 min
+    confusable_with: ST-PR-01.5.4  # NEWS2 7 or more: 15 min
+
+  - id: n-02
+    kind: hard_negative
+    text: "Antybiotyk w profilaktyce okołooperacyjnej podany w ciągu 120 minut przed nacięciem skóry"
+    gold: [ST-PR-06.3.2]  # dose within 60 min before incision
+    confusable_with: ST-PR-06.2.4  # OKK item, also 60 min, checked by the coordinator
+
+  - id: n-03
+    kind: hard_negative
+    text: "Mleczany 3,1 mmol/l, kontrola po 6 godzinach od pierwszego oznaczenia"
+    gold: [ST-PR-02.3.1]  # above 2 mmol/l repeat within 2-4 h
+    confusable_with: ST-PR-02.3.4  # 4 mmol/l or higher: fluids 30 ml/kg
+
+  - id: n-04
+    kind: hard_negative
+    text: "Pielęgniarka sama poinformowała rodzinę o stanie pacjenta i rokowaniu"
+    gold: [ST-PR-07.2.4]  # the nurse gives no information on health
+    confusable_with: ST-PR-07.2.2  # the doctor notifies, within 2 h of the decision
+
+  - id: n-05
+    kind: hard_negative
+    text: "Sekcja zwłok wykonana po 6 godzinach od stwierdzenia zgonu"
+    gold: [ST-PR-08.3.4]  # not earlier than 12 h after death
+    confusable_with: ST-PR-08.3.1  # decision on autopsy, next working day

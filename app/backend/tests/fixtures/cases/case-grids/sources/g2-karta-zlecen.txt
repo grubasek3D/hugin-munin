@@ -1,0 +1,14 @@
+[SZPITAL — nazwa fikcyjna]                                   Strona 1 z 1
+Oddział Chorób Wewnętrznych
+KARTA ZLECEŃ LEKARSKICH
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Okres karty: 15.03.2026 8:00 - 16.03.2026 3:30
+
+Nr   | Zlecenie                                                                                                                                        | Godz. podania      | Zlecono                                                                  | Odstawiono | 15.03.2026                           | 16.03.2026
+Z-07 | [skreślono: Ceftriakson 1 g i.v. 1 x dz. — powód: pomyłka w dawce; data: 15.03.2026 8:45; osoba: lek. ${lekarz_1}] Ceftriakson 2 g i.v. 1 x dz. | 10:00              | 15.03.2026 8:40 lek. ${lekarz_1}                                         | —          | 10:05 piel. ${piel_1_inicjaly}       | —
+Z-08 | Paracetamol 1 g i.v. co 8 h                                                                                                                     | 6:00, 14:00, 22:00 | 15.03.2026 8:40 lek. ${lekarz_1}                                         | —          | —; 14:05 piel. ${piel_1_inicjaly}; — | —
+Z-09 | Metamizol 1 g i.v. doraźnie przy temp. > 38,5 *C, max 3 x dz.                                                                                   | doraźnie           | 15.03.2026 8:40 lek. ${lekarz_1}                                         | —          | 22:10 piel. ${piel_2_inicjaly}       | —
+Z-12 | NaCl 0,9% 1000 ml i.v. we wlewie szybkim                                                                                                        | jednorazowo        | 16.03.2026 1:35 ustnie, wpisano 16.03.2026 4:05 lek. ${lekarz_dyzurny_1} | —          | —                                    | 1:40 piel. ${piel_2_inicjaly}
+Z-13 | Gazometria, mleczany, morfologia, CRP (cito)                                                                                                    | jednorazowo        | 16.03.2026 1:35 lek. ${lekarz_dyzurny_1}                                 | —          | —                                    | —
+--------------------------------------------------------------------------
+Wydruk z systemu [nazwa fikcyjna] dnia 20.03.2026 10:12, wydrukował: ${login_wydruku}

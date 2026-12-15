@@ -1,0 +1,100 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Laboratorium
+WYNIKI BADAŃ LABORATORYJNYCH
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (1 z 5)
+Zlecający: SOR, lek. ${lekarz_sor_1}
+Tryb: pilny
+Materiał: krew żylna (krew pełna EDTA, surowica)
+Pobrano: 06.03.2026 20:20
+Przyjęto: 06.03.2026 20:31
+Wykonano: 06.03.2026 20:58
+Morfologia krwi:
+WBC 17,9 K/µl H (4,0 - 10,0)
+Hb 12,1 g/dl (12,0 - 16,0)
+PLT 168 K/µl (150 - 400)
+Badania biochemiczne:
+CRP 214,0 mg/l H (0,0 - 5,0)
+Kreatynina 1,86 mg/dl H (0,50 - 1,10)
+Mocznik 68 mg/dl H (15 - 45)
+Na 131 mmol/l L (135 - 145)
+K 4,8 mmol/l (3,5 - 5,1)
+Glukoza 338 mg/dl H (70 - 99)
+Mleczany 2,8 mmol/l H (0,5 - 2,2)
+CK 512 U/l H (26 - 192)
+Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 06.03.2026 21:05
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (2 z 5)
+Zlecający: Oddział Chorób Wewnętrznych, lek. ${lekarz_dyz_1}
+Tryb: rutynowy
+Materiał: krew żylna (krew pełna EDTA, surowica)
+Pobrano: 07.03.2026 5:50
+Przyjęto: 07.03.2026 6:25
+Wykonano: 07.03.2026 7:20
+Morfologia krwi:
+WBC 21,4 K/µl H (4,0 - 10,0)
+Hb 11,6 g/dl L (12,0 - 16,0)
+PLT 142 K/µl L (150 - 400)
+Badania biochemiczne:
+CRP 286,0 mg/l H (0,0 - 5,0)
+Kreatynina 2,14 mg/dl H (0,50 - 1,10)
+Mocznik 84 mg/dl H (15 - 45)
+Na 130 mmol/l L (135 - 145)
+K 5,1 mmol/l (3,5 - 5,1)
+Glukoza 296 mg/dl H (70 - 99)
+CK 1840 U/l H (26 - 192)
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 07.03.2026 7:40
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (3 z 5) — Gazometria krwi żylnej
+Zlecający: Oddział Chorób Wewnętrznych, lek. ${lekarz_dyz_3}
+Tryb: cito
+Materiał: krew żylna (strzykawka z heparyną)
+Pobrano: 09.03.2026 0:40
+Wykonano: 09.03.2026 0:50
+pH 7,29 L (7,32 - 7,42)
+pCO2 32 mmHg
+HCO3 15,2 mmol/l L
+BE -10,4 mmol/l L
+Mleczany 4,8 mmol/l H (0,5 - 2,2)
+Autoryzował: ${diagnosta_3}, diagnosta laboratoryjny, 09.03.2026 0:52
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (4 z 5)
+Zlecający: Oddział Chorób Wewnętrznych, lek. ${lekarz_dyz_3}
+Tryb: cito
+Materiał: krew żylna (krew pełna EDTA, surowica, osocze cytrynianowe)
+Pobrano: 09.03.2026 0:45
+Przyjęto: 09.03.2026 1:05
+Wykonano: 09.03.2026 1:30
+Morfologia krwi:
+WBC 26,8 K/µl H (4,0 - 10,0)
+Hb 10,9 g/dl L (12,0 - 16,0)
+PLT 88 K/µl L (150 - 400)
+Badania biochemiczne:
+CRP 352,0 mg/l H (0,0 - 5,0)
+Prokalcytonina 18,6 ng/ml H (< 0,5)
+Kreatynina 2,62 mg/dl H (0,50 - 1,10)
+Na 129 mmol/l L (135 - 145)
+K 5,4 mmol/l H (3,5 - 5,1)
+CK 4120 U/l H (26 - 192)
+Układ krzepnięcia:
+INR 1,6 H (0,8 - 1,2)
+APTT 46 s H (25 - 36)
+Autoryzował: ${diagnosta_3}, diagnosta laboratoryjny, 09.03.2026 1:40
+
+SPRAWOZDANIE Z BADANIA MIKROBIOLOGICZNEGO (5 z 5) — Posiew krwi (2 zestawy)
+Zlecający: Oddział Chorób Wewnętrznych, lek. ${lekarz_dyz_3}
+Materiał: krew żylna, 2 zestawy
+Data i godzina pobrania: 09.03.2026 0:45
+Wynik wstępny: 10.03.2026 14:00 — w obu zestawach wzrost; w preparacie barwionym metodą Grama ziarenkowce Gram-dodatnie w łańcuszkach.
+Wynik końcowy: 12.03.2026 10:15
+Wyhodowano: Streptococcus pyogenes — w obu zestawach.
+Lekowrażliwość:
+penicylina W
+klindamycyna W
+erytromycyna W
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 12.03.2026 10:15
+
+Objaśnienia: H — wynik powyżej zakresu referencyjnego; L — wynik poniżej zakresu referencyjnego; W — szczep wrażliwy. Zakresy referencyjne dla kobiet dorosłych.
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 25.03.2026 9:10, wydrukował: ${login_wydruku}

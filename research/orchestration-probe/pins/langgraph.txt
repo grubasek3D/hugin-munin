@@ -1,0 +1,12 @@
+# Candidate 4, LangGraph: the releases the synthesis read in their wheels on 2026-11-15
+# (5-synthesis.md, A.1), so that the run checks what was read. The rest of the tree
+# (about 41 distributions) resolves at fetch time and is recorded in the list.
+langgraph==1.2.22
+langgraph-checkpoint==4.3.2
+langgraph-checkpoint-postgres==3.2.1
+langgraph-prebuilt==1.1.2
+langgraph-sdk==0.4.14
+langchain-core==1.8.1
+langsmith==0.14.17
+psycopg==3.3.6
+psycopg-binary==3.3.6

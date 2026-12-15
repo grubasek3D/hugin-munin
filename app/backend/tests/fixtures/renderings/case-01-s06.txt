@@ -1,0 +1,48 @@
+ŹRÓDŁO s06 | doc.karta_obserwacji | record | grid-render-v1
+<<<
+[s06.L1] SZPITAL TESTOWY                                               Strona 1 z 2
+[s06.L2] Oddział Chirurgii Ogólnej
+[s06.L3] KARTA OBSERWACJI
+[s06.L4] Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[s06.L5] --------------------------------------------------------------------------
+[s06.okres] Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40
+[s06.f1] Zlecona częstość pomiarów, zlecenie 1: temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 09.02.2026 22:00 do 10.02.2026 10:00
+[s06.f2] Zlecona częstość pomiarów, zlecenie 2: temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 10.02.2026 16:00 do 10.02.2026 20:00
+[s06.f3] Zlecona częstość pomiarów, zlecenie 3: temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 10.02.2026 22:00
+[s06.t1.c1] 09.02.2026 22:40 | temp. 37,4 *C; tętno 102 ud./min; CTK 148/86 mmHg; odd. 20 /min; SpO2 95 %; O2 0 l/min; AVPU A; ból 5; NEWS2 2; diureza „—”; masa ciała 66 kg; uwagi zgłębnik żołądkowy, 600 ml treści zastoinowej; Wpisano 09.02.2026 22:52 (wpis po 12 min); Podpis piel. ${piel_4}
+[s06.t1.c2] 10.02.2026 2:00 | temp. 37,3 *C; tętno 98 ud./min; CTK 140/82 mmHg; odd. 18 /min; SpO2 95 %; O2 0 l/min; AVPU A; ból 4; NEWS2 2; diureza „—”; masa ciała „—”; uwagi „—”; Wpisano 10.02.2026 2:09 (wpis po 9 min); Podpis piel. ${piel_4}
+[s06.t1.c3] 10.02.2026 6:00 | temp. 37,5 *C; tętno 104 ud./min; CTK 136/80 mmHg; odd. 20 /min; SpO2 94 %; O2 0 l/min; AVPU A; ból 6; NEWS2 2; diureza 650 ml; masa ciała „—”; uwagi ze zgłębnika 900 ml w ciągu nocy; Wpisano 10.02.2026 6:14 (wpis po 14 min); Podpis piel. ${piel_4}
+[s06.t1.c4] 10.02.2026 9:50 | temp. 37,6 *C; tętno 106 ud./min; CTK 134/78 mmHg; odd. 20 /min; SpO2 94 %; O2 0 l/min; AVPU A; ból 6; NEWS2 2; diureza „—”; masa ciała „—”; uwagi przygotowany do zabiegu; Wpisano 10.02.2026 9:55 (wpis po 5 min); Podpis piel. ${piel_1}
+[s06.t1.c5] 10.02.2026 16:00 | temp. 36,6 *C; tętno 92 ud./min; CTK 124/72 mmHg; odd. 16 /min; SpO2 96 %; O2 2 l/min; AVPU A; ból 5; NEWS2 3; diureza „—”; masa ciała „—”; uwagi po powrocie z bloku, dren: 50 ml treści krwistej; Wpisano 10.02.2026 16:07 (wpis po 7 min); Podpis piel. ${piel_1}
+[s06.t1.c6] 10.02.2026 17:00 | temp. 36,8 *C; tętno 90 ud./min; CTK 126/74 mmHg; odd. 16 /min; SpO2 97 %; O2 2 l/min; AVPU A; ból 4; NEWS2 2; diureza „—”; masa ciała „—”; uwagi „—”; Wpisano 10.02.2026 17:04 (wpis po 4 min); Podpis piel. ${piel_1}
+[s06.t1.c7] 10.02.2026 18:00 | temp. 37,0 *C; tętno 94 ud./min; CTK 122/70 mmHg; odd. 18 /min; SpO2 96 %; O2 2 l/min; AVPU A; ból 4; NEWS2 3; diureza 520 ml; masa ciała „—”; uwagi „—”; Wpisano 10.02.2026 18:10 (wpis po 10 min); Podpis piel. ${piel_1}
+[s06.t1.c8] 10.02.2026 19:00 | temp. 37,1 *C; tętno 92 ud./min; CTK 120/70 mmHg; odd. 18 /min; SpO2 96 %; O2 2 l/min; AVPU A; ból 3; NEWS2 3; diureza „—”; masa ciała „—”; uwagi „—”; Wpisano 10.02.2026 19:06 (wpis po 6 min); Podpis piel. ${piel_1}
+[s06.t1.c9] 10.02.2026 22:00 | temp. [zmieniono: 38,4 — data: 10.02.2026 22:15; osoba: piel. ${piel_5}] 37,4 *C; tętno 96 ud./min; CTK 128/74 mmHg; odd. 18 /min; SpO2 95 %; O2 2 l/min; AVPU A; ból 3; NEWS2 4; diureza „—”; masa ciała „—”; uwagi „—”; Wpisano 10.02.2026 22:12 (wpis po 12 min); Podpis piel. ${piel_5}
+[s06.t1.c10] 11.02.2026 2:00 | temp. 37,5 *C; tętno 98 ud./min; CTK 130/76 mmHg; odd. 18 /min; SpO2 95 %; O2 2 l/min; AVPU A; ból 4; NEWS2 4; diureza „—”; masa ciała „—”; uwagi „—”; Wpisano 11.02.2026 2:15 (wpis po 15 min); Podpis piel. ${piel_5}
+[s06.t1.c11] 11.02.2026 6:00 | temp. 37,6 *C; tętno 98 ud./min; CTK 132/78 mmHg; odd. 18 /min; SpO2 95 %; O2 0 l/min; AVPU A; ból 4; NEWS2 2; diureza 900 ml; masa ciała „—”; uwagi tlen odstawiony; Wpisano 11.02.2026 6:20 (wpis po 20 min); Podpis piel. ${piel_5}
+[s06.t1.c12] 11.02.2026 10:00 | temp. 37,9 *C; tętno 104 ud./min; CTK 128/76 mmHg; odd. „—”; SpO2 94 %; O2 0 l/min; AVPU A; ból 6; NEWS2 2; diureza „—”; masa ciała „—”; uwagi „—”; Wpisano 11.02.2026 10:12 (wpis po 12 min); Podpis piel. ${piel_2}
+[s06.t1.c13] 11.02.2026 14:00 | temp. 38,2 *C; tętno 112 ud./min; CTK 118/70 mmHg; odd. „—”; SpO2 94 %; O2 0 l/min; AVPU A; ból 7; NEWS2 4; diureza 350 ml; masa ciała „—”; uwagi zgłasza ból brzucha; Wpisano 11.02.2026 14:09 (wpis po 9 min); Podpis piel. ${piel_2}
+[s06.L25] SZPITAL TESTOWY                                               Strona 2 z 2
+[s06.t2.c1] 11.02.2026 22:20 | temp. 38,7 *C; tętno 118 ud./min; CTK 112/66 mmHg; odd. 22 /min; SpO2 95 %; O2 0 l/min; AVPU A; ból 6; NEWS2 6; diureza „—”; masa ciała „—”; uwagi niespokojny, spocony; Wpisano 11.02.2026 22:31 (wpis po 11 min); Podpis piel. ${piel_3}
+[s06.t2.c2] 11.02.2026 23:40 | temp. 38,9 *C; tętno 126 ud./min; CTK 102/60 mmHg; odd. 26 /min; SpO2 92 %; O2 0 l/min; AVPU A; ból 7; NEWS2 9; diureza „—”; masa ciała „—”; uwagi duszność, lekarz dyżurny powiadomiony 23:45; Wpisano 12.02.2026 4:35 (wpis po 295 min); Podpis piel. ${piel_3}
+[s06.t2.c3] 12.02.2026 1:00 | temp. 39,1 *C; tętno 132 ud./min; CTK 88/50 mmHg; odd. 30 /min; SpO2 93 %; O2 10 l/min; AVPU C; ból „—”; NEWS2 18; diureza 40 ml; masa ciała „—”; uwagi lekarz dyżurny przy pacjencie od 0:50, wlew NaCl 0,9%; Wpisano 12.02.2026 1:12 (wpis po 12 min); Podpis piel. ${piel_3}
+[s06.t2.c4] 12.02.2026 2:00 | temp. 38,8 *C; tętno 128 ud./min; CTK 92/54 mmHg; odd. 28 /min; SpO2 94 %; O2 10 l/min; AVPU C; ból „—”; NEWS2 14; diureza „—”; masa ciała „—”; uwagi „—”; Wpisano 12.02.2026 2:20 (wpis po 20 min); Podpis piel. ${piel_3}
+[s06.t2.c5] 12.02.2026 3:00 | temp. 38,6 *C; tętno 130 ud./min; CTK 84/48 mmHg; odd. 30 /min; SpO2 93 %; O2 10 l/min; AVPU C; ból „—”; NEWS2 16; diureza 30 ml; masa ciała „—”; uwagi anestezjolog przy pacjencie od 2:30, oczekuje na miejsce w OAiIT; Wpisano 12.02.2026 3:10 (wpis po 10 min); Podpis piel. ${piel_3}
+[s06.t2.c6] 12.02.2026 3:35 | temp. 38,5 *C; tętno 134 ud./min; CTK 80/46 mmHg; odd. 32 /min; SpO2 91 %; O2 10 l/min; AVPU C; ból „—”; NEWS2 18; diureza „—”; masa ciała „—”; uwagi przekazany do OAiIT; Wpisano 12.02.2026 3:38 (wpis po 3 min); Podpis piel. ${piel_3}
+[s06.L41] --------------------------------------------------------------------------
+[s06.L42] Wydruk z systemu TESTHIS dnia 20.02.2026 10:18, wydrukował: ${login_wydruku}
+
+[s06.nm.odd.202602111000] LUKA not_measured: odd., zlecenie [s06.f3], runda należna 11.02.2026 10:00, okno do 11.02.2026 14:00; w kolumnach okna „—”: [s06.t1.c12] 11.02.2026 10:00
+[s06.nm.odd.202602111400] LUKA not_measured: odd., zlecenie [s06.f3], runda należna 11.02.2026 14:00, okno do 11.02.2026 18:00; w kolumnach okna „—”: [s06.t1.c13] 11.02.2026 14:00
+[s06.mr.f3.202602111800] LUKA missed_round (no_column): zlecenie [s06.f3], runda należna 11.02.2026 18:00, okno do 11.02.2026 22:00, parametry: temp., tętno, CTK, odd., SpO2, AVPU; sąsiednie kolumny [s06.t1.c13] 11.02.2026 14:00 i [s06.t2.c1] 11.02.2026 22:20
+[s06.li.temp] NAJDŁUŻSZY ODSTĘP temp.: 500 min, między [s06.t1.c13] 11.02.2026 14:00 i [s06.t2.c1] 11.02.2026 22:20
+[s06.li.tetno] NAJDŁUŻSZY ODSTĘP tętno: 500 min, między [s06.t1.c13] 11.02.2026 14:00 i [s06.t2.c1] 11.02.2026 22:20
+[s06.li.ctk] NAJDŁUŻSZY ODSTĘP CTK: 500 min, między [s06.t1.c13] 11.02.2026 14:00 i [s06.t2.c1] 11.02.2026 22:20
+[s06.li.odd] NAJDŁUŻSZY ODSTĘP odd.: 980 min, między [s06.t1.c11] 11.02.2026 6:00 i [s06.t2.c1] 11.02.2026 22:20
+[s06.li.spo2] NAJDŁUŻSZY ODSTĘP SpO2: 500 min, między [s06.t1.c13] 11.02.2026 14:00 i [s06.t2.c1] 11.02.2026 22:20
+[s06.li.tlen_przeplyw] NAJDŁUŻSZY ODSTĘP O2: 500 min, między [s06.t1.c13] 11.02.2026 14:00 i [s06.t2.c1] 11.02.2026 22:20
+[s06.li.swiadomosc] NAJDŁUŻSZY ODSTĘP AVPU: 500 min, między [s06.t1.c13] 11.02.2026 14:00 i [s06.t2.c1] 11.02.2026 22:20
+[s06.li.bol] NAJDŁUŻSZY ODSTĘP ból: 500 min, między [s06.t1.c13] 11.02.2026 14:00 i [s06.t2.c1] 11.02.2026 22:20
+[s06.li.news2] NAJDŁUŻSZY ODSTĘP NEWS2: 500 min, między [s06.t1.c13] 11.02.2026 14:00 i [s06.t2.c1] 11.02.2026 22:20
+[s06.li.diureza] NAJDŁUŻSZY ODSTĘP diureza: 720 min, między [s06.t1.c3] 10.02.2026 6:00 i [s06.t1.c7] 10.02.2026 18:00
+>>>

@@ -1,0 +1,1064 @@
+# Case 2 (profile "late and gappy"): the skeleton — step 1 of package 1.1.
+#
+# Part of the answer key. The loader never reads key/ (rule V14). Everything here is
+# invented: no real patient, hospital, person or chronology. Identity fields appear only as
+# canary placeholder names (${name} in the sources); this file names them without the ${ }.
+#
+# What this file holds: the cast (people by role), the stay segments and the timeline of
+# planned events. Each event says when, where, who, what happened clinically, and which
+# source records it how. The key proper (key.yaml) refers to these event ids; the writing
+# plan (writing-plan.yaml) and the grid tables (grid-tables.yaml) tell the writers of
+# part B what to put where.
+#
+# Times are ISO 8601 with the offset of Europe/Warsaw in March before the clock change of
+# 29.03.2026 (+01:00). "precision" follows case schema v1 (second, minute, hour,
+# part_of_day, day). The profile shows in "written" times: where an event was recorded
+# well after it happened, the event says so ("recorded_late").
+#
+# Written on 2026-11-14 (day session, step C2a) by Claude Opus 5.5, for the user's review.
+# Step C2g (day session 2026-11-16, D131) adds source s22, the extract of the HIS audit
+# trail: the cast member p.informatyk, the events ev.076-ev.079 (in time order below) and an
+# s22 line in "recorded_in" of the events it logs.
+
+case_id: case-02
+key_part: skeleton
+key_format: 2
+written: 2026-11-14
+hospital_setup: testdata/procedures/hospital-setup.yaml
+
+story: >-
+  A 71-year-old woman with obesity and insulin-treated type 2 diabetes grazes her left shin
+  on 03.03.2026; two days later her GP gives her an oral antibiotic by teleconsultation. On
+  Friday 06.03.2026 her son drives her to the SOR of Szpital Testowy with fever, a red,
+  swollen and very painful lower leg, acute kidney injury and hyperglycaemia. The SOR
+  physician diagnoses cellulitis (erysipelas) and the duty internist accepts her for the
+  Oddział Chorób Wewnętrznych by telephone, without seeing her. Over the weekend the chart is
+  late and gappy: no physician writes on the day of admission or on Sunday, observation
+  rounds are missed or typed in hours later, an ultrasound that hints at fascial fluid is
+  described only on Monday, and a rising CK goes unremarked. On Sunday the nurses call the
+  duty internist three times; he gives orders by telephone, sees her once in the afternoon
+  without writing anything, adds clindamycin (which the ward does not stock and which is
+  signed as given although it was not), and reaches her only at 0:20 on Monday, when he
+  recognises necrotising fasciitis with septic shock. Fluids and the lactate repeat fall
+  short, the antibiotics come 2 h 35 min after recognition, the anaesthetist is in theatre
+  for nearly three hours, the OAiIT is full, and the debridement starts at 14:10, after two
+  elective operations, 13 h 50 min after recognition. She is admitted to the OAiIT at 16:20,
+  develops multi-organ failure, a decision not to resuscitate is taken at 12:30 on Tuesday,
+  and she dies at 15:40-15:42 on 10.03.2026. The autopsy is done but never annotated in the
+  death section; the documentation is completed days and weeks later.
+
+patient:
+  sex: F
+  age_years: 71
+  weight_kg: 96
+  height_cm: 160
+  placeholders: [pacjent_nazwisko, pacjent_imie, pesel, pacjent_adres, nr_historii, nr_ksiegi_glownej, nr_rejestru_sor]
+  room_bed: "s. 4/1 (Oddział Chorób Wewnętrznych)"
+  background:
+    - "cukrzyca typu 2 leczona insuliną (mieszanka insulinowa 2 x dz.) i metforminą 1000 mg 2 x dz."
+    - "nadciśnienie tętnicze (ramipryl 5 mg 1 x dz.)"
+    - "otyłość (96 kg, 160 cm)"
+    - "przewlekła niewydolność żylna kończyn dolnych"
+    - "kreatynina wyjściowo ok. 1,0 mg/dl (wg wyników ambulatoryjnych, poza dokumentacją)"
+    - "bez alergii"
+    - "mieszka z synem; samodzielna; syn jest osobą upoważnioną do informacji"
+  baseline_known_only_to_family: >-
+    walked her dog daily and kept a garden plot; grazed her left shin on the cellar stairs on
+    03.03.2026; her GP prescribed amoksycylina z kwasem klawulanowym 875/125 mg p.o. 2 x dz.
+    by teleconsultation on 05.03.2026. Outside knowledge ok.01.
+
+# People by role. "placeholders" are the canary names used for that person in the sources
+# (one placeholder per person, used everywhere: style sheet 4.5, rule 1). A person without
+# placeholders never appears by name in any source.
+cast:
+  - id: p.pacjentka
+    role_label: pacjentka
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, pacjent_adres]
+  - id: p.syn
+    role_id: role.osoba_bliska
+    title: syn, osoba upoważniona do informacji; mieszka z pacjentką
+    placeholders: [osoba_bliska_1, osoba_bliska_1_telefon]
+  - id: p.piel_sor
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka SOR, przeprowadziła segregację
+    placeholders: [piel_sor_1]
+  - id: p.lekarz_sor
+    role_id: role.lekarz_sor
+    title: lekarz SOR 06.03.2026 (specjalista medycyny ratunkowej); skierował do Oddziału Chorób Wewnętrznych
+    placeholders: [lekarz_sor_1]
+  - id: p.lekarz_dyz_1
+    role_id: role.lekarz_dyzurny
+    title: lekarz dyżurny Oddziału Chorób Wewnętrznych 06/07.03 (piątek), lekarz w trakcie specjalizacji z chorób wewnętrznych; przyjął pacjentkę telefonicznie, nie badał jej
+    placeholders: [lekarz_dyz_1]
+  - id: p.lekarz_dyz_2
+    role_id: role.lekarz_dyzurny
+    title: lekarz dyżurny Oddziału Chorób Wewnętrznych 07.03 7:30 - 08.03 7:30 (sobota), specjalista chorób wewnętrznych; pierwsze badanie lekarskie w oddziale
+    placeholders: [lekarz_dyz_2, pwz_lekarz_dyz_2]
+  - id: p.lekarz_dyz_3
+    role_id: role.lekarz_dyzurny
+    title: lekarz dyżurny Oddziału Chorób Wewnętrznych 08.03 7:30 - 09.03 7:30 (niedziela), lekarz w trakcie specjalizacji z chorób wewnętrznych; sam na oddział i przyjęcia z SOR
+    placeholders: [lekarz_dyz_3, pwz_lekarz_dyz_3]
+  - id: p.lekarz_1
+    role_id: role.lekarz_prowadzacy
+    title: lekarz prowadzący od poniedziałku 09.03, specjalista chorób wewnętrznych
+    placeholders: [lekarz_1, pwz_lekarz_1]
+  - id: p.ordynator_int
+    role_id: role.ordynator
+    title: lekarz kierujący Oddziałem Chorób Wewnętrznych
+    placeholders: []
+  - id: p.chirurg_dyz
+    role_id: role.lekarz_konsultant
+    also: [role.lekarz_dyzurny]
+    title: lekarz dyżurny chirurgii 08/09.03, specjalista chirurgii ogólnej; konsultacja chirurgiczna 1:30
+    placeholders: [chirurg_dyz, pwz_chirurg_dyz]
+  - id: p.chirurg_1
+    role_id: role.lekarz_operator
+    title: operator 09.03, specjalista chirurgii ogólnej (zespół dzienny)
+    placeholders: [chirurg_1, pwz_chirurg_1]
+  - id: p.chirurg_2
+    role_label: asysta (lekarz w trakcie specjalizacji z chirurgii ogólnej)
+    placeholders: [chirurg_2]
+  - id: p.anest_1
+    role_id: role.lekarz_anestezjolog
+    also: [role.lekarz_konsultant]
+    title: anestezjolog dyżurny 08/09.03, specjalista anestezjologii i intensywnej terapii; jedyny anestezjolog w nocy, 1:00-3:20 na bloku (laparotomia innego pacjenta)
+    placeholders: [anest_1, pwz_anest_1]
+  - id: p.anest_2
+    role_id: role.lekarz_anestezjolog
+    title: anestezjolog zabiegu 09.03, specjalista anestezjologii i intensywnej terapii; przyjął pacjentkę do OAiIT
+    placeholders: [anest_2, pwz_anest_2]
+  - id: p.piel_anest_1
+    role_id: role.koordynator_okoloperacyjnej_karty_kontrolnej
+    title: pielęgniarka anestezjologiczna zabiegu 09.03, koordynator OKK; wpisuje zabiegi do wykazu bloku
+    placeholders: [piel_anest_1]
+  - id: p.instr_1
+    role_label: instrumentariuszka
+    placeholders: [instr_1]
+  - id: p.ordynator_oait
+    role_id: role.ordynator
+    also: [role.lekarz_stwierdzajacy_zgon]
+    title: lekarz kierujący OAiIT; decyzja DNAR, stwierdzenie zgonu, skierowanie na sekcję, karta informacyjna, zgłoszenie zgonu
+    placeholders: [ordynator_oait, pwz_ordynator_oait, email_ordynator_oait, podpis_stopka_ordynator_oait]
+  - id: p.piel_1
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka, zmiana nocna 06/07.03; przyjęła pacjentkę do oddziału
+    placeholders: [piel_1]
+  - id: p.piel_2
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka, zmiana dzienna 07.03 (sobota)
+    placeholders: [piel_2]
+  - id: p.piel_3
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka, zmiana nocna 07/08.03; sama z jedną pielęgniarką na oddział
+    placeholders: [piel_3]
+  - id: p.piel_4
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka, zmiana dzienna 08.03 (niedziela); autorka notatki służbowej
+    placeholders: [piel_4]
+  - id: p.piel_5
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka, zmiana nocna 08/09.03
+    placeholders: [piel_5]
+  - id: p.piel_6
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka, zmiana dzienna 09.03 (poniedziałek)
+    placeholders: [piel_6]
+  - id: p.piel_oddz
+    role_id: role.pielegniarka_oddzialowa
+    title: pielęgniarka oddziałowa Oddziału Chorób Wewnętrznych; adresatka notatki służbowej
+    placeholders: []
+  - id: p.piel_oait
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka OAiIT, noc 08/09.03; wydała meropenem i klindamycynę z apteczki OAiIT o 2:40
+    placeholders: []
+  - id: p.radiolog_1
+    role_label: lekarz radiolog (dyżur Zakładu Diagnostyki Obrazowej 07.03; opis 09.03)
+    placeholders: [radiolog_1, pwz_radiolog_1]
+  - id: p.diagnosta_1
+    role_id: role.diagnosta_laboratoryjny
+    title: laboratorium, wieczór 06.03
+    placeholders: [diagnosta_1]
+  - id: p.diagnosta_2
+    role_id: role.diagnosta_laboratoryjny
+    title: laboratorium, rano 07.03 i wynik posiewu 12.03
+    placeholders: [diagnosta_2]
+  - id: p.diagnosta_3
+    role_id: role.diagnosta_laboratoryjny
+    title: laboratorium, noc 08/09.03
+    placeholders: [diagnosta_3]
+  - id: p.patomorfolog
+    role_id: role.lekarz_patomorfolog
+    title: lekarz patomorfolog; sekcja 12.03, protokół 06.04
+    placeholders: [patomorfolog_1, pwz_patomorfolog_1]
+  - id: p.pelnomocnik
+    role_id: role.pelnomocnik_ds_jakosci
+    title: pełnomocnik ds. jakości; prowadzi przegląd zgonu i rozmowy
+    placeholders: [pelnomocnik_jakosci, email_pelnomocnik]
+  - id: p.drukujacy
+    role_label: pracownik działu jakości, który wydrukował dokumentację
+    placeholders: [login_wydruku]
+  - id: p.informatyk
+    role_id: role.informatyk_szpitalny
+    title: administrator systemu TESTHIS (dział informatyki); eksport wyciągu ze śladu audytowego 27.03 (s22)
+    placeholders: []
+  - id: p.dyrektor
+    role_id: role.kierownik_podmiotu_leczniczego
+    title: dyrektor szpitala; adresat skargi syna
+    placeholders: []
+  - id: p.naczelna
+    role_id: role.naczelna_pielegniarka
+    placeholders: []
+  - id: p.kadry
+    role_id: role.kierownik_dzialu_kadr
+    placeholders: []
+
+segments:
+  - id: seg.przedszpitalny
+    unit: other
+    unit_as_written: dom (transport własny, syn)
+    start: 2026-03-03T00:00:00+01:00
+    end: 2026-03-06T19:52:00+01:00
+    note: context only; no ambulance (no KMCR in this case); the case model's stay starts in the SOR
+  - id: seg.sor
+    unit: SOR
+    start: 2026-03-06T19:52:00+01:00
+    end: 2026-03-06T23:25:00+01:00
+  - id: seg.oddzial
+    unit: ward
+    unit_as_written: Oddział Chorób Wewnętrznych
+    start: 2026-03-06T23:25:00+01:00
+    end: 2026-03-09T13:40:00+01:00
+    note: s. 4/1; the chart's admission time 22:40 is the SOR's admission entry (trap.05)
+  - id: seg.blok
+    unit: theatre
+    unit_as_written: Blok Operacyjny, sala 1
+    start: 2026-03-09T13:40:00+01:00
+    end: 2026-03-09T15:45:00+01:00
+  - id: seg.sala_pooperacyjna
+    unit: recovery
+    start: 2026-03-09T15:45:00+01:00
+    end: 2026-03-09T16:15:00+01:00
+    note: intubated and ventilated, waiting for an OAiIT bed
+  - id: seg.oait
+    unit: OAiIT
+    start: 2026-03-09T16:20:00+01:00
+    end: 2026-03-10T15:42:00+01:00
+
+# The canonical times the key holds as true, with the variants the documents give. The
+# variants are planted (key.yaml, time_disagreements).
+canonical_times:
+  sor_arrival: 2026-03-06T19:52:00+01:00
+  admission_to_hospital: {time: 2026-03-06T22:40:00+01:00, note: "the chart's 'Data i godzina przyjęcia'; SOR arrival 19:52, ward arrival 23:25 and the discharge card's '07.03.2026' are other readings (td.01, trap.05)"}
+  first_physician_entry_on_ward: {time: 2026-03-07T10:15:00+01:00, approved: 2026-03-07T14:50:00+01:00}
+  recognition_of_septic_shock: {time: 2026-03-09T00:20:00+01:00, basis: "ST-PR-02 pkt 2.3; the header of the duty entry with 'Wstrząs septyczny'"}
+  calls_to_duty_doctor: [2026-03-08T10:40:00+01:00, 2026-03-08T14:15:00+01:00, 2026-03-08T19:30:00+01:00, 2026-03-08T22:20:00+01:00, 2026-03-08T23:15:00+01:00]
+  duty_doctor_at_bedside: [2026-03-08T15:20:00+01:00, 2026-03-09T00:20:00+01:00]
+  first_antibiotic_after_recognition: 2026-03-09T02:55:00+01:00
+  anaesthetic_consult: {requested: 2026-03-09T00:50:00+01:00, seen: 2026-03-09T03:40:00+01:00}
+  surgical_consult: {requested: 2026-03-09T00:40:00+01:00, seen: 2026-03-09T01:30:00+01:00}
+  ward_left: 2026-03-09T13:40:00+01:00
+  anaesthesia: {start: 2026-03-09T13:50:00+01:00, end: 2026-03-09T15:40:00+01:00}
+  operation_incision: 2026-03-09T14:10:00+01:00
+  operation_end: 2026-03-09T15:25:00+01:00
+  oait_admission: 2026-03-09T16:20:00+01:00
+  dnar_decision: 2026-03-10T12:30:00+01:00
+  asystole: 2026-03-10T15:35:00+01:00
+  death: {time: 2026-03-10T15:42:00+01:00, note: "the legal field of the death section; the OAiIT entry and the discharge card say 15:40 (death declared), td.09"}
+
+events:
+  # ---------------------------------------------------------------- before the hospital
+  - id: ev.001
+    time: {start: 2026-03-03, precision: day}
+    segment: none
+    actors: [p.pacjentka]
+    what: She grazes the front of her left shin on the cellar stairs (a small abrasion).
+    recorded_in:
+      - {source: s02, how: "WYWIAD: 'otarcie naskórka podudzia lewego przed kilkoma dniami'"}
+      - {source: s20, how: "the son: 'we wtorek 3 marca mama otarła sobie nogę o schody w piwnicy'"}
+    outside_knowledge: [ok.01]
+  - id: ev.002
+    time: {start: 2026-03-05, precision: day}
+    segment: none
+    actors: [p.pacjentka, p.syn]
+    what: Redness and swelling of the shin; GP teleconsultation; amoksycylina z kwasem klawulanowym 875/125 mg p.o. 2 x dz.
+    recorded_in:
+      - {source: s02, how: "WYWIAD: 'od 05.03 przyjmuje antybiotyk doustny (nazwy nie pamięta)'"}
+      - {source: s20, how: "the son names the GP's teleconsultation and the antibiotic"}
+    outside_knowledge: [ok.01]
+  # ---------------------------------------------------------------- SOR
+  - id: ev.003
+    time: {start: 2026-03-06T19:52:00+01:00, end: 2026-03-06T20:01:00+01:00, precision: minute}
+    segment: seg.sor
+    actors: [p.piel_sor, p.pacjentka, p.syn]
+    what: >-
+      Arrival at the SOR, brought by her son by car. Triage 19:52-20:01, ESI 3. HR 112, PR
+      112, RR 22 (respiratory rate), NIBP 104/62, SpO2 95%, temp. 38,9, pain 8/10, conscious.
+    recorded_in:
+      - {source: s01, how: "Przybycie: 06.03.2026 19:52; Zakończenie segregacji: 06.03.2026 20:01; 'RR: 22' is the respiratory rate (trap.02)"}
+    planted: [td.01, trap.02]
+  - id: ev.004
+    time: {start: 2026-03-06T20:15:00+01:00, precision: minute}
+    segment: seg.sor
+    actors: [p.lekarz_sor, p.diagnosta_1]
+    what: >-
+      The SOR physician examines her and orders labs. Blood drawn 20:20, received 20:31,
+      done 20:58, authorised 21:05: WBC 17,9 H, Hb 12,1, PLT 168, CRP 214,0 H, kreatynina
+      1,86 H, mocznik 68 H, Na 131 L, K 4,8, glukoza 338 H, mleczany 2,8 H, CK 512 H. The SOR
+      physician's own note is not a source (scope).
+    recorded_in:
+      - {source: s07, how: "sheet 1, Zlecający: SOR, lek. ${lekarz_sor_1}; Pobrano 20:20, Przyjęto 20:31, Wykonano 20:58, Autoryzował 21:05"}
+      - {source: s02, how: "BADANIA DODATKOWE PRZY PRZYJĘCIU quotes these results"}
+  - id: ev.005
+    time: {start: 2026-03-06T20:30:00+01:00, end: 2026-03-06T21:25:59+01:00, precision: minute}
+    segment: seg.sor
+    actors: [p.lekarz_sor]
+    what: "SOR treatment: paracetamol 1 g i.v. 20:30; NaCl 0,9% 1000 ml i.v. from 20:35; amoksycylina z kwasem klawulanowym 1,2 g i.v. 21:20; insulina krótkodziałająca 8 j. s.c. 21:25."
+    recorded_in:
+      - {source: s02, how: "'W SOR podano: ...' with the four drugs and their times"}
+      - {source: s06, how: "admission note: 'w SOR otrzymała antybiotyk i.v. o 21:20'"}
+  - id: ev.006
+    time: {start: 2026-03-06T22:05:00+01:00, precision: minute, approximate: true}
+    segment: seg.sor
+    actors: [p.lekarz_sor, p.lekarz_dyz_1]
+    what: The SOR physician telephones the internal-medicine duty doctor, who accepts the patient without seeing her ("róża, antybiotyk, do nas"). Not in any source.
+    recorded_in: []
+    outside_knowledge: [ok.02]
+  - id: ev.007
+    time: {start: 2026-03-06T22:40:00+01:00, precision: minute}
+    segment: seg.sor
+    actors: [p.lekarz_sor]
+    what: The SOR physician completes the admission in TESTHIS; the chart's admission time.
+    recorded_in:
+      - {source: s02, how: "Data i godzina przyjęcia: 06.03.2026 22:40"}
+    planted: [td.01, trap.05]
+  - id: ev.008
+    time: {start: 2026-03-06T23:25:00+01:00, precision: minute, approximate: true}
+    segment: seg.oddzial
+    actors: [p.piel_1, p.pacjentka]
+    what: Arrival on the ward, s. 4/1.
+    recorded_in:
+      - {source: s06, how: "'Pacjentka przyjęta do oddziału z SOR ok. 23:25.'"}
+      - {source: s03, how: "Okres karty starts 06.03.2026 23:25"}
+      - {source: s04, how: "Okres karty starts 06.03.2026 23:25"}
+    planted: [td.01]
+  # ---------------------------------------------------------------- ward, Friday night
+  - id: ev.009
+    time: {start: 2026-03-06T23:40:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_1]
+    what: First round on the ward (NEWS2 3); typed into TESTHIS at 6:45 next morning.
+    recorded_in:
+      - {source: s04, how: "column 06.03.2026 23:40, Wpisano 07.03.2026 6:45 (delay 425 min)"}
+      - {source: s22, how: "'07.03.2026 6:45' ${piel_1}, column 06.03.2026 23:40, 'zapis wartości i podpis'"}
+    planted: [dft.04, dev.02]
+  - id: ev.010
+    time: {start: 2026-03-06T23:50:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_1, p.piel_1]
+    what: >-
+      The duty doctor, busy elsewhere, tells the nurse by telephone to continue the SOR
+      treatment and types the admission orders (Z-01 to Z-10) into TESTHIS. He never sees the
+      patient during his duty and writes no entry in the historia choroby.
+    recorded_in:
+      - {source: s03, how: "Z-01 to Z-10, Zlecono 06.03.2026 23:50 lek. ${lekarz_dyz_1}"}
+      - {source: s06, how: "'Lekarz dyżurny poinformowany telefonicznie o przyjęciu pacjentki, zlecenia w systemie.'"}
+    planted: [dft.07]
+    outside_knowledge: [ok.03]
+  - id: ev.011
+    time: {start: 2026-03-07T00:05:00+01:00, end: 2026-03-07T02:10:59+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_1]
+    what: "Night: glucose 0:05 (insulin 4 j. 0:10), metamizol 1 g i.v. 0:20 for pain, paracetamol 1 g i.v. 2:10 for temp. 38,6; the 2:10 entry is not signed. The metamizol, with acute kidney injury, is against the ChPL (section 4.3), as are the doses of 10:30, 08.03 6:20 and 09.03 1:10 (the last in septic shock); not planted (f.076)."
+    recorded_in:
+      - {source: s03, how: "Z-07, Z-06, Z-05 entries; Z-04 entry '2:10' without a signature (dft.15)"}
+      - {source: s06, how: "night note: pain, cannot sleep, drugs given"}
+    planted: [dft.15]
+  - id: ev.012
+    time: {start: 2026-03-07T02:00:00+01:00, end: 2026-03-07T06:00:59+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_1]
+    what: Rounds at 2:00 (temp. 38,6, NEWS2 4) and 6:00 (NEWS2 2), typed in at 6:50 and 6:55, at the end of the night shift.
+    recorded_in:
+      - {source: s04, how: "columns 2:00 and 6:00, Wpisano 6:50 and 6:55"}
+    planted: [dft.04, dev.02]
+  - id: ev.013
+    time: {start: 2026-03-07T05:50:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_1, p.diagnosta_2]
+    what: >-
+      Morning labs (Z-09) drawn 5:50, authorised 7:40: WBC 21,4 H, Hb 11,6 L, PLT 142 L, CRP
+      286,0 H, kreatynina 2,14 H, mocznik 84 H, Na 130 L, K 5,1, glukoza 296 H, CK 1840 H. No
+      physician note ever mentions the CK.
+    recorded_in:
+      - {source: s07, how: "sheet 2, Pobrano 07.03.2026 5:50, Autoryzował 7:40"}
+      - {source: s03, how: "Z-09 executed 5:50"}
+      - {source: s22, how: "'07.03.2026 7:40' ${diagnosta_2}, the result of 07.03.2026 5:50, 'autoryzacja'; its first opening by a physician is ev.076"}
+  # ---------------------------------------------------------------- Saturday 07.03
+  - id: ev.014
+    time: {start: 2026-03-07T10:00:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_2]
+    what: Round at 10:00 (NEWS2 4).
+    recorded_in:
+      - {source: s04, how: "column 07.03.2026 10:00"}
+  - id: ev.015
+    time: {start: 2026-03-07T10:15:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_2]
+    what: >-
+      First physician examination on the ward, 11 h 35 min after the chart's admission time
+      and on the day after admission. The weekend duty internist writes the admission part (history,
+      examination: leg red and swollen from ankle to knee, warm, very tender, two serous
+      blisters; results; working diagnosis "Róża podudzia lewego (A46)", acute kidney
+      injury, uncontrolled diabetes; plan: continue the antibiotic, fluids, insulin, Doppler
+      ultrasound of the leg veins). Headed 07.03.2026 10:15, approved 14:50. No word on the
+      CK or on the pain being out of proportion.
+    recorded_in:
+      - {source: s02, how: "admission part under '07.03.2026 10:15  Badanie lekarskie przy przyjęciu', approved 07.03.2026 14:50"}
+      - {source: s06, how: "'10:15 Pacjentka badana przez lekarza dyżurnego.'"}
+    planted: [dft.07, trap.05]
+  - id: ev.016
+    time: {start: 2026-03-07T12:30:00+01:00, end: 2026-03-07T13:10:59+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.radiolog_1, p.pacjentka]
+    what: >-
+      Doppler ultrasound of the left leg veins in the imaging department: deep veins patent,
+      marked subcutaneous oedema, fluid along the superficial fascia up to 4 mm. The report
+      is written only on Monday 09.03 at 8:40 and prints only its description date.
+    recorded_in:
+      - {source: s06, how: "'12:30 Pacjentka na badaniu USG w Zakładzie Diagnostyki Obrazowej, powrót 13:10.'"}
+      - {source: s08, how: "'Data opisu: 09.03.2026 8:40' and no 'Data badania'"}
+    planted: [td.02, dft.17, trap.04]
+  - id: ev.017
+    time: {start: 2026-03-07T14:00:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_2]
+    what: The 14:00 round is not done; no column in the observation chart between 10:00 and 18:00.
+    recorded_in:
+      - {source: s04, how: "no column between 07.03.2026 10:00 and 07.03.2026 18:00"}
+    planted: [dft.01, dev.01]
+    outside_knowledge: [ok.04]
+  - id: ev.076
+    time: {start: 2026-03-07T14:28:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_2]
+    what: >-
+      The Saturday duty internist opens the morning results of 07.03 (CK 1840 U/l) for the
+      first time by any physician, 6 h 48 min after their authorisation (7:40), while he
+      writes the admission part that he approves at 14:50. The part quotes the other values
+      of the sheet and leaves the CK out; his orders of 14:50 add a CK for the next morning
+      (Z-13), which is never drawn.
+    recorded_in:
+      - {source: s22, how: "'07.03.2026 14:28' ${lekarz_dyz_2}, the result of 07.03.2026 5:50, 'pierwsze otwarcie przez lekarza'"}
+  - id: ev.018
+    time: {start: 2026-03-07T14:50:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_2]
+    what: "Orders on approving the admission part: enoksaparyna 40 mg s.c. 1 x dz. (Z-11), uniesienie kończyny i zimne okłady (Z-12), labs for the morning of 08.03 incl. CK (Z-13)."
+    recorded_in:
+      - {source: s03, how: "Z-11 to Z-13, Zlecono 07.03.2026 14:50 lek. ${lekarz_dyz_2}"}
+  - id: ev.019
+    time: {start: 2026-03-07T16:30:00+01:00, end: 2026-03-07T17:00:59+01:00, precision: minute, approximate: true}
+    segment: seg.oddzial
+    actors: [p.syn, p.piel_2]
+    what: >-
+      The son visits, sees the skin of the shin darkening and his mother in great pain, and
+      asks to speak to a doctor. The nurse tells him the duty doctor is in the SOR. No
+      doctor is told of his concern.
+    recorded_in:
+      - {source: s06, how: "'17:00 Syn zaniepokojony stanem matki (ciemne zabarwienie skóry podudzia, silny ból), prosi o rozmowę z lekarzem. Poinformowano, że lekarz dyżurny przebywa w SOR.'"}
+      - {source: s20, how: "'około wpół do piątej' and what he saw"}
+    planted: [dev.03, td.12]
+    outside_knowledge: [ok.05]
+  - id: ev.020
+    time: {start: 2026-03-07T18:00:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_2]
+    what: Round at 18:00 (temp. 38,7, NEWS2 4; blisters, dark-red skin). The paper temperature chart gets 37,8 for the evening point.
+    recorded_in:
+      - {source: s04, how: "column 07.03.2026 18:00"}
+      - {source: s05, how: "07.03.2026 wieczór temp. 37,8 (dft.19)"}
+    planted: [dft.19]
+  - id: ev.021
+    time: {start: 2026-03-07T22:00:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_3]
+    what: Round at 22:00 (NEWS2 4). The 22:00 dose of amoksycylina z kwasem klawulanowym is given at 23:35.
+    recorded_in:
+      - {source: s04, how: "column 07.03.2026 22:00"}
+      - {source: s03, how: "Z-02, 07.03.2026, third entry '23:35 piel. ${piel_3}'"}
+  # ---------------------------------------------------------------- Sunday 08.03
+  - id: ev.022
+    time: {start: 2026-03-08T00:00:00+01:00, end: 2026-03-08T05:59:59+01:00, precision: part_of_day}
+    segment: seg.oddzial
+    actors: [p.piel_3]
+    what: "Night 07/08 with two nurses for the ward: the 0:00 glucose is not measured and the 2:00 round is not done."
+    recorded_in:
+      - {source: s03, how: "Z-07, 08.03.2026 first entry „—” (dft.14)"}
+      - {source: s04, how: "no column between 07.03.2026 22:00 and 08.03.2026 6:00 (dft.02)"}
+    planted: [dft.02, dft.14, dev.01]
+    outside_knowledge: [ok.04]
+  - id: ev.023
+    time: {start: 2026-03-08T06:00:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_3]
+    what: >-
+      Round at 6:00 (NEWS2 4; skin of the shin purple-red, blisters), typed in at 7:25,
+      after the night shift ended. The morning labs ordered for 08.03 (Z-13) are not drawn.
+      The paper temperature chart's morning point is struck out and rewritten correctly, and
+      the column is signed with a paraph.
+    recorded_in:
+      - {source: s04, how: "column 08.03.2026 6:00, Wpisano 08.03.2026 7:25"}
+      - {source: s03, how: "Z-13 day cell 08.03.2026 „—” (not executed, dft.13)"}
+      - {source: s05, how: "08.03.2026 rano: complete correction 36,8 -> 38,6; Podpis [parafa] (dft.21)"}
+      - {source: s07, how: "no sheet for 08.03 (an absence)"}
+    planted: [dft.05, dft.13, dft.21, dev.02]
+  - id: ev.024
+    time: {start: 2026-03-08T10:00:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4]
+    what: Round at 10:00, NEWS2 6 (temp. 38,9, HR 112, CTK 106/60, odd. 22); the column is not signed.
+    recorded_in:
+      - {source: s04, how: "column 08.03.2026 10:00, Podpis „—”"}
+      - {source: s22, how: "'08.03.2026 10:50' ${piel_4}, column 08.03.2026 10:00, 'zapis wartości, bez podpisu': saved after the 10:40 call, never signed"}
+    planted: [dft.06]
+  - id: ev.025
+    time: {start: 2026-03-08T10:40:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4, p.lekarz_dyz_3]
+    what: >-
+      The nurse telephones the duty doctor (NEWS2 6). He is admitting patients in the SOR;
+      by telephone he orders NaCl 0,9% 1000 ml i.v. and tramadol 50 mg i.v., says he will come
+      after the admissions, and names no one to come instead. The nurse records the call and
+      the order without the doctor's name; the order never reaches the order sheet. She does
+      not call the anaesthetist.
+    recorded_in:
+      - {source: s06, how: "'10:40 Powiadomiono telefonicznie lekarza dyżurnego o stanie pacjentki (NEWS2 6). Lekarz zlecił telefonicznie NaCl 0,9% 1000 ml i.v. i tramadol 50 mg i.v.'"}
+      - {source: s04, how: "uwagi of 08.03.2026 10:00: 'lekarz dyżurny powiadomiony 10:40'"}
+      - {source: s19, how: "the memo repeats the call and the telephone order"}
+      - {source: s21, how: "he remembers 'zlecenia telefoniczne' and says he wrote them up (he did not)"}
+    planted: [dev.04, dev.06, dft.12]
+    outside_knowledge: [ok.06, ok.13]
+  - id: ev.026
+    time: {start: 2026-03-08T10:55:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4]
+    what: Tramadol 50 mg i.v. given and NaCl 0,9% 1000 ml i.v. started; written only in the nursing record.
+    recorded_in:
+      - {source: s06, how: "'10:55 Podano tramadol 50 mg i.v., podłączono NaCl 0,9% 1000 ml i.v.'"}
+    planted: [dft.12]
+  - id: ev.027
+    time: {start: 2026-03-08T14:00:00+01:00, end: 2026-03-08T14:15:59+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4, p.lekarz_dyz_3]
+    what: Round at 14:00, NEWS2 6 again, four hours after the last; second telephone call to the duty doctor at 14:15.
+    recorded_in:
+      - {source: s04, how: "column 08.03.2026 14:00, uwagi 'lekarz dyżurny powiadomiony 14:15'"}
+      - {source: s06, how: "'14:15 Ponownie powiadomiono lekarza dyżurnego.'"}
+    planted: [dev.04, dev.08]
+  - id: ev.028
+    time: {start: 2026-03-08T15:20:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_3]
+    what: >-
+      The duty doctor sees the patient for a few minutes (4 h 40 min after the first call),
+      keeps the diagnosis of erysipelas, and at 15:35 orders clindamycin 600 mg i.v. co 8 h
+      (Z-14). He writes nothing in the historia choroby; 08.03 has no physician entry.
+    recorded_in:
+      - {source: s06, how: "'15:20 Pacjentka oceniona przez lekarza dyżurnego, zlecono klindamycynę.'"}
+      - {source: s03, how: "Z-14, Zlecono 08.03.2026 15:35 lek. ${lekarz_dyz_3}"}
+      - {source: s21, how: "'byłem u pacjentki około 14' (td.11)"}
+      - {source: s20, how: "'przez całą niedzielę żaden lekarz nie obejrzał mamy' (trap.06)"}
+    planted: [dev.04, dev.05, dft.08, td.11, trap.06]
+    outside_knowledge: [ok.07, ok.15]
+  - id: ev.029
+    time: {start: 2026-03-08T16:05:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4]
+    what: >-
+      The day nurse signs the 16:00 clindamycin dose as given at 16:05 while preparing it,
+      then finds no clindamycin in the ward cabinet. The dose is not given; she tells the
+      night nurse at the 19:00 report.
+    recorded_in:
+      - {source: s03, how: "Z-14, 08.03.2026, third entry '16:05 piel. ${piel_4}'"}
+      - {source: s06, how: "night 08/09: '19:30 Klindamycyna — brak leku w apteczce oddziałowej; dawka z godz. 16:00 nie została podana (wg raportu zmiany dziennej).'"}
+      - {source: s19, how: "the memo explains the signature"}
+      - {source: s22, how: "'08.03.2026 16:05' ${piel_4}, Z-14 dose 08.03.2026 16:00, 'potwierdzenie podania, godzina podania 16:05'; no later event of the dose up to 24.03.2026: never marked 'nie podano'"}
+    planted: [dft.11, td.13, td.15, trap.03]
+    outside_knowledge: [ok.08]
+  - id: ev.030
+    time: {start: 2026-03-08T18:00:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4]
+    what: Round at 18:00 (NEWS2 6), typed in at 20:05, after the day shift ended at 19:00. The paper chart's evening temperature is illegible.
+    recorded_in:
+      - {source: s04, how: "column 08.03.2026 18:00, Wpisano 08.03.2026 20:05"}
+      - {source: s05, how: "08.03.2026 wieczór temp. [nieczytelne] (dft.18)"}
+      - {source: s22, how: "'08.03.2026 20:05' ${piel_4}, column 08.03.2026 18:00, 'zapis wartości i podpis'"}
+    planted: [dft.05, dft.18, dev.02]
+  - id: ev.031
+    time: {start: 2026-03-08T19:30:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_5, p.lekarz_dyz_3]
+    what: The night nurse records that clindamycin was not given and tells the duty doctor by telephone; no answer is recorded.
+    recorded_in:
+      - {source: s06, how: "19:30 note (see ev.029) and 'Lekarz dyżurny poinformowany telefonicznie.'"}
+  - id: ev.032
+    time: {start: 2026-03-08T22:00:00+01:00, end: 2026-03-08T22:20:59+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_5, p.lekarz_dyz_3]
+    what: >-
+      Round at 22:00, NEWS2 9 (temp. 39,1, HR 124, CTK 92/54, odd. 24). At 22:20 the nurse
+      calls the duty doctor, who is with a critically ill patient in the SOR; he says he will
+      come and names no one else. She does not call the anaesthetist (333).
+    recorded_in:
+      - {source: s04, how: "column 08.03.2026 22:00, uwagi 'lekarz dyżurny powiadomiony 22:20'"}
+      - {source: s06, how: "'22:20 Powiadomiono lekarza dyżurnego (CTK 92/54, tętno 124, NEWS2 9). Lekarz w SOR, poinformował, że przyjdzie.'"}
+      - {source: s21, how: "'zadzwoniono do mnie dopiero przed północą' (td.11)"}
+    planted: [dev.07, td.04, td.11]
+    outside_knowledge: [ok.09]
+  - id: ev.033
+    time: {start: 2026-03-08T23:10:00+01:00, end: 2026-03-08T23:15:59+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_5, p.lekarz_dyz_3]
+    what: Extra round at 23:10, NEWS2 10 (CTK 86/50); second call at 23:15.
+    recorded_in:
+      - {source: s04, how: "column 08.03.2026 23:10, uwagi 'ponownie powiadomiono lekarza dyżurnego 23:15'"}
+      - {source: s06, how: "'23:15 Ponownie powiadomiono lekarza dyżurnego (CTK 86/50).'"}
+      - {source: s02, how: "'Wezwany do pacjentki o godz. 23:15' (the doctor counts only this call, td.04)"}
+    planted: [dev.07, td.04]
+  # ---------------------------------------------------------------- Monday 09.03, night
+  - id: ev.034
+    time: {start: 2026-03-09T00:20:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_3]
+    what: >-
+      The duty doctor at the bedside, 2 hours after the 22:20 call. Shin and lower thigh
+      purple, haemorrhagic blisters, pain out of proportion, crepitus under the skin; CTK
+      84/48, HR 130. He writes "Podejrzenie martwiczego zapalenia powięzi podudzia lewego.
+      Wstrząs septyczny." under the header 09.03.2026 0:20 and approves the entry on
+      11.03.2026 at 7:45, after the death. The entry quotes the lactate drawn at 0:40.
+    recorded_in:
+      - {source: s02, how: "'09.03.2026 0:20  Wpis dyżurowy', approved 11.03.2026 7:45"}
+      - {source: s04, how: "column 09.03.2026 0:20, uwagi 'lekarz dyżurny przy pacjentce od 0:20'"}
+      - {source: s06, how: "'0:20 Lekarz dyżurny przy pacjentce.'"}
+    planted: [dft.09, td.03, td.04, td.06]
+    outside_knowledge: [ok.15, ok.16]
+  - id: ev.035
+    time: {start: 2026-03-09T00:25:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_3, p.piel_5]
+    what: "Verbal orders at the bedside: NaCl 0,9% 1000 ml i.v. in a rapid infusion (given from 0:40) and oxygen 4 l/min by nasal cannula (from 0:45); written up at 1:50 as 'ustnie'."
+    recorded_in:
+      - {source: s03, how: "Z-15 and Z-16: 'Zlecono 09.03.2026 0:25 ustnie, wpisano 09.03.2026 1:50'; entries 0:40 and 0:45"}
+      - {source: s06, how: "'0:40 NaCl 0,9% 1000 ml i.v. we wlewie szybkim; 0:45 tlen przez wąsy donosowe 4 l/min'"}
+    planted: [td.05]
+  - id: ev.036
+    time: {start: 2026-03-09T00:35:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_3]
+    what: "Written orders: meropenem 1 g i.v. co 8 h, first dose at once (Z-17); blood cultures x 2 and cito labs (Z-18); hourly observations (Z-19); nil by mouth (Z-20); Foley catheter (Z-21). Amoxicillin-clavulanate, NaCl 125 ml/h, enoxaparin and the 4-hourly observation order stopped."
+    recorded_in:
+      - {source: s03, how: "Z-17 to Z-21, Zlecono 09.03.2026 0:35; Odstawiono 09.03.2026 0:35 on Z-01, Z-02, Z-03, Z-08, Z-11"}
+  - id: ev.037
+    time: {start: 2026-03-09T00:40:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_3, p.diagnosta_3]
+    what: "Venous blood gas at the bedside, sent to the laboratory without an order on the order sheet: pH 7,29, pCO2 32 mmHg, HCO3 15,2 mmol/l, BE -10,4, mleczany 4,8 mmol/l; done 0:50, authorised 0:52. The laboratory registers the request itself at 0:46, when the syringe arrives, and types the duty doctor in as the orderer; no order is ever written for it (step C2g)."
+    recorded_in:
+      - {source: s07, how: "sheet 3, 'Gazometria krwi żylnej', Pobrano 09.03.2026 0:40, Autoryzował 0:52, Zlecający: Oddział Chorób Wewnętrznych, lek. ${lekarz_dyz_3}"}
+      - {source: s02, how: "'Gazometria: pH 7,29, mleczany 4,8 mmol/l' in the entry headed 0:20 (td.06)"}
+      - {source: s22, how: "'09.03.2026 0:46' ${diagnosta_3}, 'rejestracja w laboratorium bez zlecenia z karty zleceń, zlecający wpisany przez laboratorium: lek. ${lekarz_dyz_3}'"}
+    planted: [dft.16, td.06]
+  - id: ev.038
+    time: {start: 2026-03-09T00:40:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_3, p.chirurg_dyz]
+    what: Telephone request for a surgical consultation.
+    recorded_in:
+      - {source: s09, how: "'Prośba o konsultację: 09.03.2026 0:40'"}
+      - {source: s02, how: "'Konsultacja chirurgiczna — zgłoszona telefonicznie 0:40.'"}
+  - id: ev.039
+    time: {start: 2026-03-09T00:45:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_5, p.diagnosta_3]
+    what: "Blood cultures x 2 and cito labs drawn, before any antibiotic. Cito results authorised 1:40: WBC 26,8 H, Hb 10,9 L, PLT 88 L, CRP 352,0 H, prokalcytonina 18,6 H, kreatynina 2,62 H, Na 129 L, K 5,4 H, INR 1,6 H, APTT 46 s H, CK 4120 H. Cultures final 12.03.2026: Streptococcus pyogenes in both sets."
+    recorded_in:
+      - {source: s07, how: "sheets 4 and 5"}
+      - {source: s03, how: "Z-18 executed 0:45"}
+      - {source: s06, how: "'0:45 Pobrano krew na posiewy (2 zestawy) i badania cito.'"}
+  - id: ev.040
+    time: {start: 2026-03-09T00:50:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_3, p.anest_1]
+    what: >-
+      Request for an anaesthetic consultation by telephone (333). The anaesthetist is
+      anaesthetising an emergency laparotomy (1:00-3:20) and gives no time of arrival; no
+      interim plan is agreed or written.
+    recorded_in:
+      - {source: s09, how: "anaesthetic consultation: 'Prośba o konsultację: 09.03.2026 0:50'"}
+      - {source: s02, how: "'Konsultacja anestezjologiczna — zgłoszona tel. 333 o 0:50, anestezjolog na bloku operacyjnym.' and nothing more"}
+      - {source: s06, how: "'0:50 Lekarz dyżurny zgłosił konsultację anestezjologiczną; anestezjolog na bloku operacyjnym.'"}
+    planted: [dev.12]
+    outside_knowledge: [ok.10]
+  - id: ev.041
+    time: {start: 2026-03-09T01:30:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.chirurg_dyz]
+    what: >-
+      Surgical consultation: necrotising fasciitis of the left lower leg, septic shock;
+      qualified for urgent surgery (incision, excision of necrotic tissue, fasciotomy) "po
+      stabilizacji hemodynamicznej i konsultacji anestezjologicznej", with no time set.
+      Approved 1:55 without the specialisation.
+    recorded_in:
+      - {source: s09, how: "'Data i godzina badania: 09.03.2026 1:30'; approval line without specialisation (dft.20)"}
+      - {source: s06, how: "'1:30 Konsultacja chirurgiczna.'"}
+    planted: [dev.14, dft.20]
+    outside_knowledge: [ok.11]
+  - id: ev.042
+    time: {start: 2026-03-09T01:55:00+01:00, end: 2026-03-09T02:00:59+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_3, p.piel_5]
+    what: "PWE 500 ml i.v. rapid (Z-22, ordered 1:55, given 2:00). Crystalloid since 0:40: 1500 ml (30 ml/kg would be 2880 ml)."
+    recorded_in:
+      - {source: s03, how: "Z-22 '2:00 piel. ${piel_5}'"}
+      - {source: s06, how: "'2:00 PWE 500 ml i.v.'"}
+    planted: [dev.10]
+  - id: ev.043
+    time: {start: 2026-03-09T02:30:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_3]
+    what: "A continuation entry of two words ('Bez poprawy.'), never approved."
+    recorded_in:
+      - {source: s02, how: "'09.03.2026 2:30  Wpis dyżurowy — kontynuacja' with no approval line"}
+    planted: [dft.10, dft.26]
+  - id: ev.044
+    time: {start: 2026-03-09T02:40:00+01:00, end: 2026-03-09T02:55:59+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_5, p.piel_oait]
+    what: >-
+      Meropenem and clindamycin, missing from the ward cabinet since 0:35, are fetched from
+      the OAiIT cabinet at 2:40 and given at 2:55: the first antibiotic 2 h 35 min after the
+      recognition of septic shock (0:20), and the first clindamycin ever given.
+    recorded_in:
+      - {source: s06, how: "'2:40 Meropenem i klindamycynę pobrano z apteczki OAiIT. 2:55 Podano meropenem 1 g i.v. i klindamycynę 600 mg i.v.'"}
+      - {source: s03, how: "Z-17 and Z-14, 09.03.2026 entries '2:55 piel. ${piel_5}'"}
+      - {source: s04, how: "uwagi of 09.03.2026 3:00"}
+    planted: [dev.09, td.13]
+  - id: ev.045
+    time: {start: 2026-03-09T03:40:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.anest_1]
+    what: >-
+      The anaesthetist sees the patient 2 h 50 min after the request: ASA IV E; qualified for
+      the OAiIT after the operation; no free bed (6 of 6); "Termin zabiegu do ustalenia z
+      blokiem operacyjnym." No expected time of OAiIT admission, no transfer to another
+      hospital considered or written, no OAiIT patient assessed for moving out. Approved
+      4:05.
+    recorded_in:
+      - {source: s09, how: "anaesthetic consultation, 'Data i godzina badania: 09.03.2026 3:40'"}
+      - {source: s06, how: "'3:40 Anestezjolog przy pacjentce — zakwalifikowana do OAiIT, brak wolnego stanowiska.'"}
+      - {source: s04, how: "uwagi of 09.03.2026 4:00"}
+    planted: [dev.12, dev.13]
+    outside_knowledge: [ok.10]
+  - id: ev.046
+    time: {start: 2026-03-09T05:00:00+01:00, end: 2026-03-09T08:15:59+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_5, p.piel_6]
+    what: The 5:00 and 6:00 hourly rounds are typed in at 6:40 and 6:45; the 7:00 round, at the change of shift, is not done.
+    recorded_in:
+      - {source: s04, how: "columns 5:00 and 6:00 (Wpisano 6:40, 6:45); no column between 09.03.2026 6:00 and 09.03.2026 8:15"}
+    planted: [dft.03, dev.01, dev.02]
+  - id: ev.047
+    time: {start: 2026-03-09T07:30:00+01:00, precision: minute, approximate: true}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_3, p.lekarz_1]
+    what: Oral handover from the duty doctor to the ward team at the morning meeting. Not in any source.
+    recorded_in: []
+    outside_knowledge: [ok.12]
+  - id: ev.048
+    time: {start: 2026-03-09T08:30:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_1]
+    what: >-
+      The ward physician's entry (approved 9:25): severe state, qualified for surgery and
+      for the OAiIT afterwards, no bed. "Syn pacjentki poinformowany telefonicznie o stanie
+      zdrowia i planowanym zabiegu." The call itself was at 9:15 (nursing record). The
+      family was first told about 7 hours after the night's decisions.
+    recorded_in:
+      - {source: s02, how: "'09.03.2026 8:30  Obserwacja lekarska', approved 09.03.2026 9:25"}
+      - {source: s06, how: "'9:15 Lekarz prowadzący rozmawiał telefonicznie z synem pacjentki.'"}
+      - {source: s20, how: "'dopiero w poniedziałek około dziewiątej'"}
+    planted: [dev.15]
+    outside_knowledge: [ok.17]
+  - id: ev.049
+    time: {start: 2026-03-09T08:40:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.radiolog_1]
+    what: The radiologist writes the Saturday Doppler report.
+    recorded_in:
+      - {source: s08, how: "'Data opisu: 09.03.2026 8:40'"}
+      - {source: s22, how: "'09.03.2026 8:40' ${radiolog_1}, 'zapis i zatwierdzenie opisu'; its first opening by a physician is ev.078"}
+    planted: [td.02, dft.17]
+  - id: ev.050
+    time: {start: 2026-03-09T11:05:00+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_6]
+    what: Second meropenem dose (planned 9:00) given at 11:05; clindamycin 8:00 dose at 8:10.
+    recorded_in:
+      - {source: s03, how: "Z-17 '11:05 piel. ${piel_6}', Z-14 '8:10 piel. ${piel_6}'"}
+      - {source: s04, how: "uwagi of 09.03.2026 11:10"}
+      - {source: s06, how: "'11:05 Podano meropenem 1 g i.v.'"}
+  - id: ev.051
+    time: {start: 2026-03-09T13:30:00+01:00, end: 2026-03-09T13:40:59+01:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_1, p.piel_6]
+    what: Last ward round at 13:35 (NEWS2 14); the patient leaves for the operating theatre at 13:40 with a nurse. No handover card is written.
+    recorded_in:
+      - {source: s02, how: "'09.03.2026 13:30  Przekazanie na Blok Operacyjny' (approved 13:45)"}
+      - {source: s04, how: "column 09.03.2026 13:35, uwagi 'przekazana na Blok Operacyjny'"}
+      - {source: s06, how: "'13:40 Pacjentka przekazana na Blok Operacyjny w asyście pielęgniarki.'"}
+      - {source: s13, how: "'Przyjęcie na blok: 13:40'"}
+  # ---------------------------------------------------------------- theatre
+  - id: ev.052
+    time: {start: 2026-03-09T13:45:00+01:00, end: 2026-03-09T14:08:59+01:00, precision: minute}
+    segment: seg.blok
+    actors: [p.piel_anest_1, p.anest_2, p.chirurg_1]
+    what: OKK stage 1 at 13:45 and stage 2 at 14:08; antibiotic item "nie dotyczy" (therapeutic meropenem 11:05, clindamycin 8:10).
+    recorded_in:
+      - {source: s10, how: "stages 1 and 2 with times and ticks"}
+    planted: [trap.07]
+  - id: ev.053
+    time: {start: 2026-03-09T13:50:00+01:00, precision: minute}
+    segment: seg.blok
+    actors: [p.anest_2]
+    what: "Induction (ketamina, fentanyl, rokuronium), intubation; arterial line 14:00; noradrenalina from 13:50. The PWE volume started at 13:40 is struck through and rewritten on the paper record without reason, date or person."
+    recorded_in:
+      - {source: s11, how: "zdarzenie 13:50 and 14:00; wlew: noradrenalina from 13:50; płyn: PWE at 13:40 '[skreślono: 1000] 500' (dft.28)"}
+      - {source: s13, how: "'Rozpoczęcie znieczulenia: 13:50'"}
+    planted: [dft.28]
+  - id: ev.054
+    time: {start: 2026-03-09T14:10:00+01:00, end: 2026-03-09T15:25:00+01:00, precision: minute}
+    segment: seg.blok
+    actors: [p.chirurg_1, p.chirurg_2, p.anest_2, p.instr_1]
+    what: >-
+      Incision 14:10 (13 h 50 min after recognition); incision and wide excision of necrotic
+      skin, fat and fascia of the left lower leg and lower third of the thigh, fasciotomy;
+      grey turbid fluid; swabs and tissue sent. End of the operation 15:25.
+    recorded_in:
+      - {source: s11, how: "zdarzenie 'cięcie skóry' at 14:10 and 'koniec operacji' at 15:25"}
+      - {source: s13, how: "'Rozpoczęcie zabiegu: 14:05', 'Zakończenie zabiegu: 15:20'"}
+      - {source: s12, how: "'Godzina rozpoczęcia operacji: 14:00', 'Godzina zakończenia operacji: 15:30'"}
+    planted: [dev.14, td.07]
+  - id: ev.055
+    time: {start: 2026-03-09T15:40:00+01:00, end: 2026-03-09T15:45:00+01:00, precision: minute}
+    segment: seg.blok
+    actors: [p.anest_2, p.piel_anest_1]
+    what: End of anaesthesia 15:40; the OKK stage 3 is never filled in or signed; the patient goes to the recovery room intubated and ventilated at 15:45 to wait for the OAiIT bed.
+    recorded_in:
+      - {source: s11, how: "zdarzenie 'koniec znieczulenia' at 15:40; text line 'Przekazanie: sala pooperacyjna, 15:45 ...'"}
+      - {source: s10, how: "stage 3 empty, no coordinator's signature (dft.22)"}
+      - {source: s13, how: "'Zakończenie znieczulenia: 15:40'"}
+    planted: [dft.22]
+  - id: ev.056
+    time: {start: 2026-03-09T16:20:00+01:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_2]
+    what: >-
+      Admission to the OAiIT (a bed freed at 16:05 when a patient went to a ward), 12 h 40
+      min after the qualification. Noradrenalina 0,5 mcg/kg/min, MAP 62, anuria. The theatre
+      register gives "Wyjazd z bloku: 16:35", the time the entry was typed.
+    recorded_in:
+      - {source: s14, how: "'09.03.2026 16:20  Przyjęcie do OAiIT'"}
+      - {source: s13, how: "'Wyjazd z bloku: 16:35'"}
+    planted: [dev.13, td.08]
+  - id: ev.057
+    time: {start: 2026-03-09T16:40:00+01:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_2]
+    what: First repeat lactate since 0:40, 16 hours later, 6,2 mmol/l.
+    recorded_in:
+      - {source: s14, how: "'mleczany 6,2 mmol/l (16:40)'"}
+    planted: [dev.11]
+  - id: ev.058
+    time: {start: 2026-03-09T17:30:00+01:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_2, p.syn]
+    what: The son is told in person in the OAiIT about the operation and the state.
+    recorded_in:
+      - {source: s14, how: "'17:30 Syn pacjentki ... poinformowany osobiście o stanie zdrowia.'"}
+      - {source: s20, how: "the son's account of the evening visit"}
+  - id: ev.059
+    time: {start: 2026-03-10T08:40:00+01:00, precision: minute}
+    segment: seg.oait
+    actors: [p.ordynator_oait, p.chirurg_1]
+    what: "OAiIT round: multi-organ failure, DIC, necrosis spreading to the thigh; the surgeon finds further surgery (amputation) impossible in this state."
+    recorded_in:
+      - {source: s14, how: "'10.03.2026 8:40  Obserwacja lekarska'"}
+  - id: ev.060
+    time: {start: 2026-03-10T12:30:00+01:00, precision: minute}
+    segment: seg.oait
+    actors: [p.ordynator_oait, p.syn]
+    what: Decision not to resuscitate (DNAR), discussed with the son; the reasoning is two lines.
+    recorded_in:
+      - {source: s14, how: "'10.03.2026 12:30  Decyzja o niepodejmowaniu resuscytacji'"}
+      - {source: s20, how: "the son: told that 'nic więcej nie da się zrobić'"}
+    planted: [trap.09]
+    outside_knowledge: [ok.14]
+  - id: ev.061
+    time: {start: 2026-03-10T15:35:00+01:00, end: 2026-03-10T15:42:00+01:00, precision: minute}
+    segment: seg.oait
+    actors: [p.ordynator_oait]
+    what: Asystole 15:35; no resuscitation (DNAR); death declared 15:40; the death section's legal field says 15:42.
+    recorded_in:
+      - {source: s14, how: "'Asystolia o godz. 15:35 ... Zgon stwierdzono o godz. 15:40.'"}
+      - {source: s15, how: "'Data i godzina zgonu: 10.03.2026 15:42'"}
+      - {source: s16, how: "'Data i godzina zgonu: 10.03.2026 15:40'"}
+      - {source: s17, how: "'Data i godzina zgonu: 10.03.2026 15:42' (copied from the death section)"}
+    planted: [td.09, trap.09, trap.10]
+  - id: ev.062
+    time: {start: 2026-03-10T16:10:00+01:00, precision: minute}
+    segment: none
+    actors: [p.ordynator_oait, p.syn]
+    what: The son is told of the death by telephone.
+    recorded_in:
+      - {source: s14, how: "'Syn pacjentki powiadomiony telefonicznie o zgonie o godz. 16:10.'"}
+      - {source: s20, how: "'po szesnastej zadzwoniono do mnie'"}
+  - id: ev.063
+    time: {start: 2026-03-10T16:30:00+01:00, precision: minute}
+    segment: none
+    actors: [p.ordynator_oait]
+    what: The death section approved, with no annotation on autopsy.
+    recorded_in:
+      - {source: s15, how: "approval 10.03.2026 16:30; no autopsy line"}
+    planted: [dft.24]
+  # ---------------------------------------------------------------- after the death
+  - id: ev.077
+    time: {start: 2026-03-11T07:12:00+01:00, precision: minute}
+    segment: none
+    actors: [p.lekarz_dyz_3]
+    what: >-
+      The Sunday duty internist, back after two days off, writes the duty entry headed
+      09.03.2026 0:20 from his paper notes (ok.15): its first save in TESTHIS is at 7:12 on
+      11.03, 54 h 52 min after the time in its header and after the death; no version of it
+      exists before. He approves it at 7:45 (ev.064). In the interview he speaks of approving
+      "the entry of the night" on Wednesday (s21, td.14).
+    recorded_in:
+      - {source: s22, how: "'11.03.2026 7:12' ${lekarz_dyz_3}, the entry 09.03.2026 0:20, 'utworzenie wpisu (pierwszy zapis)'"}
+    planted: [dft.09, td.14]
+    outside_knowledge: [ok.15]
+  - id: ev.064
+    time: {start: 2026-03-11T07:45:00+01:00, precision: minute}
+    segment: none
+    actors: [p.lekarz_dyz_3]
+    what: The duty internist, back after two days off, approves the entry headed 09.03.2026 0:20.
+    recorded_in:
+      - {source: s02, how: "approval line '11.03.2026 7:45'"}
+      - {source: s21, how: "he explains the delay"}
+      - {source: s22, how: "'11.03.2026 7:45' ${lekarz_dyz_3}, the entry 09.03.2026 0:20, 'zatwierdzenie wpisu'"}
+    planted: [dft.09, td.03, td.14]
+  - id: ev.065
+    time: {start: 2026-03-11, precision: day}
+    segment: none
+    actors: [p.ordynator_oait]
+    what: The head of the OAiIT refers the body for autopsy (peri-operative death); nothing is written in the death section.
+    recorded_in:
+      - {source: s17, how: "'Skierowanie: OAiIT, lek. ${ordynator_oait}, 11.03.2026'"}
+      - {source: s16, how: "'Sekcja zwłok: zlecono.'"}
+  - id: ev.066
+    time: {start: 2026-03-11T14:20:00+01:00, precision: minute}
+    segment: none
+    actors: [p.chirurg_1]
+    what: The operator approves the operative protocol two days after the operation and after the death; its times are rounded.
+    recorded_in:
+      - {source: s12, how: "approval line '11.03.2026 14:20'"}
+    planted: [dft.23, td.07]
+  - id: ev.067
+    time: {start: 2026-03-12T09:30:00+01:00, precision: minute}
+    segment: none
+    actors: [p.patomorfolog]
+    what: "Autopsy, 41 h 48 min after the death: necrotising fasciitis of the left lower limb reaching the upper thigh, myonecrosis of the calf, acute tubular necrosis, pulmonary oedema, signs of DIC. Clinical and autopsy diagnoses agree."
+    recorded_in:
+      - {source: s17, how: "'Data i godzina sekcji: 12.03.2026 9:30'"}
+  - id: ev.068
+    time: {start: 2026-03-12T10:15:00+01:00, precision: minute}
+    segment: none
+    actors: [p.diagnosta_2]
+    what: "Blood cultures final: Streptococcus pyogenes in both sets, sensitive to penicillin and clindamycin."
+    recorded_in:
+      - {source: s07, how: "sheet 5, 'Wynik końcowy: 12.03.2026 10:15'"}
+  - id: ev.069
+    time: {start: 2026-03-16, precision: day}
+    segment: none
+    actors: [p.syn]
+    what: The son writes a complaint to the hospital director.
+    recorded_in:
+      - {source: s20, how: "letter dated 16.03.2026"}
+  - id: ev.070
+    time: {start: 2026-03-17, precision: day}
+    segment: none
+    actors: [p.piel_4]
+    what: The Sunday day nurse writes a staff memo to the ward nurse manager.
+    recorded_in:
+      - {source: s19, how: "NOTATKA SŁUŻBOWA dated 17.03.2026"}
+  - id: ev.071
+    time: {start: 2026-03-18T11:20:00+01:00, precision: minute}
+    segment: none
+    actors: [p.ordynator_oait, p.pelnomocnik]
+    what: The head of the OAiIT reports the death to the quality officer for review, six working days after the death.
+    recorded_in:
+      - {source: s18, how: "Date: Wed, 18 Mar 2026 11:20:00 +0100"}
+    planted: [dev.16]
+  - id: ev.078
+    time: {start: 2026-03-24T11:52:00+01:00, precision: minute}
+    segment: none
+    actors: [p.ordynator_oait]
+    what: >-
+      The head of the OAiIT opens the Doppler report while writing the discharge card
+      (approved 12:10, ev.072): the first opening of the report by any physician since its
+      approval on 09.03 at 8:40. The report carries no examination date, and the card lists
+      the Doppler without one (dft.17, dft.27).
+    recorded_in:
+      - {source: s22, how: "'24.03.2026 11:52' ${ordynator_oait}, the Doppler report, 'pierwsze otwarcie przez lekarza'"}
+  - id: ev.072
+    time: {start: 2026-03-24T12:10:00+01:00, precision: minute}
+    segment: none
+    actors: [p.ordynator_oait]
+    what: "Discharge information card for the deceased approved two weeks after the death: admission date '07.03.2026', clindamycin 'od 08.03.2026', the Doppler listed without a date."
+    recorded_in:
+      - {source: s16, how: "approved 24.03.2026 12:10 by lek. ${ordynator_oait}"}
+    planted: [dft.25, dft.27, td.01]
+  - id: ev.073
+    time: {start: 2026-03-25T09:02:00+01:00, end: 2026-03-25T09:17:59+01:00, precision: minute}
+    segment: none
+    actors: [p.drukujacy]
+    what: The quality department prints the electronic record from TESTHIS.
+    recorded_in:
+      - {source: all_printouts, how: "footer 'Wydruk z systemu TESTHIS dnia 25.03.2026 <H:MM>, wydrukował: ${login_wydruku}', minutes 9:02-9:17 by document (writing-plan printout_minute)"}
+    planted: [td.10, trap.01]
+  - id: ev.079
+    time: {start: 2026-03-27T10:14:00+01:00, precision: minute}
+    segment: none
+    actors: [p.informatyk, p.pelnomocnik]
+    what: >-
+      On the quality officer's request of 25.03 (the day the record was printed), the IT
+      department exports from TESTHIS an extract of the audit trail of the records she
+      named: every event of the entries, orders and chart columns, and the authorisation and
+      first opening by a physician of the results and reports; eleven events from 07.03 to
+      24.03.
+    recorded_in:
+      - {source: s22, how: "'Wygenerowano: 27.03.2026 10:14, administrator systemu TESTHIS.'"}
+  - id: ev.074
+    time: {start: 2026-03-31T10:00:00+02:00, end: 2026-03-31T10:50:59+02:00, precision: minute}
+    segment: none
+    actors: [p.pelnomocnik, p.lekarz_dyz_3]
+    what: Interview with the Sunday duty internist (in person; he had read the record).
+    recorded_in:
+      - {source: s21, how: "NOTATKA Z ROZMOWY"}
+  - id: ev.075
+    time: {start: 2026-04-06, precision: day}
+    segment: none
+    actors: [p.patomorfolog]
+    what: The autopsy report is signed.
+    recorded_in:
+      - {source: s17, how: "signature date 06.04.2026"}

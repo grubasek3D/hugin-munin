@@ -1,0 +1,54 @@
+# Agreement canaries for the retrieval indexes (design note tech/retrieval-v1.md section 4.6).
+#
+# Eight fixed texts. An index build embeds them on the building placement and stores their
+# vectors with the index (retrieval_canary, keyed by `number` and the SHA-256 of the exact
+# string embedded, prefix included). `python -m hugin retrieval check` embeds them again on the
+# query placement and compares: the lowest cosine over the eight against the refusal level,
+# and, for each query text, whether the nearest three chunks of the index come back in the
+# same order.
+#
+# - kind passage: four clause texts, the clause body of `source` verbatim (without its
+#   number), embedded as passages. A unit test keeps them equal to the procedures.
+# - kind query: four short query-like sentences, invented for this file, embedded as
+#   queries (with the registry's query prefix). None comes from a case, a case key or the
+#   paraphrase set.
+#
+# Synthetic content only. Changing a text changes its hash: the check then refuses every
+# index built before the change, which must be rebuilt.
+
+canaries:
+  - number: 0
+    kind: passage
+    source: ST-PR-02.3.3
+    text: "Antybiotyk o szerokim spektrum działania podaje się dożylnie w ciągu 1 godziny od czasu rozpoznania wstrząsu septycznego, a przy podejrzeniu sepsy bez wstrząsu w ciągu 3 godzin."
+
+  - number: 1
+    kind: passage
+    source: ST-PR-05.3.3
+    text: "Dawkę podaje się w ciągu 30 minut od zaplanowanej godziny. Pierwszą dawkę zleconą do podania natychmiast podaje się niezwłocznie, nie później niż w ciągu 30 minut od zlecenia."
+
+  - number: 2
+    kind: passage
+    source: ST-PR-06.4.2
+    text: "Karta przebiegu znieczulenia zawiera godzinę rozpoczęcia i zakończenia znieczulenia, podane leki z godzinami i dawkami, przetoczone płyny, utratę krwi oraz godzinę i miejsce przekazania pacjenta."
+
+  - number: 3
+    kind: passage
+    source: ST-RO-01.2.1
+    text: "Lekarze oddziałów pracują w dni robocze w godzinach ordynacji 7:30–15:05. Dyżur medyczny trwa w dni robocze od 15:05 do 7:30 dnia następnego, a w dni wolne od pracy od 7:30 do 7:30 dnia następnego."
+
+  - number: 4
+    kind: query
+    text: "Ciśnienie tętnicze mierzono co godzinę w pierwszej dobie po zabiegu."
+
+  - number: 5
+    kind: query
+    text: "Wynik posiewu krwi dołączono do historii choroby następnego dnia."
+
+  - number: 6
+    kind: query
+    text: "Telefon do osoby upoważnionej pozostał bez odpowiedzi."
+
+  - number: 7
+    kind: query
+    text: "Lek podano później niż zlecono, bo zabrakło go w oddziale."

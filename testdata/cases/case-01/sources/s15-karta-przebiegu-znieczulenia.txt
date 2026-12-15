@@ -1,0 +1,43 @@
+KARTA PRZEBIEGU ZNIECZULENIA                 Data: 10.02.2026
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Oddział zlecający: Oddział Chirurgii Ogólnej   Sala operacyjna: 2
+Rozpoznanie: Niedrożność mechaniczna jelita cienkiego   Planowana operacja: laparotomia   Tryb: pilny
+Ocena przedoperacyjna: 10.02.2026 8:40   ASA: III   Mallampati: II   Masa ciała: 66 kg
+Premedykacja: brak
+Rodzaj znieczulenia: znieczulenie ogólne dotchawicze, szybka indukcja (RSI)
+Zespół: anestezjolog lek. ${anest_1}; pielęgniarka anestezjologiczna ${piel_anest_1}; operator lek. ${lekarz_1}
+PRZEBIEG
+Data i godz.          | 10.02.2026 11:05               | 10.02.2026 11:10 | 10.02.2026 11:20 | 10.02.2026 11:35                                 | 10.02.2026 11:40       | 10.02.2026 11:45 | 10.02.2026 11:50 | 10.02.2026 12:05 | 10.02.2026 12:20                | 10.02.2026 12:35 | 10.02.2026 12:50       | 10.02.2026 13:05
+CTK [mmHg]            | 146/84                         | 142/82           | 140/80           | —                                                | 88/50                  | 104/62           | 112/68           | 118/70           | 114/68                          | 110/66           | 116/70                 | 120/72
+AS [/min]             | 104                            | 102              | 100              | —                                                | 96                     | 94               | 98               | 96               | 94                              | 92               | 90                     | 92
+SpO2 [%]              | 95                             | 96               | 99               | —                                                | 99                     | 99               | 99               | 99               | 99                              | 99               | 99                     | 99
+EtCO2 [mmHg]          | —                              | —                | —                | —                                                | 35                     | 36               | 35               | 36               | 35                              | 35               | 36                     | 35
+FiO2                  | —                              | 1,0              | 1,0              | 1,0                                              | 0,5                    | 0,5              | 0,5              | 0,5              | 0,5                             | 0,5              | 0,5                    | 0,5
+lek: propofol [mg]    | —                              | —                | —                | 120                                              | —                      | —                | —                | —                | —                               | —                | —                      | —
+lek: fentanyl [mg]    | —                              | —                | —                | [skreślono: 0,2] 0,15                            | —                      | —                | —                | 0,05             | —                               | —                | 0,05                   | —
+lek: rokuronium [mg]  | —                              | —                | —                | 70                                               | —                      | —                | —                | —                | —                               | 20               | —                      | —
+lek: efedryna [mg]    | —                              | —                | —                | —                                                | 10                     | —                | —                | —                | —                               | —                | —                      | —
+wlew: propofol [mg/h] | —                              | —                | —                | —                                                | 400                    | —                | —                | —                | 350                             | —                | —                      | —
+płyn: PWE [ml]        | 500                            | —                | —                | —                                                | —                      | —                | —                | 500              | —                               | —                | —                      | 500
+zdarzenie             | wejście na salę, monitorowanie | preoksygenacja   | —                | indukcja RSI, intubacja, rurka 7,5 bez trudności | spadek CTK po indukcji | —                | cięcie skóry     | —                | resekcja odcinka jelita krętego | —                | zespolenie bok do boku | —
+PRZEBIEG (cd.)
+Data i godz.          | 10.02.2026 13:20 | 10.02.2026 13:35 | 10.02.2026 13:45 | 10.02.2026 13:50
+CTK [mmHg]            | 122/74           | 128/76           | 138/80           | 140/82
+AS [/min]             | 90               | 94               | 98               | 96
+SpO2 [%]              | 99               | 99               | 98               | 97
+EtCO2 [mmHg]          | 36               | 34               | —                | —
+FiO2                  | 0,5              | 0,5              | 1,0              | —
+lek: propofol [mg]    | —                | —                | —                | —
+lek: fentanyl [mg]    | —                | —                | —                | —
+lek: rokuronium [mg]  | —                | —                | —                | —
+lek: efedryna [mg]    | —                | —                | —                | —
+wlew: propofol [mg/h] | —                | 0                | —                | —
+płyn: PWE [ml]        | —                | —                | —                | —
+zdarzenie             | zamykanie powłok | koniec operacji  | ekstubacja       | koniec znieczulenia
+Płyny: PWE 1500 ml   RAZEM 1500 ml   Utrata krwi: ok. 250 ml   Diureza: 150 ml
+Profilaktyka antybiotykowa: cefazolina 2 g i.v. — podana w oddziale przed transportem
+Początek znieczulenia: 11:35   Koniec znieczulenia: 13:50
+Przekazano do: sala pooperacyjna, godz. 13:55
+Sala pooperacyjna: Aldrete 9 o 15:20; przekazano do Oddziału Chirurgii Ogólnej o 15:25
+Podpis: [pieczątka: lek. ${anest_1}, PWZ ${pwz_anest_1}] [podpis]

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# `docker` as the Supabase CLI sees it (package 0.7): tools/supabase/supabase puts this
+# directory first on the CLI's PATH. Every container the CLI creates gets --dns 192.0.2.53
+# (TEST-NET-1: nothing answers there); every other command goes to the real docker as is.
+#
+# Why: with no --dns, Docker's embedded resolver forwards a lookup of an outside name to the
+# host's own resolver (127.0.0.53) from the host's network namespace, outside the stack's
+# network cut, and the name is resolved (seen 2026-10-22). With a server that is not on the
+# host's loopback, the resolver forwards from the container's namespace, where HUGIN-POC
+# rejects and logs it. Names inside the stack (db, kong, ...) are still answered by the
+# embedded resolver. scripts/supabase-up.sh stops the stack if a container lacks the setting.
+set -euo pipefail
+
+DNS=192.0.2.53
+
+# The first docker on PATH that is not this file (-ef: same device and inode, however the
+# path is spelled), so the shim never runs itself.
+self="${BASH_SOURCE[0]}"
+real=""
+IFS=: read -ra dirs <<<"$PATH"
+for dir in "${dirs[@]}"; do
+  [[ -n "$dir" && -x "$dir/docker" && ! "$dir/docker" -ef "$self" ]] \
+    && { real="$dir/docker"; break; }
+done
+[[ -n "$real" ]] || { echo "docker (shim): no docker on PATH besides $self" >&2; exit 127; }
+
+case "${1:-} ${2:-}" in
+  "create "* | "run "*) exec "$real" "$1" --dns "$DNS" "${@:2}" ;;
+  "container create" | "container run") exec "$real" "$1" "$2" --dns "$DNS" "${@:3}" ;;
+esac
+exec "$real" "$@"

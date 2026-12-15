@@ -1,0 +1,78 @@
+"""The model-provider contract: the only way the app reaches a language model or an embedder."""
+
+from hugin.provider.contract import (
+    FALLBACK_CHARS_PER_TOKEN,
+    ChatMessage,
+    ChatRequest,
+    ChatResponse,
+    EgressBlocked,
+    LLMError,
+    LLMErrorKind,
+    ModelCallError,
+    ModelEntry,
+    ModelProvider,
+    TokenCount,
+    fallback_token_count,
+)
+from hugin.provider.embed_contract import (
+    NORM_TOLERANCE,
+    EmbedderEntry,
+    EmbedderPlacement,
+    EmbeddingError,
+    EmbeddingErrorKind,
+    EmbeddingProvider,
+    EmbedKind,
+    EmbedResult,
+    Placement,
+)
+from hugin.provider.embed_registry import (
+    EmbedderRegistry,
+    compat_hash,
+    embedder_in_use,
+    open_embedder,
+    resolve_embedder_id,
+)
+from hugin.provider.registry import (
+    Registry,
+    RegistryError,
+    config_version,
+    open_provider,
+    resolve_model_id,
+)
+from hugin.provider.transport import MODEL_LOCK, ModelLock
+
+__all__ = [
+    "FALLBACK_CHARS_PER_TOKEN",
+    "MODEL_LOCK",
+    "NORM_TOLERANCE",
+    "ChatMessage",
+    "ChatRequest",
+    "ChatResponse",
+    "EgressBlocked",
+    "EmbedKind",
+    "EmbedResult",
+    "EmbedderEntry",
+    "EmbedderPlacement",
+    "EmbedderRegistry",
+    "EmbeddingError",
+    "EmbeddingErrorKind",
+    "EmbeddingProvider",
+    "LLMError",
+    "LLMErrorKind",
+    "ModelCallError",
+    "ModelEntry",
+    "ModelLock",
+    "ModelProvider",
+    "Placement",
+    "Registry",
+    "RegistryError",
+    "TokenCount",
+    "compat_hash",
+    "config_version",
+    "embedder_in_use",
+    "fallback_token_count",
+    "open_embedder",
+    "open_provider",
+    "resolve_embedder_id",
+    "resolve_model_id",
+]

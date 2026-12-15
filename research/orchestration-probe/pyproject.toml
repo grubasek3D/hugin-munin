@@ -1,0 +1,27 @@
+# Lint and type settings for the orchestration probe: the app's (app/backend/pyproject.toml),
+# with what a probe harness needs on top. Not a package; nothing here is installed.
+#   app/backend/.venv/bin/ruff check --config research/orchestration-probe/pyproject.toml \
+#     research/orchestration-probe
+[tool.ruff]
+extend = "../../app/backend/pyproject.toml"
+
+[tool.ruff.lint.per-file-ignores]
+# Tools start processes with argument lists they build (no shell), print for a human, read
+# untyped JSON, and judge many cases in one function each (a classifier, a claim table);
+# the system paths they name (/tmp/, /dev/shm/) are patterns to match, not files to use.
+"tools/*.py" = [
+  "S603", "S607", "T201", "PLR2004", "ANN401", "PLR0911", "PLR0912", "PLR0915", "C901", "S108",
+]
+# The harness runs one probe per process: module-level path setup before imports, globals
+# set once, Any at library boundaries, protocol methods with arguments they do not use,
+# broad excepts and raises that record a refusal instead of hiding it.
+"harness/*.py" = [
+  "E402", "ANN401", "PLR2004", "BLE001", "ARG001", "ARG002", "TRY301", "S108", "PLR0911",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+mypy_path = "harness:tools"
+explicit_package_bases = true

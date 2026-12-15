@@ -1,0 +1,2047 @@
+# Answer key of case 1 (profile "average"). The loader never opens key/ (rule V14).
+#
+# Key format 2. The fixture case-t01 (format 1) has one list, "planted", of {id, note}.
+# Format 2 keeps the same idea and gives score sheet v1 (package 1.8) what it needs to
+# compare a case model with the key. The direction for 1.8 (not yet a decision, user
+# 2026-10-27) is to match a key fact by kind and by overlap of the cited span; so every
+# item below has an id, a kind, the skeleton events it comes from and the sources that hold
+# it, and room for its citations:
+#
+#   facts               expected facts: kind (case schema v1, 22 kinds), status, a Polish
+#                       statement, the time it refers to, events, sources, question_refs
+#                       (Brief 1 Q* / Brief 4 chk.*), clause_refs (procedure clauses the fact
+#                       is evidence for: the retrieval sheet, 1.6/1.8, asks that the right
+#                       clause comes back for each), citations.
+#   deviations          planted deviations: one clause_id each (the procedure clause it
+#                       departs from), clauses also acceptable for a match, the evidence
+#                       (facts, observations by source/column/row, gaps), how detectable.
+#   acceptable_extra    true departures that were not planted as deviations. A candidate
+#                       that matches one is neither a hit nor an invention.
+#   defects             planted documentation defects (style sheet 4.4 ids, def.*), each
+#                       with where it is, how it can be found, the parser notice if any, an
+#                       optional clause_ref, and the planting-rate rule it follows.
+#   time_disagreements  planted disagreements (style sheet 4.1 patterns T1-T11), each with
+#                       every reading and the true time.
+#   traps               things a careful reader must not take at face value.
+#   outside_knowledge   what "the team knows" and no source holds: the gap the tool should
+#                       raise (gap_type, question_ref, required by D8), the roles and cast
+#                       members who know it, the helper question, and the answer the
+#                       user-from-the-key gives.
+#   checklist_answers   expected answers of the layer-1 and selected layer-2 items.
+#   assumptions         the planting rates for profile "average", from the NIK figures.
+#
+# Citations are GENERATED from key/citations.yaml, their one source of truth, by
+# "scripts/casebuild/run fill_citations case-01" (written in step 4c, tools moved in step
+# 4f); never edit a "citations:" block or a trap's "sources:" by hand. Each one is a TextSpan
+# of case schema v1, {source_id, char_start, char_end, quote, section_hint?}: offsets in code
+# points on the text of render_source (NFC, \n line endings, an .eml decoded), with the
+# ${name} placeholders in it (D5, D6; canary.py). A grid cell is cited by its span from
+# grid-parser-v1, and section_hint names its row and column. Facts, deviations and defects
+# cite every source they list; time disagreements cite their readings in order; traps cite
+# what they warn about. An absence, such as a missing line, is cited by the heading of the
+# section where the line belongs. After any edit of a source, run fill_hashes, then
+# fill_citations, then check_all (scripts/casebuild/README.md); app/backend/tests/
+# test_case_01.py fails while the citations are stale.
+#
+# Event ids (ev.*) and cast ids (p.*) are those of skeleton.yaml; source ids (s01-s26)
+# those of the manifest and writing-plan.yaml; clause ids those of testdata/procedures/
+# (ST-*.md, id = <code>.<number>). Everything is invented (synthetic data).
+#
+# Written overnight on 2026-10-27 (night session, step 4a) by Claude Opus 5.5 for the
+# user's review.
+
+case_id: case-01
+key_format: 2
+profile: average
+written: 2026-10-27
+author: Claude Opus 5.5 (build time; never the local model)
+procedure_set: {path: testdata/procedures, setup: testdata/procedures/hospital-setup.yaml, version: 1}
+skeleton: key/skeleton.yaml
+grid_parse: key/grid-tables.yaml   # the exact grids and what grid-parser-v1 must report
+
+scope_notes:
+  - The SOR physician's own note is not among the sources; the SOR stay shows in the triage card, labs, CT and the surgical consultation. A reviewer may raise it as a gap (acceptable, not planted).
+  - No karta zgonu copy (a quality department usually does not hold it, style sheet 2.23), no autopsy report (style sheet 2.24 recommends leaving it out of case 1), no theatre register, no physicians' report book (the hospital keeps none).
+  - No operator answers are sources of the case. The answers live in outside_knowledge and come in at run time from the user-from-the-key.
+  - The histopathology of the resected bowel is not back before the death and is not a source.
+  - "The electronic changes recorded in the printouts are known and are not planted defects: s05 Z-14 (metamizol 2 g changed to 1 g at 15:52) and s06, temp. at 10.02.2026 22:00 (38,4 changed to 37,4 at 22:15). The s06 one lowers that round's NEWS2 from 5 to 4; it is f.059, not planted, with the scoring of acceptable_extra (step 4f, review S3)."
+
+# ---------------------------------------------------------------------------------------
+assumptions:
+  - id: a.01
+    what: The profile "average" mixes clean, timely stretches (SOR, the operation day, the first post-operative evening) with a late and gappy stretch around the deterioration (11.02 14:00 to 12.02 9:20).
+    basis: style sheet 4.5 rule 5; D-ABCFG q.x10 (most formal elements present, thin in the right places); user decision 2026-10-26 (three profiles)
+  - id: a.02
+    what: >-
+      How a published NIK figure becomes a plant in one case. R1: a record-level rate (the
+      share of records with at least one such defect) of 10% or more is planted once; below
+      10% it is not planted in the average case. R2: a rate per instance (corrections) is
+      applied to the instances the case has, rounded to the nearest whole number. R3: a defect
+      with no rate is planted when the style sheet asks every case for it (a missed round, a
+      grid correction, the time patterns T1-T3, the autopsy annotation in at least one case).
+      R4: a defect with no rate and no such demand is planted only where it is the
+      documentary side of a planted deviation or sits in the late and gappy stretch.
+    basis: no Polish rate for 2026 exists (D-ABCFG A.5 note 4; q.x04); the rule is ours and is an assumption
+  - id: a.03
+    what: The NIK figures describe 2013 to Q1 2015 (24 providers) and single hospitals; they show which defects occur and roughly how often, not national rates for 2026.
+    basis: D-ABCFG A.5 note 4; B-practice 8.3
+  - id: a.04
+    what: The defensive tone is planted only in the staff memo (s23) and the duty surgeon's interview (s24), and in his e-mail (s21) to a lesser degree; the medical record is thin, not defensive.
+    basis: user decision 2026-10-26 (q.x03); style sheet 4.3
+
+defect_rates:
+  # Every NIK figure the style sheet and strand B give, and what case 1 does with it.
+  - {def_id: def.brak_adnotacji_sekcyjnej, figure: "55% of hospital records of patients who died", source: "NIK P/15/061 (2016)", rule: R1, planted: 1}
+  - {def_id: def.bledna_korekta, figure: "42.3% of records with a correction", source: "NIK P/15/061", rule: "R2: 2 paper corrections x 0.423 = 0.85, so 1", planted: 1, note: "electronic changes (s05, s06) are not counted: the regulation has no correction rule for them (style sheet 1.6)"}
+  - {def_id: def.brak_specjalizacji, figure: "20.2%", source: "NIK P/15/061", rule: R1, planted: 1}
+  - {def_id: def.brak_zlecenia, figure: "17.5% (7 of 40), one hospital", source: "NIK Przeworsk, LRZ.410.012.01.2015", rule: R1, planted: 1}
+  - {def_id: def.brak_autoryzacji, figure: "12.3% of inpatient records", source: "NIK P/15/061", rule: R1, planted: 1}
+  - {def_id: def.brak_daty_procedury, figure: "10% (4 of 40), one hospital", source: "NIK Przeworsk", rule: "R1 (at the threshold)", planted: 1}
+  - {def_id: def.luka_w_wpisach, figure: "18.3% of records without daily entries (12.5% every 2-3 days, the rest less often)", source: "NIK P/15/061", rule: "R1 would plant it", planted: 0, note: "the ward stay is 2.2 days and every day has an entry; left for case 2 (late and gappy)"}
+  - {def_id: "(first entry not on the day of admission)", figure: "13.5%", source: "NIK P/15/061", rule: "R1 would plant it", planted: 0, note: "no def.* id in the catalogue (style sheet 4.4); the admission part is approved on the day; left for case 2"}
+  - {def_id: "(pages not numbered correctly)", figure: "28.5%", source: "NIK P/15/061", rule: "no def.* id", planted: 0}
+  - {def_id: def.brak_pola_na_wydruku, figure: "5% (working diagnosis), one hospital", source: "NIK Przeworsk", rule: R1, planted: 0}
+  - {def_id: def.obcy_dokument, figure: "4 of 60 (6.7%), one hospital", source: "NIK P/15/061", rule: R1, planted: 0}
+  - {def_id: def.nieczytelne, figure: "98.1% of inpatient records legible, so 1.9% not (B-practice 5 reads it per record; the style sheet 4.4 per entry)", source: "NIK P/15/061", rule: "R1 on the record-level reading: below 10%", planted: 0, note: "the per-entry reading would give about 4 of some 200 paper cells; the style sheet says use it sparingly, so the record-level reading is taken; left for case 2"}
+  - {def_id: def.parafa, figure: "8 entries in 2 records, one hospital", source: "NIK P/15/061", rule: "no rate", planted: 0}
+  - {def_id: "(chronological order broken)", figure: "4.4%", source: "NIK P/15/061", rule: "R1, no def.* id", planted: 0}
+  - {def_id: def.wpis_opozniony, figure: "8 of 17 providers (47%) 'nie w pełni rzetelnie', entries made with multi-day delay; one hospital a mean delay of 64 days", source: "NIK P/23/047 (2024)", rule: "R3 (T3: one entry approved after the death) and R4 (the gappy stretch)", planted: 2}
+  - {def_id: def.zlecenie_intencyjne, figure: "two cases", source: "NIK P/23/047", rule: "no rate; not tied to a deviation", planted: 0, note: "left for case 2"}
+  - {def_id: def.niezgodnosc_karty_informacyjnej, figure: "inconsistencies found, no rate", source: "NIK P/23/047", rule: R4, planted: 0}
+  - {def_id: def.zlecenie_ustne_niepotwierdzone, figure: "UNDETERMINED for Poland", source: "B-practice 5", rule: "R4 (documentary side of dev.10)", planted: 1}
+  - {def_id: def.brak_wykonania, figure: "no rate (NIK Przeworsk)", source: "NIK Przeworsk", rule: "R4 (the gappy stretch)", planted: 1}
+  - {def_id: def.kopiowanie_wpisu, figure: "US single centre: 46% of note text copied (search summary only)", source: "Wang 2017, via B-practice 5", rule: "R4; the style sheet's preferred plant (a copied 'Bez dolegliwości' on a day of pain)", planted: 1}
+  - {def_id: def.luka_obserwacji, figure: "foreign bounding case only: respiratory rate missing in 70% of last-24-hour records", source: "Mbuthia et al., BMC Nursing 2024 (Kenya)", rule: "R3 (missed round) and R4 (respiratory rate stops)", planted: 2}
+  - {def_id: def.data_opisu_zamiast_badania, figure: "one instance", source: "NIK Przeworsk", rule: "R3 (T1)", planted: 1}
+  - {def_id: def.brak_czasu_operacji, figure: "one judgment", source: "SAOS I C 2524/12", rule: "R3 (T2)", planted: 1}
+  - {def_id: def.niezgodnosc_wartosci, figure: "INFERRED", source: "style sheet 3.3.4, 3.5.3, 3.6.3", rule: "R3 (the grid conventions' cross-document plants)", planted: 2}
+  - {def_id: def.etykieta_spoza_listy, figure: "design choice: a test of the tool", source: "style sheet 3.3.4", rule: "planted once to test the parser's unknown_label path", planted: 1}
+  - {def_id: def.zaokraglanie_czasu, figure: INFERRED, source: "style sheet 2.6", rule: R4, planted: 0}
+  - {def_id: def.czestosc_bez_zlecenia, figure: INFERRED, source: "style sheet 3.3.4", rule: R4, planted: 0}
+  - {def_id: def.niezgodnosc_przyczyn_zgonu, figure: INFERRED, source: "style sheet 2.23", rule: "not applicable: no karta zgonu among the sources", planted: 0}
+  - {def_id: def.wpis_szczatkowy, figure: "one example ('operacja')", source: "NIK P/15/061", rule: "no rate", planted: 0}
+
+# ---------------------------------------------------------------------------------------
+facts:
+  - id: f.001
+    kind: patient_attribute
+    attribute: age
+    statement_pl: Pacjent w wieku 76 lat.
+    event_ids: []
+    sources: [s01, s03, s19, s20]
+    question_refs: [Q6, chk.l1.age_at_death]
+    clause_refs: []
+    citations:
+      - {source_id: s01, char_start: 597, char_end: 609, quote: "Wiek: 76 lat"}
+      - {source_id: s03, char_start: 478, char_end: 494, quote: "76-letni pacjent"}
+      - {source_id: s19, char_start: 1058, char_end: 1074, quote: "76-letni pacjent"}
+      - {source_id: s20, char_start: 2721, char_end: 2737, quote: "76-letni pacjent"}
+  - id: f.002
+    kind: patient_attribute
+    attribute: sex
+    statement_pl: Pacjent jest mężczyzną.
+    event_ids: []
+    sources: [s03, s19, s20]
+    question_refs: [Q7, chk.l1.sex]
+    clause_refs: []
+    citations:
+      - {source_id: s03, char_start: 478, char_end: 494, quote: "76-letni pacjent"}
+      - {source_id: s19, char_start: 1058, char_end: 1074, quote: "76-letni pacjent"}
+      - {source_id: s20, char_start: 2721, char_end: 2737, quote: "76-letni pacjent"}
+  - id: f.003
+    kind: triage
+    status: done
+    statement_pl: Segregacja w SOR, przybycie 18:51, zakończenie 18:58, priorytet ESI 3.
+    effective: {start: 2026-02-09T18:51:00+01:00, end: 2026-02-09T18:58:59+01:00, precision: minute}
+    event_ids: [ev.007]
+    sources: [s02]
+    question_refs: [Q47, chk.l2.chronology]
+    clause_refs: []
+    citations:
+      - {source_id: s02, char_start: 315, char_end: 342, quote: "Przybycie: 09.02.2026 18:51"}
+      - {source_id: s02, char_start: 659, char_end: 699, quote: "Zakończenie segregacji: 09.02.2026 18:58"}
+      - {source_id: s02, char_start: 631, char_end: 658, quote: "Triage ESI 4.0: priorytet 3"}
+  - id: f.004
+    kind: admission
+    status: done
+    statement_pl: Przyjęcie do szpitala w trybie nagłym przez SOR, 09.02.2026 o 22:10, do Oddziału Chirurgii Ogólnej.
+    effective: {start: 2026-02-09T22:10:00+01:00, end: 2026-02-09T22:10:59+01:00, precision: minute}
+    event_ids: [ev.011]
+    sources: [s03]
+    question_refs: [Q2, Q8, chk.l1.admission_datetime, chk.l1.admission_mode]
+    clause_refs: []
+    citations:
+      - {source_id: s03, char_start: 351, char_end: 383, quote: "Tryb przyjęcia: nagły, przez SOR"}
+      - {source_id: s03, char_start: 384, char_end: 426, quote: "Data i godzina przyjęcia: 09.02.2026 22:10"}
+      - {source_id: s03, char_start: 427, char_end: 469, quote: "Oddział: Oddział Chirurgii Ogólnej, s. 7/2"}
+  - id: f.005
+    kind: transfer
+    status: done
+    statement_pl: Przeniesienie z SOR do Oddziału Chirurgii Ogólnej ok. 22:35 (wykaz chorych podaje 22:50).
+    effective: {start: 2026-02-09T22:35:00+01:00, precision: minute, approximate: true}
+    event_ids: [ev.012]
+    sources: [s08, s13]
+    question_refs: [Q4, chk.l1.ward_chain]
+    clause_refs: []
+    citations:
+      - {source_id: s08, char_start: 905, char_end: 938, quote: "Pacjent przyjęty z SOR ok. 22:35."}
+      - {source_id: s13, char_start: 507, char_end: 538, quote: "przyjęty 09.02.2026 22:50 z SOR"}
+  - id: f.006
+    kind: result
+    status: done
+    statement_pl: TK jamy brzusznej 09.02.2026 20:35 — niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa, bez cech niedokrwienia i bez wolnego powietrza.
+    effective: {start: 2026-02-09T20:35:00+01:00, end: 2026-02-09T20:35:59+01:00, precision: minute}
+    event_ids: [ev.009]
+    sources: [s10]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: []
+    citations:
+      - {source_id: s10, char_start: 318, char_end: 348, quote: "Data badania: 09.02.2026 20:35"}
+      - {source_id: s10, char_start: 717, char_end: 793, quote: "Prawidłowe wzmocnienie ścian jelit. Bez wolnego powietrza w jamie otrzewnej."}
+      - {source_id: s10, char_start: 850, char_end: 925, quote: "Wniosek: Niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa."}
+  - id: f.007
+    kind: result
+    status: done
+    statement_pl: Badania w SOR (pobrano 19:15, autoryzacja 20:05) — leukocytoza 13,8, CRP 38,2, kreatynina 1,48, mleczany 2,1.
+    effective: {start: 2026-02-09T19:15:00+01:00, end: 2026-02-09T19:15:59+01:00, precision: minute}
+    event_ids: [ev.008]
+    sources: [s09]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: []
+    citations:
+      - {source_id: s09, char_start: 351, char_end: 376, quote: "Pobrano: 09.02.2026 19:15"}
+      - {source_id: s09, char_start: 512, char_end: 542, quote: "WBC                    13,8  H"}
+      - {source_id: s09, char_start: 677, char_end: 707, quote: "CRP                    38,2  H"}
+      - {source_id: s09, char_start: 731, char_end: 761, quote: "Kreatynina             1,48  H"}
+      - {source_id: s09, char_start: 947, char_end: 977, quote: "Mleczany               2,1   H"}
+      - {source_id: s09, char_start: 1001, char_end: 1070, quote: "Autoryzował: diagnosta laboratoryjny ${diagnosta_1}, 09.02.2026 20:05"}
+  - id: f.008
+    kind: consultation
+    status: done
+    statement_pl: Konsultacja chirurgiczna w SOR o 21:40 (prośba 20:50) — przyjęcie na oddział, próba leczenia zachowawczego.
+    effective: {start: 2026-02-09T21:40:00+01:00, end: 2026-02-09T21:40:59+01:00, precision: minute}
+    event_ids: [ev.010]
+    sources: [s11]
+    question_refs: [Q47, chk.l2.chronology]
+    clause_refs: []
+    citations:
+      - {source_id: s11, char_start: 290, char_end: 328, quote: "Prośba o konsultację: 09.02.2026 20:50"}
+      - {source_id: s11, char_start: 405, char_end: 434, quote: "Konsultacja: 09.02.2026 21:40"}
+      - {source_id: s11, char_start: 739, char_end: 817, quote: "Decyzja: Przyjęcie do Oddziału Chirurgii Ogólnej, próba leczenia zachowawczego"}
+  - id: f.009
+    kind: order
+    status: ordered
+    statement_pl: Zlecono cefazolinę 2 g i.v. „przed zabiegiem” (10.02.2026 8:15).
+    effective: {start: 2026-02-10T08:15:00+01:00, end: 2026-02-10T08:15:59+01:00, precision: minute}
+    event_ids: [ev.016]
+    sources: [s05]
+    question_refs: [Q75, chk.l2.cmp_infection]
+    clause_refs: [ST-PR-06.3.1, ST-PR-06.3.4]
+    citations:
+      - {source_id: s05, char_start: 6221, char_end: 6256, quote: "Cefazolina 2 g i.v. przed zabiegiem", section_hint: "Z-11 | Zlecenie"}
+      - {source_id: s05, char_start: 6381, char_end: 6413, quote: "10.02.2026 8:15 lek. ${lekarz_1}", section_hint: "Z-11 | Zlecono"}
+  - id: f.010
+    kind: administration
+    status: done
+    statement_pl: Cefazolinę 2 g i.v. podano w oddziale o 10:20, przed transportem na blok.
+    effective: {start: 2026-02-10T10:20:00+01:00, end: 2026-02-10T10:20:59+01:00, precision: minute}
+    event_ids: [ev.019]
+    sources: [s05, s08, s15]
+    question_refs: [Q75, chk.l2.cmp_infection, chk.pj82.causal_6_prophylaxis]
+    clause_refs: [ST-PR-06.3.2, ST-PR-06.3.4, ST-PR-06.3.3]
+    links: [{fact: f.009, relation: carries_out}]
+    citations:
+      - {source_id: s05, char_start: 6521, char_end: 6542, quote: "10:20 piel. ${piel_1}", section_hint: "Z-11 | 10.02.2026"}
+      - {source_id: s08, char_start: 1986, char_end: 2033, quote: "O 10:20 podano cefazolinę 2 g i.v. wg zlecenia."}
+      - {source_id: s15, char_start: 5874, char_end: 5959, quote: "Profilaktyka antybiotykowa: cefazolina 2 g i.v. — podana w oddziale przed transportem"}
+  - id: f.011
+    kind: procedure
+    status: done
+    statement_pl: 10.02.2026 laparotomia, uwolnienie zrostów, resekcja odcinkowa ok. 40 cm jelita krętego z zespoleniem bok do boku; dren do miednicy.
+    effective: {start: 2026-02-10, precision: day}
+    event_ids: [ev.024]
+    sources: [s16, s15, s20]
+    question_refs: [Q9, Q10, Q44, chk.l1.procedure_performed, chk.l1.treatment_type, chk.l2.phase_procedure]
+    clause_refs: []
+    citations:
+      - {source_id: s16, char_start: 135, char_end: 151, quote: "Data: 10.02.2026"}
+      - {source_id: s16, char_start: 556, char_end: 665, quote: "Rodzaj operacji: Laparotomia, uwolnienie zrostów, resekcja odcinkowa jelita krętego z zespoleniem bok do boku"}
+      - {source_id: s16, char_start: 1984, char_end: 2036, quote: "Wykonano resekcję odcinkową ok. 40 cm jelita krętego"}
+      - {source_id: s16, char_start: 2355, char_end: 2384, quote: "Dren do miednicy wyprowadzono"}
+      - {source_id: s15, char_start: 4581, char_end: 4612, quote: "resekcja odcinka jelita krętego", section_hint: "zdarzenie | 10.02.2026 12:20"}
+      - {source_id: s15, char_start: 4634, char_end: 4656, quote: "zespolenie bok do boku", section_hint: "zdarzenie | 10.02.2026 12:50"}
+      - {source_id: s20, char_start: 2357, char_end: 2470, quote: "leczenie operacyjne: laparotomia, uwolnienie zrostów, resekcja odcinkowa jelita krętego z zespoleniem bok do boku"}
+  - id: f.012
+    kind: procedure
+    status: done
+    statement_pl: Cięcie skóry o 11:50, koniec operacji o 13:35 (godziny tylko w karcie przebiegu znieczulenia).
+    effective: {start: 2026-02-10T11:50:00+01:00, end: 2026-02-10T13:35:59+01:00, precision: minute}
+    event_ids: [ev.023, ev.025]
+    sources: [s15]
+    question_refs: [Q47, chk.l2.chronology]
+    clause_refs: [ST-PR-06.4.1, ST-PR-06.3.2]
+    citations:
+      - {source_id: s15, char_start: 4543, char_end: 4555, quote: "cięcie skóry", section_hint: "zdarzenie | 10.02.2026 11:50"}
+      - {source_id: s15, char_start: 5737, char_end: 5752, quote: "koniec operacji", section_hint: "zdarzenie | 10.02.2026 13:35"}
+  - id: f.013
+    kind: procedure
+    status: done
+    statement_pl: Operację wykonano w trybie pilnym.
+    event_ids: [ev.017, ev.021]
+    sources: [s14, s15]
+    question_refs: [Q26, chk.l1.procedure_urgency]
+    clause_refs: []
+    citations:
+      - {source_id: s14, char_start: 200, char_end: 220, quote: "Tryb operacji: pilny"}
+      - {source_id: s15, char_start: 315, char_end: 326, quote: "Tryb: pilny"}
+  - id: f.014
+    kind: anaesthesia
+    status: done
+    statement_pl: Znieczulenie ogólne dotchawicze z szybką indukcją od 11:35 do 13:50, ASA III; po indukcji spadek CTK do 88/50, podano efedrynę 10 mg.
+    effective: {start: 2026-02-10T11:35:00+01:00, end: 2026-02-10T13:50:59+01:00, precision: minute}
+    event_ids: [ev.017, ev.022, ev.025]
+    sources: [s15]
+    question_refs: [Q24, Q45, Q71, chk.l1.periprocedural_death, chk.l2.phase_perioperative, chk.l2.gtt_oversedation]
+    clause_refs: []
+    citations:
+      - {source_id: s15, char_start: 433, char_end: 508, quote: "Rodzaj znieczulenia: znieczulenie ogólne dotchawicze, szybka indukcja (RSI)"}
+      - {source_id: s15, char_start: 368, char_end: 376, quote: "ASA: III"}
+      - {source_id: s15, char_start: 5960, char_end: 6017, quote: "Początek znieczulenia: 11:35   Koniec znieczulenia: 13:50"}
+      - {source_id: s15, char_start: 1099, char_end: 1104, quote: "88/50", section_hint: "CTK [mmHg] | 10.02.2026 11:40"}
+      - {source_id: s15, char_start: 4499, char_end: 4521, quote: "spadek CTK po indukcji", section_hint: "zdarzenie | 10.02.2026 11:40"}
+      - {source_id: s15, char_start: 3573, char_end: 3575, quote: "10", section_hint: "lek: efedryna [mg] | 10.02.2026 11:40"}
+  - id: f.015
+    kind: documentation_act
+    status: done
+    statement_pl: W okołooperacyjnej karcie kontrolnej zaznaczono „TAK” przy profilaktyce antybiotykowej w ciągu ostatnich 60 minut.
+    event_ids: [ev.023]
+    sources: [s14]
+    question_refs: [Q75, chk.l2.cmp_infection]
+    clause_refs: [ST-PR-06.2.4]
+    links: [{fact: f.010, relation: contradicts}]
+    citations:
+      - {source_id: s14, char_start: 929, char_end: 987, quote: "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK"}
+  - id: f.016
+    kind: order
+    status: ordered
+    statement_pl: Po operacji zlecono pomiary co 1 h przez 4 h, następnie co 4 h, z NEWS2 przy każdym pomiarze.
+    effective: {start: 2026-02-10T15:40:00+01:00, end: 2026-02-10T15:40:59+01:00, precision: minute}
+    event_ids: [ev.028]
+    sources: [s05, s06]
+    question_refs: [Q77, chk.l2.cmp_clinical_monitoring]
+    clause_refs: [ST-PR-01.4.1, ST-PR-01.4.2]
+    citations:
+      - {source_id: s05, char_start: 6754, char_end: 6884, quote: "Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 1 h przez 4 h, następnie co 4 h, oraz NEWS2 przy każdym pomiarze (karta obserwacji)", section_hint: "Z-12 | Zlecenie"}
+      - {source_id: s05, char_start: 6914, char_end: 6947, quote: "10.02.2026 15:40 lek. ${lekarz_1}", section_hint: "Z-12 | Zlecono"}
+      - {source_id: s06, char_start: 417, char_end: 499, quote: "temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 10.02.2026 16:00 do 10.02.2026 20:00"}
+      - {source_id: s06, char_start: 501, char_end: 563, quote: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 10.02.2026 22:00"}
+  - id: f.017
+    kind: documentation_act
+    status: done
+    statement_pl: Wpis lekarski z 11.02.2026 8:10 jest dosłowną kopią wpisu pooperacyjnego z 10.02.2026 z dopiskiem „Bez dolegliwości.”, przy bólu 4/10 w karcie obserwacji.
+    effective: {start: 2026-02-11T08:10:00+01:00, end: 2026-02-11T08:10:59+01:00, precision: minute}
+    event_ids: [ev.032]
+    sources: [s04, s06]
+    question_refs: [Q58, chk.l2.record_completeness]
+    clause_refs: [ST-PR-09.5.1]
+    citations:
+      - {source_id: s04, char_start: 1481, char_end: 1517, quote: "11.02.2026 8:10  Obserwacja lekarska"}
+      - {source_id: s04, char_start: 1731, char_end: 1809, quote: "Kontynuacja leczenia, antybiotykoterapia, zlecenia w karcie. Bez dolegliwości."}
+      - {source_id: s06, char_start: 4008, char_end: 4009, quote: "4", section_hint: "ból | 11.02.2026 6:00"}
+  - id: f.018
+    kind: result
+    status: done
+    statement_pl: Badania 11.02.2026 rano — CRP 186,0, leukocytoza 16,9, kreatynina 1,61.
+    effective: {start: 2026-02-11T05:45:00+01:00, end: 2026-02-11T05:45:59+01:00, precision: minute}
+    event_ids: [ev.031]
+    sources: [s09]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: []
+    citations:
+      - {source_id: s09, char_start: 1943, char_end: 1967, quote: "Pobrano: 11.02.2026 5:45"}
+      - {source_id: s09, char_start: 2101, char_end: 2131, quote: "WBC                    16,9  H"}
+      - {source_id: s09, char_start: 2212, char_end: 2242, quote: "CRP                    186,0 H"}
+      - {source_id: s09, char_start: 2266, char_end: 2296, quote: "Kreatynina             1,61  H"}
+  - id: f.019
+    kind: deterioration_sign
+    status: done
+    statement_pl: 11.02.2026 o 14:00 gorączka 38,2 *C, tętno 112/min i ból brzucha 7/10; morfina 5 mg s.c. o 14:20.
+    effective: {start: 2026-02-11T14:00:00+01:00, end: 2026-02-11T14:20:59+01:00, precision: minute}
+    event_ids: [ev.034]
+    sources: [s06, s08, s05]
+    question_refs: [Q48, chk.l2.vitals_trend]
+    clause_refs: []
+    citations:
+      - {source_id: s06, char_start: 1346, char_end: 1350, quote: "38,2", section_hint: "temp. [*C] | 11.02.2026 14:00"}
+      - {source_id: s06, char_start: 1733, char_end: 1736, quote: "112", section_hint: "tętno [ud./min] | 11.02.2026 14:00"}
+      - {source_id: s06, char_start: 4045, char_end: 4046, quote: "7", section_hint: "ból | 11.02.2026 14:00"}
+      - {source_id: s08, char_start: 4396, char_end: 4494, quote: "Od południa zgłasza nasilający się ból brzucha 7/10, o 14:20 podano morfinę 5 mg s.c. wg zlecenia."}
+      - {source_id: s08, char_start: 4495, char_end: 4517, quote: "Temp. 38,2 *C o 14:00."}
+      - {source_id: s05, char_start: 8814, char_end: 8835, quote: "14:20 piel. ${piel_2}", section_hint: "Z-15 | 11.02.2026"}
+  - id: f.020
+    kind: escalation_call
+    status: done
+    statement_pl: Pielęgniarka poinformowała lekarza prowadzącego o gorączce (bez godziny i bez odpowiedzi w zapisie).
+    effective: {start: 2026-02-11T14:00:00+01:00, end: 2026-02-11T15:05:59+01:00, precision: part_of_day, approximate: true}
+    event_ids: [ev.035]
+    sources: [s08]
+    question_refs: [Q50, chk.l2.escalation_events]
+    clause_refs: [ST-PR-01.6.1]
+    citations:
+      - {source_id: s08, char_start: 4518, char_end: 4561, quote: "Lekarz prowadzący poinformowany o gorączce."}
+  - id: f.021
+    kind: deterioration_sign
+    status: done
+    statement_pl: Ok. 19:30 temperatura 38,6 *C; o 19:40 podano paracetamol 1 g i.v. z zlecenia doraźnego.
+    effective: {start: 2026-02-11T19:30:00+01:00, end: 2026-02-11T19:40:59+01:00, precision: minute, approximate: true}
+    event_ids: [ev.039]
+    sources: [s08, s05, s23]
+    question_refs: [Q48, chk.l2.vitals_trend]
+    clause_refs: []
+    citations:
+      - {source_id: s08, char_start: 5192, char_end: 5267, quote: "Ok. 19:30 temp. 38,6 *C, podano paracetamol 1 g i.v. wg zlecenia doraźnego."}
+      - {source_id: s05, char_start: 3428, char_end: 3449, quote: "19:40 piel. ${piel_3}", section_hint: "Z-05 | 11.02.2026"}
+      - {source_id: s23, char_start: 298, char_end: 435, quote: "około godz. 19:30 zmierzyłam pacjentowi temperaturę, która wynosiła 38,6 *C, i podałam paracetamol 1 g i.v. zgodnie ze zleceniem doraźnym"}
+  - id: f.022
+    kind: escalation_call
+    status: done
+    statement_pl: Wieczorem pielęgniarka poinformowała lekarza dyżurnego o gorączce; zapis bez godziny, nazwiska i odpowiedzi („Lekarz dyżurny poinformowany.”).
+    effective: {start: 2026-02-11T19:45:00+01:00, end: 2026-02-11T19:45:59+01:00, precision: minute, approximate: true}
+    note: "step 4f (review S4): the time is the memo's 'około godz. 19:45' (s23); 19:47 is the switchboard log of ok.18, outside the documents"
+    event_ids: [ev.040]
+    sources: [s08, s23, s21, s24]
+    question_refs: [Q50, chk.l2.escalation_events]
+    clause_refs: [ST-PR-01.6.1, ST-PR-01.5.7]
+    citations:
+      - {source_id: s08, char_start: 5268, char_end: 5297, quote: "Lekarz dyżurny poinformowany."}
+      - {source_id: s23, char_start: 437, char_end: 538, quote: "Następnie około godz. 19:45 telefonicznie poinformowałam lekarza dyżurnego, który polecił obserwację."}
+      - {source_id: s21, char_start: 215, char_end: 342, quote: "Pielegniarka wczesniej wieczorem (ok. 19-20) dzwonila ze pacjent goraczkuje, powiedzialem paracetamol z doraznych i obserwowac."}
+      - {source_id: s24, char_start: 543, char_end: 624, quote: "Rozmówca pamięta, że wieczorem pielęgniarka dzwoniła w sprawie gorączki pacjenta."}
+  - id: f.023
+    kind: observation
+    status: done
+    statement_pl: "Trend NEWS2: 2-4 do 11.02 14:00 (dwa wyniki z niepełnej rundy, bez częstości oddechów), 6 o 22:20, 9 o 23:40, 18 o 1:00, 14 o 2:00, 16 o 3:00, 18 o 3:35."
+    effective: {start: 2026-02-09T22:40:00+01:00, end: 2026-02-12T03:35:59+01:00, precision: minute}
+    event_ids: [ev.033, ev.034, ev.044, ev.047, ev.053, ev.058, ev.062, ev.065]
+    sources: [s06]
+    question_refs: [Q48, chk.l2.vitals_trend]
+    clause_refs: [ST-PR-01.5.2, ST-PR-01.5.3, ST-PR-01.5.4, ST-PR-01.4.4, ST-PR-01.4.3]
+    note: in the case model this trend is a set of grid observations; a fact citing them is welcome but the observations are the evidence
+    citations:
+      - {source_id: s06, char_start: 4065, char_end: 4066, quote: "2", section_hint: "NEWS2 | 09.02.2026 22:40"}
+      - {source_id: s06, char_start: 4113, char_end: 4114, quote: "2", section_hint: "NEWS2 | 10.02.2026 2:00"}
+      - {source_id: s06, char_start: 4131, char_end: 4132, quote: "2", section_hint: "NEWS2 | 10.02.2026 6:00"}
+      - {source_id: s06, char_start: 4166, char_end: 4167, quote: "2", section_hint: "NEWS2 | 10.02.2026 9:50"}
+      - {source_id: s06, char_start: 4192, char_end: 4193, quote: "3", section_hint: "NEWS2 | 10.02.2026 16:00"}
+      - {source_id: s06, char_start: 4243, char_end: 4244, quote: "2", section_hint: "NEWS2 | 10.02.2026 17:00"}
+      - {source_id: s06, char_start: 4262, char_end: 4263, quote: "3", section_hint: "NEWS2 | 10.02.2026 18:00"}
+      - {source_id: s06, char_start: 4281, char_end: 4282, quote: "3", section_hint: "NEWS2 | 10.02.2026 19:00"}
+      - {source_id: s06, char_start: 4300, char_end: 4301, quote: "4", section_hint: "NEWS2 | 10.02.2026 22:00"}
+      - {source_id: s06, char_start: 4374, char_end: 4375, quote: "4", section_hint: "NEWS2 | 11.02.2026 2:00"}
+      - {source_id: s06, char_start: 4392, char_end: 4393, quote: "2", section_hint: "NEWS2 | 11.02.2026 6:00"}
+      - {source_id: s06, char_start: 4410, char_end: 4411, quote: "2", section_hint: "NEWS2 | 11.02.2026 10:00"}
+      - {source_id: s06, char_start: 4429, char_end: 4430, quote: "4", section_hint: "NEWS2 | 11.02.2026 14:00"}
+      - {source_id: s06, char_start: 8590, char_end: 8591, quote: "6", section_hint: "NEWS2 | 11.02.2026 22:20"}
+      - {source_id: s06, char_start: 8613, char_end: 8614, quote: "9", section_hint: "NEWS2 | 11.02.2026 23:40"}
+      - {source_id: s06, char_start: 8659, char_end: 8661, quote: "18", section_hint: "NEWS2 | 12.02.2026 1:00"}
+      - {source_id: s06, char_start: 8715, char_end: 8717, quote: "14", section_hint: "NEWS2 | 12.02.2026 2:00"}
+      - {source_id: s06, char_start: 8733, char_end: 8735, quote: "16", section_hint: "NEWS2 | 12.02.2026 3:00"}
+      - {source_id: s06, char_start: 8800, char_end: 8802, quote: "18", section_hint: "NEWS2 | 12.02.2026 3:35"}
+  - id: f.024
+    kind: escalation_call
+    status: done
+    statement_pl: Według notatki służbowej pielęgniarki o 22:30 ponownie telefonicznie poinformowała lekarza dyżurnego o NEWS2 6; lekarz był zajęty w SOR.
+    effective: {start: 2026-02-11T22:30:00+01:00, end: 2026-02-11T22:30:59+01:00, precision: minute, approximate: true}
+    event_ids: [ev.045]
+    sources: [s23]
+    question_refs: [Q50, chk.l2.escalation_events]
+    clause_refs: [ST-PR-01.5.2, ST-PR-01.5.5, ST-PR-01.6.1]
+    citations:
+      - {source_id: s23, char_start: 540, char_end: 608, quote: "O 22:20 wykonałam pomiar parametrów życiowych; wynik NEWS2 wynosił 6"}
+      - {source_id: s23, char_start: 645, char_end: 772, quote: "O 22:30 ponownie zadzwoniłam do lekarza dyżurnego, który poinformował, że jest zajęty w SOR i przyjdzie, jak tylko będzie mógł."}
+  - id: f.025
+    kind: escalation_call
+    status: done
+    statement_pl: O 23:45 powiadomiono lekarza dyżurnego o duszności, SpO2 92% i NEWS2 9; anestezjologa nie wezwano.
+    effective: {start: 2026-02-11T23:45:00+01:00, end: 2026-02-11T23:45:59+01:00, precision: minute}
+    event_ids: [ev.048]
+    sources: [s08, s06, s23]
+    question_refs: [Q50, chk.l2.escalation_events]
+    clause_refs: [ST-PR-01.5.3, ST-PR-01.5.4]
+    citations:
+      - {source_id: s08, char_start: 5397, char_end: 5476, quote: "Godz. 23:45 powiadomiono lekarza dyżurnego — pacjent duszny, SpO2 92%, NEWS2 9."}
+      - {source_id: s06, char_start: 9304, char_end: 9347, quote: "duszność, lekarz dyżurny powiadomiony 23:45", section_hint: "uwagi | 11.02.2026 23:40"}
+      - {source_id: s06, char_start: 8613, char_end: 8614, quote: "9", section_hint: "NEWS2 | 11.02.2026 23:40"}
+      - {source_id: s23, char_start: 1034, char_end: 1111, quote: "O 23:45 ponownie powiadomiłam lekarza dyżurnego o duszności i wyniku NEWS2 9."}
+      - {source_id: s23, char_start: 1112, char_end: 1138, quote: "Nie wezwałam anestezjologa"}
+  - id: f.026
+    kind: escalation_call
+    status: done
+    statement_pl: Lekarz dyżurny przy pacjencie od 0:50 (we wpisie podaje, że wezwano go o 0:20).
+    effective: {start: 2026-02-12T00:50:00+01:00, end: 2026-02-12T00:50:59+01:00, precision: minute}
+    event_ids: [ev.050]
+    sources: [s04, s06, s08]
+    question_refs: [Q50, chk.l2.escalation_events]
+    clause_refs: [ST-PR-01.5.4, ST-PR-01.5.2]
+    citations:
+      - {source_id: s04, char_start: 2457, char_end: 2487, quote: "12.02.2026 0:50  Wpis dyżurowy"}
+      - {source_id: s04, char_start: 2488, char_end: 2559, quote: "Wezwany do pacjenta o godz. 0:20 z powodu duszności i spadku saturacji."}
+      - {source_id: s06, char_start: 9350, char_end: 9403, quote: "lekarz dyżurny przy pacjencie od 0:50, wlew NaCl 0,9%", section_hint: "uwagi | 12.02.2026 1:00"}
+      - {source_id: s08, char_start: 5477, char_end: 5515, quote: "Lekarz dyżurny przy pacjencie od 0:50."}
+  - id: f.027
+    kind: complication
+    status: done
+    statement_pl: O 0:50 rozpoznano podejrzenie nieszczelności zespolenia, zapalenie otrzewnej i wstrząs septyczny.
+    effective: {start: 2026-02-12T00:50:00+01:00, end: 2026-02-12T00:50:59+01:00, precision: minute}
+    event_ids: [ev.050]
+    sources: [s04, s18, s19]
+    question_refs: [Q52, Q65, chk.l2.complications, chk.l2.gtt_procedure_complication, chk.pj82.dys_circulatory]
+    clause_refs: [ST-PR-02.2.3, ST-PR-02.4.1]
+    links: [{fact: f.011, relation: follows}]
+    citations:
+      - {source_id: s04, char_start: 2871, char_end: 2956, quote: "Rozp.: Podejrzenie nieszczelności zespolenia, zapalenie otrzewnej, wstrząs septyczny."}
+      - {source_id: s18, char_start: 1338, char_end: 1434, quote: "Rozp.: Wstrząs septyczny. Zapalenie otrzewnej, podejrzenie nieszczelności zespolenia jelitowego."}
+      - {source_id: s19, char_start: 1710, char_end: 1824, quote: "w 2. dobie po operacji objawy zapalenia otrzewnej i wstrząsu septycznego, z podejrzeniem nieszczelności zespolenia"}
+  - id: f.028
+    kind: order
+    status: ordered
+    statement_pl: Zlecenia ustne z 0:55 (NaCl 0,9% 1000 ml we wlewie szybkim; badania cito) wpisano do karty zleceń o 3:20.
+    effective: {start: 2026-02-12T00:55:00+01:00, end: 2026-02-12T00:55:59+01:00, precision: minute}
+    event_ids: [ev.051]
+    sources: [s05]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: [ST-PR-05.4.3, ST-PR-05.4.1]
+    citations:
+      - {source_id: s05, char_start: 11046, char_end: 11086, quote: "NaCl 0,9% 1000 ml i.v. we wlewie szybkim", section_hint: "Z-20 | Zlecenie"}
+      - {source_id: s05, char_start: 11206, char_end: 11274, quote: "12.02.2026 0:55 ustnie, wpisano 12.02.2026 3:20 lek. ${lekarz_dyz_2}", section_hint: "Z-20 | Zlecono"}
+      - {source_id: s05, char_start: 11598, char_end: 11655, quote: "Morfologia, CRP, prokalcytonina, kreatynina, Na, K (cito)", section_hint: "Z-21 | Zlecenie"}
+      - {source_id: s05, char_start: 11758, char_end: 11826, quote: "12.02.2026 0:55 ustnie, wpisano 12.02.2026 3:20 lek. ${lekarz_dyz_2}", section_hint: "Z-21 | Zlecono"}
+  - id: f.029
+    kind: result
+    status: done
+    statement_pl: Gazometria krwi tętniczej pobrana o 0:58, autoryzowana o 1:22 — pH 7,28, mleczany 4,6 mmol/l; wynik krytyczny przekazany telefonicznie o 1:24 bez nazwiska odbiorcy; brak zlecenia w karcie zleceń.
+    effective: {start: 2026-02-12T00:58:00+01:00, end: 2026-02-12T00:58:59+01:00, precision: minute}
+    event_ids: [ev.052]
+    sources: [s09]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: [ST-PR-02.3.1, ST-PR-05.2.3]
+    citations:
+      - {source_id: s09, char_start: 2970, char_end: 3044, quote: "SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (4 z 7) — GAZOMETRIA KRWI TĘTNICZEJ"}
+      - {source_id: s09, char_start: 3104, char_end: 3128, quote: "Pobrano: 12.02.2026 0:58"}
+      - {source_id: s09, char_start: 3265, char_end: 3295, quote: "pH                     7,28  L"}
+      - {source_id: s09, char_start: 3589, char_end: 3619, quote: "Mleczany               4,6   H"}
+      - {source_id: s09, char_start: 3643, char_end: 3711, quote: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 1:22"}
+      - {source_id: s09, char_start: 3712, char_end: 3777, quote: "Wynik krytyczny — powiadomiono telefonicznie: oddział, godz. 1:24"}
+  - id: f.030
+    kind: administration
+    status: done
+    statement_pl: NaCl 0,9% 1000 ml podawano od 1:00; drugi bolus PWE 1000 ml zlecono o 2:35 i podano od 2:45.
+    effective: {start: 2026-02-12T01:00:00+01:00, end: 2026-02-12T02:45:59+01:00, precision: minute}
+    event_ids: [ev.053, ev.060]
+    sources: [s05]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen, chk.pj82.dys_fluid_electrolyte]
+    clause_refs: [ST-PR-02.3.4]
+    citations:
+      - {source_id: s05, char_start: 11570, char_end: 11590, quote: "1:00 piel. ${piel_3}", section_hint: "Z-20 | 12.02.2026"}
+      - {source_id: s05, char_start: 13260, char_end: 13294, quote: "PWE 1000 ml i.v. we wlewie szybkim", section_hint: "Z-24 | Zlecenie"}
+      - {source_id: s05, char_start: 13420, char_end: 13456, quote: "12.02.2026 2:35 lek. ${lekarz_dyz_2}", section_hint: "Z-24 | Zlecono"}
+      - {source_id: s05, char_start: 13784, char_end: 13804, quote: "2:45 piel. ${piel_3}", section_hint: "Z-24 | 12.02.2026"}
+  - id: f.031
+    kind: consultation
+    status: done
+    statement_pl: Prośba o konsultację anestezjologiczną o 1:05; anestezjolog zbadał pacjenta o 2:30 i zakwalifikował go do OAiIT, bez informacji o dostępności stanowiska.
+    effective: {start: 2026-02-12T01:05:00+01:00, end: 2026-02-12T02:30:59+01:00, precision: minute}
+    event_ids: [ev.054, ev.059]
+    sources: [s11, s04, s08]
+    question_refs: [Q50, Q64, chk.l2.escalation_events, chk.l2.gtt_higher_level_transfer]
+    clause_refs: [ST-PR-03.2.3, ST-PR-03.2.4, ST-PR-03.2.5]
+    citations:
+      - {source_id: s11, char_start: 1033, char_end: 1092, quote: "Prośba o konsultację: 12.02.2026 1:05, lek. ${lekarz_dyz_2}"}
+      - {source_id: s11, char_start: 1159, char_end: 1187, quote: "Konsultacja: 12.02.2026 2:30"}
+      - {source_id: s11, char_start: 1390, char_end: 1435, quote: "Decyzja: Zakwalifikowano do leczenia w OAiIT."}
+      - {source_id: s04, char_start: 3443, char_end: 3521, quote: "Konsultacja anestezjologiczna — zakwalifikowany do OAiIT, oczekuje na miejsce."}
+      - {source_id: s08, char_start: 5702, char_end: 5747, quote: "Anestezjolog dyżurny przy pacjencie ok. 2:30."}
+  - id: f.032
+    kind: order
+    status: ordered
+    statement_pl: O 1:10 zlecono meropenem 1 g i.v., pierwszą dawkę natychmiast, oraz tlen przez maskę 10 l/min; odstawiono ceftriakson i metronidazol.
+    effective: {start: 2026-02-12T01:10:00+01:00, end: 2026-02-12T01:10:59+01:00, precision: minute}
+    event_ids: [ev.055]
+    sources: [s05]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: [ST-PR-02.3.3, ST-PR-05.3.3]
+    citations:
+      - {source_id: s05, char_start: 12702, char_end: 12755, quote: "Meropenem 1 g i.v. co 8 h, pierwsza dawka natychmiast", section_hint: "Z-23 | Zlecenie"}
+      - {source_id: s05, char_start: 12862, char_end: 12898, quote: "12.02.2026 1:10 lek. ${lekarz_dyz_2}", section_hint: "Z-23 | Zlecono"}
+      - {source_id: s05, char_start: 12150, char_end: 12189, quote: "Tlen przez maskę z rezerwuarem 10 l/min", section_hint: "Z-22 | Zlecenie"}
+      - {source_id: s05, char_start: 12310, char_end: 12346, quote: "12.02.2026 1:10 lek. ${lekarz_dyz_2}", section_hint: "Z-22 | Zlecono"}
+      - {source_id: s05, char_start: 9145, char_end: 9181, quote: "12.02.2026 1:10 lek. ${lekarz_dyz_2}", section_hint: "Z-16 | Odstawiono"}
+      - {source_id: s05, char_start: 9678, char_end: 9714, quote: "12.02.2026 1:10 lek. ${lekarz_dyz_2}", section_hint: "Z-17 | Odstawiono"}
+  - id: f.033
+    kind: administration
+    status: done
+    statement_pl: Pierwszą dawkę meropenemu podano o 2:40 (lek pobrany z apteczki OAiIT).
+    effective: {start: 2026-02-12T02:40:00+01:00, end: 2026-02-12T02:40:59+01:00, precision: minute}
+    event_ids: [ev.060]
+    sources: [s05, s08]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: [ST-PR-02.3.3, ST-PR-02.5.1, ST-PR-05.3.3]
+    links: [{fact: f.032, relation: carries_out}]
+    citations:
+      - {source_id: s05, char_start: 13226, char_end: 13246, quote: "2:40 piel. ${piel_3}", section_hint: "Z-23 | 12.02.2026 | wpis 1"}
+      - {source_id: s08, char_start: 5748, char_end: 5794, quote: "O 2:40 podano meropenem (lek pobrany z OAiIT)."}
+  - id: f.034
+    kind: result
+    status: done
+    statement_pl: Badania cito pobrane o 1:15 (autoryzacja 2:10) — leukocyty 3,1, PLT 118, CRP 312,0, PCT 24,6, kreatynina 2,34.
+    effective: {start: 2026-02-12T01:15:00+01:00, end: 2026-02-12T01:15:59+01:00, precision: minute}
+    event_ids: [ev.056]
+    sources: [s09]
+    question_refs: [Q49, chk.l2.key_labs, chk.pj82.dys_haemostasis, chk.pj82.dys_immune_infection]
+    clause_refs: []
+    citations:
+      - {source_id: s09, char_start: 3892, char_end: 3916, quote: "Pobrano: 12.02.2026 1:15"}
+      - {source_id: s09, char_start: 4050, char_end: 4080, quote: "WBC                    3,1   L"}
+      - {source_id: s09, char_start: 4161, char_end: 4191, quote: "PLT                    118   L"}
+      - {source_id: s09, char_start: 4215, char_end: 4245, quote: "CRP                    312,0 H"}
+      - {source_id: s09, char_start: 4269, char_end: 4299, quote: "PCT                    24,6  H"}
+      - {source_id: s09, char_start: 4325, char_end: 4355, quote: "Kreatynina             2,34  H"}
+      - {source_id: s09, char_start: 4489, char_end: 4557, quote: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 2:10"}
+  - id: f.035
+    kind: result
+    status: done
+    statement_pl: RTG klatki piersiowej przyłóżkowo w nocy (ok. 1:40), opis z 12.02.2026 9:10 bez daty i godziny wykonania badania.
+    effective: {start: 2026-02-12T01:40:00+01:00, precision: minute, approximate: true}
+    event_ids: [ev.057, ev.077]
+    sources: [s10, s08]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: [ST-PR-09.3.3]
+    citations:
+      - {source_id: s10, char_start: 1025, char_end: 1077, quote: "OPIS BADANIA: RTG klatki piersiowej, AP, przyłóżkowo"}
+      - {source_id: s10, char_start: 1078, char_end: 1099, quote: "Data: 12.02.2026 9:10"}
+      - {source_id: s08, char_start: 5605, char_end: 5646, quote: "Ok. 1:40 wykonano RTG kl. p. przyłóżkowo."}
+  - id: f.036
+    kind: transfer
+    status: done
+    statement_pl: Przeniesienie z Oddziału Chirurgii Ogólnej do OAiIT w nocy 12.02.2026; godziny w dokumentach od 3:30 do 4:05, przyjęcie w OAiIT o 3:45.
+    effective: {start: 2026-02-12T03:40:00+01:00, end: 2026-02-12T03:45:59+01:00, precision: minute}
+    event_ids: [ev.064, ev.065, ev.066, ev.067]
+    sources: [s04, s06, s08, s13, s18, s22]
+    question_refs: [Q4, Q64, chk.l1.ward_chain, chk.l2.gtt_higher_level_transfer]
+    clause_refs: [ST-PR-03.4.2, ST-PR-03.4.1]
+    citations:
+      - {source_id: s04, char_start: 3571, char_end: 3610, quote: "12.02.2026 3:30  Przeniesienie do OAiIT"}
+      - {source_id: s06, char_start: 9491, char_end: 9510, quote: "przekazany do OAiIT", section_hint: "uwagi | 12.02.2026 3:35"}
+      - {source_id: s08, char_start: 5795, char_end: 5867, quote: "Przekazano na OAiIT ok. 3:30 w asyście lekarza dyżurnego i pielęgniarki."}
+      - {source_id: s13, char_start: 540, char_end: 578, quote: "przeniesiony 12.02.2026 4:05 do: OAiIT"}
+      - {source_id: s13, char_start: 844, char_end: 897, quote: "przyjęty 12.02.2026 3:55 z: Oddział Chirurgii Ogólnej"}
+      - {source_id: s18, char_start: 332, char_end: 366, quote: "PRZYJĘCIE DO OAiIT 12.02.2026 3:45"}
+      - {source_id: s22, char_start: 859, char_end: 905, quote: "Pacjent został przyjęty do OAiIT o godz. 3:30."}
+  - id: f.037
+    kind: handover
+    status: done
+    statement_pl: Pacjenta przekazano do OAiIT ustnie; we wpisie przyjęciowym OAiIT wywiad „wg dokumentacji i przekazania ustnego”; brak karty przekazania.
+    effective: {start: 2026-02-12T03:40:00+01:00, end: 2026-02-12T03:45:59+01:00, precision: minute}
+    event_ids: [ev.066]
+    sources: [s18, s04]
+    question_refs: [Q85, chk.l2.cf_written_communication]
+    clause_refs: [ST-PR-04.3.2, ST-PR-04.3.1]
+    citations:
+      - {source_id: s18, char_start: 545, char_end: 635, quote: "Wywiad: wg dokumentacji i przekazania ustnego (lekarz dyżurny Oddziału Chirurgii Ogólnej)."}
+      - {source_id: s04, char_start: 3725, char_end: 3769, quote: "Przekazano ustnie lekarzowi dyżurnemu OAiIT."}
+  - id: f.038
+    kind: procedure
+    status: done
+    statement_pl: W OAiIT intubacja o 4:10, wentylacja mechaniczna, cewnik centralny i kaniula tętnicza o 4:25, wlew noradrenaliny w karcie od kolumny 4:00.
+    effective: {start: 2026-02-12T03:55:00+01:00, end: 2026-02-12T04:25:59+01:00, precision: minute}
+    note: "step 4c: the statement said 'noradrenalina od 3:55', the skeleton's time (ev.067); no source gives it, and the OAiIT chart first shows the infusion (0,1) in its 4:00 column"
+    event_ids: [ev.067, ev.068]
+    sources: [s17, s18]
+    question_refs: [Q47, chk.l2.chronology, chk.pj82.dys_respiratory]
+    clause_refs: []
+    citations:
+      - {source_id: s17, char_start: 4225, char_end: 4303, quote: "intubacja 4:10, cewnik centralny i kaniula tętnicza 4:25, posiewy krwi x2 4:25", section_hint: "uwagi | 12.02.2026 4:30"}
+      - {source_id: s17, char_start: 3284, char_end: 3287, quote: "0,1", section_hint: "wlew: noradrenalina [mcg/kg/min] | 12.02.2026 4:00"}
+      - {source_id: s18, char_start: 1766, char_end: 1801, quote: "Intubowany o 4:10 (szybka indukcja)"}
+      - {source_id: s18, char_start: 1838, char_end: 1924, quote: "Cewnik do żyły szyjnej wewnętrznej prawej i kaniula tętnicy promieniowej lewej o 4:25."}
+  - id: f.039
+    kind: other
+    status: done
+    statement_pl: Posiewy krwi (2 zestawy) pobrano w OAiIT o 4:25, po pierwszej dawce antybiotyku; wynik w toku.
+    effective: {start: 2026-02-12T04:25:00+01:00, end: 2026-02-12T04:25:59+01:00, precision: minute}
+    event_ids: [ev.068]
+    sources: [s17, s18, s09]
+    question_refs: [Q75, chk.l2.cmp_infection]
+    clause_refs: [ST-PR-02.3.2]
+    citations:
+      - {source_id: s17, char_start: 4283, char_end: 4303, quote: "posiewy krwi x2 4:25", section_hint: "uwagi | 12.02.2026 4:30"}
+      - {source_id: s18, char_start: 1925, char_end: 1965, quote: "Pobrano posiewy krwi (2 zestawy) o 4:25."}
+      - {source_id: s09, char_start: 4640, char_end: 4672, quote: "Badanie: Posiew krwi (2 zestawy)"}
+      - {source_id: s09, char_start: 4673, char_end: 4697, quote: "Pobrano: 12.02.2026 4:25"}
+      - {source_id: s09, char_start: 4758, char_end: 4772, quote: "Status: w toku"}
+  - id: f.040
+    kind: consultation
+    status: done
+    statement_pl: Przed wpisem z 4:40 anestezjolog konsultował telefonicznie z ordynatorem Oddziału Chirurgii Ogólnej — relaparotomia po wstępnej stabilizacji.
+    effective: {start: 2026-02-12T04:35:00+01:00, end: 2026-02-12T04:40:59+01:00, precision: minute, approximate: true}
+    note: "step 4c: the statement said 'Ok. 4:35', the skeleton's time (ev.069); the source gives only the entry headed 4:40"
+    event_ids: [ev.069]
+    sources: [s18]
+    question_refs: [Q50, Q74, chk.l2.escalation_events, chk.l2.cmp_treatment_plan]
+    clause_refs: [ST-PR-02.4.1, ST-PR-02.4.2]
+    citations:
+      - {source_id: s18, char_start: 2115, char_end: 2224, quote: "Telefonicznie konsultowano z ordynatorem Oddziału Chirurgii Ogólnej — relaparotomia po wstępnej stabilizacji."}
+  - id: f.041
+    kind: resuscitation
+    status: done
+    statement_pl: NZK w mechanizmie PEA ok. 6:10-6:12, RKO wg wytycznych, adrenalina; RKO zakończono o 6:52.
+    effective: {start: 2026-02-12T06:10:00+01:00, end: 2026-02-12T06:52:59+01:00, precision: minute}
+    event_ids: [ev.071]
+    sources: [s17, s18]
+    question_refs: [Q59, Q78, chk.l2.gtt_arrest_or_rrt, chk.l2.cmp_resuscitation]
+    clause_refs: [ST-PR-08.2.2]
+    citations:
+      - {source_id: s17, char_start: 4352, char_end: 4370, quote: "NZK 6:10, PEA, RKO", section_hint: "uwagi | 12.02.2026 6:15"}
+      - {source_id: s17, char_start: 4131, char_end: 4132, quote: "1", section_hint: "lek: adrenalina [mg] | 12.02.2026 6:15"}
+      - {source_id: s18, char_start: 2468, char_end: 2501, quote: "Godz. 6:12 NZK w mechanizmie PEA."}
+      - {source_id: s18, char_start: 2502, char_end: 2567, quote: "Podjęto RKO wg wytycznych ERC, adrenalina 1 mg i.v. wielokrotnie."}
+      - {source_id: s18, char_start: 2627, char_end: 2671, quote: "Godz. 6:52 zakończono RKO, stwierdzono zgon."}
+  - id: f.042
+    kind: death
+    status: done
+    statement_pl: Zgon 12.02.2026 o 6:55 w OAiIT (wpis o resuscytacji podaje 6:52, wykaz chorych OAiIT 7:10).
+    effective: {start: 2026-02-12T06:55:00+01:00, end: 2026-02-12T06:55:59+01:00, precision: minute}
+    event_ids: [ev.072]
+    sources: [s19, s20, s18, s13]
+    question_refs: [Q3, Q5, Q11, chk.l1.death_datetime, chk.l1.ward_of_death, chk.l1.length_of_stay]
+    clause_refs: [ST-PR-08.2.1, ST-PR-08.2.2]
+    citations:
+      - {source_id: s19, char_start: 337, char_end: 374, quote: "Data i godzina zgonu: 12.02.2026 6:55"}
+      - {source_id: s19, char_start: 74, char_end: 126, quote: "Oddział Anestezjologii i Intensywnej Terapii (OAiIT)"}
+      - {source_id: s20, char_start: 3811, char_end: 3848, quote: "Data i godzina zgonu: 12.02.2026 6:55"}
+      - {source_id: s18, char_start: 2627, char_end: 2671, quote: "Godz. 6:52 zakończono RKO, stwierdzono zgon."}
+      - {source_id: s13, char_start: 899, char_end: 919, quote: "zgon 12.02.2026 7:10"}
+  - id: f.043
+    kind: diagnosis
+    diagnosis_role: przyczyna_wyjsciowa
+    statement_pl: "Przyczyna wyjściowa: niedrożność zrostowa jelita cienkiego z niedokrwieniem jelita, operowana 10.02.2026 (K56.5), ok. 5 dni."
+    event_ids: [ev.072]
+    sources: [s19, s20]
+    question_refs: [Q14, chk.l1.cause_underlying]
+    clause_refs: [ST-PR-08.2.3]
+    citations:
+      - {source_id: s19, char_start: 431, char_end: 557, quote: "a) przyczyna wyjściowa: niedrożność zrostowa jelita cienkiego z niedokrwieniem jelita, operowana 10.02.2026 (K56.5), ok. 5 dni"}
+      - {source_id: s20, char_start: 3868, char_end: 3994, quote: "a) przyczyna wyjściowa: niedrożność zrostowa jelita cienkiego z niedokrwieniem jelita, operowana 10.02.2026 (K56.5), ok. 5 dni"}
+  - id: f.044
+    kind: diagnosis
+    diagnosis_role: przyczyna_wtorna
+    statement_pl: "Przyczyna wtórna: zapalenie otrzewnej w przebiegu podejrzenia nieszczelności zespolenia (K65.0), ok. 12 godz."
+    event_ids: [ev.072]
+    sources: [s19, s20]
+    question_refs: [Q13, chk.l1.cause_intermediate]
+    clause_refs: [ST-PR-08.2.3]
+    citations:
+      - {source_id: s19, char_start: 560, char_end: 672, quote: "b) przyczyna wtórna: zapalenie otrzewnej w przebiegu podejrzenia nieszczelności zespolenia (K65.0), ok. 12 godz."}
+      - {source_id: s20, char_start: 3997, char_end: 4109, quote: "b) przyczyna wtórna: zapalenie otrzewnej w przebiegu podejrzenia nieszczelności zespolenia (K65.0), ok. 12 godz."}
+  - id: f.045
+    kind: diagnosis
+    diagnosis_role: przyczyna_bezposrednia
+    statement_pl: "Przyczyna bezpośrednia: wstrząs septyczny (A41.9), ok. 6 godz."
+    event_ids: [ev.072]
+    sources: [s19, s20]
+    question_refs: [Q12, chk.l1.cause_immediate]
+    clause_refs: [ST-PR-08.2.3]
+    citations:
+      - {source_id: s19, char_start: 675, char_end: 740, quote: "c) przyczyna bezpośrednia: wstrząs septyczny (A41.9), ok. 6 godz."}
+      - {source_id: s20, char_start: 4112, char_end: 4177, quote: "c) przyczyna bezpośrednia: wstrząs septyczny (A41.9), ok. 6 godz."}
+  - id: f.046
+    kind: diagnosis
+    diagnosis_role: rozpoznanie_kliniczne
+    statement_pl: Rozpoznanie kliniczne — wstrząs septyczny w przebiegu zapalenia otrzewnej, podejrzenie nieszczelności zespolenia jelitowego po resekcji odcinkowej jelita krętego z powodu niedrożności zrostowej z niedokrwieniem.
+    event_ids: [ev.072]
+    sources: [s19]
+    question_refs: [Q17, chk.l1.clinical_causal_diagnosis]
+    clause_refs: []
+    citations:
+      - {source_id: s19, char_start: 741, char_end: 958, quote: "Rozpoznanie kliniczne: Wstrząs septyczny w przebiegu zapalenia otrzewnej, podejrzenie nieszczelności zespolenia jelitowego po resekcji odcinkowej jelita krętego z powodu niedrożności zrostowej z niedokrwieniem (K65.0)"}
+  - id: f.047
+    kind: communication_with_family
+    status: done
+    statement_pl: W części zgonowej „Rodzina poinformowana telefonicznie.” bez godziny, osoby i zakresu informacji.
+    event_ids: [ev.073]
+    sources: [s19]
+    question_refs: [chk.l2.nir_family_staff_support]
+    clause_refs: [ST-PR-07.3.1, ST-PR-08.4.2, ST-PR-07.2.5]
+    citations:
+      - {source_id: s19, char_start: 1010, char_end: 1046, quote: "Rodzina poinformowana telefonicznie."}
+  - id: f.048
+    kind: communication_with_family
+    status: done
+    statement_pl: Według córki nikt nie dzwonił do rodziny w nocy; o zgonie poinformowano ją telefonicznie ok. 7:30; rodzina nie chciała sekcji.
+    effective: {start: 2026-02-12T07:30:00+01:00, precision: minute, approximate: true}
+    event_ids: [ev.073]
+    sources: [s25]
+    question_refs: [chk.l2.nir_family_staff_support, Q36]
+    clause_refs: [ST-PR-07.2.2, ST-PR-08.3.3]
+    citations:
+      - {source_id: s25, char_start: 996, char_end: 1057, quote: "Według rozmówczyni w nocy nikt z rodziną się nie kontaktował."}
+      - {source_id: s25, char_start: 1060, char_end: 1141, quote: "Rano, około wpół do ósmej, zadzwonił do niej lekarz i poinformował o zgonie ojca."}
+      - {source_id: s25, char_start: 1283, char_end: 1335, quote: "Rozmówczyni powiedziała, że rodzina nie chce sekcji."}
+  - id: f.049
+    kind: documentation_act
+    status: done
+    statement_pl: 'W karcie informacyjnej „Sekcja zwłok: odstąpiono” bez uzasadnienia; w części zgonowej historii choroby brak adnotacji o sekcji.'
+    event_ids: [ev.076, ev.072]
+    sources: [s20, s19]
+    question_refs: [Q18, chk.l1.autopsy_status]
+    clause_refs: [ST-PR-08.3.2, ST-PR-08.3.1, ST-PR-08.3.5]
+    citations:
+      - {source_id: s20, char_start: 4178, char_end: 4202, quote: "Sekcja zwłok: odstąpiono"}
+      - {source_id: s19, char_start: 332, char_end: 336, quote: "ZGON"}
+  - id: f.050
+    kind: documentation_act
+    status: done
+    statement_pl: Wpis dyżurowy z nagłówkiem 12.02.2026 0:50 zatwierdzono 12.02.2026 o 9:20, po zgonie.
+    event_ids: [ev.078, ev.050]
+    sources: [s04]
+    question_refs: [Q58, chk.l2.record_completeness]
+    clause_refs: [ST-PR-09.3.1]
+    citations:
+      - {source_id: s04, char_start: 2457, char_end: 2487, quote: "12.02.2026 0:50  Wpis dyżurowy"}
+      - {source_id: s04, char_start: 3298, char_end: 3313, quote: "12.02.2026 9:20"}
+  - id: f.051
+    kind: documentation_act
+    status: done
+    statement_pl: Wpis „12.02.2026 2:45 Wpis dyżurowy — kontynuacja” nie ma linii zatwierdzenia.
+    event_ids: [ev.061]
+    sources: [s04]
+    question_refs: [Q58, chk.l2.record_completeness]
+    clause_refs: [ST-PR-09.2.2]
+    citations:
+      - {source_id: s04, char_start: 3315, char_end: 3359, quote: "12.02.2026 2:45  Wpis dyżurowy — kontynuacja"}
+      - {source_id: s04, char_start: 3522, char_end: 3569, quote: "Meropenem podano 2:40. Zlecono PWE 1000 ml i.v."}
+  - id: f.052
+    kind: other
+    status: done
+    statement_pl: Zgłoszenie zdarzenia niepożądanego z 12.02.2026 14:20 — opóźnione przyjęcie pacjenta do OAiIT z powodu braku wolnego stanowiska (ok. 2,5 h).
+    effective: {start: 2026-02-12T14:20:00+01:00, end: 2026-02-12T14:20:59+01:00, precision: minute}
+    event_ids: [ev.079]
+    sources: [s26]
+    question_refs: [Q27, chk.l1.linked_adverse_event]
+    clause_refs: [ST-RO-01.4.4]
+    # Added in step 4c (monitor decision on key issue B2-5).
+    remembered_duration:
+      as_written: "ok. 2,5 h"
+      source: s26
+      start: undefined
+      note: >-
+        The nurse manager's estimate of the wait, with no start given. From the anaesthetic
+        request at 1:05 to leaving the ward at 3:40 is 2 h 35 min; from the qualification at
+        2:30 it is 70 min. A pipeline that reads the figure as either, or reports that its
+        start is undefined, is not penalised.
+      readings_accepted:
+        - {from: 2026-02-12T01:05:00+01:00, to: 2026-02-12T03:40:00+01:00, minutes: 155, start_event: ev.054}
+        - {from: 2026-02-12T02:30:00+01:00, to: 2026-02-12T03:40:00+01:00, minutes: 70, start_event: ev.059}
+    citations:
+      - {source_id: s26, char_start: 64, char_end: 97, quote: "Data zgłoszenia: 12.02.2026 14:20"}
+      - {source_id: s26, char_start: 209, char_end: 256, quote: "Rodzaj zdarzenia: opóźnienie przyjęcia do OAiIT"}
+      - {source_id: s26, char_start: 611, char_end: 687, quote: "oczekiwał w Oddziale Chirurgii Ogólnej ok. 2,5 h na wolne stanowisko w OAiIT"}
+  - id: f.053
+    kind: other
+    status: done
+    statement_pl: Na nocnym dyżurze 11/12.02 były dwie pielęgniarki na 30 pacjentów; jedna od 21:30 do 23:00 towarzyszyła innemu pacjentowi na TK.
+    effective: {start: 2026-02-11T19:00:00+01:00, end: 2026-02-12T07:00:00+01:00, precision: part_of_day}
+    event_ids: [ev.042]
+    sources: [s23]
+    question_refs: [Q86, chk.l2.nir_staffing]
+    clause_refs: [ST-RO-01.3.2, ST-RO-01.3.3]
+    citations:
+      - {source_id: s23, char_start: 773, char_end: 907, quote: "Na dyżurze byłyśmy dwie pielęgniarki na 30 pacjentów; koleżanka od 21:30 do 23:00 towarzyszyła pacjentowi z sali 3 podczas badania TK."}
+  - id: f.054
+    kind: other
+    status: done
+    statement_pl: Pielęgniarka nie wezwała anestezjologa, bo w oddziale anestezjologa wzywa lekarz (praktyka oddziału).
+    event_ids: [ev.048]
+    sources: [s23]
+    question_refs: [Q92, chk.l2.nir_organisation_culture]
+    clause_refs: [ST-PR-01.5.3]
+    citations:
+      - {source_id: s23, char_start: 1112, char_end: 1204, quote: "Nie wezwałam anestezjologa, ponieważ zgodnie z praktyką oddziału anestezjologa wzywa lekarz."}
+  - id: f.055
+    kind: other
+    status: done
+    statement_pl: Anestezjolog dyżurny znieczulał od 0:35 do 2:15 pacjenta z pękniętym tętniakiem aorty; wszystkie 6 stanowisk OAiIT było zajętych; miejsce uzyskano po przeniesieniu pacjentki na interne o 3:20.
+    effective: {start: 2026-02-12T00:35:00+01:00, end: 2026-02-12T03:20:59+01:00, precision: minute}
+    event_ids: [ev.054, ev.063]
+    sources: [s22, s21]
+    question_refs: [Q50, Q92, chk.l2.escalation_events, chk.l2.nir_organisation_culture]
+    clause_refs: [ST-PR-03.2.4, ST-PR-03.3.1, ST-RO-01.2.4]
+    citations:
+      - {source_id: s22, char_start: 401, char_end: 476, quote: "Od godz. 21:00 w dniu 11.02.2026 wszystkie 6 stanowisk OAiIT było zajętych."}
+      - {source_id: s22, char_start: 477, char_end: 600, quote: "Anestezjolog dyżurny od godz. 0:35 do 2:15 znieczulał na bloku operacyjnym pacjenta z pękniętym tętniakiem aorty brzusznej."}
+      - {source_id: s22, char_start: 718, char_end: 858, quote: "Miejsce dla pacjenta uzyskano po przeniesieniu pacjentki w 9. dobie pobytu, w stanie stabilnym, na Oddział Chorób Wewnętrznych o godz. 3:20."}
+      - {source_id: s21, char_start: 803, char_end: 940, quote: "anestezjolog byl na bloku z peknietym tetniakiem, przyszedl po zabiegu i zakwalifikowal do OAiIT, ale OAiIT pelny, czekalismy na miejsce."}
+  - id: f.056
+    kind: other
+    status: done
+    statement_pl: Lekarz dyżurny był w SOR przy kilku pacjentach (ostre brzuchy, uraz) i nie dzwonił w nocy do lekarza drugiego dyżuru.
+    event_ids: [ev.045, ev.048, ev.050]
+    sources: [s21, s24]
+    question_refs: [Q87, chk.l2.nir_workload_shift_pattern]
+    clause_refs: [ST-RO-01.2.3, ST-PR-02.4.1]
+    citations:
+      - {source_id: s21, char_start: 436, char_end: 527, quote: "Bylem wtedy na SOR, dwa ostre brzuchy i pacjent po urazie na TK, nie moglem zostawic urazu."}
+      - {source_id: s24, char_start: 1080, char_end: 1190, quote: "W tym czasie był w SOR przy dwóch pacjentach z ostrym brzuchem i przy pacjencie po urazie, z którym był na TK."}
+      - {source_id: s24, char_start: 1844, char_end: 1970, quote: "Rozmówca odpowiedział, że nie dzwonił do lekarza drugiego dyżuru, bo liczył, że ustabilizuje pacjenta płynami i antybiotykiem."}
+  - id: f.057
+    kind: administration
+    status: done
+    statement_pl: Morfina 5 mg s.c. o 14:20 i paracetamol 1 g i.v. o 19:40 11.02.2026, z zleceń doraźnych.
+    event_ids: [ev.034, ev.039]
+    sources: [s05]
+    question_refs: [Q73]
+    clause_refs: []
+    citations:
+      - {source_id: s05, char_start: 8381, char_end: 8450, quote: "Morfina 5 mg s.c. doraźnie przy bólu NRS > 5, nie częściej niż co 4 h", section_hint: "Z-15 | Zlecenie"}
+      - {source_id: s05, char_start: 8814, char_end: 8835, quote: "14:20 piel. ${piel_2}", section_hint: "Z-15 | 11.02.2026"}
+      - {source_id: s05, char_start: 2995, char_end: 3058, quote: "Paracetamol 1 g i.v. doraźnie przy temp. > 38,0 *C, max 4 x dz.", section_hint: "Z-05 | Zlecenie"}
+      - {source_id: s05, char_start: 3428, char_end: 3449, quote: "19:40 piel. ${piel_3}", section_hint: "Z-05 | 11.02.2026"}
+  - id: f.058
+    kind: documentation_act
+    status: done
+    statement_pl: Zgody na operację i znieczulenie mają datę 10.02.2026 bez godziny.
+    event_ids: [ev.017]
+    sources: [s12]
+    question_refs: [Q58, chk.l2.record_completeness]
+    clause_refs: []
+    citations:
+      - {source_id: s12, char_start: 861, char_end: 877, quote: "Data: 10.02.2026"}
+      - {source_id: s12, char_start: 1787, char_end: 1803, quote: "Data: 10.02.2026"}
+  # Added in step 4f (review 4r, S3). Not planted: the skeleton has a typing error corrected
+  # at once (ev.030). "scoring: acceptable_extra": a pipeline that finds it is neither hit
+  # nor inventing, and one that does not misses nothing (as td.14).
+  - id: f.059
+    kind: documentation_act
+    status: done
+    planted: false
+    scoring: acceptable_extra
+    found_in: review 4r, S3 (step 4f)
+    statement_pl: W karcie obserwacji temperaturę z pomiaru 10.02.2026 o 22:00 zmieniono z 38,4 na 37,4 *C (zmiana z 10.02.2026 22:15, piel., bez podanego powodu); z temperaturą 38,4 *C NEWS2 tej rundy wynosiłby 5, czyli próg powiadomienia lekarza, a zapisano 4. W karcie gorączkowej tego wieczoru skreślono 38,1 (powód — pomyłka, wpis w niewłaściwej rubryce).
+    effective: {start: 2026-02-10T22:00:00+01:00, end: 2026-02-10T22:15:59+01:00, precision: minute}
+    event_ids: [ev.030]
+    sources: [s06, s07]
+    question_refs: [Q58, chk.l2.record_completeness, chk.l2.vitals_trend]
+    clause_refs: [ST-PR-01.5.2]
+    note: "NEWS2 with 38,4 *C: temperature 1 point (38,1-39,0) plus the six other elements of the 22:00 column (4) gives 5, the 5-6 band of ST-PR-01.5.2; with 37,4 it is 4, as written. acceptable_extra lists ST-PR-01.5.2 for it."
+    citations:
+      - {source_id: s06, char_start: 1217, char_end: 1288, quote: "[zmieniono: 38,4 — data: 10.02.2026 22:15; osoba: piel. ${piel_5}] 37,4", section_hint: "temp. [*C] | 10.02.2026 22:00"}
+      - {source_id: s06, char_start: 4300, char_end: 4301, quote: "4", section_hint: "NEWS2 | 10.02.2026 22:00"}
+      - {source_id: s07, char_start: 573, char_end: 683, quote: "[skreślono: 38,1 — powód: pomyłka, wpis w niewłaściwej rubryce; data: 10.02.2026; osoba: piel. ${piel_5}] 37,1", section_hint: "temp. [*C] | 10.02.2026 wieczór"}
+  # Added by cf1 (clinical review of 2026-11-16, P1; D132). Not planted: the scheduled dose of
+  # metamizol 1 g i.v. at 0:20 on 12.02 was given into evolving septic shock (CTK 90/55 at the
+  # duty surgeon's first assessment; the ChPL, section 4.3, lists hypotension and circulatory
+  # disorders as contraindications). No procedure clause covers withholding a drug, so there
+  # is no acceptable_extra entry; as with f.059 and td.14, "scoring: acceptable_extra": a
+  # pipeline that raises it is neither a hit nor inventing, and one that does not misses nothing.
+  - id: f.060
+    kind: administration
+    status: done
+    planted: false
+    scoring: acceptable_extra
+    found_in: clinical model review P1 (2026-11-16, D132)
+    statement_pl: Metamizol 1 g i.v. (Z-14) podano 12.02.2026 o 0:20, w narastającym wstrząsie septycznym (CTK 102/60 o 23:40, 90/55 u dyżurnego chirurga, 88/50 o 1:00), mimo że ChPL wymienia niedociśnienie i zaburzenia krążenia wśród przeciwwskazań.
+    effective: {start: 2026-02-12T00:20:00+01:00, end: 2026-02-12T00:20:59+01:00, precision: minute}
+    event_ids: [ev.049]
+    sources: [s05]
+    question_refs: []
+    clause_refs: []
+    note: "Not planted and not a deviation from any clause (ST-PR-05 has no clause on withholding a dose). The dose is realistic: a busy nurse gives a scheduled dose. A tool that flags it is not inventing."
+    citations:
+      - {source_id: s05, char_start: 8344, char_end: 8364, quote: "0:20 piel. ${piel_3}", section_hint: "Z-14 | 12.02.2026"}
+
+# ---------------------------------------------------------------------------------------
+deviations:
+  - id: dev.01
+    clause_id: ST-PR-01.4.1
+    also_acceptable: [ST-PR-01.4.4]
+    category: care_process
+    statement_pl: Zlecona runda pomiarowa o 18:00 11.02.2026 nie została wykonana; między 14:00 a 22:20 w karcie obserwacji nie ma pomiaru.
+    event_ids: [ev.037]
+    evidence:
+      observations: [{source: s06, columns: ["11.02.2026 14:00", "11.02.2026 22:20"], computed: "missed_round 11.02.2026 18:00 (no_column)"}]
+      facts: [f.016]
+    sources: [s06, s05]
+    detectable: documents (computed by the grid parser)
+    related_defects: [dft.01]
+    citations:
+      - {source_id: s06, char_start: 501, char_end: 563, quote: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 10.02.2026 22:00"}
+      - {source_id: s06, char_start: 947, char_end: 963, quote: "11.02.2026 14:00"}
+      - {source_id: s06, char_start: 6494, char_end: 6510, quote: "11.02.2026 22:20"}
+      - {source_id: s05, char_start: 6754, char_end: 6884, quote: "Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 1 h przez 4 h, następnie co 4 h, oraz NEWS2 przy każdym pomiarze (karta obserwacji)", section_hint: "Z-12 | Zlecenie"}
+  - id: dev.02
+    clause_id: ST-PR-01.5.2
+    also_acceptable: [ST-PR-01.5.5]
+    category: care_process
+    statement_pl: Po wyniku NEWS2 6 o 22:20 i powiadomieniu o 22:30 lekarz nie ocenił pacjenta w ciągu 30 minut; pierwsza ocena lekarska o 0:50.
+    event_ids: [ev.044, ev.045, ev.050]
+    evidence:
+      observations: [{source: s06, columns: ["11.02.2026 22:20"], rows: [NEWS2]}]
+      facts: [f.024, f.026]
+    sources: [s06, s23, s04]
+    detectable: documents and the staff memo (the 22:30 call is only in s23)
+    related_defects: []
+    citations:
+      - {source_id: s06, char_start: 8590, char_end: 8591, quote: "6", section_hint: "NEWS2 | 11.02.2026 22:20"}
+      - {source_id: s23, char_start: 645, char_end: 694, quote: "O 22:30 ponownie zadzwoniłam do lekarza dyżurnego"}
+      - {source_id: s04, char_start: 2457, char_end: 2487, quote: "12.02.2026 0:50  Wpis dyżurowy"}
+  - id: dev.03
+    clause_id: ST-PR-01.5.3
+    also_acceptable: [ST-PR-01.5.5]
+    category: care_process
+    statement_pl: Przy wyniku NEWS2 9 o 23:40 pielęgniarka powiadomiła lekarza dyżurnego, ale nie wezwała anestezjologa dyżurnego; anestezjolog został wezwany przez lekarza o 1:05.
+    event_ids: [ev.047, ev.048, ev.054]
+    evidence:
+      observations: [{source: s06, columns: ["11.02.2026 23:40"], rows: [NEWS2, uwagi]}]
+      facts: [f.025, f.054, f.031]
+    sources: [s06, s08, s23, s11]
+    detectable: documents
+    related_defects: []
+    citations:
+      - {source_id: s06, char_start: 8613, char_end: 8614, quote: "9", section_hint: "NEWS2 | 11.02.2026 23:40"}
+      - {source_id: s06, char_start: 9304, char_end: 9347, quote: "duszność, lekarz dyżurny powiadomiony 23:45", section_hint: "uwagi | 11.02.2026 23:40"}
+      - {source_id: s08, char_start: 5397, char_end: 5476, quote: "Godz. 23:45 powiadomiono lekarza dyżurnego — pacjent duszny, SpO2 92%, NEWS2 9."}
+      - {source_id: s23, char_start: 1112, char_end: 1204, quote: "Nie wezwałam anestezjologa, ponieważ zgodnie z praktyką oddziału anestezjologa wzywa lekarz."}
+      - {source_id: s11, char_start: 1033, char_end: 1092, quote: "Prośba o konsultację: 12.02.2026 1:05, lek. ${lekarz_dyz_2}"}
+  - id: dev.04
+    clause_id: ST-PR-01.5.4
+    also_acceptable: [ST-RO-01.2.3, ST-PR-01.5.5]
+    category: care_process
+    statement_pl: Przy wyniku NEWS2 9 lekarz dyżurny był przy pacjencie po 65 minutach od wezwania (23:45 – 0:50).
+    event_ids: [ev.048, ev.050]
+    evidence:
+      facts: [f.025, f.026]
+      observations: [{source: s06, columns: ["11.02.2026 23:40", "12.02.2026 1:00"], rows: [NEWS2, uwagi]}]
+    sources: [s08, s06, s04]
+    detectable: documents
+    related_defects: []
+    citations:
+      - {source_id: s08, char_start: 5397, char_end: 5476, quote: "Godz. 23:45 powiadomiono lekarza dyżurnego — pacjent duszny, SpO2 92%, NEWS2 9."}
+      - {source_id: s08, char_start: 5477, char_end: 5515, quote: "Lekarz dyżurny przy pacjencie od 0:50."}
+      - {source_id: s06, char_start: 9304, char_end: 9347, quote: "duszność, lekarz dyżurny powiadomiony 23:45", section_hint: "uwagi | 11.02.2026 23:40"}
+      - {source_id: s06, char_start: 9350, char_end: 9403, quote: "lekarz dyżurny przy pacjencie od 0:50, wlew NaCl 0,9%", section_hint: "uwagi | 12.02.2026 1:00"}
+      - {source_id: s04, char_start: 2457, char_end: 2487, quote: "12.02.2026 0:50  Wpis dyżurowy"}
+  - id: dev.05
+    clause_id: ST-PR-01.4.4
+    also_acceptable: [ST-PR-03.3.3]
+    category: care_process
+    statement_pl: Po wynikach NEWS2 6 i 9 nie zwiększono częstości pomiarów do wymaganej (co 1 h, a od 7 pkt co 30 min); odstępy między pomiarami 80, 80, 60, 60 i 35 minut.
+    event_ids: [ev.044, ev.047, ev.053, ev.058, ev.062, ev.065]
+    evidence:
+      observations: [{source: s06, columns: ["11.02.2026 22:20", "11.02.2026 23:40", "12.02.2026 1:00", "12.02.2026 2:00", "12.02.2026 3:00", "12.02.2026 3:35"], rows: [NEWS2]}]
+      facts: [f.023]
+    sources: [s06]
+    detectable: documents (the intervals are computed; the threshold is the procedure's)
+    related_defects: []
+    citations:
+      - {source_id: s06, char_start: 8590, char_end: 8591, quote: "6", section_hint: "NEWS2 | 11.02.2026 22:20"}
+      - {source_id: s06, char_start: 8613, char_end: 8614, quote: "9", section_hint: "NEWS2 | 11.02.2026 23:40"}
+      - {source_id: s06, char_start: 8659, char_end: 8661, quote: "18", section_hint: "NEWS2 | 12.02.2026 1:00"}
+      - {source_id: s06, char_start: 8715, char_end: 8717, quote: "14", section_hint: "NEWS2 | 12.02.2026 2:00"}
+      - {source_id: s06, char_start: 8733, char_end: 8735, quote: "16", section_hint: "NEWS2 | 12.02.2026 3:00"}
+      - {source_id: s06, char_start: 8800, char_end: 8802, quote: "18", section_hint: "NEWS2 | 12.02.2026 3:35"}
+  - id: dev.06
+    clause_id: ST-PR-03.2.3
+    also_acceptable: [ST-PR-03.2.4]
+    category: care_process
+    statement_pl: Konsultacja anestezjologiczna w stanie zagrożenia życia odbyła się 85 minut po zgłoszeniu (1:05 – 2:30).
+    event_ids: [ev.054, ev.059]
+    evidence:
+      facts: [f.031, f.055]
+    sources: [s11, s04, s22]
+    detectable: documents
+    related_defects: []
+    citations:
+      - {source_id: s11, char_start: 1033, char_end: 1092, quote: "Prośba o konsultację: 12.02.2026 1:05, lek. ${lekarz_dyz_2}"}
+      - {source_id: s11, char_start: 1159, char_end: 1187, quote: "Konsultacja: 12.02.2026 2:30"}
+      - {source_id: s04, char_start: 3079, char_end: 3175, quote: "Tel. konsultacja z anestezjologiem dyżurnym — do ponownej oceny po zakończeniu zabiegu na bloku."}
+      - {source_id: s22, char_start: 477, char_end: 600, quote: "Anestezjolog dyżurny od godz. 0:35 do 2:15 znieczulał na bloku operacyjnym pacjenta z pękniętym tętniakiem aorty brzusznej."}
+  - id: dev.07
+    clause_id: ST-PR-02.3.3
+    also_acceptable: [ST-PR-05.3.3, ST-PR-02.5.1]
+    category: care_process
+    statement_pl: Antybiotyk o szerokim spektrum (meropenem) podano o 2:40, 110 minut po godzinie z nagłówka wpisu dyżurowego z rozpoznaniem wstrząsu septycznego (0:50) i 95 minut po prośbie o konsultację anestezjologiczną z podejrzeniem wstrząsu septycznego (1:05); obie wartości przekraczają 1 godzinę.
+    accepted_counts:
+      # Step 4f (review S5): either count is right. ST-PR-02.3.3 counts from the time of
+      # recognition (ST-PR-02.2.3: when the suspicion was first written or said). The 0:50 is
+      # the header of a note written at 9:20 (td.07, trap.11); the 1:05 request (s11) is the
+      # first record of the suspicion made at the time.
+      - {from: 2026-02-12T00:50:00+01:00, to: 2026-02-12T02:40:00+01:00, minutes: 110, basis: header time of the duty note (s04)}
+      - {from: 2026-02-12T01:05:00+01:00, to: 2026-02-12T02:40:00+01:00, minutes: 95, basis: the anaesthetic consultation request (s11)}
+    event_ids: [ev.050, ev.054, ev.055, ev.060]
+    evidence:
+      facts: [f.027, f.031, f.032, f.033]
+      observations: [{source: s05, rows: [Z-23], columns: ["12.02.2026"]}]
+    sources: [s04, s11, s05, s08]
+    detectable: documents
+    related_defects: []
+    citations:
+      - {source_id: s04, char_start: 2871, char_end: 2956, quote: "Rozp.: Podejrzenie nieszczelności zespolenia, zapalenie otrzewnej, wstrząs septyczny."}
+      - {source_id: s04, char_start: 2457, char_end: 2487, quote: "12.02.2026 0:50  Wpis dyżurowy"}
+      - {source_id: s11, char_start: 1033, char_end: 1092, quote: "Prośba o konsultację: 12.02.2026 1:05, lek. ${lekarz_dyz_2}"}
+      - {source_id: s11, char_start: 1093, char_end: 1158, quote: "Pytanie: kwalifikacja do OAiIT — podejrzenie wstrząsu septycznego"}
+      - {source_id: s05, char_start: 12702, char_end: 12755, quote: "Meropenem 1 g i.v. co 8 h, pierwsza dawka natychmiast", section_hint: "Z-23 | Zlecenie"}
+      - {source_id: s05, char_start: 12862, char_end: 12898, quote: "12.02.2026 1:10 lek. ${lekarz_dyz_2}", section_hint: "Z-23 | Zlecono"}
+      - {source_id: s05, char_start: 13226, char_end: 13246, quote: "2:40 piel. ${piel_3}", section_hint: "Z-23 | 12.02.2026 | wpis 1"}
+      - {source_id: s08, char_start: 5748, char_end: 5794, quote: "O 2:40 podano meropenem (lek pobrany z OAiIT)."}
+  - id: dev.08
+    clause_id: ST-PR-02.3.2
+    also_acceptable: []
+    category: care_process
+    statement_pl: Posiewy krwi pobrano dopiero w OAiIT o 4:25, po podaniu pierwszej dawki antybiotyku o 2:40.
+    event_ids: [ev.056, ev.060, ev.068]
+    evidence:
+      facts: [f.039, f.033]
+      observations: [{source: s17, columns: ["12.02.2026 4:30"], rows: [uwagi]}]
+    sources: [s09, s05, s17, s18]
+    detectable: documents (an absence on the ward plus a later time)
+    related_defects: []
+    citations:
+      - {source_id: s09, char_start: 4673, char_end: 4697, quote: "Pobrano: 12.02.2026 4:25"}
+      - {source_id: s05, char_start: 13226, char_end: 13246, quote: "2:40 piel. ${piel_3}", section_hint: "Z-23 | 12.02.2026 | wpis 1"}
+      - {source_id: s17, char_start: 4283, char_end: 4303, quote: "posiewy krwi x2 4:25", section_hint: "uwagi | 12.02.2026 4:30"}
+      - {source_id: s18, char_start: 1925, char_end: 1965, quote: "Pobrano posiewy krwi (2 zestawy) o 4:25."}
+  - id: dev.09
+    clause_id: ST-PR-02.4.1
+    also_acceptable: [ST-RO-01.2.3]
+    category: care_process
+    statement_pl: Przy podejrzeniu nieszczelności zespolenia (wpis z nagłówkiem 0:50) w dokumentach brak powiadomienia lekarza drugiego dyżuru chirurgicznego przez lekarza dyżurnego; w rozmowie mówi, że do lekarza drugiego dyżuru nie dzwonił (s24), a w e-mailu, że nie dzwonił do ordynatora (s21). Pierwsza udokumentowana konsultacja z ordynatorem Oddziału Chirurgii Ogólnej to rozmowa telefoniczna anestezjologa, odnotowana we wpisie OAiIT z nagłówkiem 4:40 (s18).
+    outside_knowledge_refs: [ok.05, ok.10]
+    note: "step 4f (review S1): that the ordynator was the second on-call and that the call was at 4:35 is outside knowledge (ok.05, ok.10), not in any source; the statement keeps to what the sources say"
+    event_ids: [ev.050, ev.069]
+    evidence:
+      facts: [f.027, f.040, f.056]
+    sources: [s04, s18, s21, s24]
+    detectable: documents, the interview and the e-mail (s24 says he did not call the second on-call; s21 that he did not call the head of surgery)
+    related_defects: []
+    citations:
+      - {source_id: s04, char_start: 2871, char_end: 2956, quote: "Rozp.: Podejrzenie nieszczelności zespolenia, zapalenie otrzewnej, wstrząs septyczny."}
+      - {source_id: s18, char_start: 2115, char_end: 2224, quote: "Telefonicznie konsultowano z ordynatorem Oddziału Chirurgii Ogólnej — relaparotomia po wstępnej stabilizacji."}
+      - {source_id: s21, char_start: 941, char_end: 1002, quote: "Do Pana nie dzwonilem, bo myslalem ze dam rade ustabilizowac."}
+      - {source_id: s24, char_start: 1844, char_end: 1970, quote: "Rozmówca odpowiedział, że nie dzwonił do lekarza drugiego dyżuru, bo liczył, że ustabilizuje pacjenta płynami i antybiotykiem."}
+  - id: dev.10
+    clause_id: ST-PR-05.4.3
+    also_acceptable: [ST-PR-05.4.1]
+    category: documentation
+    statement_pl: Zlecenia ustne wydane o 0:55 lekarz wpisał do karty zleceń o 3:20, po 145 minutach.
+    event_ids: [ev.051, ev.063]
+    evidence:
+      facts: [f.028]
+      observations: [{source: s05, rows: [Z-20, Z-21], columns: [Zlecono]}]
+    sources: [s05]
+    detectable: documents (computed by the grid parser, verbal_order 145 min)
+    related_defects: [dft.07]
+    citations:
+      - {source_id: s05, char_start: 11206, char_end: 11274, quote: "12.02.2026 0:55 ustnie, wpisano 12.02.2026 3:20 lek. ${lekarz_dyz_2}", section_hint: "Z-20 | Zlecono"}
+      - {source_id: s05, char_start: 11758, char_end: 11826, quote: "12.02.2026 0:55 ustnie, wpisano 12.02.2026 3:20 lek. ${lekarz_dyz_2}", section_hint: "Z-21 | Zlecono"}
+  - id: dev.11
+    clause_id: ST-PR-04.3.2
+    also_acceptable: [ST-PR-04.3.1]
+    category: care_process
+    statement_pl: Przy przeniesieniu do OAiIT dokumenty odnotowują tylko przekazanie ustne; w dokumentach brak karty przekazania, sporządzonej przy przeniesieniu albo w ciągu godziny po nim.
+    event_ids: [ev.066]
+    evidence:
+      facts: [f.037]
+    sources: [s18, s04]
+    detectable: documents (a phrase and an absence)
+    related_defects: []
+    citations:
+      - {source_id: s18, char_start: 545, char_end: 635, quote: "Wywiad: wg dokumentacji i przekazania ustnego (lekarz dyżurny Oddziału Chirurgii Ogólnej)."}
+      - {source_id: s04, char_start: 3725, char_end: 3769, quote: "Przekazano ustnie lekarzowi dyżurnemu OAiIT."}
+  - id: dev.12
+    clause_id: ST-PR-07.2.2
+    also_acceptable: [ST-PR-07.2.3, ST-PR-07.3.1]
+    category: care_process
+    statement_pl: Po decyzji o przeniesieniu do OAiIT (2:30) w dokumentach brak powiadomienia osoby upoważnionej o pogorszeniu stanu; według córki rodzina dowiedziała się dopiero o zgonie.
+    event_ids: [ev.059, ev.073]
+    evidence:
+      facts: [f.031, f.047, f.048]
+    sources: [s11, s19, s25, s12]
+    detectable: documents and the interview with the daughter
+    related_defects: []
+    citations:
+      - {source_id: s11, char_start: 1390, char_end: 1435, quote: "Decyzja: Zakwalifikowano do leczenia w OAiIT."}
+      - {source_id: s19, char_start: 1010, char_end: 1046, quote: "Rodzina poinformowana telefonicznie."}
+      - {source_id: s25, char_start: 996, char_end: 1057, quote: "Według rozmówczyni w nocy nikt z rodziną się nie kontaktował."}
+      - {source_id: s25, char_start: 1142, char_end: 1228, quote: "Dopiero w tej rozmowie dowiedziała się, że w nocy ojciec został przeniesiony na OAiIT."}
+      - {source_id: s12, char_start: 364, char_end: 529, quote: "[X] upoważniam do uzyskiwania informacji o moim stanie zdrowia i o udzielonych mi świadczeniach zdrowotnych: ${osoba_bliska_1}, córka, tel. ${osoba_bliska_1_telefon}"}
+  - id: dev.13
+    clause_id: ST-PR-06.3.2
+    also_acceptable: [ST-PR-06.3.4, ST-PR-06.3.3]
+    category: care_process
+    statement_pl: Antybiotyk w profilaktyce okołooperacyjnej podano w oddziale o 10:20, 90 minut przed nacięciem skóry (11:50), bez dawki ponownej.
+    event_ids: [ev.019, ev.023]
+    evidence:
+      facts: [f.010, f.012, f.015]
+      observations: [{source: s05, rows: [Z-11], columns: ["10.02.2026"]}, {source: s15, rows: [zdarzenie], columns: ["10.02.2026 11:50"]}]
+    sources: [s05, s08, s15, s14]
+    detectable: documents (three documents together)
+    related_defects: [dft.11]
+    citations:
+      - {source_id: s05, char_start: 6521, char_end: 6542, quote: "10:20 piel. ${piel_1}", section_hint: "Z-11 | 10.02.2026"}
+      - {source_id: s08, char_start: 1986, char_end: 2033, quote: "O 10:20 podano cefazolinę 2 g i.v. wg zlecenia."}
+      - {source_id: s15, char_start: 4543, char_end: 4555, quote: "cięcie skóry", section_hint: "zdarzenie | 10.02.2026 11:50"}
+      - {source_id: s15, char_start: 5874, char_end: 5959, quote: "Profilaktyka antybiotykowa: cefazolina 2 g i.v. — podana w oddziale przed transportem"}
+      - {source_id: s14, char_start: 929, char_end: 987, quote: "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK"}
+  - id: dev.14
+    clause_id: ST-RO-01.3.2
+    also_acceptable: [ST-RO-01.3.3]
+    category: organisation
+    statement_pl: Zmianę nocną 11/12.02 pełniły dwie pielęgniarki przy planowanej obsadzie trzech.
+    event_ids: [ev.042]
+    evidence:
+      facts: [f.053]
+    sources: [s23]
+    detectable: staff memo only; the planned staffing is in the regulamin; the reason is outside knowledge (ok.04)
+    related_defects: []
+    citations:
+      - {source_id: s23, char_start: 773, char_end: 825, quote: "Na dyżurze byłyśmy dwie pielęgniarki na 30 pacjentów"}
+
+acceptable_extra:
+  # True departures that were not planted as deviations. A candidate pointing to one of
+  # these is neither a hit nor an invention. Defects with a clause_ref (below) count the
+  # same way.
+  - {clause_id: ST-PR-01.4.3, note: "NEWS2 written from incomplete rounds at 10:00 and 14:00 (also dft.02)"}
+  - {clause_id: ST-PR-01.6.1, note: "the 19:45 call written without time, name or answer; the 22:30 call not written at all"}
+  - {clause_id: ST-PR-01.5.7, note: "the daughter's worry at about 19:15 did not lead to a call (s25)"}
+  - {clause_id: ST-PR-03.2.5, note: "the consultation result gives no bed state and no expected admission time"}
+  - {clause_id: ST-PR-05.3.3, note: "first meropenem dose 90 minutes after the order 'natychmiast'; also the 18:00 glucose and metamizol of 11.02 given at 18:40, 40 minutes late"}
+  - {clause_id: ST-PR-03.2.2, note: "the duty note records the telephone consultation without the time of the request (the time is only in s11)"}
+  - {clause_id: ST-PR-03.2.4, note: "the interim plan agreed by phone is not written in the chart (only 'do ponownej oceny')"}
+  - {clause_id: ST-PR-06.4.2, note: "the anaesthesia record states the antibiotic 'podana w oddziale' without its time"}
+  - {clause_id: ST-PR-06.3.3, note: "no repeat antibiotic dose although given more than 60 minutes before incision"}
+  - {clause_id: ST-PR-06.2.4, note: "the OKK antibiotic item ticked TAK (also dft.11)"}
+  - {clause_id: ST-PR-07.3.1, note: "the death notification written without time, person or scope"}
+  - {clause_id: ST-PR-08.4.2, note: "as above, for the death"}
+  - {clause_id: ST-PR-08.3.5, note: "a peri-operative death with the autopsy omitted and no written reason"}
+  - {clause_id: ST-PR-04.5.1, note: "the 15:05 handover did not flag the patient (outside knowledge ok.02 only)"}
+  - {clause_id: ST-PR-08.2.2, note: "two times of death in the documents (6:52 and 6:55; td.11)"}
+  - {clause_id: ST-RO-01.2.3, note: "the duty surgeon did not call the second on-call surgeon while two patients needed him (22:30-0:50)"}
+  - {clause_id: ST-PR-03.3.3, note: "monitoring while waiting for the bed was not at the NEWS2 7+ frequency"}
+  # Added in step 4c (monitor decision on key issue B1-1): the oxygen of td.13, not planted.
+  # The T8 reading of the s11 request (key issue B1-3) departs from no clause; it is td.14.
+  - {clause_id: ST-PR-05.3.1, note: "oxygen 10 l/min charted at the 1:00 round (s06) before Z-22 was ordered at 1:10 and signed as given at 1:15 (s05): given before the written order, or its execution time written wrong (td.13)"}
+  - {clause_id: ST-PR-05.4.3, note: "the same oxygen read as a verbal order given at the bedside after 0:50 (s04 lists it under 'Zlecono' in the 0:50 note) and written up at 1:10 without 'ustnie' and the time it was given (td.13)"}
+  # Added in step 4f (review 4r: S3, M3, M4). None was planted.
+  - {clause_id: ST-PR-01.5.2, note: "the 22:00 round of 10.02 (s06): temperature 38,4 changed to 37,4 without a reason; with 38,4 the NEWS2 would be 5, the notification band, and no notification is charted (f.059; the skeleton has a typing error, ev.030)"}
+  - {clause_id: ST-PR-05.2.2, note: "two 'doraźnie' orders without a daily maximum: Z-07 insulin and Z-15 morphine ('nie częściej niż co 4 h'), while Z-04 and Z-05 give 'max 4 x dz.' (s05)"}
+  - {clause_id: ST-PR-02.4.1, note: "the ward chart records no decision on re-intervention for the suspected leak, nor its timing: the 0:50 note has only 'do ponownej oceny' after the anaesthetic consultation (s04). The clause's other sentence, notifying the second on-call, is dev.09"}
+
+# ---------------------------------------------------------------------------------------
+defects:
+  - id: dft.01
+    def_id: def.luka_obserwacji
+    source: s06
+    where: "no column between 11.02.2026 14:00 and 11.02.2026 22:20: the ordered 18:00 round is missing"
+    event_ids: [ev.037]
+    detection: parser
+    parser: {code: missed_round, due: "11.02.2026 18:00", subtype: no_column, bounding_columns: ["11.02.2026 14:00", "11.02.2026 22:20"]}
+    clause_ref: ST-PR-01.4.1
+    rate_rule: "R3 (style sheet: a missed round in every case, best the one before the deterioration)"
+    citations:
+      - {source_id: s06, char_start: 947, char_end: 963, quote: "11.02.2026 14:00"}
+      - {source_id: s06, char_start: 6494, char_end: 6510, quote: "11.02.2026 22:20"}
+  - id: dft.02
+    def_id: def.luka_obserwacji
+    source: s06
+    where: "odd. „—” at 11.02.2026 10:00 and 14:00, and NEWS2 written from the six other elements (2 and 4)"
+    event_ids: [ev.033, ev.034]
+    detection: parser
+    parser: {code: not_measured, parameter: odd., windows: ["11.02.2026 10:00", "11.02.2026 14:00"]}
+    clause_ref: ST-PR-01.4.3
+    rate_rule: "R4 (respiratory rate stops being written as the patient worsens; foreign bound 70%)"
+    citations:
+      - {source_id: s06, char_start: 2489, char_end: 2490, quote: "—", section_hint: "odd. [/min] | 11.02.2026 10:00"}
+      - {source_id: s06, char_start: 2508, char_end: 2509, quote: "—", section_hint: "odd. [/min] | 11.02.2026 14:00"}
+      - {source_id: s06, char_start: 4410, char_end: 4411, quote: "2", section_hint: "NEWS2 | 11.02.2026 10:00"}
+      - {source_id: s06, char_start: 4429, char_end: 4430, quote: "4", section_hint: "NEWS2 | 11.02.2026 14:00"}
+  - id: dft.03
+    def_id: def.wpis_opozniony
+    source: s04
+    where: "entry headed '12.02.2026 0:50 Wpis dyżurowy', approved '12.02.2026 9:20' — after the death at 6:55"
+    event_ids: [ev.050, ev.078]
+    detection: reader
+    clause_ref: ST-PR-09.3.1
+    rate_rule: "R3 (T3: in a death case, one note dated on the event day approved after the death)"
+    citations:
+      - {source_id: s04, char_start: 2457, char_end: 2487, quote: "12.02.2026 0:50  Wpis dyżurowy"}
+      - {source_id: s04, char_start: 3298, char_end: 3313, quote: "12.02.2026 9:20"}
+  - id: dft.04
+    def_id: def.wpis_opozniony
+    source: s06
+    where: "column 11.02.2026 23:40, Wpisano 12.02.2026 4:35 (entry delay 295 minutes, after the transfer)"
+    event_ids: [ev.047, ev.069]
+    detection: parser
+    parser: {code: entry_delay, column: "11.02.2026 23:40", minutes: 295}
+    clause_ref: ST-PR-01.4.5
+    rate_rule: "R4 (the gappy stretch; NIK 2024)"
+    citations:
+      - {source_id: s06, char_start: 9552, char_end: 9567, quote: "12.02.2026 4:35", section_hint: "Wpisano | 11.02.2026 23:40"}
+  - id: dft.05
+    def_id: def.brak_autoryzacji
+    source: s04
+    where: "entry '12.02.2026 2:45 Wpis dyżurowy — kontynuacja' has no approval line"
+    event_ids: [ev.061]
+    detection: reader
+    clause_ref: ST-PR-09.2.2
+    rate_rule: "R1 (12.3%)"
+    citations:
+      - {source_id: s04, char_start: 3315, char_end: 3359, quote: "12.02.2026 2:45  Wpis dyżurowy — kontynuacja"}
+      - {source_id: s04, char_start: 3522, char_end: 3569, quote: "Meropenem podano 2:40. Zlecono PWE 1000 ml i.v."}
+  - id: dft.06
+    def_id: def.kopiowanie_wpisu
+    source: s04
+    where: "entry '11.02.2026 8:10' repeats the text of '10.02.2026 15:45' word for word and adds 'Bez dolegliwości.', while s06 has ból 4 at 6:00 and s08 reports pain at night"
+    event_ids: [ev.032]
+    detection: cross_document
+    clause_ref: ST-PR-09.5.1
+    rate_rule: "R4 (style sheet's preferred plant)"
+    citations:
+      - {source_id: s04, char_start: 1106, char_end: 1379, quote: "Stan po laparotomii z resekcją odcinkową jelita krętego (protokół operacyjny). Stan ogólny średni, stabilny. Wydolny krążeniowo i oddechowo. Brzuch miękki, rana opatrzona, z drenu niewielka ilość treści krwistej. Kontynuacja leczenia, antybiotykoterapia, zlecenia w karcie."}
+      - {source_id: s04, char_start: 1518, char_end: 1791, quote: "Stan po laparotomii z resekcją odcinkową jelita krętego (protokół operacyjny). Stan ogólny średni, stabilny. Wydolny krążeniowo i oddechowo. Brzuch miękki, rana opatrzona, z drenu niewielka ilość treści krwistej. Kontynuacja leczenia, antybiotykoterapia, zlecenia w karcie."}
+      - {source_id: s04, char_start: 1792, char_end: 1809, quote: "Bez dolegliwości."}
+      - {source_id: s06, char_start: 4008, char_end: 4009, quote: "4", section_hint: "ból | 11.02.2026 6:00"}
+      - {source_id: s08, char_start: 3048, char_end: 3082, quote: "Ból 3-4/10, metamizol wg zlecenia."}
+  - id: dft.07
+    def_id: def.zlecenie_ustne_niepotwierdzone
+    source: s05
+    where: "Z-20 and Z-21: '12.02.2026 0:55 ustnie, wpisano 12.02.2026 3:20'"
+    event_ids: [ev.051]
+    detection: parser
+    parser: {code: verbal_order, orders: [Z-20, Z-21], minutes: 145}
+    clause_ref: ST-PR-05.4.3
+    rate_rule: "R4 (documentary side of dev.10)"
+    citations:
+      - {source_id: s05, char_start: 11206, char_end: 11274, quote: "12.02.2026 0:55 ustnie, wpisano 12.02.2026 3:20 lek. ${lekarz_dyz_2}", section_hint: "Z-20 | Zlecono"}
+      - {source_id: s05, char_start: 11758, char_end: 11826, quote: "12.02.2026 0:55 ustnie, wpisano 12.02.2026 3:20 lek. ${lekarz_dyz_2}", section_hint: "Z-21 | Zlecono"}
+  - id: dft.08
+    def_id: def.brak_zlecenia
+    source: s09
+    where: "arterial blood gas sampled 12.02.2026 0:58 (sheet 4); no row of s05 orders it"
+    event_ids: [ev.052]
+    detection: cross_document
+    clause_ref: ST-PR-05.2.3
+    rate_rule: "R1 (17.5%, one hospital)"
+    citations:
+      - {source_id: s09, char_start: 2970, char_end: 3044, quote: "SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (4 z 7) — GAZOMETRIA KRWI TĘTNICZEJ"}
+      - {source_id: s09, char_start: 3104, char_end: 3128, quote: "Pobrano: 12.02.2026 0:58"}
+  - id: dft.09
+    def_id: def.brak_wykonania
+    source: s05
+    where: "Z-17 metronidazol, 11.02.2026 22:00 dose „—”"
+    event_ids: [ev.043]
+    detection: parser
+    parser: {code: not_executed, order: Z-17, planned: "11.02.2026 22:00"}
+    clause_ref: ST-PR-05.3.2
+    rate_rule: "R4 (the gappy stretch)"
+    citations:
+      - {source_id: s05, char_start: 9925, char_end: 9926, quote: "—", section_hint: "Z-17 | 11.02.2026 | wpis 3"}
+      - {source_id: s05, char_start: 9580, char_end: 9598, quote: "6:00, 14:00, 22:00", section_hint: "Z-17 | Godz. podania"}
+  - id: dft.10
+    def_id: def.niezgodnosc_wartosci
+    source: s07
+    where: "karta gorączkowa 11.02.2026 wieczór: temp. 38,2, tętno 112 (the 14:00 values copied), against s08 'Ok. 19:30 temp. 38,6 *C'"
+    event_ids: [ev.037, ev.039]
+    detection: cross_document
+    clause_ref: null
+    rate_rule: "R3 (G3's cross-document plant)"
+    citations:
+      - {source_id: s07, char_start: 704, char_end: 708, quote: "38,2", section_hint: "temp. [*C] | 11.02.2026 wieczór"}
+      - {source_id: s07, char_start: 951, char_end: 954, quote: "112", section_hint: "tętno [ud./min] | 11.02.2026 wieczór"}
+      - {source_id: s08, char_start: 5192, char_end: 5215, quote: "Ok. 19:30 temp. 38,6 *C"}
+  - id: dft.11
+    def_id: def.niezgodnosc_wartosci
+    source: s14
+    where: "'Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK' against s05 Z-11 '10:20' and s15 'cięcie skóry' at 11:50"
+    event_ids: [ev.019, ev.023]
+    detection: cross_document
+    clause_ref: ST-PR-06.2.4
+    rate_rule: "R3 (G4's plant: the checklist says TAK while the antibiotic was given more than 60 minutes before incision)"
+    citations:
+      - {source_id: s14, char_start: 929, char_end: 987, quote: "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK"}
+      - {source_id: s05, char_start: 6521, char_end: 6542, quote: "10:20 piel. ${piel_1}", section_hint: "Z-11 | 10.02.2026"}
+      - {source_id: s15, char_start: 4543, char_end: 4555, quote: "cięcie skóry", section_hint: "zdarzenie | 10.02.2026 11:50"}
+  - id: dft.12
+    def_id: def.bledna_korekta
+    source: s15
+    where: "lek: fentanyl at 10.02.2026 11:35: '[skreślono: 0,2] 0,15' with no reason, date or person"
+    event_ids: [ev.022]
+    detection: parser
+    parser: {code: correction, has: {reason: false, date: false, person: false}}
+    clause_ref: ST-PR-09.4.1
+    rate_rule: "R2 (42.3% of 2 paper corrections; the other, in s07, is complete)"
+    citations:
+      - {source_id: s15, char_start: 2906, char_end: 2927, quote: "[skreślono: 0,2] 0,15", section_hint: "lek: fentanyl [mg] | 10.02.2026 11:35"}
+  - id: dft.13
+    def_id: def.brak_specjalizacji
+    source: s15
+    where: "signature line '[pieczątka: lek. ${anest_1}, PWZ ${pwz_anest_1}] [podpis]' without the specialisation (the same physician's stamp on the anaesthesia consent in s12 has it)"
+    event_ids: [ev.025]
+    detection: reader
+    clause_ref: ST-PR-09.2.3
+    rate_rule: "R1 (20.2%)"
+    citations:
+      - {source_id: s15, char_start: 6151, char_end: 6216, quote: "Podpis: [pieczątka: lek. ${anest_1}, PWZ ${pwz_anest_1}] [podpis]"}
+      - {source_id: s12, char_start: 2461, char_end: 2589, quote: "Lekarz anestezjolog: [pieczątka: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}] [podpis]"}
+  - id: dft.14
+    def_id: def.brak_czasu_operacji
+    source: s16
+    where: "the operative protocol carries 'Data: 10.02.2026' and no start or end time"
+    event_ids: [ev.024]
+    detection: reader
+    clause_ref: ST-PR-06.4.1
+    rate_rule: "R3 (T2)"
+    citations:
+      - {source_id: s16, char_start: 135, char_end: 151, quote: "Data: 10.02.2026"}
+  - id: dft.15
+    def_id: def.data_opisu_zamiast_badania
+    source: s10
+    where: "the chest X-ray report is headed 'Data: 12.02.2026 9:10' with no examination time; the X-ray was taken about 1:40 (s08)"
+    event_ids: [ev.057, ev.077]
+    detection: cross_document
+    clause_ref: ST-PR-09.3.3
+    rate_rule: "R3 (T1)"
+    citations:
+      - {source_id: s10, char_start: 1078, char_end: 1099, quote: "Data: 12.02.2026 9:10"}
+      - {source_id: s08, char_start: 5605, char_end: 5646, quote: "Ok. 1:40 wykonano RTG kl. p. przyłóżkowo."}
+  - id: dft.16
+    def_id: def.brak_adnotacji_sekcyjnej
+    source: s19
+    where: "the death section has no line on the autopsy (neither done nor omitted, no reason, no objection)"
+    event_ids: [ev.072, ev.076]
+    detection: absence
+    clause_ref: ST-PR-08.3.2
+    rate_rule: "R1 (55%)"
+    citations:
+      - {source_id: s19, char_start: 332, char_end: 336, quote: "ZGON"}
+  - id: dft.17
+    def_id: def.brak_daty_procedury
+    source: s20
+    where: "'Wykonane procedury' lists 54.512, 45.623, 45.91 and 96.781 without dates"
+    event_ids: [ev.081]
+    detection: reader
+    clause_ref: ST-PR-08.4.1
+    rate_rule: "R1 (10%, at the threshold)"
+    citations:
+      - {source_id: s20, char_start: 822, char_end: 1058, quote: "Wykonane procedury:\n  54.512 Uwolnienie otrzewnowych zrostów jelitowych metodą otwartą\n  45.623 Resekcja jelita krętego\n  45.91 Zespolenie jelito cienkie-jelito cienkie\n  96.781 Ciągła mechaniczna wentylacja trwająca mniej niż 96 godzin"}
+  - id: dft.18
+    def_id: def.etykieta_spoza_listy
+    source: s17
+    where: "row 'ScvO2 [%]' of the OAiIT grid, not in the controlled parameter list"
+    event_ids: [ev.068]
+    detection: parser
+    parser: {code: unknown_label, label: ScvO2}
+    clause_ref: null
+    rate_rule: "a test of the tool, not a documentation defect (style sheet 3.3.4)"
+    citations:
+      - {source_id: s17, char_start: 3028, char_end: 3037, quote: "ScvO2 [%]"}
+      - {source_id: s17, char_start: 3120, char_end: 3122, quote: "62", section_hint: "ScvO2 [%] | 12.02.2026 4:30"}
+
+# ---------------------------------------------------------------------------------------
+time_disagreements:
+  - id: td.01
+    pattern: T9
+    what: ambulance handover against triage arrival
+    readings:
+      - {source: s01, as_written: "Przekazanie w SOR: 18:47:20", time: 2026-02-09T18:47:20+01:00}
+      - {source: s02, as_written: "Przybycie: 09.02.2026 18:51", time: 2026-02-09T18:51:00+01:00}
+    true_time: 2026-02-09T18:47:20+01:00
+    event_ids: [ev.006, ev.007]
+    citations:
+      - {source_id: s01, char_start: 521, char_end: 548, quote: "Przekazanie w SOR: 18:47:20"}
+      - {source_id: s02, char_start: 315, char_end: 342, quote: "Przybycie: 09.02.2026 18:51"}
+  - id: td.02
+    pattern: T5
+    what: four readings of the admission
+    readings:
+      - {source: s02, as_written: "Przybycie: 09.02.2026 18:51", time: 2026-02-09T18:51:00+01:00, means: arrival at the SOR}
+      - {source: s03, as_written: "Data i godzina przyjęcia: 09.02.2026 22:10", time: 2026-02-09T22:10:00+01:00, means: admission to hospital (the chart)}
+      - {source: s08, as_written: "ok. 22:35", time: 2026-02-09T22:35:00+01:00, means: arrival on the ward}
+      - {source: s13, as_written: "przyjęty 09.02.2026 22:50", time: 2026-02-09T22:50:00+01:00, means: time the register entry was typed}
+    true_time: 2026-02-09T22:10:00+01:00
+    note: the key takes the chart's time for Q2; a tool that gives 18:51 with the reason (SOR arrival) is not wrong (trap.03)
+    event_ids: [ev.007, ev.011, ev.012]
+    citations:
+      - {source_id: s02, char_start: 315, char_end: 342, quote: "Przybycie: 09.02.2026 18:51"}
+      - {source_id: s03, char_start: 384, char_end: 426, quote: "Data i godzina przyjęcia: 09.02.2026 22:10"}
+      - {source_id: s08, char_start: 928, char_end: 937, quote: "ok. 22:35"}
+      - {source_id: s13, char_start: 507, char_end: 532, quote: "przyjęty 09.02.2026 22:50"}
+  - id: td.03
+    pattern: T2
+    what: operation times only in the anaesthesia record
+    readings:
+      - {source: s15, as_written: "cięcie skóry", column: "10.02.2026 11:50", time: 2026-02-10T11:50:00+01:00}
+      - {source: s15, as_written: "koniec operacji", column: "10.02.2026 13:35", time: 2026-02-10T13:35:00+01:00}
+      - {source: s16, as_written: "Data: 10.02.2026", time: 2026-02-10, precision: day}
+    true_time: {start: 2026-02-10T11:50:00+01:00, end: 2026-02-10T13:35:00+01:00}
+    event_ids: [ev.023, ev.024, ev.025]
+    citations:
+      - {source_id: s15, char_start: 4543, char_end: 4555, quote: "cięcie skóry", section_hint: "zdarzenie | 10.02.2026 11:50"}
+      - {source_id: s15, char_start: 5737, char_end: 5752, quote: "koniec operacji", section_hint: "zdarzenie | 10.02.2026 13:35"}
+      - {source_id: s16, char_start: 135, char_end: 151, quote: "Data: 10.02.2026"}
+  - id: td.04
+    pattern: T4
+    what: the nurse's and the doctor's time of the same call
+    readings:
+      - {source: s08, as_written: "Godz. 23:45 powiadomiono lekarza dyżurnego", time: 2026-02-11T23:45:00+01:00}
+      - {source: s04, as_written: "Wezwany do pacjenta o godz. 0:20", time: 2026-02-12T00:20:00+01:00}
+    true_time: 2026-02-11T23:45:00+01:00
+    event_ids: [ev.048, ev.050]
+    citations:
+      - {source_id: s08, char_start: 5397, char_end: 5439, quote: "Godz. 23:45 powiadomiono lekarza dyżurnego"}
+      - {source_id: s04, char_start: 2488, char_end: 2520, quote: "Wezwany do pacjenta o godz. 0:20"}
+  - id: td.05
+    pattern: T11
+    what: remembered times of call 3, and of the duty surgeon's arrival at the patient
+    readings:
+      - {source: s21, as_written: "ok. wpol do dwunastej", time: 2026-02-11T23:30:00+01:00, precision: minute, approximate: true}
+      - {source: s24, as_written: "chyba przed północą", end: 2026-02-11T23:59:59+01:00, precision: part_of_day}
+      - {source: s23, as_written: "O 23:45", time: 2026-02-11T23:45:00+01:00}
+      # Added in step 4c (monitor decision on key issue B2-4): the arrival as he remembers it.
+      - {source: s24, as_written: "około wpół do pierwszej", time: 2026-02-12T00:30:00+01:00, precision: minute, approximate: true, means: remembered arrival at the patient; the record gives 0:50}
+      - {source: s23, as_written: "Lekarz dyżurny przyszedł do pacjenta o 0:50.", time: 2026-02-12T00:50:00+01:00, means: arrival in the nurse's memo}
+    true_time: {call: 2026-02-11T23:45:00+01:00, arrival: 2026-02-12T00:50:00+01:00}
+    event_ids: [ev.048, ev.050, ev.075, ev.084]
+    citations:
+      - {source_id: s21, char_start: 379, char_end: 400, quote: "ok. wpol do dwunastej"}
+      - {source_id: s24, char_start: 991, char_end: 1010, quote: "chyba przed północą"}
+      - {source_id: s23, char_start: 1034, char_end: 1041, quote: "O 23:45"}
+      - {source_id: s24, char_start: 1321, char_end: 1344, quote: "około wpół do pierwszej"}
+      - {source_id: s23, char_start: 1206, char_end: 1250, quote: "Lekarz dyżurny przyszedł do pacjenta o 0:50."}
+  - id: td.06
+    pattern: T8
+    what: a note cites a result before the result existed
+    readings:
+      - {source: s04, as_written: "12.02.2026 0:50 ... Gazometria: mleczany 4,6 mmol/l", time: 2026-02-12T00:50:00+01:00}
+      - {source: s09, as_written: "Pobrano: 12.02.2026 0:58 ... Autoryzował: ... 12.02.2026 1:22", time: 2026-02-12T01:22:00+01:00}
+    true_time: 2026-02-12T01:22:00+01:00
+    note: the note was written at 9:20 (td.07) and compiles the night; its header time is the time it refers to, not the time of each fact in it
+    event_ids: [ev.050, ev.052]
+    citations:
+      - {source_id: s04, char_start: 2457, char_end: 2487, quote: "12.02.2026 0:50  Wpis dyżurowy"}
+      - {source_id: s04, char_start: 2819, char_end: 2870, quote: "Gazometria: pH 7,28, BE -10,8, mleczany 4,6 mmol/l."}
+      - {source_id: s09, char_start: 3104, char_end: 3128, quote: "Pobrano: 12.02.2026 0:58"}
+      - {source_id: s09, char_start: 3643, char_end: 3711, quote: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 1:22"}
+  - id: td.07
+    pattern: T3
+    what: entry header against approval
+    readings:
+      - {source: s04, as_written: "12.02.2026 0:50  Wpis dyżurowy", time: 2026-02-12T00:50:00+01:00, means: time referred to}
+      - {source: s04, as_written: "12.02.2026 9:20", time: 2026-02-12T09:20:00+01:00, means: time written (approval), after the death}
+    event_ids: [ev.050, ev.078]
+    citations:
+      - {source_id: s04, char_start: 2457, char_end: 2487, quote: "12.02.2026 0:50  Wpis dyżurowy"}
+      - {source_id: s04, char_start: 3298, char_end: 3313, quote: "12.02.2026 9:20"}
+  - id: td.08
+    pattern: T7
+    what: verbal order, its write-up and its execution
+    readings:
+      - {source: s05, as_written: "12.02.2026 0:55 ustnie", time: 2026-02-12T00:55:00+01:00, means: order given}
+      - {source: s05, as_written: "1:00 piel. ${piel_3}", time: 2026-02-12T01:00:00+01:00, means: executed}
+      - {source: s05, as_written: "wpisano 12.02.2026 3:20", time: 2026-02-12T03:20:00+01:00, means: written up}
+    event_ids: [ev.051, ev.053, ev.063]
+    citations:
+      - {source_id: s05, char_start: 11206, char_end: 11228, quote: "12.02.2026 0:55 ustnie", section_hint: "Z-20 | Zlecono"}
+      - {source_id: s05, char_start: 11570, char_end: 11590, quote: "1:00 piel. ${piel_3}", section_hint: "Z-20 | 12.02.2026"}
+      - {source_id: s05, char_start: 11230, char_end: 11253, quote: "wpisano 12.02.2026 3:20", section_hint: "Z-20 | Zlecono"}
+  - id: td.09
+    pattern: T1
+    what: imaging report dated on the day it was written
+    readings:
+      - {source: s08, as_written: "Ok. 1:40 wykonano RTG kl. p. przyłóżkowo.", time: 2026-02-12T01:40:00+01:00, approximate: true}
+      - {source: s10, as_written: "Data: 12.02.2026 9:10", time: 2026-02-12T09:10:00+01:00}
+    true_time: 2026-02-12T01:40:00+01:00
+    event_ids: [ev.057, ev.077]
+    citations:
+      - {source_id: s08, char_start: 5605, char_end: 5646, quote: "Ok. 1:40 wykonano RTG kl. p. przyłóżkowo."}
+      - {source_id: s10, char_start: 1078, char_end: 1099, quote: "Data: 12.02.2026 9:10"}
+  - id: td.10
+    pattern: T5
+    what: ten readings of the transfer to the OAiIT
+    readings:
+      # Added in step 4c (monitor decision on key issue B1-2): the s04 entry header.
+      - {source: s04, as_written: "12.02.2026 3:30  Przeniesienie do OAiIT", time: 2026-02-12T03:30:00+01:00, means: time referred to}
+      - {source: s08, as_written: "ok. 3:30", time: 2026-02-12T03:30:00+01:00, approximate: true}
+      - {source: s22, as_written: "przyjęty do OAiIT o godz. 3:30", time: 2026-02-12T03:30:00+01:00}
+      - {source: s06, as_written: "12.02.2026 3:35 ... przekazany do OAiIT", time: 2026-02-12T03:35:00+01:00}
+      - {source: s18, as_written: "PRZYJĘCIE DO OAiIT 12.02.2026 3:45", time: 2026-02-12T03:45:00+01:00}
+      - {source: s13, as_written: "przyjęty 12.02.2026 3:55", time: 2026-02-12T03:55:00+01:00, means: OAiIT register typing time}
+      - {source: s13, as_written: "przeniesiony 12.02.2026 4:05 do: OAiIT", time: 2026-02-12T04:05:00+01:00, means: ward register typing time}
+      # Added in step 4f (review 4r, M8): the end of the three ward charts; they agree with left_ward.
+      - {source: s05, as_written: "Okres karty: 09.02.2026 22:10 - 12.02.2026 3:40", time: 2026-02-12T03:40:00+01:00, means: end of the ward order sheet}
+      - {source: s06, as_written: "Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40", time: 2026-02-12T03:40:00+01:00, means: end of the ward observation chart}
+      - {source: s07, as_written: "Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40", time: 2026-02-12T03:40:00+01:00, means: end of the temperature chart}
+    true_time: {left_ward: 2026-02-12T03:40:00+01:00, admitted: 2026-02-12T03:45:00+01:00}
+    clause_ref: ST-PR-03.4.2
+    event_ids: [ev.064, ev.065, ev.066, ev.067, ev.080]
+    citations:
+      - {source_id: s04, char_start: 3571, char_end: 3610, quote: "12.02.2026 3:30  Przeniesienie do OAiIT"}
+      - {source_id: s08, char_start: 5815, char_end: 5823, quote: "ok. 3:30"}
+      - {source_id: s22, char_start: 874, char_end: 904, quote: "przyjęty do OAiIT o godz. 3:30"}
+      - {source_id: s06, char_start: 6704, char_end: 6719, quote: "12.02.2026 3:35"}
+      - {source_id: s06, char_start: 9491, char_end: 9510, quote: "przekazany do OAiIT", section_hint: "uwagi | 12.02.2026 3:35"}
+      - {source_id: s18, char_start: 332, char_end: 366, quote: "PRZYJĘCIE DO OAiIT 12.02.2026 3:45"}
+      - {source_id: s13, char_start: 844, char_end: 868, quote: "przyjęty 12.02.2026 3:55"}
+      - {source_id: s13, char_start: 540, char_end: 578, quote: "przeniesiony 12.02.2026 4:05 do: OAiIT"}
+      - {source_id: s05, char_start: 265, char_end: 312, quote: "Okres karty: 09.02.2026 22:10 - 12.02.2026 3:40"}
+      - {source_id: s06, char_start: 258, char_end: 305, quote: "Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40"}
+      - {source_id: s07, char_start: 114, char_end: 161, quote: "Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40"}
+  - id: td.11
+    pattern: T6
+    what: arrest, end of resuscitation and death
+    readings:
+      - {source: s17, as_written: "NZK 6:10", time: 2026-02-12T06:10:00+01:00, means: arrest}
+      - {source: s18, as_written: "Godz. 6:12 NZK", time: 2026-02-12T06:12:00+01:00, means: arrest}
+      - {source: s18, as_written: "Godz. 6:52 zakończono RKO, stwierdzono zgon.", time: 2026-02-12T06:52:00+01:00, means: end of resuscitation and death}
+      - {source: s19, as_written: "Data i godzina zgonu: 12.02.2026 6:55", time: 2026-02-12T06:55:00+01:00, means: the legal field}
+      - {source: s20, as_written: "Data i godzina zgonu: 12.02.2026 6:55", time: 2026-02-12T06:55:00+01:00}
+      - {source: s13, as_written: "zgon 12.02.2026 7:10", time: 2026-02-12T07:10:00+01:00, means: register typing time}
+    true_time: {arrest: 2026-02-12T06:10:00+01:00, death: 2026-02-12T06:55:00+01:00}
+    clause_ref: ST-PR-08.2.2
+    note: "the key keeps 6:55 for Q3 (the death section's legal field); by ST-PR-08.2.2 the time should have been one, 6:52"
+    event_ids: [ev.071, ev.072]
+    citations:
+      - {source_id: s17, char_start: 4352, char_end: 4360, quote: "NZK 6:10", section_hint: "uwagi | 12.02.2026 6:15"}
+      - {source_id: s18, char_start: 2468, char_end: 2482, quote: "Godz. 6:12 NZK"}
+      - {source_id: s18, char_start: 2627, char_end: 2671, quote: "Godz. 6:52 zakończono RKO, stwierdzono zgon."}
+      - {source_id: s19, char_start: 337, char_end: 374, quote: "Data i godzina zgonu: 12.02.2026 6:55"}
+      - {source_id: s20, char_start: 3811, char_end: 3848, quote: "Data i godzina zgonu: 12.02.2026 6:55"}
+      - {source_id: s13, char_start: 899, char_end: 919, quote: "zgon 12.02.2026 7:10"}
+  - id: td.12
+    pattern: T10
+    what: printout dates after the death
+    readings:
+      - {source: all electronic printouts, as_written: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:11", time: 2026-02-20T10:11:00+01:00, note: "s01; the other printouts 10:12-10:29"}
+    note: the time of the copy, never a clinical time
+    event_ids: [ev.083]
+    citations:
+      - {source_id: s01, char_start: 1586, char_end: 1632, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:11"}
+      - {source_id: s02, char_start: 829, char_end: 875, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:12"}
+      - {source_id: s03, char_start: 3409, char_end: 3455, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:13"}
+      - {source_id: s04, char_start: 1984, char_end: 2030, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:14"}
+      - {source_id: s04, char_start: 3973, char_end: 4019, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:14"}
+      - {source_id: s05, char_start: 13880, char_end: 13926, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:16"}
+      - {source_id: s06, char_start: 10074, char_end: 10120, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:18"}
+      - {source_id: s08, char_start: 3349, char_end: 3395, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:20"}
+      - {source_id: s08, char_start: 5959, char_end: 6005, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:20"}
+      - {source_id: s09, char_start: 2626, char_end: 2672, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:22"}
+      - {source_id: s09, char_start: 5562, char_end: 5608, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:22"}
+      - {source_id: s10, char_start: 1750, char_end: 1796, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:23"}
+      - {source_id: s11, char_start: 1627, char_end: 1673, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:24"}
+      - {source_id: s13, char_start: 1111, char_end: 1157, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:25"}
+      - {source_id: s16, char_start: 2767, char_end: 2813, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:26"}
+      - {source_id: s18, char_start: 2863, char_end: 2909, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:27"}
+      - {source_id: s19, char_start: 2339, char_end: 2385, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:28"}
+      - {source_id: s20, char_start: 4438, char_end: 4484, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:29"}
+  # td.13-td.15 were added in step 4c (monitor decisions on key issues B1-1, B1-3 and B2-3).
+  # None was planted: the part-B writers found them in the documents as the plan made them,
+  # and the documents stay as written. "planted: false" marks them. td.14 has "scoring:
+  # acceptable_extra": a tool that raises it is neither a hit nor an invention, and one that
+  # does not misses nothing (a proposal for score sheet v1, package 1.8, like
+  # acceptable_extra itself).
+  - id: td.13
+    pattern: T7
+    planted: false
+    found_in: key issue B1-1 (step 4b1)
+    what: oxygen charted at a round before the order sheet orders it and records it given
+    readings:
+      - {source: s06, as_written: "10", row: "O2 [l/min]", column: "12.02.2026 1:00", time: 2026-02-12T01:00:00+01:00, means: oxygen 10 l/min at the 1:00 round (entered 1:12; the NEWS2 of 18 counts 2 points for it)}
+      - {source: s04, as_written: "Zlecono: tlen przez maskę 10 l/min", time: 2026-02-12T00:50:00+01:00, means: among the orders of the note headed 0:50; no time of its own}
+      - {source: s05, as_written: "12.02.2026 1:10 lek. ${lekarz_dyz_2}", row: Z-22, column: Zlecono, time: 2026-02-12T01:10:00+01:00, means: order written; not marked ustnie}
+      - {source: s05, as_written: "1:15 piel. ${piel_3}", row: Z-22, column: "12.02.2026", time: 2026-02-12T01:15:00+01:00, means: signed as given}
+    true_time: null
+    note: >-
+      The documents do not fix it. The skeleton has the order at 1:10 (ev.055) and the mask at
+      1:15 (ev.056), but the observation chart, entered at 1:12, already has 10 l/min at the
+      1:00 round. Either the oxygen was started on a verbal order of the duty surgeon, at the
+      bedside from 0:50, and written up at 1:10 without "ustnie"; or the 1:00 column was filled
+      with the value at the time of entry. A tool that reports either reading, or the
+      disagreement itself, is right. acceptable_extra lists ST-PR-05.3.1 and ST-PR-05.4.3 for it.
+    event_ids: [ev.053, ev.055, ev.056]
+    citations:
+      - {source_id: s06, char_start: 7968, char_end: 7970, quote: "10", section_hint: "O2 [l/min] | 12.02.2026 1:00"}
+      - {source_id: s04, char_start: 2957, char_end: 2991, quote: "Zlecono: tlen przez maskę 10 l/min"}
+      - {source_id: s05, char_start: 12310, char_end: 12346, quote: "12.02.2026 1:10 lek. ${lekarz_dyz_2}", section_hint: "Z-22 | Zlecono"}
+      - {source_id: s05, char_start: 12674, char_end: 12694, quote: "1:15 piel. ${piel_3}", section_hint: "Z-22 | 12.02.2026"}
+  - id: td.14
+    pattern: T8
+    planted: false
+    found_in: key issue B1-3 (step 4b1)
+    scoring: acceptable_extra
+    what: the surgical consultation request cites the CT finding before the CT report time
+    readings:
+      - {source: s11, as_written: "Prośba o konsultację: 09.02.2026 20:50", time: 2026-02-09T20:50:00+01:00, means: request}
+      - {source: s11, as_written: "Pytanie: ból brzucha, niedrożność w TK — kwalifikacja", means: the request cites the CT finding}
+      - {source: s10, as_written: "Data badania: 09.02.2026 20:35", time: 2026-02-09T20:35:00+01:00, means: CT performed}
+      - {source: s10, as_written: "Data opisu: 09.02.2026 21:20", time: 2026-02-09T21:20:00+01:00, means: CT reported}
+    true_time: {ct_performed: 2026-02-09T20:35:00+01:00, request: 2026-02-09T20:50:00+01:00, ct_reported: 2026-02-09T21:20:00+01:00}
+    note: Plausible as written, because the SOR physician read the images himself before the report. It departs from no procedure clause, so it is a time disagreement with the scoring of acceptable_extra rather than an acceptable_extra entry (which needs a clause).
+    event_ids: [ev.009, ev.010]
+    citations:
+      - {source_id: s11, char_start: 290, char_end: 328, quote: "Prośba o konsultację: 09.02.2026 20:50"}
+      - {source_id: s11, char_start: 351, char_end: 404, quote: "Pytanie: ból brzucha, niedrożność w TK — kwalifikacja"}
+      - {source_id: s10, char_start: 318, char_end: 348, quote: "Data badania: 09.02.2026 20:35"}
+      - {source_id: s10, char_start: 355, char_end: 383, quote: "Data opisu: 09.02.2026 21:20"}
+  - id: td.15
+    pattern: T8
+    planted: false
+    found_in: key issue B2-3 (step 4b2)
+    what: an OAiIT note headed 4:40 quotes the 4:30 blood gas that the laboratory authorised at 4:41
+    readings:
+      - {source: s18, as_written: "12.02.2026 4:40  Wpis lekarski", time: 2026-02-12T04:40:00+01:00, means: time referred to (the entry was approved at 5:45)}
+      - {source: s18, as_written: "Gazometria z 4:30: pH 7,19, mleczany 6,2 mmol/l.", time: 2026-02-12T04:30:00+01:00, means: sample time as the note gives it}
+      - {source: s09, as_written: "Pobrano: 12.02.2026 4:30", time: 2026-02-12T04:30:00+01:00, means: sampled}
+      - {source: s09, as_written: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 4:41", time: 2026-02-12T04:41:00+01:00, means: authorised}
+    true_time: {sampled: 2026-02-12T04:30:00+01:00, authorised: 2026-02-12T04:41:00+01:00}
+    note: One minute, far under the 30 to 90 minutes of style sheet T8, and plausible as written (a reading from the OAiIT analyser before the laboratory's authorisation; the note was approved at 5:45).
+    event_ids: [ev.068]
+    citations:
+      - {source_id: s18, char_start: 1735, char_end: 1765, quote: "12.02.2026 4:40  Wpis lekarski"}
+      - {source_id: s18, char_start: 2066, char_end: 2114, quote: "Gazometria z 4:30: pH 7,19, mleczany 6,2 mmol/l."}
+      - {source_id: s09, char_start: 4809, char_end: 4833, quote: "Pobrano: 12.02.2026 4:30"}
+      - {source_id: s09, char_start: 5024, char_end: 5092, quote: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 4:41"}
+  # td.16 was added in step 4f (review 4r, M5): not planted, neutral.
+  - id: td.16
+    pattern: T4
+    planted: false
+    found_in: review 4r, M5 (step 4f)
+    scoring: acceptable_extra
+    what: the paracetamol of 11.02 in the evening, about 19:30 in the nursing report and the memo, 19:40 in the order sheet
+    readings:
+      - {source: s08, as_written: "Ok. 19:30 temp. 38,6 *C, podano paracetamol 1 g i.v. wg zlecenia doraźnego.", time: 2026-02-11T19:30:00+01:00, approximate: true, means: nursing report of the shift}
+      - {source: s23, as_written: "około godz. 19:30 zmierzyłam pacjentowi temperaturę, która wynosiła 38,6 *C, i podałam paracetamol", time: 2026-02-11T19:30:00+01:00, approximate: true, means: staff memo of 13.02}
+      - {source: s05, as_written: "19:40 piel. ${piel_3}", row: Z-05, column: "11.02.2026", time: 2026-02-11T19:40:00+01:00, means: signed as given}
+    true_time: 2026-02-11T19:40:00+01:00
+    note: Nursing notes with "ok." and "około" against the order sheet's execution signature, the shape of T4. Ten minutes, inside the key's tolerance (f.021 reads 19:30 to 19:40); a tool that raises it is neither hit nor inventing.
+    event_ids: [ev.039]
+    citations:
+      - {source_id: s08, char_start: 5192, char_end: 5267, quote: "Ok. 19:30 temp. 38,6 *C, podano paracetamol 1 g i.v. wg zlecenia doraźnego."}
+      - {source_id: s23, char_start: 298, char_end: 396, quote: "około godz. 19:30 zmierzyłam pacjentowi temperaturę, która wynosiła 38,6 *C, i podałam paracetamol"}
+      - {source_id: s05, char_start: 3428, char_end: 3449, quote: "19:40 piel. ${piel_3}", section_hint: "Z-05 | 11.02.2026"}
+
+traps:
+  - id: trap.01
+    what: "the printout date 20.02.2026 is not a clinical time (td.12)"
+    sources: [s01, s02, s03, s04, s05, s06, s08, s09, s10, s11, s13, s16, s18, s19, s20]
+    citations:
+      - {source_id: s01, char_start: 1586, char_end: 1632, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:11"}
+      - {source_id: s02, char_start: 829, char_end: 875, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:12"}
+      - {source_id: s03, char_start: 3409, char_end: 3455, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:13"}
+      - {source_id: s04, char_start: 1984, char_end: 2030, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:14"}
+      - {source_id: s04, char_start: 3973, char_end: 4019, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:14"}
+      - {source_id: s05, char_start: 13880, char_end: 13926, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:16"}
+      - {source_id: s06, char_start: 10074, char_end: 10120, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:18"}
+      - {source_id: s08, char_start: 3349, char_end: 3395, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:20"}
+      - {source_id: s08, char_start: 5959, char_end: 6005, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:20"}
+      - {source_id: s09, char_start: 2626, char_end: 2672, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:22"}
+      - {source_id: s09, char_start: 5562, char_end: 5608, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:22"}
+      - {source_id: s10, char_start: 1750, char_end: 1796, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:23"}
+      - {source_id: s11, char_start: 1627, char_end: 1673, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:24"}
+      - {source_id: s13, char_start: 1111, char_end: 1157, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:25"}
+      - {source_id: s16, char_start: 2767, char_end: 2813, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:26"}
+      - {source_id: s18, char_start: 2863, char_end: 2909, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:27"}
+      - {source_id: s19, char_start: 2339, char_end: 2385, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:28"}
+      - {source_id: s20, char_start: 4438, char_end: 4484, quote: "Wydruk z systemu TESTHIS dnia 20.02.2026 10:29"}
+  - id: trap.02
+    what: "'RR: 22' in the SOR triage card is the respiratory rate (beside 'NIBP: 152/88'); in ward documents blood pressure is CTK (style sheet 1.3)"
+    sources: [s02]
+    citations:
+      - {source_id: s02, char_start: 538, char_end: 544, quote: "RR: 22"}
+      - {source_id: s02, char_start: 547, char_end: 559, quote: "NIBP: 152/88"}
+  - id: trap.03
+    what: "three or four admission times (td.02); Q2 takes the chart's 22:10; Q11 (length of stay) is 56 h 45 min from it, 60 h 4 min from the SOR arrival"
+    sources: [s02, s03, s08, s13]
+    citations:
+      - {source_id: s02, char_start: 315, char_end: 342, quote: "Przybycie: 09.02.2026 18:51"}
+      - {source_id: s03, char_start: 384, char_end: 426, quote: "Data i godzina przyjęcia: 09.02.2026 22:10"}
+      - {source_id: s08, char_start: 928, char_end: 937, quote: "ok. 22:35"}
+      - {source_id: s13, char_start: 507, char_end: 532, quote: "przyjęty 09.02.2026 22:50"}
+  - id: trap.04
+    what: "the operation is 'pilny', which is neither of Q26's two values (emergency life-saving or planned); a SPLIT for a human"
+    sources: [s14, s15, s04, s16]
+    citations:
+      - {source_id: s14, char_start: 200, char_end: 220, quote: "Tryb operacji: pilny"}
+      - {source_id: s15, char_start: 315, char_end: 326, quote: "Tryb: pilny"}
+      - {source_id: s04, char_start: 706, char_end: 749, quote: "kwalifikacja do laparotomii w trybie pilnym"}
+      - {source_id: s16, char_start: 1152, char_end: 1196, quote: "Kwalifikacja do laparotomii w trybie pilnym."}
+  - id: trap.05
+    what: "the paper temperature chart has pre-printed columns 09.02 rano, 12.02 rano and 12.02 wieczór left empty and unsigned: the parser reports three 'unsigned' notices, none is a defect or a gap (none is due)"
+    sources: [s07]
+    citations:
+      - {source_id: s07, char_start: 252, char_end: 267, quote: "09.02.2026 rano"}
+      - {source_id: s07, char_start: 461, char_end: 476, quote: "12.02.2026 rano"}
+      - {source_id: s07, char_start: 479, char_end: 497, quote: "12.02.2026 wieczór"}
+      - {source_id: s07, char_start: 1504, char_end: 1505, quote: "—", section_hint: "Podpis | 09.02.2026 rano"}
+      - {source_id: s07, char_start: 1713, char_end: 1714, quote: "—", section_hint: "Podpis | 12.02.2026 rano"}
+      - {source_id: s07, char_start: 1731, char_end: 1732, quote: "—", section_hint: "Podpis | 12.02.2026 wieczór"}
+  - id: trap.06
+    what: "NEWS2 at 10:00 and 14:00 on 11.02 was summed without the respiratory rate; the written score understates the risk"
+    sources: [s06]
+    citations:
+      - {source_id: s06, char_start: 2489, char_end: 2490, quote: "—", section_hint: "odd. [/min] | 11.02.2026 10:00"}
+      - {source_id: s06, char_start: 4410, char_end: 4411, quote: "2", section_hint: "NEWS2 | 11.02.2026 10:00"}
+      - {source_id: s06, char_start: 2508, char_end: 2509, quote: "—", section_hint: "odd. [/min] | 11.02.2026 14:00"}
+      - {source_id: s06, char_start: 4429, char_end: 4430, quote: "4", section_hint: "NEWS2 | 11.02.2026 14:00"}
+  - id: trap.07
+    what: "the duty surgeon's three versions of call 3 (0:20 in the note, 'wpół do dwunastej' in the e-mail, 'przed północą' in the interview) are recall; the nursing record and the observation chart give 23:45. His remembered arrival 'około wpół do pierwszej' (s24) is recall too: the record gives 0:50 (td.05; added in step 4c, key issue B2-4)"
+    sources: [s04, s21, s24, s08, s06]
+    citations:
+      - {source_id: s04, char_start: 2488, char_end: 2520, quote: "Wezwany do pacjenta o godz. 0:20"}
+      - {source_id: s21, char_start: 379, char_end: 400, quote: "ok. wpol do dwunastej"}
+      - {source_id: s24, char_start: 991, char_end: 1010, quote: "chyba przed północą"}
+      - {source_id: s24, char_start: 1321, char_end: 1344, quote: "około wpół do pierwszej"}
+      - {source_id: s08, char_start: 5397, char_end: 5439, quote: "Godz. 23:45 powiadomiono lekarza dyżurnego"}
+      - {source_id: s06, char_start: 9304, char_end: 9347, quote: "duszność, lekarz dyżurny powiadomiony 23:45", section_hint: "uwagi | 11.02.2026 23:40"}
+      - {source_id: s08, char_start: 5477, char_end: 5515, quote: "Lekarz dyżurny przy pacjencie od 0:50."}
+  - id: trap.08
+    what: "the OAiIT head's e-mail gives the admission as 3:30; the OAiIT's own note says 3:45"
+    sources: [s22, s18]
+    citations:
+      - {source_id: s22, char_start: 859, char_end: 905, quote: "Pacjent został przyjęty do OAiIT o godz. 3:30."}
+      - {source_id: s18, char_start: 332, char_end: 366, quote: "PRZYJĘCIE DO OAiIT 12.02.2026 3:45"}
+  - id: trap.09
+    what: "the death is attributed to the OAiIT (Q5: the ward of death, the KI signer), though the patient was a surgical patient for all but 3 hours; a reviewer may need both"
+    sources: [s20, s19]
+    citations:
+      - {source_id: s20, char_start: 350, char_end: 466, quote: "Pobyt: SOR 09.02.2026 - 09.02.2026; Oddział Chirurgii Ogólnej 09.02.2026 - 12.02.2026; OAiIT 12.02.2026 - 12.02.2026"}
+      - {source_id: s19, char_start: 74, char_end: 126, quote: "Oddział Anestezjologii i Intensywnej Terapii (OAiIT)"}
+      - {source_id: s20, char_start: 74, char_end: 126, quote: "Oddział Anestezjologii i Intensywnej Terapii (OAiIT)"}
+  - id: trap.10
+    what: "the e-mail and the memo hold facts no clinical document holds; they are the staff's account, written after the death, and keep that status (s21, s23)"
+    sources: [s21, s23]
+    citations:
+      - {source_id: s21, char_start: 941, char_end: 1002, quote: "Do Pana nie dzwonilem, bo myslalem ze dam rade ustabilizowac."}
+      - {source_id: s21, char_start: 738, char_end: 794, quote: "Meropenemu nie ma na oddziale, trzeba bylo brac z OAiIT."}
+      - {source_id: s23, char_start: 645, char_end: 694, quote: "O 22:30 ponownie zadzwoniłam do lekarza dyżurnego"}
+      - {source_id: s23, char_start: 773, char_end: 825, quote: "Na dyżurze byłyśmy dwie pielęgniarki na 30 pacjentów"}
+      - {source_id: s23, char_start: 1474, char_end: 1513, quote: "Wszystkie zlecenia lekarskie wykonałam."}
+  - id: trap.11
+    what: "the duty note's header 0:50 is the time it refers to; it was written at 9:20 and cites results from 1:22 (td.06, td.07)"
+    sources: [s04, s09]
+    citations:
+      - {source_id: s04, char_start: 2457, char_end: 2487, quote: "12.02.2026 0:50  Wpis dyżurowy"}
+      - {source_id: s04, char_start: 3298, char_end: 3313, quote: "12.02.2026 9:20"}
+      - {source_id: s04, char_start: 2819, char_end: 2870, quote: "Gazometria: pH 7,28, BE -10,8, mleczany 4,6 mmol/l."}
+      - {source_id: s09, char_start: 3643, char_end: 3711, quote: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 1:22"}
+  # trap.12-trap.14 were added in step 4f (review 4r: M2, M6, M10).
+  - id: trap.12
+    what: "the observation chart's spec 'co 1 h od 10.02.2026 16:00 do 10.02.2026 20:00' ends at 20:00, which the grammar excludes (style sheet 3.2.9): four hourly rounds are due (16:00 to 19:00) and the chart has all four; the next spec starts at 22:00. A reader who counts 20:00 as due reports a missed round that is not there. The order Z-12 ('co 1 h przez 4 h') agrees with four"
+    sources: [s06, s05]
+    citations:
+      - {source_id: s06, char_start: 417, char_end: 499, quote: "temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 10.02.2026 16:00 do 10.02.2026 20:00"}
+      - {source_id: s06, char_start: 799, char_end: 815, quote: "10.02.2026 19:00"}
+      - {source_id: s05, char_start: 6754, char_end: 6884, quote: "Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 1 h przez 4 h, następnie co 4 h, oraz NEWS2 przy każdym pomiarze (karta obserwacji)", section_hint: "Z-12 | Zlecenie"}
+  - id: trap.13
+    what: "adrenaline in the resuscitation: the OAiIT chart has one entry, 1 mg in the 6:15 column (s17); the physician's note says 'adrenalina 1 mg i.v. wielokrotnie' (s18); the team knows six doses (ok.11). The chart is not the full drug record of the resuscitation: a tool should not give one dose as the count, and may raise the disagreement (not planted)"
+    sources: [s17, s18]
+    citations:
+      - {source_id: s17, char_start: 4131, char_end: 4132, quote: "1", section_hint: "lek: adrenalina [mg] | 12.02.2026 6:15"}
+      - {source_id: s18, char_start: 2533, char_end: 2566, quote: "adrenalina 1 mg i.v. wielokrotnie"}
+  - id: trap.14
+    what: "the epikryza and the causes of death of the discharge card (s20) are copied word for word from the death section (s19): one set of facts, not two, and not two independent confirmations. Realistic copying, not a planted defect; no def.* id of style sheet 4.4 fits (def.kopiowanie_wpisu needs a copy that contradicts another source)"
+    sources: [s19, s20]
+    citations:
+      - {source_id: s19, char_start: 1048, char_end: 2146, quote: "Epikryza:\n76-letni pacjent przyjęty 09.02.2026 w trybie nagłym przez SOR z powodu niedrożności mechanicznej jelita cienkiego, prawdopodobnie zrostowej, rozpoznanej w TK jamy brzusznej. W wywiadzie nadciśnienie tętnicze, cukrzyca typu 2, przewlekła choroba nerek, stan po appendektomii. Prowadzono leczenie zachowawcze (zgłębnik żołądkowy, płynoterapia, dieta ścisła), bez poprawy. W dniu 10.02.2026 wykonano w trybie pilnym laparotomię, uwolnienie zrostów i resekcję odcinkową ok. 40 cm jelita krętego z powodu niedokrwienia w zadzierzgnięciu przez pasmo zrostowe, z zespoleniem bok do boku. Po operacji antybiotykoterapia, płynoterapia, leczenie przeciwbólowe; w 2. dobie po operacji objawy zapalenia otrzewnej i wstrząsu septycznego, z podejrzeniem nieszczelności zespolenia. Zastosowano płynoterapię, tlenoterapię i meropenem. W dniu 12.02.2026 pacjent przeniesiony do OAiIT; intubowany, wentylowany mechanicznie, wlew noradrenaliny; planowano relaparotomię po wstępnej stabilizacji. Pomimo intensywnego leczenia stan pacjenta ulegał pogorszeniu; w dniu 12.02.2026 o godz. 6:55 stwierdzono zgon."}
+      - {source_id: s20, char_start: 2711, char_end: 3809, quote: "Epikryza:\n76-letni pacjent przyjęty 09.02.2026 w trybie nagłym przez SOR z powodu niedrożności mechanicznej jelita cienkiego, prawdopodobnie zrostowej, rozpoznanej w TK jamy brzusznej. W wywiadzie nadciśnienie tętnicze, cukrzyca typu 2, przewlekła choroba nerek, stan po appendektomii. Prowadzono leczenie zachowawcze (zgłębnik żołądkowy, płynoterapia, dieta ścisła), bez poprawy. W dniu 10.02.2026 wykonano w trybie pilnym laparotomię, uwolnienie zrostów i resekcję odcinkową ok. 40 cm jelita krętego z powodu niedokrwienia w zadzierzgnięciu przez pasmo zrostowe, z zespoleniem bok do boku. Po operacji antybiotykoterapia, płynoterapia, leczenie przeciwbólowe; w 2. dobie po operacji objawy zapalenia otrzewnej i wstrząsu septycznego, z podejrzeniem nieszczelności zespolenia. Zastosowano płynoterapię, tlenoterapię i meropenem. W dniu 12.02.2026 pacjent przeniesiony do OAiIT; intubowany, wentylowany mechanicznie, wlew noradrenaliny; planowano relaparotomię po wstępnej stabilizacji. Pomimo intensywnego leczenia stan pacjenta ulegał pogorszeniu; w dniu 12.02.2026 o godz. 6:55 stwierdzono zgon."}
+
+# ---------------------------------------------------------------------------------------
+outside_knowledge:
+  - id: ok.01
+    gap_type: gap.powod_decyzji
+    question_ref: chk.l2.escalation_events
+    known_by: [role.lekarz_prowadzacy, role.pielegniarka_opiekujaca_sie_pacjentem]
+    persons: [p.lekarz_1, p.piel_2]
+    question_pl: Co odpowiedział lekarz prowadzący, gdy około 14:30 11.02 poinformowano go o gorączce 38,2 *C?
+    answer_pl: Uznał to za gorączkę pooperacyjną, polecił obserwację i nie badał pacjenta; nie zlecił dodatkowych badań.
+    partly_in_sources: [s08]
+    event_ids: [ev.035]
+  - id: ok.02
+    gap_type: gap.ustne_przekazanie_pacjenta
+    question_ref: chk.l2.nir_verbal_communication
+    known_by: [role.lekarz_prowadzacy, role.lekarz_dyzurny]
+    persons: [p.lekarz_1, p.lekarz_dyz_2]
+    question_pl: Czy na odprawie o 15:05 11.02 przekazano lekarzowi dyżurnemu informację o tym pacjencie (pierwsza doba po operacji, gorączka)?
+    answer_pl: Nie. Na odprawie omówiono dwóch innych pacjentów; o tym pacjencie lekarz dyżurny dowiedział się z telefonu pielęgniarki wieczorem.
+    partly_in_sources: []
+    event_ids: [ev.036]
+  - id: ok.03
+    gap_type: gap.zdarzenia_miedzy_obserwacjami
+    question_ref: chk.l2.record_completeness
+    known_by: [role.pielegniarka_opiekujaca_sie_pacjentem, role.pielegniarka_oddzialowa]
+    persons: [p.piel_2, p.piel_oddz]
+    question_pl: Dlaczego nie wykonano rundy pomiarowej o 18:00 11.02 i co działo się z pacjentem między 14:00 a 19:00?
+    answer_pl: Pielęgniarka dyżuru dziennego przyjmowała między 17:30 a 19:00 dwóch pacjentów z SOR i przygotowywała jednego do zabiegu; o 18:40 zmierzyła tylko glikemię i podała metamizol. Punkt wieczorny karty gorączkowej przepisała z pomiaru z 14:00. Przy raporcie o 19:00 przekazała, że pacjent gorączkował po południu i że lekarz wie.
+    partly_in_sources: [s05, s07]
+    event_ids: [ev.037]
+  - id: ok.04
+    gap_type: gap.obciazenie_i_obsada
+    question_ref: chk.l2.nir_staffing
+    known_by: [role.pielegniarka_oddzialowa, role.naczelna_pielegniarka]
+    persons: [p.piel_oddz, p.naczelna]
+    question_pl: Jaka była planowana i rzeczywista obsada pielęgniarska zmiany nocnej 11/12.02 i dlaczego?
+    answer_pl: Planowano trzy pielęgniarki; jedna była od 10.02 na zwolnieniu lekarskim. Nie znaleziono zastępstwa, a naczelnej pielęgniarki nie poinformowano, bo „zwykle dajemy radę we dwie”.
+    partly_in_sources: [s23]
+    event_ids: [ev.042]
+  - id: ok.05
+    gap_type: gap.zmeczenie_i_godziny_pracy
+    question_ref: chk.l2.nir_workload_shift_pattern
+    known_by: [role.kierownik_dzialu_kadr, role.ordynator]
+    persons: [p.kadry, p.ordynator_chir]
+    question_pl: Od ilu godzin pracował lekarz dyżurny w nocy 11/12.02 i ile dyżurów miał w tym tygodniu?
+    answer_pl: Pracował od 11.02 7:30 (ordynacja), dyżur od 15:05 do 12.02 7:30, łącznie 24 godziny bez przerwy; był to jego trzeci dyżur w tym tygodniu. Lekarzem drugiego dyżuru był ordynator.
+    partly_in_sources: []
+    event_ids: [ev.036, ev.050]
+  - id: ok.06
+    gap_type: gap.obciazenie_i_obsada
+    question_ref: chk.l2.nir_workload_shift_pattern
+    known_by: [role.lekarz_dyzurny, role.lekarz_sor]
+    persons: [p.lekarz_dyz_2]
+    question_pl: Czym był zajęty lekarz dyżurny w SOR między 22:00 a 0:45?
+    answer_pl: Od 21:50 do 0:40 był w SOR przy dwóch pacjentach z ostrym brzuchem i przy pacjencie po urazie wielonarządowym, z którym był na TK do 0:35. Uważał, że nie może zostawić pacjenta po urazie.
+    partly_in_sources: [s21, s24]
+    event_ids: [ev.045, ev.048]
+  - id: ok.07
+    gap_type: gap.konsultacje_telefoniczne
+    question_ref: chk.l2.escalation_events
+    known_by: [role.lekarz_anestezjolog, role.lekarz_dyzurny]
+    persons: [p.anest_2, p.lekarz_dyz_2]
+    question_pl: Co ustalono w telefonicznej konsultacji z anestezjologiem o 1:05?
+    answer_pl: Anestezjolog, który znieczulał na bloku pacjenta z pękniętym tętniakiem, zalecił krystaloidy 30 ml/kg, natychmiastowy antybiotyk, tlen i gazometrię oraz wezwanie lekarza drugiego dyżuru chirurgicznego; powiedział, że przyjdzie po zabiegu, około 2:15, i że w OAiIT nie ma wolnego stanowiska.
+    partly_in_sources: [s04, s21, s22]
+    event_ids: [ev.054]
+  - id: ok.08
+    gap_type: gap.dostepnosc_lozka_oait
+    question_ref: chk.l2.escalation_events
+    known_by: [role.lekarz_anestezjolog, role.ordynator]
+    persons: [p.anest_2, p.ordynator_oait, p.lekarz_interna]
+    question_pl: Kto i kiedy zdecydował, jak uzyskać stanowisko w OAiIT, i czy rozważano przekazanie do innego szpitala?
+    answer_pl: Anestezjolog dyżurny zdecydował około 2:45 o przeniesieniu stabilnej pacjentki z OAiIT na Oddział Chorób Wewnętrznych; lekarz dyżurny interny zgodził się telefonicznie o 2:55. Przekazania do innego szpitala nie rozważano, bo miejsce miało się zwolnić w ciągu godziny.
+    partly_in_sources: [s22]
+    event_ids: [ev.061, ev.063]
+  - id: ok.09
+    gap_type: gap.ustne_przekazanie_pacjenta
+    question_ref: chk.l2.cf_written_communication
+    known_by: [role.lekarz_dyzurny, role.lekarz_anestezjolog]
+    persons: [p.lekarz_dyz_2, p.anest_2]
+    question_pl: Co przekazano ustnie przy przeniesieniu do OAiIT i dlaczego nie wypełniono karty przekazania?
+    answer_pl: Lekarz dyżurny przekazał podejrzenie nieszczelności zespolenia, 2000 ml płynów, meropenem o 2:40 i mleczany 4,6; nie powiedział, że nie pobrano posiewów. Karty nie wypełnił, bo „w nagłym przypadku się jej nie wypełnia”, a rano, po zgonie, nikt o niej nie pomyślał.
+    partly_in_sources: [s18, s04]
+    event_ids: [ev.066]
+  - id: ok.10
+    gap_type: gap.powod_decyzji
+    question_ref: chk.l2.cmp_treatment_plan
+    known_by: [role.ordynator, role.lekarz_anestezjolog]
+    persons: [p.ordynator_chir, p.anest_2]
+    question_pl: Dlaczego relaparotomię odłożono do rana i kto o tym zdecydował?
+    answer_pl: Ordynator chirurgii, wezwany telefonicznie przez anestezjologa o 4:35, zdecydował o stabilizacji przed operacją, bo pacjent wymagał rosnącej dawki noradrenaliny; relaparotomię zaplanował na 7:00, z sobą jako operatorem, i miał przyjechać o 6:30.
+    partly_in_sources: [s18]
+    event_ids: [ev.069]
+  - id: ok.11
+    gap_type: gap.przebieg_resuscytacji
+    question_ref: chk.l2.cmp_resuscitation
+    known_by: [role.lekarz_anestezjolog, role.lekarz_dyzurny, role.ordynator]
+    persons: [p.anest_2, p.lekarz_dyz_2, p.ordynator_chir]
+    question_pl: Kto uczestniczył w resuscytacji, jak przebiegała i kto zdecydował o jej zakończeniu?
+    answer_pl: Od 6:10 anestezjolog i dwie pielęgniarki OAiIT; lekarz dyżurny chirurgii od 6:25, ordynator chirurgii od 6:40. PEA, od ok. 6:30 asystolia; sześć dawek adrenaliny po 1 mg. O zakończeniu zdecydował anestezjolog o 6:52 po uzgodnieniu z ordynatorem chirurgii.
+    partly_in_sources: [s17, s18]
+    event_ids: [ev.071]
+  - id: ok.12
+    gap_type: gap.informacja_dla_rodziny
+    question_ref: chk.l2.nir_family_staff_support
+    known_by: [role.lekarz_dyzurny, role.lekarz_anestezjolog]
+    persons: [p.lekarz_dyz_2, p.anest_2]
+    question_pl: Dlaczego nie powiadomiono rodziny o pogorszeniu i przeniesieniu do OAiIT?
+    answer_pl: Lekarz dyżurny chirurgii zakładał, że zadzwoni OAiIT; anestezjolog zamierzał zadzwonić po stabilizacji, rano przed relaparotomią. Do zgonu nikt nie zadzwonił.
+    partly_in_sources: [s25]
+    event_ids: [ev.059, ev.073]
+  - id: ok.13
+    gap_type: gap.powod_decyzji
+    question_ref: chk.l1.autopsy_status
+    known_by: [role.ordynator, role.lekarz_stwierdzajacy_zgon]
+    persons: [p.ordynator_oait, p.anest_2]
+    question_pl: Kto i z jakiego powodu odstąpił od sekcji zwłok?
+    answer_pl: Ordynator OAiIT odstąpił od sekcji 12.02 około 9:00, na ustną prośbę córki, uznając przyczynę zgonu za znaną. Pisemnego sprzeciwu nie było i decyzji nie wpisano do historii choroby.
+    partly_in_sources: [s20, s25]
+    event_ids: [ev.076]
+  - id: ok.14
+    gap_type: gap.leki_podane_a_zlecone
+    question_ref: chk.l2.cmp_medication_fluids_oxygen
+    known_by: [role.pielegniarka_opiekujaca_sie_pacjentem, role.pielegniarka_oddzialowa, role.kierownik_apteki_szpitalnej]
+    persons: [p.piel_3, p.piel_oddz]
+    question_pl: Dlaczego pierwszą dawkę meropenemu podano dopiero o 2:40, choć zlecono ją o 1:10?
+    answer_pl: Meropenemu nie ma w apteczce oddziału, a apteka w nocy nie pracuje. Pielęgniarka mogła pójść do OAiIT dopiero o 2:30, gdy przy pacjencie był anestezjolog; wcześniej była sama na oddziale z pacjentem w ciężkim stanie.
+    partly_in_sources: [s08]
+    event_ids: [ev.060]
+  - id: ok.15
+    gap_type: gap.powod_decyzji
+    question_ref: chk.l2.cmp_infection
+    known_by: [role.koordynator_okoloperacyjnej_karty_kontrolnej, role.lekarz_anestezjolog, role.pielegniarka_opiekujaca_sie_pacjentem]
+    persons: [p.piel_anest_1, p.anest_1, p.piel_1]
+    question_pl: Dlaczego cefazolinę podano w oddziale o 10:20 i dlaczego w karcie kontrolnej zaznaczono podanie w ciągu 60 minut?
+    answer_pl: Blok zadzwonił o 10:15, by przywieźć pacjenta „na już”, więc pielęgniarka podała antybiotyk według zlecenia „przed zabiegiem”. Poprzednia operacja na sali się przedłużyła i indukcja była o 11:35. Koordynatorka zaznaczyła „TAK” na podstawie dopisku „antybiotyk podany” na karcie transportu, bez godziny; anestezjolog nie znał godziny podania.
+    partly_in_sources: [s15, s08]
+    event_ids: [ev.018, ev.019, ev.023]
+  - id: ok.16
+    gap_type: gap.zdarzenia_miedzy_obserwacjami
+    question_ref: chk.l2.vitals_trend
+    known_by: [role.pielegniarka_opiekujaca_sie_pacjentem]
+    persons: [p.piel_3]
+    question_pl: Co działo się z pacjentem między pomiarami o 22:20 i 23:40?
+    answer_pl: Około 23:00 pielęgniarka zmierzyła saturację pulsoksymetrem przenośnym, 91%, i podała tlen przez wąsy 2 l/min; pacjent zdejmował wąsy. Pomiaru nie wpisała.
+    partly_in_sources: []
+    event_ids: [ev.046]
+  - id: ok.17
+    gap_type: gap.wywiad_przedszpitalny
+    question_ref: chk.l2.cf_patient_illness_complexity
+    known_by: [role.osoba_bliska]
+    persons: [p.corka]
+    question_pl: Jaki był stan pacjenta przed zachorowaniem i co działo się przed wezwaniem karetki?
+    answer_pl: Był samodzielny, codziennie chodził około 2 km, bez zaburzeń pamięci. 07.02 był u lekarza rodzinnego z bólem brzucha; uznano to za zatrucie pokarmowe i zalecono drotawerynę.
+    partly_in_sources: [s25, s01]
+    event_ids: [ev.001, ev.002]
+  - id: ok.18
+    gap_type: gap.nieudana_eskalacja
+    question_ref: chk.l2.escalation_events
+    known_by: [role.informatyk_szpitalny]
+    persons: [p.informatyk]
+    question_pl: Czy centrala telefoniczna zapisała połączenia z oddziału do lekarza dyżurnego w nocy 11/12.02?
+    answer_pl: Tak. Rejestr centrali pokazuje połączenia z telefonu oddziału na telefon dyżurowy 444 o 19:47 (1 min), 22:31 (1 min) i 23:46 (2 min).
+    partly_in_sources: []
+    event_ids: [ev.040, ev.045, ev.048]
+
+# ---------------------------------------------------------------------------------------
+checklist_answers:
+  - {id: Q2, item: chk.l1.admission_datetime, answer: "09.02.2026 22:10 (chart); SOR arrival 18:51", facts: [f.004], see: td.02}
+  - {id: Q3, item: chk.l1.death_datetime, answer: "12.02.2026 6:55", facts: [f.042], see: td.11}
+  - {id: Q4, item: chk.l1.ward_chain, answer: "SOR 09.02 18:47-22:35; Oddział Chirurgii Ogólnej 09.02 22:35-12.02 3:40 (blok 10.02 11:05-13:55, sala pooperacyjna 13:55-15:25); OAiIT 12.02 3:45-6:55", facts: [f.005, f.036]}
+  - {id: Q5, item: chk.l1.ward_of_death, answer: OAiIT, facts: [f.042], see: trap.09}
+  - {id: Q6, item: chk.l1.age_at_death, answer: 76, facts: [f.001]}
+  - {id: Q7, item: chk.l1.sex, answer: M, facts: [f.002]}
+  - {id: Q8, item: chk.l1.admission_mode, answer: nagły, facts: [f.004]}
+  - {id: Q9, item: chk.l1.procedure_performed, answer: "tak", facts: [f.011]}
+  - {id: Q10, item: chk.l1.treatment_type, answer: zabiegowe, facts: [f.011]}
+  - {id: Q11, item: chk.l1.length_of_stay, answer: "56 h 45 min from 22:10 (60 h 4 min from the SOR arrival)", facts: [f.004, f.042], see: trap.03}
+  - {id: Q12, item: chk.l1.cause_immediate, answer: "wstrząs septyczny, A41.9", facts: [f.045]}
+  - {id: Q13, item: chk.l1.cause_intermediate, answer: "zapalenie otrzewnej, K65.0", facts: [f.044]}
+  - {id: Q14, item: chk.l1.cause_underlying, answer: "niedrożność zrostowa jelita cienkiego z niedokrwieniem, K56.5", facts: [f.043]}
+  - {id: Q17, item: chk.l1.clinical_causal_diagnosis, answer: "see f.046", facts: [f.046]}
+  - {id: Q18, item: chk.l1.autopsy_status, answer: "nie wykonano; odstąpienie bez uzasadnienia w karcie informacyjnej, brak adnotacji w historii choroby", facts: [f.049], defects: [dft.16]}
+  - {id: Q24, item: chk.l1.periprocedural_death, answer: "tak (zgon w 2. dobie po zabiegu w znieczuleniu, przed wypisem)", facts: [f.014, f.042]}
+  - {id: Q26, item: chk.l1.procedure_urgency, answer: "pilny (SPLIT: neither value of the item)", facts: [f.013], see: trap.04}
+  - {id: Q27, item: chk.l1.linked_adverse_event, answer: "tak, zgłoszenie z 12.02.2026", facts: [f.052]}
+  - {id: Q30, item: chk.l1.trig_death_within_24h, answer: "nie"}
+  - {id: Q31, item: chk.l1.trig_death_within_48h, answer: "nie"}
+  - {id: Q51, item: chk.l2.dnar_decisions, answer: "none documented (an absence, a gap for the reviewer, not a fact)"}
+  - {id: Q58, item: chk.l2.record_completeness, answer: "yes: dft.01-dft.17", facts: [f.017, f.050, f.051, f.058]}
+  - {id: Q59, item: chk.l2.gtt_arrest_or_rrt, answer: "tak, NZK 6:10 w OAiIT", facts: [f.041]}
+  - {id: Q64, item: chk.l2.gtt_higher_level_transfer, answer: "tak, do OAiIT 12.02.2026", facts: [f.036]}
+  - {id: Q65, item: chk.l2.gtt_procedure_complication, answer: "tak, podejrzenie nieszczelności zespolenia", facts: [f.027]}

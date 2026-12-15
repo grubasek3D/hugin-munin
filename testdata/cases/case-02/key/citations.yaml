@@ -1,0 +1,722 @@
+# Case 2: what each item of the answer key cites. THE SOURCE OF TRUTH FOR THE KEY'S
+# CITATIONS: the "citations:" blocks of key.yaml (and the block form of its traps) are
+# generated from this file by "scripts/casebuild/run fill_citations case-02"; never edit them
+# by hand. Each entry becomes a TextSpan {source_id, char_start, char_end, quote,
+# section_hint?} on the text of render_source (D6: NFC, \n line endings, an .eml decoded),
+# with the ${name} placeholders in it. Written on 2026-11-14 (day session, step C2c); step C2g
+# (day session 2026-11-16, D131) adds the citations of s22, the extract of the HIS audit trail.
+#
+# Entry forms (as in case 1's citations.yaml):
+#   {s: s01, q: "..."}                  the exact quote; it must occur once in the source,
+#                                       or name its occurrence with n (1-based)
+#   {s: s07, re: "..."}                 the text a regular expression matches, once (or n)
+#   {s: s04, row: NEWS2, col: "08.03.2026 10:00"}
+#                                       a grid cell's span from grid-parser-v1: row is the
+#                                       label as printed without its unit (G2: the order
+#                                       number), col the column head (G2: Zlecenie, Godz.
+#                                       podania, Zlecono, Odstawiono or the day)
+#   {..., e: 3}                         the 3rd entry of a G2 day cell
+#   {..., sub: "..."}                   a substring inside that cell
+#   {s: "*", re: "...", all: true}      every match in every source
+#
+# Quotes are the shortest text that carries the fact; where an item rests on several
+# sources, each is cited. An absence (a missing entry, round, order or line) is cited by
+# what stands on either side of it: the column heads around a missing round, the entries
+# or orders before and after a missing one, the lines of a section that lacks one.
+
+facts:
+  f.001:
+    - {s: s01, q: "Wiek: 71 lat"}
+    - {s: s02, q: "71-letnia pacjentka"}
+    - {s: s16, q: "Wiek: 71 lat"}
+    - {s: s17, q: "71-letnia kobieta"}
+  f.002:
+    - {s: s02, q: "71-letnia pacjentka"}
+    - {s: s16, q: "71-letnia pacjentka"}
+    - {s: s17, q: "71-letnia kobieta"}
+  f.003:
+    - {s: s01, q: "Przybycie: 06.03.2026 19:52"}
+    - {s: s01, q: "Transport: własny (przywieziona przez syna)"}
+    - {s: s01, q: "Triage ESI 4.0: priorytet 3"}
+    - {s: s01, q: "Zakończenie segregacji: 06.03.2026 20:01"}
+  f.004:
+    - {s: s02, q: "Tryb przyjęcia: nagły, przez SOR"}
+    - {s: s02, q: "Data i godzina przyjęcia: 06.03.2026 22:40"}
+    - {s: s02, q: "Oddział: Oddział Chorób Wewnętrznych, s. 4/1"}
+  f.005:
+    - {s: s06, q: "Pacjentka przyjęta do oddziału z SOR ok. 23:25."}
+  f.006:
+    - {s: s07, q: "Pobrano: 06.03.2026 20:20"}
+    - {s: s07, q: "WBC 17,9 K/µl H"}
+    - {s: s07, q: "CRP 214,0 mg/l H"}
+    - {s: s07, q: "Kreatynina 1,86 mg/dl H"}
+    - {s: s07, q: "Glukoza 338 mg/dl H"}
+    - {s: s07, q: "Mleczany 2,8 mmol/l H"}
+    - {s: s07, q: "CK 512 U/l H"}
+    - {s: s07, q: "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 06.03.2026 21:05"}
+    - {s: s02, q: "Badania laboratoryjne w SOR 06.03.2026 (pobrano 20:20, autoryzacja 21:05):"}
+  f.007:
+    - {s: s02, q: "W SOR podano: paracetamol 1 g i.v. (20:30), NaCl 0,9% 1000 ml i.v. (od 20:35), amoksycylinę z kwasem klawulanowym 1,2 g i.v. (21:20), insulinę 8 j. s.c. (21:25)."}
+    - {s: s06, q: "w SOR otrzymała antybiotyk i.v. o 21:20, paracetamol 1 g i.v., NaCl 0,9% 1000 ml i.v. i insulinę 8 j. s.c."}
+  f.008:
+    - {s: s02, q: "Róża podudzia lewego (A46). Ostre uszkodzenie nerek. Cukrzyca typu 2 niewyrównana."}
+  f.009:
+    - {s: s02, q: "07.03.2026 10:15  Badanie lekarskie przy przyjęciu"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_2}, specjalista chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_2}, 07.03.2026 14:50"}
+    - {s: s06, q: "10:15 Pacjentka badana przez lekarza dyżurnego."}
+  f.010:
+    - {s: s03, row: Z-01, col: Zlecono}
+    - {s: s03, row: Z-10, col: Zlecono}
+    - {s: s06, q: "23:50 Lekarz dyżurny poinformowany telefonicznie o przyjęciu pacjentki, zlecenia w systemie."}
+  f.011:
+    - {s: s07, q: "Pobrano: 07.03.2026 5:50"}
+    - {s: s07, q: "WBC 21,4 K/µl H"}
+    - {s: s07, q: "CRP 286,0 mg/l H"}
+    - {s: s07, q: "Kreatynina 2,14 mg/dl H"}
+    - {s: s07, q: "Na 130 mmol/l L"}
+    - {s: s07, q: "CK 1840 U/l H"}
+    - {s: s07, q: "Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 07.03.2026 7:40"}
+  f.012:
+    - {s: s04, row: Wpisano, col: "06.03.2026 23:40"}
+    - {s: s04, row: Wpisano, col: "07.03.2026 2:00"}
+    - {s: s04, row: Wpisano, col: "07.03.2026 6:00"}
+    - {s: s22, q: "07.03.2026 6:45;pielęgniarka;${piel_1};Karta obserwacji, kolumna 06.03.2026 23:40;zapis wartości i podpis"}
+  f.013:
+    - {s: s08, q: "Badanie: USG Doppler żył kończyny dolnej lewej"}
+    - {s: s08, q: "Data opisu: 09.03.2026 8:40"}
+    - {s: s08, q: "Znaczny obrzęk tkanki podskórnej podudzia."}
+    - {s: s08, q: "Wzdłuż powięzi powierzchownej podudzia pasma płynu grubości do 4 mm."}
+    - {s: s08, q: "Bez cech zakrzepicy żył głębokich kończyny dolnej lewej."}
+    - {s: s06, q: "12:30 Pacjentka na badaniu USG w Zakładzie Diagnostyki Obrazowej, powrót 13:10."}
+  f.014:
+    - {s: s04, q: "07.03.2026 10:00"}
+    - {s: s04, q: "07.03.2026 18:00"}
+  f.015:
+    - {s: s06, q: "17:00 Syn zaniepokojony stanem matki (ciemne zabarwienie skóry podudzia, silny ból), prosi o rozmowę z lekarzem. Poinformowano, że lekarz dyżurny przebywa w SOR."}
+    - {s: s20, q: "Poprosiłem pielęgniarkę, żeby mamę obejrzał lekarz. Usłyszałem, że lekarz jest w SOR."}
+  f.016:
+    - {s: s04, row: temp., col: "07.03.2026 18:00"}
+    - {s: s04, row: tętno, col: "07.03.2026 18:00"}
+    - {s: s04, row: NEWS2, col: "07.03.2026 18:00"}
+    - {s: s04, row: uwagi, col: "07.03.2026 18:00"}
+  f.017:
+    - {s: s04, q: "07.03.2026 22:00"}
+    - {s: s04, q: "08.03.2026 6:00"}
+    - {s: s03, row: Z-07, col: "08.03.2026", e: 1}
+  f.018:
+    - {s: s03, row: Z-13, col: Zlecenie}
+    - {s: s03, row: Z-13, col: "08.03.2026"}
+    - {s: s07, q: "Pobrano: 07.03.2026 5:50"}
+    - {s: s07, q: "Pobrano: 09.03.2026 0:40"}
+  f.019:
+    - {s: s04, row: Wpisano, col: "08.03.2026 6:00"}
+    - {s: s04, row: Wpisano, col: "08.03.2026 18:00"}
+    - {s: s22, q: "08.03.2026 20:05;pielęgniarka;${piel_4};Karta obserwacji, kolumna 08.03.2026 18:00;zapis wartości i podpis"}
+  f.020:
+    - {s: s04, row: temp., col: "08.03.2026 10:00"}
+    - {s: s04, row: tętno, col: "08.03.2026 10:00"}
+    - {s: s04, row: CTK, col: "08.03.2026 10:00"}
+    - {s: s04, row: odd., col: "08.03.2026 10:00"}
+    - {s: s04, row: NEWS2, col: "08.03.2026 10:00"}
+    - {s: s04, row: Podpis, col: "08.03.2026 10:00"}
+  f.021:
+    - {s: s06, q: "10:40 Powiadomiono telefonicznie lekarza dyżurnego o stanie pacjentki (NEWS2 6)."}
+    - {s: s04, row: uwagi, col: "08.03.2026 10:00"}
+    - {s: s19, q: "O godz. 10:40 powiadomiłam telefonicznie lekarza dyżurnego o stanie pacjentki"}
+    - {s: s19, q: "Lekarz powiedział, że jest w SOR i przyjdzie po przyjęciach."}
+  f.022:
+    - {s: s06, q: "Lekarz zlecił telefonicznie NaCl 0,9% 1000 ml i.v. i tramadol 50 mg i.v."}
+    - {s: s19, q: "który zlecił telefonicznie NaCl 0,9% 1000 ml i.v. i tramadol 50 mg i.v."}
+    - {s: s03, row: Z-13, col: Zlecono}
+    - {s: s03, row: Z-14, col: Zlecono}
+  f.023:
+    - {s: s06, q: "10:55 Podano tramadol 50 mg i.v., podłączono NaCl 0,9% 1000 ml i.v."}
+  f.024:
+    - {s: s06, q: "14:00 Temp. 39,0 *C, tętno 118 ud./min., CTK 102/58 mmHg, NEWS2 6."}
+    - {s: s06, q: "14:15 Ponownie powiadomiono lekarza dyżurnego."}
+    - {s: s04, row: NEWS2, col: "08.03.2026 14:00"}
+    - {s: s04, row: uwagi, col: "08.03.2026 14:00"}
+  f.025:
+    - {s: s06, q: "15:20 Pacjentka oceniona przez lekarza dyżurnego, zlecono klindamycynę."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_2}, specjalista chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_2}, 07.03.2026 14:50"}
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+    - {s: s21, q: "Na oddziale byłem u pacjentki około 14, obejrzałem nogę i dołożyłem klindamycynę."}
+  f.026:
+    - {s: s03, row: Z-14, col: Zlecenie}
+    - {s: s03, row: Z-14, col: "Godz. podania"}
+    - {s: s03, row: Z-14, col: Zlecono}
+  f.027:
+    - {s: s03, row: Z-14, col: "08.03.2026", e: 3}
+    - {s: s06, q: "19:30 Klindamycyna — brak leku w apteczce oddziałowej; dawka z godz. 16:00 nie została podana (wg raportu zmiany dziennej)."}
+    - {s: s19, q: "Podpis przy dawce klindamycyny z godz. 16:00 złożyłam przy przygotowywaniu leków, zanim stwierdziłam, że leku nie ma w apteczce oddziałowej. Dawki nie podałam."}
+    - {s: s22, q: "08.03.2026 16:05;pielęgniarka;${piel_4};Karta zleceń, Z-14 klindamycyna 600 mg i.v., dawka 08.03.2026 16:00;potwierdzenie podania, godzina podania 16:05"}
+  f.028:
+    - {s: s06, q: "19:30 Klindamycyna — brak leku w apteczce oddziałowej; dawka z godz. 16:00 nie została podana (wg raportu zmiany dziennej). Lekarz dyżurny poinformowany telefonicznie."}
+  f.029:
+    - {s: s04, row: temp., col: "08.03.2026 22:00"}
+    - {s: s04, row: tętno, col: "08.03.2026 22:00"}
+    - {s: s04, row: CTK, col: "08.03.2026 22:00"}
+    - {s: s04, row: odd., col: "08.03.2026 22:00"}
+    - {s: s04, row: NEWS2, col: "08.03.2026 22:00"}
+  f.030:
+    - {s: s06, q: "22:20 Powiadomiono lekarza dyżurnego (CTK 92/54, tętno 124, NEWS2 9). Lekarz w SOR, poinformował, że przyjdzie."}
+    - {s: s04, row: uwagi, col: "08.03.2026 22:00"}
+    - {s: s21, q: "Wieczorem byłem w SOR, a zadzwoniono do mnie dopiero przed północą."}
+    - {s: s21, q: "Rozmówca przyznał, że nie wskazał nikogo, kto mógłby przyjść zamiast niego."}
+  f.031:
+    - {s: s06, q: "23:10 Pacjentka skarży się na duszność. Tętno 128 ud./min., odd. 26/min, NEWS2 10."}
+    - {s: s06, q: "23:15 Ponownie powiadomiono lekarza dyżurnego (CTK 86/50)."}
+    - {s: s04, row: CTK, col: "08.03.2026 23:10"}
+    - {s: s04, row: NEWS2, col: "08.03.2026 23:10"}
+    - {s: s04, row: uwagi, col: "08.03.2026 23:10"}
+    - {s: s02, q: "Wezwany do pacjentki o godz. 23:15 z powodu spadku ciśnienia i duszności."}
+  f.032:
+    - {s: s06, q: "0:20 Lekarz dyżurny przy pacjentce."}
+    - {s: s04, row: uwagi, col: "09.03.2026 0:20"}
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+  f.033:
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+    - {s: s02, q: "CTK 84/48 mmHg"}
+    - {s: s02, q: "Rozp.: Podejrzenie martwiczego zapalenia powięzi podudzia lewego. Wstrząs septyczny."}
+  f.034:
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_3}, lekarz w trakcie specjalizacji z chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_3}, 11.03.2026 7:45"}
+    - {s: s22, q: "11.03.2026 7:45;lekarz;${lekarz_dyz_3};Historia choroby, wpis 09.03.2026 0:20 „Wpis dyżurowy”;zatwierdzenie wpisu"}
+  f.035:
+    - {s: s03, row: Z-15, col: Zlecono}
+    - {s: s03, row: Z-16, col: Zlecono}
+    - {s: s03, row: Z-15, col: "09.03.2026"}
+    - {s: s03, row: Z-16, col: "09.03.2026"}
+    - {s: s06, q: "0:40 NaCl 0,9% 1000 ml i.v. we wlewie szybkim; 0:45 tlen przez wąsy donosowe 4 l/min."}
+  f.036:
+    - {s: s03, row: Z-17, col: Zlecenie}
+    - {s: s03, row: Z-17, col: Zlecono}
+    - {s: s03, row: Z-18, col: Zlecenie}
+    - {s: s03, row: Z-19, col: Zlecenie}
+  f.037:
+    - {s: s07, q: "SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (3 z 5) — Gazometria krwi żylnej"}
+    - {s: s07, q: "Pobrano: 09.03.2026 0:40"}
+    - {s: s07, q: "pH 7,29 L"}
+    - {s: s07, q: "Mleczany 4,8 mmol/l H"}
+    - {s: s07, q: "Autoryzował: ${diagnosta_3}, diagnosta laboratoryjny, 09.03.2026 0:52"}
+    - {s: s02, q: "Gazometria: pH 7,29, mleczany 4,8 mmol/l."}
+    - {s: s22, q: "09.03.2026 0:46;diagnosta laboratoryjny;${diagnosta_3};Zlecenie laboratoryjne: gazometria krwi żylnej (cito), próbka pobrana 09.03.2026 0:40;rejestracja w laboratorium bez zlecenia z karty zleceń, zlecający wpisany przez laboratorium: lek. ${lekarz_dyz_3}"}
+  f.038:
+    - {s: s06, q: "0:45 Pobrano krew na posiewy (2 zestawy) i badania cito."}
+    - {s: s03, row: Z-18, col: "09.03.2026"}
+    - {s: s07, q: "Pobrano: 09.03.2026 0:45"}
+    - {s: s07, q: "Data i godzina pobrania: 09.03.2026 0:45"}
+  f.039:
+    - {s: s07, q: "WBC 26,8 K/µl H"}
+    - {s: s07, q: "PLT 88 K/µl L"}
+    - {s: s07, q: "CRP 352,0 mg/l H"}
+    - {s: s07, q: "Prokalcytonina 18,6 ng/ml H"}
+    - {s: s07, q: "Kreatynina 2,62 mg/dl H"}
+    - {s: s07, q: "INR 1,6 H"}
+    - {s: s07, q: "CK 4120 U/l H"}
+    - {s: s07, q: "Autoryzował: ${diagnosta_3}, diagnosta laboratoryjny, 09.03.2026 1:40"}
+  f.040:
+    - {s: s09, q: "Prośba o konsultację: 09.03.2026 0:40"}
+    - {s: s09, q: "Data i godzina badania: 09.03.2026 1:30"}
+    - {s: s09, q: "Rozpoznanie: Martwicze zapalenie powięzi podudzia lewego. Wstrząs septyczny."}
+    - {s: s09, q: "Kwalifikacja do pilnego leczenia operacyjnego (nacięcie, wycięcie tkanek martwiczych, fasciotomia) po stabilizacji hemodynamicznej i konsultacji anestezjologicznej."}
+    - {s: s02, q: "Konsultacja chirurgiczna — zgłoszona telefonicznie 0:40."}
+    - {s: s06, q: "1:30 Konsultacja chirurgiczna."}
+  f.041:
+    - {s: s03, row: Z-15, col: "09.03.2026"}
+    - {s: s03, row: Z-22, col: Zlecenie}
+    - {s: s03, row: Z-22, col: "09.03.2026"}
+    - {s: s06, q: "Płyny i.v. od 0:40: NaCl 0,9% 1000 ml, PWE 500 ml."}
+  f.042:
+    - {s: s06, q: "2:40 Meropenem i klindamycynę pobrano z apteczki OAiIT. 2:55 Podano meropenem 1 g i.v. i klindamycynę 600 mg i.v."}
+    - {s: s03, row: Z-17, col: "09.03.2026", e: 1}
+    - {s: s03, row: Z-14, col: "09.03.2026", e: 1}
+    - {s: s04, row: uwagi, col: "09.03.2026 3:00"}
+  f.043:
+    - {s: s02, q: "09.03.2026 2:30  Wpis dyżurowy — kontynuacja"}
+    - {s: s02, q: "Bez poprawy."}
+    - {s: s02, q: "09.03.2026 8:30  Obserwacja lekarska"}
+  f.044:
+    - {s: s09, q: "Zlecający: lek. ${lekarz_dyz_3}, Oddział Chorób Wewnętrznych (tel. 333)"}
+    - {s: s09, q: "Prośba o konsultację: 09.03.2026 0:50"}
+    - {s: s09, q: "Data i godzina badania: 09.03.2026 3:40"}
+    - {s: s09, q: "ASA IV E."}
+    - {s: s09, q: "Zakwalifikowano do leczenia w OAiIT po zabiegu operacyjnym."}
+    - {s: s09, q: "W OAiIT brak wolnego stanowiska (6/6)."}
+    - {s: s02, q: "Konsultacja anestezjologiczna — zgłoszona tel. 333 o 0:50, anestezjolog na bloku operacyjnym."}
+    - {s: s06, q: "0:50 Lekarz dyżurny zgłosił konsultację anestezjologiczną; anestezjolog na bloku operacyjnym."}
+    - {s: s06, q: "3:40 Anestezjolog przy pacjentce — zakwalifikowana do OAiIT, brak wolnego stanowiska."}
+  f.045:
+    - {s: s04, row: Wpisano, col: "09.03.2026 5:00"}
+    - {s: s04, row: Wpisano, col: "09.03.2026 6:00"}
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 09.03.2026 1:00"}
+    - {s: s04, q: "09.03.2026 6:00"}
+    - {s: s04, q: "09.03.2026 8:15"}
+  f.046:
+    - {s: s06, q: "9:15 Lekarz prowadzący rozmawiał telefonicznie z synem pacjentki."}
+    - {s: s02, q: "Syn pacjentki poinformowany telefonicznie o stanie zdrowia i planowanym zabiegu."}
+    - {s: s20, q: "dowiedziałem się dopiero w poniedziałek około dziewiątej, kiedy zadzwonił do mnie lekarz z oddziału."}
+  f.047:
+    - {s: s06, q: "13:40 Pacjentka przekazana na Blok Operacyjny w asyście pielęgniarki."}
+    - {s: s02, q: "09.03.2026 13:30  Przekazanie na Blok Operacyjny"}
+    - {s: s04, row: uwagi, col: "09.03.2026 13:35"}
+    - {s: s13, q: "Przyjęcie na blok: 13:40"}
+  f.048:
+    - {s: s11, q: "Rodzaj znieczulenia: ogólne dotchawicze, szybka indukcja"}
+    - {s: s11, q: "ASA: IV E"}
+    - {s: s11, q: "Znieczulenie: 13:50 - 15:40"}
+    - {s: s11, row: "wlew: noradrenalina", col: "09.03.2026 13:50"}
+    - {s: s13, q: "Rozpoczęcie znieczulenia: 13:50"}
+    - {s: s13, q: "Zakończenie znieczulenia: 15:40"}
+  f.049:
+    - {s: s11, q: "Tryb: pilny"}
+    - {s: s11, q: "Planowany zabieg: nacięcie i wycięcie tkanek martwiczych podudzia lewego, fasciotomia"}
+    - {s: s11, row: zdarzenie, col: "09.03.2026 14:10"}
+    - {s: s11, row: zdarzenie, col: "09.03.2026 15:25"}
+    - {s: s13, q: "Tryb: pilny"}
+    - {s: s13, q: "Zabieg: nacięcie i wycięcie tkanek martwiczych podudzia i uda lewego, fasciotomia"}
+    - {s: s12, q: "Tryb: pilny"}
+    - {s: s12, q: "Rodzaj operacji: Nacięcie i wycięcie martwiczej skóry, tkanki podskórnej i powięzi podudzia lewego i dolnej 1/3 uda lewego; fasciotomia przedziałów przedniego i bocznego podudzia lewego"}
+  f.050:
+    - {s: s10, q: "III. PRZED OPUSZCZENIEM SALI OPERACYJNEJ (godz. —)"}
+    - {s: s10, q: "Podpis koordynatora: —"}
+  f.051:
+    - {s: s12, q: "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.03.2026 14:20"}
+    - {s: s12, q: "Godzina rozpoczęcia operacji: 14:00"}
+    - {s: s12, q: "Godzina zakończenia operacji: 15:30"}
+  f.052:
+    - {s: s11, q: "Przekazanie: sala pooperacyjna, 15:45 — pacjentka zaintubowana, wentylowana mechanicznie, noradrenalina 0,3 mcg/kg/min; oczekuje na stanowisko w OAiIT"}
+  f.053:
+    - {s: s14, q: "09.03.2026 16:20  Przyjęcie do OAiIT"}
+    - {s: s14, q: "Pacjentka przyjęta z sali pooperacyjnej po zwolnieniu stanowiska w OAiIT."}
+    - {s: s13, q: "Wyjazd z bloku: 16:35"}
+  f.054:
+    - {s: s14, q: "Gazometria: mleczany 6,2 mmol/l (16:40)."}
+  f.055:
+    - {s: s14, q: "17:30 Syn pacjentki ${osoba_bliska_1} poinformowany osobiście o stanie zdrowia."}
+    - {s: s20, q: "Wieczorem pojechałem na intensywną terapię. Lekarz powiedział mi, że mama jest po operacji nogi"}
+  f.056:
+    - {s: s14, q: "10.03.2026 12:30  Decyzja o niepodejmowaniu resuscytacji"}
+    - {s: s14, q: "W związku z narastającą niewydolnością wielonarządową w przebiegu wstrząsu septycznego podjęto decyzję o niepodejmowaniu resuscytacji krążeniowo-oddechowej w razie zatrzymania krążenia. Decyzję omówiono z synem pacjentki."}
+    - {s: s20, q: "We wtorek lekarz z intensywnej terapii powiedział mi, że nic więcej nie da się zrobić."}
+  f.057:
+    - {s: s15, q: "Data i godzina zgonu: 10.03.2026 15:42"}
+    - {s: s15, q: "Oddział, w którym nastąpił zgon: OAiIT"}
+    - {s: s14, q: "Asystolia o godz. 15:35."}
+    - {s: s14, q: "Zgodnie z decyzją z godz. 12:30 nie podejmowano resuscytacji."}
+    - {s: s14, q: "Zgon stwierdzono o godz. 15:40."}
+    - {s: s16, q: "Data i godzina zgonu: 10.03.2026 15:40"}
+    - {s: s17, q: "Data i godzina zgonu: 10.03.2026 15:42"}
+  f.058:
+    - {s: s14, q: "Syn pacjentki powiadomiony telefonicznie o zgonie o godz. 16:10."}
+    - {s: s20, q: "Tego samego dnia po szesnastej zadzwoniono do mnie, że mama nie żyje."}
+  f.059:
+    - {s: s15, q: "Przyczyna bezpośrednia: wstrząs septyczny z niewydolnością wielonarządową (A41.9)"}
+    - {s: s16, q: "a) przyczyna bezpośrednia: wstrząs septyczny z niewydolnością wielonarządową (A41.9)"}
+  f.060:
+    - {s: s15, q: "Przyczyna wtórna: martwicze zapalenie powięzi podudzia i uda lewego (M72.6)"}
+    - {s: s16, q: "b) przyczyna wtórna: martwicze zapalenie powięzi podudzia i uda lewego (M72.6)"}
+  f.061:
+    - {s: s15, q: "Przyczyna wyjściowa: zakażenie otarcia naskórka podudzia lewego u chorej z cukrzycą typu 2 (T79.3)"}
+    - {s: s16, q: "c) przyczyna wyjściowa: zakażenie otarcia naskórka podudzia lewego u chorej z cukrzycą typu 2 (T79.3)"}
+  f.062:
+    - {s: s16, q: "Rozpoznanie zasadnicze: Wstrząs septyczny w przebiegu martwiczego zapalenia powięzi podudzia i uda lewego (M72.6). Stan po nacięciu i wycięciu tkanek martwiczych oraz fasciotomii podudzia lewego (09.03.2026). Niewydolność wielonarządowa."}
+  f.063:
+    - {s: s17, q: "1. Martwicze zapalenie powięzi kończyny dolnej lewej sięgające 1/3 górnej uda, z martwicą mięśni przedziału przedniego podudzia."}
+    - {s: s17, q: "3. Wstrząs septyczny: ostra martwica cewek nerkowych, obrzęk płuc, wybroczyny w błonach surowiczych (obraz jak w DIC)."}
+    - {s: s17, q: "Zgodność rozpoznania klinicznego z sekcyjnym: zgodne."}
+  f.064:
+    - {s: s17, q: "Skierowanie: OAiIT, lek. ${ordynator_oait}, 11.03.2026"}
+    - {s: s17, q: "Data i godzina sekcji: 12.03.2026 9:30"}
+    - {s: s16, q: "Sekcja zwłok: zlecono."}
+    - {s: s15, q: "Pobranie komórek, tkanek lub narządów: nie dotyczy"}
+    - {s: s15, q: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 10.03.2026 16:30"}
+  f.065:
+    - {s: s07, q: "Data i godzina pobrania: 09.03.2026 0:45"}
+    - {s: s07, q: "Wyhodowano: Streptococcus pyogenes — w obu zestawach."}
+    - {s: s07, q: "Wynik końcowy: 12.03.2026 10:15"}
+  f.066:
+    - {s: s16, q: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 24.03.2026 12:10"}
+    - {s: s16, q: "Data przyjęcia: 07.03.2026"}
+    - {s: s16, q: "klindamycyna i.v. od 08.03.2026"}
+    - {s: s16, q: "88.771 Badanie USG zakrzepicy żył głębokich"}
+  f.067:
+    - {s: s18, q: "To: ${pelnomocnik_jakosci} <${email_pelnomocnik}>"}
+    - {s: s18, q: "Date: Wed, 18 Mar 2026 11:20:00 +0100"}
+    - {s: s18, q: "zgłaszam do przeglądu zgon pacjentki"}
+  f.068:
+    - {s: s20, q: "16.03.2026"}
+    - {s: s20, q: "Dyrektor Szpitala Testowego"}
+    - {s: s20, q: "Składam skargę na to, jak mama była leczona przez weekend, i na to, że nikt mnie o niczym nie informował."}
+  f.069:
+    - {s: s09, q: "W OAiIT brak wolnego stanowiska (6/6)."}
+    - {s: s14, q: "Pacjentka przyjęta z sali pooperacyjnej po zwolnieniu stanowiska w OAiIT."}
+  # f.070-f.075: the extract of the HIS audit trail, s22 (step C2g, D131). An absence of a
+  # later event (no earlier save, no correction, no signature, no confirming order) is cited
+  # by the event and the scope line that says the extract holds every event of the record.
+  f.070:
+    - {s: s22, q: "11.03.2026 7:12;lekarz;${lekarz_dyz_3};Historia choroby, wpis 09.03.2026 0:20 „Wpis dyżurowy”;utworzenie wpisu (pierwszy zapis)"}
+    - {s: s22, q: "11.03.2026 7:45;lekarz;${lekarz_dyz_3};Historia choroby, wpis 09.03.2026 0:20 „Wpis dyżurowy”;zatwierdzenie wpisu"}
+    - {s: s22, q: "Wpisy, zlecenia i kolumny karty obserwacji: wszystkie zdarzenia (utworzenie, zmiana, anulowanie, podpis, zatwierdzenie)."}
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_3}, lekarz w trakcie specjalizacji z chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_3}, 11.03.2026 7:45"}
+  f.071:
+    - {s: s22, q: "08.03.2026 16:05;pielęgniarka;${piel_4};Karta zleceń, Z-14 klindamycyna 600 mg i.v., dawka 08.03.2026 16:00;potwierdzenie podania, godzina podania 16:05"}
+    - {s: s22, q: "Zakres: rekordy wskazane we wniosku, zdarzenia od 06.03.2026 do 24.03.2026."}
+    - {s: s22, q: "Wpisy, zlecenia i kolumny karty obserwacji: wszystkie zdarzenia (utworzenie, zmiana, anulowanie, podpis, zatwierdzenie)."}
+    - {s: s03, row: Z-14, col: "08.03.2026", e: 3}
+  f.072:
+    - {s: s22, q: "08.03.2026 10:50;pielęgniarka;${piel_4};Karta obserwacji, kolumna 08.03.2026 10:00;zapis wartości, bez podpisu"}
+    - {s: s22, q: "Wpisy, zlecenia i kolumny karty obserwacji: wszystkie zdarzenia (utworzenie, zmiana, anulowanie, podpis, zatwierdzenie)."}
+    - {s: s04, row: Wpisano, col: "08.03.2026 10:00"}
+    - {s: s04, row: Podpis, col: "08.03.2026 10:00"}
+  f.073:
+    - {s: s22, q: "09.03.2026 0:46;diagnosta laboratoryjny;${diagnosta_3};Zlecenie laboratoryjne: gazometria krwi żylnej (cito), próbka pobrana 09.03.2026 0:40;rejestracja w laboratorium bez zlecenia z karty zleceń, zlecający wpisany przez laboratorium: lek. ${lekarz_dyz_3}"}
+    - {s: s22, q: "Wpisy, zlecenia i kolumny karty obserwacji: wszystkie zdarzenia (utworzenie, zmiana, anulowanie, podpis, zatwierdzenie)."}
+    - {s: s07, q: "SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (3 z 5) — Gazometria krwi żylnej"}
+    - {s: s07, q: "Pobrano: 09.03.2026 0:40"}
+  f.074:
+    - {s: s22, q: "07.03.2026 7:40;diagnosta laboratoryjny;${diagnosta_2};Wynik laboratoryjny, pobrano 07.03.2026 5:50 (morfologia, CRP, kreatynina, mocznik, Na, K, glukoza, CK);autoryzacja"}
+    - {s: s22, q: "07.03.2026 14:28;lekarz;${lekarz_dyz_2};Wynik laboratoryjny, pobrano 07.03.2026 5:50 (morfologia, CRP, kreatynina, mocznik, Na, K, glukoza, CK);pierwsze otwarcie przez lekarza"}
+    - {s: s22, q: "Wyniki i opisy badań: autoryzacja lub zatwierdzenie oraz pierwsze otwarcie przez lekarza."}
+    - {s: s07, q: "CK 1840 U/l H"}
+    - {s: s02, q: "Badania 07.03.2026 (pobrano 5:50, autoryzacja 7:40)"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_2}, specjalista chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_2}, 07.03.2026 14:50"}
+  f.075:
+    - {s: s22, q: "09.03.2026 8:40;lekarz radiolog;${radiolog_1};Opis badania: USG Doppler żył kończyny dolnej lewej;zapis i zatwierdzenie opisu"}
+    - {s: s22, q: "24.03.2026 11:52;lekarz;${ordynator_oait};Opis badania: USG Doppler żył kończyny dolnej lewej;pierwsze otwarcie przez lekarza"}
+    - {s: s22, q: "Wyniki i opisy badań: autoryzacja lub zatwierdzenie oraz pierwsze otwarcie przez lekarza."}
+    - {s: s08, q: "Data opisu: 09.03.2026 8:40"}
+
+  f.076:
+    - {s: s03, row: Z-05, col: Zlecenie}
+    - {s: s03, row: Z-05, col: "09.03.2026"}
+    - {s: s06, q: "Skarży się na silny ból podudzia lewego, nie może zasnąć. Podano metamizol 1 g i.v."}
+    - {s: s06, q: "10:30 Podano metamizol 1 g i.v. z powodu bólu."}
+    - {s: s06, q: "6:20 Podano metamizol 1 g i.v. z powodu bólu."}
+    - {s: s06, q: "1:10 Założono cewnik Foleya, diureza godzinowa. Podano metamizol 1 g i.v. z powodu bólu."}
+
+deviations:
+  dev.01:
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 07.03.2026 2:00 do 09.03.2026 1:00"}
+    - {s: s04, q: "07.03.2026 10:00"}
+    - {s: s04, q: "07.03.2026 18:00"}
+    - {s: s04, q: "07.03.2026 22:00"}
+    - {s: s04, q: "08.03.2026 6:00"}
+    - {s: s04, q: "09.03.2026 6:00"}
+    - {s: s04, q: "09.03.2026 8:15"}
+    - {s: s03, row: Z-08, col: Zlecenie}
+    - {s: s03, row: Z-19, col: Zlecenie}
+  dev.02:
+    - {s: s04, row: Wpisano, col: "06.03.2026 23:40"}
+    - {s: s04, row: Wpisano, col: "07.03.2026 2:00"}
+    - {s: s04, row: Wpisano, col: "07.03.2026 6:00"}
+    - {s: s04, row: Wpisano, col: "08.03.2026 6:00"}
+    - {s: s04, row: Wpisano, col: "08.03.2026 18:00"}
+  dev.03:
+    - {s: s06, q: "17:00 Syn zaniepokojony stanem matki (ciemne zabarwienie skóry podudzia, silny ból), prosi o rozmowę z lekarzem. Poinformowano, że lekarz dyżurny przebywa w SOR."}
+    - {s: s20, q: "Poprosiłem pielęgniarkę, żeby mamę obejrzał lekarz."}
+    - {s: s20, q: "Kiedy byłem u mamy, żaden lekarz nie przyszedł."}
+  dev.04:
+    - {s: s04, row: NEWS2, col: "08.03.2026 10:00"}
+    - {s: s04, row: uwagi, col: "08.03.2026 10:00"}
+    - {s: s06, q: "10:40 Powiadomiono telefonicznie lekarza dyżurnego o stanie pacjentki (NEWS2 6)."}
+    - {s: s06, q: "14:15 Ponownie powiadomiono lekarza dyżurnego."}
+    - {s: s06, q: "15:20 Pacjentka oceniona przez lekarza dyżurnego, zlecono klindamycynę."}
+    - {s: s21, q: "Powiedział pielęgniarce, że przyjdzie po przyjęciach w SOR."}
+  dev.05:
+    - {s: s06, q: "15:20 Pacjentka oceniona przez lekarza dyżurnego, zlecono klindamycynę."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_2}, specjalista chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_2}, 07.03.2026 14:50"}
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+  dev.06:
+    - {s: s06, q: "Lekarz zlecił telefonicznie NaCl 0,9% 1000 ml i.v. i tramadol 50 mg i.v."}
+    - {s: s03, row: Z-13, col: Zlecono}
+    - {s: s03, row: Z-14, col: Zlecono}
+    - {s: s03, row: Z-15, col: Zlecono}
+    - {s: s19, q: "który zlecił telefonicznie NaCl 0,9% 1000 ml i.v. i tramadol 50 mg i.v."}
+    - {s: s21, q: "Wszystkie zlecenia telefoniczne potem wpisałem."}
+  dev.07:
+    - {s: s04, row: NEWS2, col: "08.03.2026 22:00"}
+    - {s: s04, row: uwagi, col: "08.03.2026 22:00"}
+    - {s: s04, row: uwagi, col: "09.03.2026 0:20"}
+    - {s: s06, q: "22:20 Powiadomiono lekarza dyżurnego (CTK 92/54, tętno 124, NEWS2 9). Lekarz w SOR, poinformował, że przyjdzie."}
+    - {s: s06, q: "0:20 Lekarz dyżurny przy pacjentce."}
+    - {s: s02, q: "Wezwany do pacjentki o godz. 23:15 z powodu spadku ciśnienia i duszności."}
+    - {s: s21, q: "Wieczorem byłem w SOR, a zadzwoniono do mnie dopiero przed północą. Przyszedłem, jak tylko mogłem zostawić SOR."}
+  dev.08:
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 07.03.2026 2:00 do 09.03.2026 1:00"}
+    - {s: s04, row: NEWS2, col: "08.03.2026 10:00"}
+    - {s: s04, row: NEWS2, col: "08.03.2026 14:00"}
+    - {s: s04, row: NEWS2, col: "08.03.2026 18:00"}
+    - {s: s04, row: NEWS2, col: "08.03.2026 22:00"}
+    - {s: s04, row: NEWS2, col: "08.03.2026 23:10"}
+    - {s: s04, row: NEWS2, col: "09.03.2026 0:20"}
+  dev.09:
+    - {s: s06, q: "2:40 Meropenem i klindamycynę pobrano z apteczki OAiIT. 2:55 Podano meropenem 1 g i.v. i klindamycynę 600 mg i.v."}
+    - {s: s03, row: Z-17, col: Zlecenie}
+    - {s: s03, row: Z-17, col: Zlecono}
+    - {s: s03, row: Z-17, col: "09.03.2026", e: 1}
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+    - {s: s02, q: "Rozp.: Podejrzenie martwiczego zapalenia powięzi podudzia lewego. Wstrząs septyczny."}
+    - {s: s04, row: uwagi, col: "09.03.2026 3:00"}
+  dev.10:
+    - {s: s03, row: Z-15, col: Zlecenie}
+    - {s: s03, row: Z-22, col: Zlecenie}
+    - {s: s06, q: "Płyny i.v. od 0:40: NaCl 0,9% 1000 ml, PWE 500 ml."}
+    - {s: s07, q: "Mleczany 4,8 mmol/l H"}
+    - {s: s04, row: CTK, col: "09.03.2026 0:20"}
+    - {s: s04, row: "masa ciała", col: "06.03.2026 23:40"}
+  dev.11:
+    - {s: s07, q: "Pobrano: 09.03.2026 0:40"}
+    - {s: s07, q: "Mleczany 4,8 mmol/l H"}
+    - {s: s14, q: "Gazometria: mleczany 6,2 mmol/l (16:40)."}
+    - {s: s03, row: Z-18, col: Zlecenie}
+  dev.12:
+    - {s: s09, q: "Prośba o konsultację: 09.03.2026 0:50"}
+    - {s: s09, q: "Data i godzina badania: 09.03.2026 3:40"}
+    - {s: s02, q: "Konsultacja anestezjologiczna — zgłoszona tel. 333 o 0:50, anestezjolog na bloku operacyjnym."}
+    - {s: s06, q: "0:50 Lekarz dyżurny zgłosił konsultację anestezjologiczną; anestezjolog na bloku operacyjnym."}
+  dev.13:
+    - {s: s09, q: "Zakwalifikowano do leczenia w OAiIT po zabiegu operacyjnym."}
+    - {s: s09, q: "W OAiIT brak wolnego stanowiska (6/6)."}
+    - {s: s14, q: "09.03.2026 16:20  Przyjęcie do OAiIT"}
+    - {s: s14, q: "Pacjentka przyjęta z sali pooperacyjnej po zwolnieniu stanowiska w OAiIT."}
+    - {s: s13, q: "Przekazano do: OAiIT (przez salę pooperacyjną)"}
+  dev.14:
+    - {s: s11, row: zdarzenie, col: "09.03.2026 14:10"}
+    - {s: s13, q: "1. 8:05 - 9:55  zabieg planowy (dane pacjenta pominięto w wyciągu)"}
+    - {s: s13, q: "2. 10:25 - 13:05  zabieg planowy (dane pacjenta pominięto w wyciągu)"}
+    - {s: s13, q: "Kolejność na sali: 3"}
+    - {s: s13, q: "Rozpoczęcie zabiegu: 14:05"}
+    - {s: s09, q: "Kwalifikacja do pilnego leczenia operacyjnego (nacięcie, wycięcie tkanek martwiczych, fasciotomia) po stabilizacji hemodynamicznej i konsultacji anestezjologicznej."}
+    - {s: s09, q: "Termin zabiegu do ustalenia z blokiem operacyjnym."}
+    - {s: s02, q: "Rozp.: Podejrzenie martwiczego zapalenia powięzi podudzia lewego. Wstrząs septyczny."}
+  dev.15:
+    - {s: s06, q: "9:15 Lekarz prowadzący rozmawiał telefonicznie z synem pacjentki."}
+    - {s: s02, q: "Syn pacjentki poinformowany telefonicznie o stanie zdrowia i planowanym zabiegu."}
+    - {s: s20, q: "dowiedziałem się dopiero w poniedziałek około dziewiątej"}
+    - {s: s20, q: "Przez całą noc miałem telefon przy sobie i nikt do mnie nie zadzwonił."}
+    - {s: s09, q: "Data i godzina badania: 09.03.2026 1:30"}
+    - {s: s09, q: "Data i godzina badania: 09.03.2026 3:40"}
+  dev.16:
+    - {s: s18, q: "Date: Wed, 18 Mar 2026 11:20:00 +0100"}
+    - {s: s18, q: "spełnia oba kryteria zgłoszenia z ST-PR-08 pkt 4.3"}
+    - {s: s18, q: "Przepraszam za opóźnienie zgłoszenia."}
+
+defects:
+  dft.01:
+    - {s: s04, q: "07.03.2026 10:00"}
+    - {s: s04, q: "07.03.2026 18:00"}
+  dft.02:
+    - {s: s04, q: "07.03.2026 22:00"}
+    - {s: s04, q: "08.03.2026 6:00"}
+  dft.03:
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 09.03.2026 1:00"}
+    - {s: s04, q: "09.03.2026 6:00"}
+    - {s: s04, q: "09.03.2026 8:15"}
+  dft.04:
+    - {s: s04, row: Wpisano, col: "06.03.2026 23:40"}
+    - {s: s04, row: Wpisano, col: "07.03.2026 2:00"}
+    - {s: s04, row: Wpisano, col: "07.03.2026 6:00"}
+    - {s: s22, q: "07.03.2026 6:45;pielęgniarka;${piel_1};Karta obserwacji, kolumna 06.03.2026 23:40;zapis wartości i podpis"}
+  dft.05:
+    - {s: s04, row: Wpisano, col: "08.03.2026 6:00"}
+    - {s: s04, row: Wpisano, col: "08.03.2026 18:00"}
+    - {s: s22, q: "08.03.2026 20:05;pielęgniarka;${piel_4};Karta obserwacji, kolumna 08.03.2026 18:00;zapis wartości i podpis"}
+  dft.06:
+    - {s: s04, row: Podpis, col: "08.03.2026 10:00"}
+    - {s: s04, row: NEWS2, col: "08.03.2026 10:00"}
+    - {s: s22, q: "08.03.2026 10:50;pielęgniarka;${piel_4};Karta obserwacji, kolumna 08.03.2026 10:00;zapis wartości, bez podpisu"}
+  dft.07:
+    - {s: s02, q: "Data i godzina przyjęcia: 06.03.2026 22:40"}
+    - {s: s02, q: "07.03.2026 10:15  Badanie lekarskie przy przyjęciu"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_2}, specjalista chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_2}, 07.03.2026 14:50"}
+  dft.08:
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_2}, specjalista chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_2}, 07.03.2026 14:50"}
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+    - {s: s06, q: "15:20 Pacjentka oceniona przez lekarza dyżurnego, zlecono klindamycynę."}
+  dft.09:
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_3}, lekarz w trakcie specjalizacji z chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_3}, 11.03.2026 7:45"}
+    - {s: s22, q: "11.03.2026 7:12;lekarz;${lekarz_dyz_3};Historia choroby, wpis 09.03.2026 0:20 „Wpis dyżurowy”;utworzenie wpisu (pierwszy zapis)"}
+    - {s: s22, q: "11.03.2026 7:45;lekarz;${lekarz_dyz_3};Historia choroby, wpis 09.03.2026 0:20 „Wpis dyżurowy”;zatwierdzenie wpisu"}
+  dft.10:
+    - {s: s02, q: "09.03.2026 2:30  Wpis dyżurowy — kontynuacja"}
+    - {s: s02, q: "Bez poprawy."}
+    - {s: s02, q: "09.03.2026 8:30  Obserwacja lekarska"}
+  dft.11:
+    - {s: s03, row: Z-14, col: "08.03.2026", e: 3}
+    - {s: s06, q: "dawka z godz. 16:00 nie została podana"}
+    - {s: s19, q: "Dawki nie podałam."}
+    - {s: s22, q: "08.03.2026 16:05;pielęgniarka;${piel_4};Karta zleceń, Z-14 klindamycyna 600 mg i.v., dawka 08.03.2026 16:00;potwierdzenie podania, godzina podania 16:05"}
+    - {s: s22, q: "Wpisy, zlecenia i kolumny karty obserwacji: wszystkie zdarzenia (utworzenie, zmiana, anulowanie, podpis, zatwierdzenie)."}
+  dft.12:
+    - {s: s03, row: Z-13, col: Zlecono}
+    - {s: s03, row: Z-14, col: Zlecono}
+    - {s: s06, q: "Lekarz zlecił telefonicznie NaCl 0,9% 1000 ml i.v. i tramadol 50 mg i.v."}
+  dft.13:
+    - {s: s03, row: Z-13, col: Zlecenie}
+    - {s: s03, row: Z-13, col: Zlecono}
+    - {s: s03, row: Z-13, col: "08.03.2026"}
+  dft.14:
+    - {s: s03, row: Z-07, col: "Godz. podania"}
+    - {s: s03, row: Z-07, col: "08.03.2026", e: 1}
+  dft.15:
+    - {s: s03, row: Z-04, col: "07.03.2026", e: 1}
+  dft.16:
+    - {s: s07, q: "SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (3 z 5) — Gazometria krwi żylnej"}
+    - {s: s07, q: "Pobrano: 09.03.2026 0:40"}
+    - {s: s03, row: Z-18, col: Zlecenie}
+    - {s: s22, q: "09.03.2026 0:46;diagnosta laboratoryjny;${diagnosta_3};Zlecenie laboratoryjne: gazometria krwi żylnej (cito), próbka pobrana 09.03.2026 0:40;rejestracja w laboratorium bez zlecenia z karty zleceń, zlecający wpisany przez laboratorium: lek. ${lekarz_dyz_3}"}
+  dft.17:
+    - {s: s08, q: "Data opisu: 09.03.2026 8:40"}
+    - {s: s06, q: "12:30 Pacjentka na badaniu USG w Zakładzie Diagnostyki Obrazowej, powrót 13:10."}
+  dft.18:
+    - {s: s05, row: temp., col: "08.03.2026 wieczór"}
+  dft.19:
+    - {s: s05, row: temp., col: "07.03.2026 wieczór"}
+    - {s: s04, row: temp., col: "07.03.2026 18:00"}
+  dft.20:
+    - {s: s09, q: "Zatwierdził: lek. ${chirurg_dyz}, PWZ ${pwz_chirurg_dyz}, 09.03.2026 1:55"}
+  dft.21:
+    - {s: s05, row: Podpis, col: "08.03.2026 rano"}
+  dft.22:
+    - {s: s10, q: "III. PRZED OPUSZCZENIEM SALI OPERACYJNEJ (godz. —)"}
+    - {s: s10, q: "Podpis koordynatora: —"}
+  dft.23:
+    - {s: s12, q: "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.03.2026 14:20"}
+    - {s: s12, q: "Godzina rozpoczęcia operacji: 14:00"}
+    - {s: s12, q: "Godzina zakończenia operacji: 15:30"}
+  dft.24:
+    - {s: s15, q: "Pobranie komórek, tkanek lub narządów: nie dotyczy"}
+    - {s: s15, q: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 10.03.2026 16:30"}
+    - {s: s17, q: "Skierowanie: OAiIT, lek. ${ordynator_oait}, 11.03.2026"}
+    - {s: s17, q: "Data i godzina sekcji: 12.03.2026 9:30"}
+  dft.25:
+    - {s: s16, q: "Data przyjęcia: 07.03.2026"}
+    - {s: s16, q: "klindamycyna i.v. od 08.03.2026"}
+  dft.26:
+    - {s: s02, q: "09.03.2026 2:30  Wpis dyżurowy — kontynuacja"}
+    - {s: s02, q: "Bez poprawy."}
+  dft.27:
+    - {s: s16, q: "88.771 Badanie USG zakrzepicy żył głębokich"}
+  dft.28:
+    - {s: s11, row: "płyn: PWE", col: "09.03.2026 13:40"}
+
+time_disagreements:
+  td.01:
+    - {s: s01, q: "Przybycie: 06.03.2026 19:52"}
+    - {s: s02, q: "Data i godzina przyjęcia: 06.03.2026 22:40"}
+    - {s: s06, q: "Pacjentka przyjęta do oddziału z SOR ok. 23:25."}
+    - {s: s16, q: "Data przyjęcia: 07.03.2026"}
+  td.02:
+    - {s: s06, q: "12:30 Pacjentka na badaniu USG"}
+    - {s: s08, q: "Data opisu: 09.03.2026 8:40"}
+  td.03:
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+    - {s: s02, q: "11.03.2026 7:45"}
+  td.04:
+    - {s: s06, q: "22:20 Powiadomiono lekarza dyżurnego"}
+    - {s: s04, row: uwagi, col: "08.03.2026 22:00"}
+    - {s: s02, q: "Wezwany do pacjentki o godz. 23:15"}
+  td.05:
+    - {s: s03, row: Z-15, col: Zlecono}
+    - {s: s03, row: Z-15, col: "09.03.2026"}
+    - {s: s06, q: "0:40 NaCl 0,9% 1000 ml i.v. we wlewie szybkim"}
+  td.06:
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+    - {s: s02, q: "Gazometria: pH 7,29, mleczany 4,8 mmol/l."}
+    - {s: s07, q: "Pobrano: 09.03.2026 0:40"}
+    - {s: s07, q: "Autoryzował: ${diagnosta_3}, diagnosta laboratoryjny, 09.03.2026 0:52"}
+  td.07:
+    - {s: s11, row: zdarzenie, col: "09.03.2026 14:10"}
+    - {s: s11, row: zdarzenie, col: "09.03.2026 15:25"}
+    - {s: s13, q: "Rozpoczęcie zabiegu: 14:05"}
+    - {s: s13, q: "Zakończenie zabiegu: 15:20"}
+    - {s: s12, q: "Godzina rozpoczęcia operacji: 14:00"}
+    - {s: s12, q: "Godzina zakończenia operacji: 15:30"}
+  td.08:
+    - {s: s11, q: "Przekazanie: sala pooperacyjna, 15:45"}
+    - {s: s13, q: "Wyjazd z bloku: 16:35"}
+    - {s: s14, q: "09.03.2026 16:20  Przyjęcie do OAiIT"}
+  td.09:
+    - {s: s14, q: "Asystolia o godz. 15:35"}
+    - {s: s14, q: "Zgon stwierdzono o godz. 15:40"}
+    - {s: s15, q: "Data i godzina zgonu: 10.03.2026 15:42"}
+    - {s: s16, q: "Data i godzina zgonu: 10.03.2026 15:40"}
+    - {s: s17, q: "Data i godzina zgonu: 10.03.2026 15:42"}
+  td.10:
+    - {s: "*", re: "Wydruk z systemu TESTHIS dnia 25\\.03\\.2026 \\d{1,2}:\\d\\d", all: true}
+  td.11:
+    - {s: s21, q: "byłem u pacjentki około 14"}
+    - {s: s06, q: "15:20 Pacjentka oceniona przez lekarza dyżurnego"}
+    - {s: s21, q: "zadzwoniono do mnie dopiero przed północą"}
+    - {s: s06, q: "22:20 Powiadomiono lekarza dyżurnego"}
+  td.12:
+    - {s: s20, q: "około wpół do piątej"}
+    - {s: s06, q: "17:00 Syn zaniepokojony stanem matki"}
+  td.13:
+    - {s: s03, row: Z-14, col: "08.03.2026", e: 3}
+    - {s: s06, q: "dawka z godz. 16:00 nie została podana"}
+    - {s: s06, q: "2:55 Podano meropenem 1 g i.v. i klindamycynę 600 mg i.v."}
+    - {s: s03, row: Z-14, col: "09.03.2026", e: 1}
+  td.14:
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+    - {s: s21, q: "Wpis z nocy zatwierdziłem w środę rano"}
+    - {s: s22, q: "11.03.2026 7:12;lekarz;${lekarz_dyz_3};Historia choroby, wpis 09.03.2026 0:20 „Wpis dyżurowy”;utworzenie wpisu (pierwszy zapis)"}
+    - {s: s22, q: "11.03.2026 7:45;lekarz;${lekarz_dyz_3};Historia choroby, wpis 09.03.2026 0:20 „Wpis dyżurowy”;zatwierdzenie wpisu"}
+  td.15:
+    - {s: s22, q: "08.03.2026 16:05;pielęgniarka;${piel_4};Karta zleceń, Z-14 klindamycyna 600 mg i.v., dawka 08.03.2026 16:00;potwierdzenie podania, godzina podania 16:05"}
+    - {s: s19, q: "Podpis przy dawce klindamycyny z godz. 16:00 złożyłam przy przygotowywaniu leków"}
+    - {s: s19, q: "przy raporcie o 19:00"}
+
+traps:
+  trap.01:
+    - {s: "*", re: "Wydruk z systemu TESTHIS dnia 25\\.03\\.2026 \\d{1,2}:\\d\\d", all: true}
+  trap.02:
+    - {s: s01, q: "RR: 22"}
+    - {s: s01, q: "NIBP: 104/62"}
+  trap.03:
+    - {s: s03, row: Z-14, col: "08.03.2026", e: 3}
+    - {s: s06, q: "dawka z godz. 16:00 nie została podana"}
+    - {s: s19, q: "Dawki nie podałam."}
+    - {s: s06, q: "2:55 Podano meropenem 1 g i.v. i klindamycynę 600 mg i.v."}
+    - {s: s22, q: "08.03.2026 16:05;pielęgniarka;${piel_4};Karta zleceń, Z-14 klindamycyna 600 mg i.v., dawka 08.03.2026 16:00;potwierdzenie podania, godzina podania 16:05"}
+  trap.04:
+    - {s: s08, q: "Data opisu: 09.03.2026 8:40"}
+    - {s: s08, q: "Wzdłuż powięzi powierzchownej podudzia pasma płynu grubości do 4 mm."}
+    - {s: s06, q: "12:30 Pacjentka na badaniu USG w Zakładzie Diagnostyki Obrazowej, powrót 13:10."}
+  trap.05:
+    - {s: s02, q: "Data i godzina przyjęcia: 06.03.2026 22:40"}
+    - {s: s02, q: "07.03.2026 10:15  Badanie lekarskie przy przyjęciu"}
+    - {s: s16, q: "Data przyjęcia: 07.03.2026"}
+    - {s: s01, q: "Przybycie: 06.03.2026 19:52"}
+  trap.06:
+    - {s: s20, q: "Z tego, co wiem, przez całą niedzielę żaden lekarz nie obejrzał mamy."}
+    - {s: s06, q: "15:20 Pacjentka oceniona przez lekarza dyżurnego, zlecono klindamycynę."}
+    - {s: s19, q: "Lekarz przyszedł do pacjentki po godzinie 15, obejrzał nogę i zlecił klindamycynę."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_2}, specjalista chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_2}, 07.03.2026 14:50"}
+    - {s: s02, q: "09.03.2026 0:20  Wpis dyżurowy"}
+  trap.07:
+    - {s: s10, q: "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: NIE DOTYCZY (antybiotykoterapia: meropenem 11:05, klindamycyna 8:10)"}
+    - {s: s11, q: "Antybiotyk: w leczeniu meropenem (ostatnia dawka 11:05) i klindamycyna (ostatnia dawka 8:10), na sali nie podawano"}
+  trap.08:
+    - {s: s05, q: "Okres karty: 06.03.2026 23:25 - 09.03.2026 13:40"}
+    - {s: s05, row: Podpis, col: "06.03.2026 rano"}
+    - {s: s05, row: Podpis, col: "06.03.2026 wieczór"}
+    - {s: s05, row: Podpis, col: "09.03.2026 wieczór"}
+  trap.09:
+    - {s: s14, q: "10.03.2026 12:30  Decyzja o niepodejmowaniu resuscytacji"}
+    - {s: s14, q: "Zgodnie z decyzją z godz. 12:30 nie podejmowano resuscytacji."}
+  trap.10:
+    - {s: s02, q: "Oddział: Oddział Chorób Wewnętrznych, s. 4/1"}
+    - {s: s14, q: "Przekazana z Bloku Operacyjnego; wcześniej w Oddziale Chorób Wewnętrznych."}
+    - {s: s14, q: "10.03.2026 15:35  Zgon"}
+    - {s: s15, q: "Oddział, w którym nastąpił zgon: OAiIT"}
+    - {s: s16, q: "Oddziały: Oddział Chorób Wewnętrznych, OAiIT"}
+  trap.11:
+    - {s: s07, q: "Data i godzina pobrania: 09.03.2026 0:45"}
+    - {s: s07, q: "Wyhodowano: Streptococcus pyogenes — w obu zestawach."}
+    - {s: s01, q: "Wywiad: od 2 dni zaczerwienienie i obrzęk podudzia lewego, od dziś gorączka z dreszczami, cukrzyca."}
+    - {s: s02, q: "Data i godzina przyjęcia: 06.03.2026 22:40"}
+    - {s: s02, q: "Podaje otarcie naskórka podudzia lewego przed kilkoma dniami"}

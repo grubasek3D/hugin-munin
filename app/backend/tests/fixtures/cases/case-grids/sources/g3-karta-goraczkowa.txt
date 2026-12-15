@@ -1,0 +1,14 @@
+[SZPITAL — nazwa fikcyjna]
+Oddział Chorób Wewnętrznych
+KARTA GORĄCZKOWA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Okres karty: 13.03.2026 6:00 - 16.03.2026 3:30
+Zlecona częstość pomiarów: temp., tętno rano i wieczorem od 13.03.2026
+
+Data i pora     | 13.03.2026 rano          | 13.03.2026 wieczór       | 14.03.2026 rano          | 14.03.2026 wieczór       | 15.03.2026 rano          | 15.03.2026 wieczór
+temp. [*C]      | 36,8                     | 37,2                     | 36,9                     | 37,6                     | 37,4                     | [skreślono: 39,4 — powód: pomyłka, wpis w niewłaściwej rubryce; data: 15.03.2026; osoba: piel. ${piel_2_inicjaly}] 38,4
+tętno [ud./min] | 80                       | 86                       | 84                       | —                        | 92                       | 118
+stolec          | 0                        | +                        | 0                        | 0                        | —                        | 0
+uwagi           | —                        | —                        | —                        | —                        | —                        | temp. zaznaczona na czerwono
+Podpis          | piel. ${piel_3_inicjaly} | piel. ${piel_3_inicjaly} | piel. ${piel_1_inicjaly} | piel. ${piel_3_inicjaly} | piel. ${piel_1_inicjaly} | piel. ${piel_2_inicjaly}

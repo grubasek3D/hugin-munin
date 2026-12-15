@@ -1,0 +1,5 @@
+# The candidates' venvs, built by run.sh from the fetched wheels (var/orchestration-probe/).
+.venvs/
+__pycache__/
+.mypy_cache/
+.ruff_cache/

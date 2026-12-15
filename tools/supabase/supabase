@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# The Supabase CLI for this repository's stack, hugin_poc (package 0.7): the version pinned
+# in package.json next to this script, never one fetched by npx.
+#
+#   tools/supabase/supabase status
+#   tools/supabase/supabase migration new NAME
+#
+# Start the stack with scripts/supabase-up.sh, not with `start` here: that one checks the
+# firewall unit and the network first.
+#
+# - The project is always this repository (--workdir). Another --workdir is refused, and so
+#   are --project-id and --all (`stop --all` stops every stack on the machine), and every
+#   SUPABASE_ variable from the caller's environment is dropped: SUPABASE_PROJECT_ID or
+#   SUPABASE_WORKDIR would point the CLI at the stack of another project on this host.
+# - The CLI's calls home are off: the update check (api.github.com) and the telemetry
+#   (PostHog), both on by default.
+# - Its state lives in var/supabase-cli/, not in ~/.supabase, which other projects share.
+# - The containers it creates get --dns 192.0.2.53 from docker-shim/ (see there).
+#
+# Install it first: npm ci in tools/supabase. The exit status is the CLI's.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo="$(cd "$here/../.." && pwd)"
+cli="$here/node_modules/.bin/supabase"
+
+fail() { echo "${0##*/}: $*" >&2; exit 1; }
+
+[[ -x "$cli" ]] || fail "the CLI is not installed: run npm ci in $here"
+for arg in "$@"; do
+  [[ "$arg" == "--" ]] && break
+  case "$arg" in
+    --workdir | --workdir=*) fail "--workdir is set by this wrapper to $repo" ;;
+    # `stop --all` stops every Supabase stack on the machine, another project's with its own
+    # database included; --project-id points a command at another stack.
+    --all | --all=*) fail "--all reaches every Supabase stack on this machine: refused" ;;
+    --project-id | --project-id=*) fail "--project-id points at another stack: refused" ;;
+  esac
+done
+
+while IFS= read -r name; do
+  unset "$name"
+done < <(compgen -e | grep '^SUPABASE_' || true)
+
+export SUPABASE_TELEMETRY_DISABLED=1
+export SUPABASE_NO_UPDATE_NOTIFIER=1
+export DO_NOT_TRACK=1
+export SUPABASE_HOME="$repo/var/supabase-cli"
+# shellcheck source=../../scripts/lib/private-var.sh
+source "$repo/scripts/lib/private-var.sh"
+private_var "$repo" || exit 1
+mkdir -p -m 0700 "$SUPABASE_HOME"
+# The CLI runs the docker program for every container it creates; the shim gives each one
+# a DNS server off the host's loopback, so lookups go through the stack's network cut.
+export PATH="$here/docker-shim:$PATH"
+
+exec "$cli" --workdir "$repo" "$@"

@@ -1,0 +1,4 @@
+# Candidate 1, plain Python (shape D.1): the app's own psycopg and pydantic, nothing else.
+psycopg==3.3.6
+psycopg-binary==3.3.6
+pydantic==2.14.1

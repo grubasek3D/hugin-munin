@@ -1,0 +1,13 @@
+KARTA GORĄCZKOWA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Oddział Chirurgii Ogólnej, s. 6/1
+Okres karty: 11.05.2026 10:45 - 12.05.2026 4:50
+Zlecona częstość pomiarów: temp., tętno rano i wieczorem od 11.05.2026
+
+Data i pora     | 11.05.2026 rano | 11.05.2026 wieczór                                                                               | 12.05.2026 rano | 12.05.2026 wieczór
+temp. [*C]      | —               | 37,0                                                                                             | —               | —
+tętno [ud./min] | —               | [skreślono: 48 — powód: pomyłka przy przepisywaniu; data: 11.05.2026; osoba: piel. ${piel_2}] 84 | —               | —
+stolec          | —               | 0                                                                                                | —               | —
+uwagi           | —               | —                                                                                                | —               | —
+Podpis          | —               | piel. ${piel_2}                                                                                  | —               | —

@@ -1,0 +1,98 @@
+# Procedure-change proposal (plan 1.2, user decisions D146-D148). Format and rules:
+# app/backend/hugin/retrieval/proposals.py; the three steps: the root README.
+# Review: edit freely, then set status to accepted or rejected and fill review (by, date).
+# scripts/procedure-apply rewrites only the status line and the applied line.
+# Written for the user's review by Claude Opus 5.5 (build time, step PC1, 2026-11-15).
+# Synthetic test data: the evidence quotes the synthetic cases in testdata/cases/.
+proposal_format: 1
+id: PC-003
+status: accepted
+title: Zalecenia pooperacyjne anestezjologa w karcie zleceń oddziału
+written: 2026-11-15
+author: Claude Opus 5.5 (build time, step PC1)
+origin:
+  decision: D146
+  gap: P52.i
+  cases: [case-03]
+  finding: >-
+    Case 3: the anaesthetist writes post-operative recommendations twice (the pre-operative
+    consultation and the anaesthesia record): continuous SpO2 through the night, the patient's
+    own CPAP, opioids in the smallest effective doses, a semi-sitting position. The surgeon's
+    post-operative orders, a standard order set, carry none of them. No clause binds the orders
+    to the recommendations, so the key leaves it out (scope note; C3a log, Open 2).
+  notes:
+    - .ai/logs/poc/day-2026-11-14/c3a-case3-skeleton.md (Open, item 2, gap i)
+    - .ai/logs/poc/day-2026-11-14/90-brief-rano.md (P52, item i)
+target: ST-PR-04
+placement:
+  after: ST-PR-04.4.1
+  new_id: ST-PR-04.4.2
+clause_pl: >-
+  Zalecenia pooperacyjne, które anestezjolog zapisał w wyniku konsultacji anestezjologicznej
+  albo w karcie przebiegu znieczulenia, w szczególności dotyczące monitorowania, tlenoterapii,
+  leczenia przeciwbólowego i ułożenia pacjenta, lekarz oddziału przenosi do karty zleceń,
+  wystawiając zlecenia pooperacyjne. Zestaw zleceń pooperacyjnych w systemie TESTHIS nie
+  zastępuje tych zaleceń. Jeżeli lekarz odstępuje od zalecenia, zapisuje uzasadnienie w
+  historii choroby.
+rationale: >-
+  Why ST-PR-04, section 4 ("Przekazanie z sali pooperacyjnej"): the anaesthetist's
+  recommendations are the information handed over with the patient after an operation (the
+  procedure's norm references on the post-operative handover), and 4.1 already has the
+  anaesthetist write the handover into the anaesthesia record; 4.2 is the next number, so no id
+  changes. The other candidate was ST-PR-05 section 2 (orders); it is about drugs, while the
+  recommendations are mostly monitoring, CPAP and position. The clause binds the ward doctor
+  who writes the post-operative orders. It does not oblige the anaesthetist to write
+  recommendations for every patient: that wider clause would make case 1 deviate, whose
+  anaesthesia record holds none. The second sentence names the case-3 pattern, a standard
+  order set used as it is.
+effect_on_cases:
+  case-01:
+    effect: not_touched
+    summary: >-
+      The anaesthesia record ends without post-operative recommendations, and no pre-operative
+      anaesthetic consultation is among the sources; the patient goes from the recovery room to
+      the ward at 15:25 with nothing to carry over.
+    evidence:
+      - {source: s15, line: 42, quote: "przekazano do Oddziału Chirurgii Ogólnej o 15:25"}
+      - {source: s15, line: 43, quote: "Podpis: [pieczątka: lek. ${anest_1}"}
+    note: If the clause also required the anaesthetist to write recommendations, case 1 would deviate.
+  case-02:
+    effect: not_touched
+    summary: >-
+      After the necrectomy the patient waits in the recovery room for an OAiIT bed and goes to
+      the OAiIT, not to a ward. The anaesthetic consultation's "Zalecenia" are pre-operative
+      (fluids, hourly rounds, preparation for anaesthesia).
+    evidence:
+      - {source: s11, line: 37, quote: "Przekazanie: sala pooperacyjna, 15:45"}
+      - {source: s09, line: 34, quote: "Zalecenia: kontynuacja płynoterapii"}
+  case-03:
+    effect: deviates
+    summary: >-
+      The anaesthetist recommends, in the pre-operative consultation and again in the
+      anaesthesia record, continuous SpO2 through the night, the patient's own CPAP at night,
+      opioids in the smallest effective doses and a semi-sitting position. The surgeon's
+      post-operative orders of 17:15 hold hourly then 4-hourly rounds, oxygen 2 l/min and
+      morphine 10 mg s.c. when needed, and nothing on continuous oximetry, CPAP or position; no
+      reason for leaving them out is written.
+    evidence:
+      - {source: s09, line: 36, quote: "ciągłe monitorowanie SpO2 przez pierwszą noc po zabiegu"}
+      - {source: s09, line: 37, quote: "CPAP w nocy (aparat własny pacjenta"}
+      - {source: s11, line: 55, quote: "Zalecenia: ciągłe monitorowanie SpO2 przez noc"}
+      - {source: s03, line: 17, quote: "Z-09 | Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 1 h przez 4 h"}
+      - {source: s03, line: 21, quote: "Z-13 | Morfina 10 mg s.c. doraźnie przy bólu"}
+      - {source: s03, line: 24, quote: "Z-16 | Tlen przez wąsy donosowe 2 l/min"}
+    key_items: [f.018, f.029, f.030, f.071, ok.03, "acceptable_extra[0]"]
+  case-06:
+    effect: not_touched
+    summary: >-
+      The operation is on a ventilated patient brought from the OAiIT, who goes back to the
+      OAiIT at 11:50: there is no handover from the recovery room to a ward and no
+      post-operative recommendation of the anaesthetist.
+    evidence:
+      - {source: s10, line: 54, quote: "Przekazanie: OAiIT, 11:50"}
+warnings: []
+review:
+  by: the user
+  date: 2026-11-15
+  note: accepted in the session review; PC-002 without naming who may take the decision
+applied: null

@@ -1,0 +1,90 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chorób Wewnętrznych
+HISTORIA CHOROBY nr ${nr_historii}/2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Nr księgi głównej: ${nr_ksiegi_glownej}
+Adres: ${pacjent_adres}
+Osoba upoważniona do informacji: syn ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}
+--------------------------------------------------------------------------
+Tryb przyjęcia: nagły, przez SOR
+Data i godzina przyjęcia: 06.03.2026 22:40
+Oddział: Oddział Chorób Wewnętrznych, s. 4/1
+Skierowanie: SOR, lek. ${lekarz_sor_1}
+
+BADANIE PRZY PRZYJĘCIU
+
+07.03.2026 10:15  Badanie lekarskie przy przyjęciu
+
+WYWIAD
+71-letnia pacjentka przyjęta z SOR z powodu zaczerwienienia, obrzęku i silnego bólu podudzia lewego oraz gorączki z dreszczami.
+Podaje otarcie naskórka podudzia lewego przed kilkoma dniami, następnie narastające zaczerwienienie i obrzęk; od 05.03 przyjmuje antybiotyk doustny (nazwy nie pamięta).
+W wywiadzie - cukrzyca typu 2 leczona insuliną (mieszanka insulinowa 2 x dz.) i metforminą 1000 mg 2 x dz.; nadciśnienie tętnicze (ramipryl 5 mg 1 x dz.); otyłość; przewlekła niewydolność żylna kończyn dolnych.
+Alergii nie zgłasza. Nie pali. Mieszka z synem, samodzielna.
+
+BADANIE PRZEDMIOTOWE
+Stan ogólny średni. Masa ciała 96 kg, wzrost 160 cm.
+Przytomna, zorientowana auto- i allopsychicznie, kontakt logiczny.
+Skóra ciepła, wilgotna. Język suchy.
+Węzły chłonne obwodowe niepowiększone. Głowa i szyja bez zmian.
+Tachykardia ok. 104/min, CTK 108/62 mmHg.
+Klatka piersiowa symetryczna. Osłuchowo nad polami płucnymi szmer pęcherzykowy prawidłowy, bez zmian osłuchowych.
+Tony serca czyste, AS miarowa, przyspieszona.
+Brzuch otyły, miękki, niebolesny, bez objawów otrzewnowych, perystaltyka słyszalna.
+Podudzie lewe obrzęknięte, zaczerwienione od stawu skokowego do kolana, ocieplone, bardzo bolesne przy dotyku; na przedniej powierzchni dwa pęcherze z treścią surowiczą.
+Obrzęki podudzi obustronne, większe po stronie lewej.
+Objawy oponowe ujemne.
+
+BADANIA DODATKOWE PRZY PRZYJĘCIU
+Badania laboratoryjne w SOR 06.03.2026 (pobrano 20:20, autoryzacja 21:05):
+WBC 17,9 K/µl — leukocytoza.
+Hb 12,1 g/dl, PLT 168 K/µl — w normie.
+CRP 214,0 mg/l — znacznie podwyższone.
+Kreatynina 1,86 mg/dl, mocznik 68 mg/dl — podwyższone.
+Na 131 mmol/l — hiponatremia. K 4,8 mmol/l — w normie.
+Glukoza 338 mg/dl — hiperglikemia.
+Mleczany 2,8 mmol/l — nieznacznie podwyższone.
+Badania 07.03.2026 (pobrano 5:50, autoryzacja 7:40): WBC 21,4 K/µl, Hb 11,6 g/dl, PLT 142 K/µl, CRP 286,0 mg/l — narastanie parametrów zapalnych. Kreatynina 2,14 mg/dl, mocznik 84 mg/dl — narastanie. Na 130 mmol/l, K 5,1 mmol/l. Glukoza 296 mg/dl.
+W SOR podano: paracetamol 1 g i.v. (20:30), NaCl 0,9% 1000 ml i.v. (od 20:35), amoksycylinę z kwasem klawulanowym 1,2 g i.v. (21:20), insulinę 8 j. s.c. (21:25).
+
+UZASADNIENIE PRZYJĘCIA
+Zakażenie tkanek miękkich podudzia lewego u chorej z cukrzycą, ostre uszkodzenie nerek.
+
+ROZPOZNANIE WSTĘPNE
+Róża podudzia lewego (A46). Ostre uszkodzenie nerek. Cukrzyca typu 2 niewyrównana.
+
+ZALECENIA / PLAN
+Kontynuacja antybiotykoterapii i.v., nawadnianie, insulinoterapia wg glikemii. USG Doppler żył kończyny dolnej lewej. Kontrola badań jutro rano.
+Zlecenia w karcie zleceń.
+
+Zatwierdził: lek. ${lekarz_dyz_2}, specjalista chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_2}, 07.03.2026 14:50
+
+PRZEBIEG HOSPITALIZACJI
+
+09.03.2026 0:20  Wpis dyżurowy
+Wezwany do pacjentki o godz. 23:15 z powodu spadku ciśnienia i duszności.
+Pacjentka przytomna, spocona, tachypnoe ok. 28/min, AS 130/min, CTK 84/48 mmHg, SpO2 93% bez tlenu.
+Podudzie lewe i dolna 1/3 uda sinofioletowe, pęcherze z treścią krwistą, trzeszczenia podskórne, bolesność nieproporcjonalna do zmian.
+Gazometria: pH 7,29, mleczany 4,8 mmol/l.
+Rozp.: Podejrzenie martwiczego zapalenia powięzi podudzia lewego. Wstrząs septyczny.
+Zlecono: NaCl 0,9% 1000 ml i.v. we wlewie szybkim, tlen 4 l/min, meropenem 1 g i.v., posiewy krwi, badania cito, pomiary co 1 h.
+Konsultacja chirurgiczna — zgłoszona telefonicznie 0:40.
+Konsultacja anestezjologiczna — zgłoszona tel. 333 o 0:50, anestezjolog na bloku operacyjnym.
+Zatwierdził: lek. ${lekarz_dyz_3}, lekarz w trakcie specjalizacji z chorób wewnętrznych, PWZ ${pwz_lekarz_dyz_3}, 11.03.2026 7:45
+
+09.03.2026 2:30  Wpis dyżurowy — kontynuacja
+Bez poprawy.
+
+09.03.2026 8:30  Obserwacja lekarska
+Stan ogólny ciężki. Przytomna, w kontakcie logicznym.
+Tętno ok. 124/min, CTK 88/50 mmHg, SpO2 94% przy tlenie 4 l/min, diureza ok. 15 ml/h.
+Zmiany na podudziu i udzie lewym jak w nocy.
+Zakwalifikowana przez chirurga do pilnego zabiegu operacyjnego, przez anestezjologa do OAiIT po zabiegu — brak wolnego stanowiska.
+Kontynuacja meropenemu i klindamycyny, płynoterapia (PWE 1000 ml).
+Syn pacjentki poinformowany telefonicznie o stanie zdrowia i planowanym zabiegu.
+Zatwierdził: lek. ${lekarz_1}, specjalista chorób wewnętrznych, PWZ ${pwz_lekarz_1}, 09.03.2026 9:25
+
+09.03.2026 13:30  Przekazanie na Blok Operacyjny
+Pacjentka przekazana na Blok Operacyjny do pilnego zabiegu (nekrektomia, fasciotomia). Po zabiegu przeniesienie do OAiIT.
+Zatwierdził: lek. ${lekarz_1}, specjalista chorób wewnętrznych, PWZ ${pwz_lekarz_1}, 09.03.2026 13:45
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 25.03.2026 9:03, wydrukował: ${login_wydruku}

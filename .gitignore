@@ -1,0 +1,50 @@
+# Git has no trailing comments: a comment after a pattern becomes part of the
+# pattern and the line silently stops matching. Comments stay on their own lines.
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Leak-guard (.ai/rules/data-handling.md) ---------------------------------
+# Secrets: only .env.example with placeholder values is committed.
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+# Never real data. If anything real ever lands on this machine, it stays here, out of git.
+data/
+# Runtime output: call log, exports, local state.
+var/
+# Offline install set, rebuilt from the lock file, not versioned, and a set being built.
+vendor/wheels/
+vendor/wheels.new/
+# Container images of the offline set (docker save), with their digest records.
+vendor/images/
+# Embedder model files (GGUF) of the offline set, with their SHA-256 records.
+vendor/models/
+# The frontend's npm cache, its offline set (scripts/fetch-explorer-deps.sh).
+vendor/npm-cache/
+# Playwright's headless Chromium for the explorer's e2e tests (scripts/fetch-playwright.sh).
+vendor/ms-playwright/
+
+# --- Python tooling ----------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# --- Node / Angular ----------------------------------------------------------
+node_modules/
+app/frontend/node_modules/
+app/frontend/dist/
+app/frontend/.angular/
+
+# --- Supabase ----------------------------------------------------------------
+supabase/.branches/
+supabase/.temp/

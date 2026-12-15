@@ -1,0 +1,3094 @@
+# GENERATED FILE. Do not edit by hand.
+# Controlled vocabularies of the case schema: copies of the ids in the research notes, with
+# the version and source of each block. Regenerate (and review the diff) with:
+#
+#   app/backend/.venv/bin/python scripts/build-vocabularies.py
+#
+# "other" is not an item of any vocabulary: the schema handles it for doc_type.
+# Items listed in scripts/vocabularies/own-wording.yaml carry the project's own wording in
+# place of the research text; that file names the source of each.
+schema_version: 1
+doc_type:
+  version: cc6b78611076
+  sources:
+  - root: notes
+    path: _evidence3/D-ABCFG.md
+    sha256: 21e4616556950a5c6804a027e5dd7bdc641f2342ae0737bbc40c21e5dd84f75a
+  - root: repo
+    path: scripts/vocabularies/doc-type-additions.yaml
+    sha256: 945166be45d2308dcb59ad0029b512a0b752c955778dd48d2ead93bd6b390af9
+  extracted: '2026-10-26'
+  count: 53
+  items:
+  - id: doc.karta_segregacji_medycznej
+    kind: doc
+    name_pl: Karta segregacji medycznej (SOR)
+    name_en: Emergency-department triage record
+  - id: doc.historia_choroby
+    kind: doc
+    name_pl: Historia choroby (admission and course parts)
+    name_en: Inpatient chart
+  - id: doc.historia_choroby_zgon
+    kind: doc
+    name_pl: 'Historia choroby: część wypisowa przy zgonie'
+    name_en: Death section of the chart
+  - id: doc.epikryza
+    kind: doc
+    name_pl: Epikryza
+    name_en: Closing narrative of the stay, for discharge or death
+  - id: doc.karta_informacyjna_z_leczenia_szpitalnego
+    kind: doc
+    name_pl: Karta informacyjna z leczenia szpitalnego (death variant)
+    name_en: Discharge or death information card
+  - id: doc.karta_zlecen_lekarskich
+    kind: doc
+    name_pl: Karta zleceń lekarskich
+    name_en: Physician order sheet
+  - id: doc.karta_obserwacji
+    kind: doc
+    name_pl: Karta obserwacji
+    name_en: Observation chart
+  - id: doc.karta_goraczkowa
+    kind: doc
+    name_pl: Karta gorączkowa
+    name_en: Temperature chart
+  - id: doc.karta_indywidualnej_opieki_pielegniarskiej
+    kind: doc
+    name_pl: Karta indywidualnej opieki pielęgniarskiej
+    name_en: Individual nursing care record
+  - id: doc.wykaz_raportow_lekarskich
+    kind: doc
+    name_pl: Wykaz raportów lekarskich
+    name_en: Physician report book
+  - id: doc.wykaz_raportow_pielegniarskich
+    kind: doc
+    name_pl: Wykaz raportów pielęgniarskich
+    name_en: Nursing report book
+  - id: doc.wykaz_glowny_przyjec_i_wypisow
+    kind: doc
+    name_pl: Wykaz główny przyjęć i wypisów
+    name_en: Main admission and discharge register
+  - id: doc.wykaz_chorych_oddzialu
+    kind: doc
+    name_pl: Wykaz chorych oddziału
+    name_en: Ward patient register, "ruch chorych" in practice
+  - id: doc.karta_przebiegu_znieczulenia
+    kind: doc
+    name_pl: Karta przebiegu znieczulenia
+    name_en: Anaesthesia record
+  - id: doc.protokol_operacyjny
+    kind: doc
+    name_pl: Protokół operacyjny
+    name_en: Operative protocol
+  - id: doc.okoloperacyjna_karta_kontrolna
+    kind: doc
+    name_pl: Okołooperacyjna karta kontrolna
+    name_en: Perioperative surgical-safety checklist
+  - id: doc.wykaz_bloku_operacyjnego
+    kind: doc
+    name_pl: Wykaz bloku operacyjnego (and wykaz zabiegów)
+    name_en: Operating-theatre register (and procedures register)
+  - id: doc.karta_intensywnej_terapii
+    kind: doc
+    name_pl: Karta intensywnej terapii (OAiIT chart; the name is a label, not a statutory term)
+    name_en: Intensive-care chart
+  - id: doc.wyniki_badan_laboratoryjnych
+    kind: doc
+    name_pl: Wyniki badań laboratoryjnych wraz z opisem
+    name_en: Laboratory results with report
+  - id: doc.opis_badania_diagnostycznego
+    kind: doc
+    name_pl: Opis badania diagnostycznego
+    name_en: Imaging or other diagnostic report
+  - id: doc.wynik_konsultacji
+    kind: doc
+    name_pl: Wynik konsultacji
+    name_en: Consultation result
+  - id: doc.karta_medycznych_czynnosci_ratunkowych
+    kind: doc
+    name_pl: Karta medycznych czynności ratunkowych (KMCR)
+    name_en: Ambulance (pre-hospital) record
+  - id: doc.zgody_i_oswiadczenia_pacjenta
+    kind: doc
+    name_pl: Zgody i oświadczenia pacjenta
+    name_en: Patient's consents and statements
+  - id: doc.dokumentacja_pacjenta_spoza_szpitala
+    kind: doc
+    name_pl: Dokumentacja pacjenta spoza szpitala
+    name_en: Documents the patient brought
+  - id: doc.protokol_stwierdzenia_smierci_mozgu
+    kind: doc
+    name_pl: Protokół stwierdzenia śmierci mózgu
+    name_en: Brain-death determination record
+  - id: doc.karta_zgonu
+    kind: doc
+    name_pl: Karta zgonu (three parts, including the statistical part III)
+    name_en: Death certificate
+  - id: doc.sprzeciw_wobec_sekcji
+    kind: doc
+    name_pl: Sprzeciw wobec sekcji
+    name_en: Objection to autopsy
+  - id: doc.protokol_badania_sekcyjnego
+    kind: doc
+    name_pl: Protokół badania sekcyjnego
+    name_en: Autopsy report
+  - id: doc.ocena_rozbieznosci_rozpoznan
+    kind: doc
+    name_pl: Ocena rozbieżności między rozpoznaniem klinicznym a anatomopatologicznym
+    name_en: Comparison of clinical and pathological diagnosis
+  - id: doc.zawiadomienie_o_podejrzeniu_przestepstwa
+    kind: doc
+    name_pl: Zawiadomienie o podejrzeniu przestępstwa lub choroby zakaźnej
+    name_en: Notification of a suspected crime or notifiable disease
+  - id: doc.zgloszenie_zdarzenia_niepozadanego
+    kind: doc
+    name_pl: Zgłoszenie zdarzenia niepożądanego
+    name_en: Adverse-event report
+  - id: doc.rejestr_zdarzen_niepozadanych
+    kind: doc
+    name_pl: Rejestr zdarzeń niepożądanych
+    name_en: Internal adverse-event register
+  - id: doc.protokol_z_przegladu_zgonu
+    kind: doc
+    name_pl: Protokół z przeglądu zgonu (M&M, committee minutes)
+    name_en: Mortality-review or committee minutes
+  - id: doc.notatka_sluzbowa
+    kind: doc
+    name_pl: Notatka służbowa
+    name_en: Staff memo
+  - id: doc.wyjasnienia_pracownika
+    kind: doc
+    name_pl: Wyjaśnienia pracownika
+    name_en: Employee explanation
+  - id: doc.wezwanie_rzecznika_praw_pacjenta
+    kind: doc
+    name_pl: Wezwanie Rzecznika Praw Pacjenta o wyjaśnienia i dokumenty
+    name_en: Patient Ombudsman request after a death claim
+  - id: src.grafik_dyzurow
+    kind: src
+    name_pl: Grafik dyżurów (planned duty roster, "rota")
+    name_en: null
+  - id: src.ewidencja_czasu_pracy
+    kind: src
+    name_pl: Ewidencja czasu pracy (record of actual hours worked)
+    name_en: null
+  - id: src.ruch_chorych
+    kind: src
+    name_pl: 'Ruch chorych: admission, transfer and discharge data (see doc.wykaz_glowny_przyjec_i_wypisow,
+      doc.wykaz_chorych_oddzialu)'
+    name_en: null
+  - id: src.ksiegi_raportow
+    kind: src
+    name_pl: Księgi raportów lekarskich i pielęgniarskich (see doc.wykaz_raportow_lekarskich, doc.wykaz_raportow_pielegniarskich)
+    name_en: null
+  - id: src.ksiega_raportow_starszego_lekarza_dyzurnego
+    kind: src
+    name_pl: Księga raportów Starszego Lekarza Dyżurnego Szpitala (senior duty physician's book)
+    name_en: null
+  - id: src.dokumentacja_wezwan_resuscytacyjnych
+    kind: src
+    name_pl: Records of a rapid-response or resuscitation call
+    name_en: null
+  - id: src.dokumentacja_apteki_szpitalnej
+    kind: src
+    name_pl: Hospital pharmacy dispensing and ward stock records
+    name_en: null
+  - id: src.slad_audytowy_his_i_laboratorium
+    kind: src
+    name_pl: Audit trail of the HIS and of the laboratory system (who created or changed an entry, and
+      when)
+    name_en: null
+  - id: src.dzienniki_aparatury_medycznej
+    kind: src
+    name_pl: Equipment, maintenance and calibration logs (monitors, pumps, ventilators)
+    name_en: null
+  - id: src.zgloszenia_i_rejestr_zdarzen_niepozadanych
+    kind: src
+    name_pl: Internal adverse-event reports and register (see doc.zgloszenie_zdarzenia_niepozadanego,
+      doc.rejestr_zdarzen_niepozadanych)
+    name_en: null
+  - id: src.dokumentacja_dyspozytorni_i_nagrania_zgloszen
+    kind: src
+    name_pl: Dispatch record and recording of the emergency call (the ambulance card is doc.karta_medycznych_czynnosci_ratunkowych)
+    name_en: null
+  - id: src.wyjasnienia_pracownikow
+    kind: src
+    name_pl: Staff statements, "wyjaśnienia pracownika" and "notatka służbowa" (see doc.wyjasnienia_pracownika,
+      doc.notatka_sluzbowa)
+    name_en: null
+  - id: src.notatki_z_wywiadow
+    kind: src
+    name_pl: Interview notes (the reviewer's own notes of conversations)
+    name_en: null
+  - id: src.korespondencja_elektroniczna_personelu
+    kind: src
+    name_pl: E-mail and messenger exchanges between staff
+    name_en: null
+  - id: src.skargi_rodziny_i_korespondencja_rzecznika
+    kind: src
+    name_pl: Family complaint and Rzecznik Praw Pacjenta correspondence
+    name_en: null
+  - id: src.sekcja_zwlok_i_ocena_rozbieznosci
+    kind: src
+    name_pl: Autopsy report and the clinical-pathological comparison (see doc.protokol_badania_sekcyjnego,
+      doc.ocena_rozbieznosci_rozpoznan)
+    name_en: null
+  - id: src.odpowiedz_operatora
+    kind: src
+    name_pl: Odpowiedź operatora na pozycję listy „do wyjaśnienia”
+    name_en: Operator's written answer to an item of the "to clarify" list
+role_id:
+  version: 67e28865a9ae
+  sources:
+  - root: notes
+    path: extract/roles.yaml
+    sha256: cbe5f8c79222f9bf5c88c3a3f8931b5595fdaed6d58b2b9e74633a87b626a28f
+  - root: notes
+    path: _evidence3/D-ABCFG.md
+    sha256: 21e4616556950a5c6804a027e5dd7bdc641f2342ae0737bbc40c21e5dd84f75a
+  - root: repo
+    path: scripts/vocabularies/role-mapping.yaml
+    sha256: ddf4750bae9c2b5664fe42e74b448f9a5e194614a2822d14f53524ad74efae7e
+  extracted: '2026-10-26'
+  count: 38
+  items:
+  - id: role.kierownik_podmiotu_leczniczego
+    name_pl: kierownik podmiotu leczniczego (dyrektor, prezes zarządu)
+    name_en: head of the healthcare entity (director, management-board chair)
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.kierownik_podmiotu
+    mapping_status: null
+  - id: role.dyrektor_ds_medycznych
+    name_pl: dyrektor do spraw medycznych (zastępca kierownika ds. lecznictwa)
+    name_en: medical director
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.naczelna_pielegniarka
+    name_pl: naczelna pielęgniarka (przełożona pielęgniarek; in some hospitals dyrektor do spraw pielęgniarstwa)
+    name_en: chief nurse (director of nursing)
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.ordynator
+    name_pl: ordynator (lekarz kierujący oddziałem)
+    name_en: head of a medical ward (consultant in charge of the department)
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.kierownik_oddzialu
+    - role.lekarz_kierujacy_oddzialem
+    mapping_status: null
+  - id: role.pielegniarka_oddzialowa
+    name_pl: pielęgniarka oddziałowa (położna oddziałowa)
+    name_en: ward nurse manager (head nurse)
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.lekarz_prowadzacy
+    name_pl: lekarz prowadzący (lekarz odpowiedzialny za leczenie pacjenta)
+    name_en: attending physician (physician responsible for the patient's treatment)
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.lekarz_dyzurny
+    name_pl: lekarz dyżurny
+    name_en: physician on duty
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.lekarz_konsultant
+    name_pl: lekarz konsultant (lekarz specjalista wezwany do konsultacji)
+    name_en: consulting specialist
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.lekarz_stwierdzajacy_zgon
+    name_pl: lekarz stwierdzający zgon i wystawiający kartę zgonu
+    name_en: physician who certifies the death and issues the death certificate
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.lekarz_wystawiajacy_karte_zgonu
+    mapping_status: null
+  - id: role.lekarz_anestezjolog
+    name_pl: lekarz anestezjolog
+    name_en: anaesthetist
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.anestezjolog
+    mapping_status: null
+  - id: role.lekarz_operator
+    name_pl: lekarz wykonujący zabieg (operator)
+    name_en: operating physician
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.chirurg_operujacy
+    mapping_status: null
+  - id: role.pielegniarka_opiekujaca_sie_pacjentem
+    name_pl: pielęgniarka sprawująca opiekę nad pacjentem (pielęgniarka dyżurna)
+    name_en: nurse caring for the patient (nurse on duty)
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.pielegniarka_dyzurna
+    - role.pielegniarka_odcinkowa
+    mapping_status: accepted
+  - id: role.lekarz_patomorfolog
+    name_pl: lekarz patomorfolog (lekarz wykonujący sekcję zwłok)
+    name_en: pathologist (physician performing the autopsy)
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.lekarz_wykonujacy_sekcje_zwlok
+    - role.patomorfolog
+    mapping_status: null
+  - id: role.kierownik_apteki_szpitalnej
+    name_pl: kierownik apteki szpitalnej (farmaceuta szpitalny)
+    name_en: head of the hospital pharmacy (hospital pharmacist)
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.specjalista_ds_epidemiologii
+    name_pl: specjalista do spraw epidemiologii (pielęgniarka epidemiologiczna)
+    name_en: infection-control specialist (infection-control nurse)
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.inzynier_biomedyczny
+    name_pl: inżynier biomedyczny (inżynier medyczny; dział aparatury medycznej)
+    name_en: biomedical engineer (medical-equipment service)
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.dzial_aparatury_medycznej
+    mapping_status: null
+  - id: role.informatyk_szpitalny
+    name_pl: informatyk (administrator systemu HIS)
+    name_en: hospital IT specialist (administrator of the hospital information system)
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.dzial_informatyki
+    mapping_status: null
+  - id: role.statystyk_medyczny
+    name_pl: statystyk medyczny
+    name_en: medical statistician
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.pracownik_socjalny
+    name_pl: pracownik socjalny (szpitalny)
+    name_en: hospital social worker
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.psycholog_kliniczny
+    name_pl: psycholog kliniczny
+    name_en: clinical psychologist
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.kierownik_dzialu_kadr
+    name_pl: kierownik działu kadr i organizacji pracy (kadry, grafiki)
+    name_en: head of HR and work organisation
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.dzial_kadr
+    mapping_status: null
+  - id: role.inspektor_ochrony_danych
+    name_pl: inspektor ochrony danych (IOD)
+    name_en: data protection officer
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.zespol_jakosci
+    name_pl: zespół jakości (zespół ds. jakości, zespół ds. analizy zdarzeń niepożądanych / zgonów)
+    name_en: quality team (adverse-event or death-analysis team)
+    kind: hospital_post
+    origin: T4
+    aliases:
+    - role.zespol_ds_analizy_zdarzen_niepozadanych
+    - role.zespol_ds_analizy_zgonow
+    mapping_status: null
+  - id: role.rada_spoleczna
+    name_pl: rada społeczna
+    name_en: social council (advisory body of a public hospital)
+    kind: hospital_post
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.podmiot_tworzacy
+    name_pl: 'podmiot tworzący (organ założycielski: samorząd, uczelnia, minister)'
+    name_en: founding body
+    kind: external_body
+    origin: T4
+    aliases: []
+    mapping_status: null
+  - id: role.lider_zespolu
+    name_pl: lider zespołu
+    name_en: review team leader
+    kind: team_function
+    origin: T2
+    aliases: []
+    mapping_status: null
+  - id: role.osoba_odpowiedzialna_za_realizacje
+    name_pl: osoba odpowiedzialna za realizację (właściciel działania)
+    name_en: action owner
+    kind: team_function
+    origin: T2
+    aliases: []
+    mapping_status: null
+  - id: role.klinicysta
+    name_pl: klinicysta
+    name_en: clinician (PJ8.2 reviewer)
+    kind: team_function
+    origin: T2
+    aliases: []
+    mapping_status: null
+  - id: role.pelnomocnik_ds_jakosci
+    name_pl: pełnomocnik ds. jakości (ds. systemu zarządzania jakością)
+    name_en: quality officer (the assistant's primary user)
+    kind: hospital_post
+    origin: T2
+    aliases: []
+    mapping_status: null
+  - id: role.osoba_bliska
+    name_pl: osoba bliska pacjenta
+    name_en: patient's next of kin
+    kind: external_body
+    origin: T2
+    aliases: []
+    mapping_status: null
+  - id: role.rzecznik_praw_pacjenta
+    name_pl: Rzecznik Praw Pacjenta
+    name_en: Patient Ombudsman (external trigger)
+    kind: external_body
+    origin: T2
+    aliases: []
+    mapping_status: null
+  - id: role.starszy_lekarz_dyzurny_szpitala
+    name_pl: Starszy Lekarz Dyżurny Szpitala
+    name_en: senior duty physician of the whole hospital
+    kind: hospital_post
+    origin: brief3
+    aliases: []
+    mapping_status: accepted
+  - id: role.lekarz_sor
+    name_pl: lekarz SOR
+    name_en: emergency-department physician
+    kind: hospital_post
+    origin: brief3
+    aliases: []
+    mapping_status: accepted
+  - id: role.koordynator_okoloperacyjnej_karty_kontrolnej
+    name_pl: koordynator okołooperacyjnej karty kontrolnej
+    name_en: coordinator of the perioperative checklist
+    kind: hospital_post
+    origin: brief3
+    aliases: []
+    mapping_status: accepted
+  - id: role.sekretarka_medyczna
+    name_pl: sekretarka medyczna
+    name_en: medical secretary, ward administrative clerk
+    kind: hospital_post
+    origin: brief3
+    aliases: []
+    mapping_status: accepted
+  - id: role.ratownik_medyczny
+    name_pl: ratownik medyczny
+    name_en: paramedic
+    kind: hospital_post
+    origin: brief3
+    aliases: []
+    mapping_status: accepted
+  - id: role.diagnosta_laboratoryjny
+    name_pl: diagnosta laboratoryjny
+    name_en: clinical laboratory scientist
+    kind: hospital_post
+    origin: brief3
+    aliases: []
+    mapping_status: accepted
+  - id: role.pelnomocnik_do_spraw_praw_pacjenta
+    name_pl: pełnomocnik do spraw praw pacjenta
+    name_en: patient-rights officer, an optional post
+    kind: hospital_post
+    origin: brief3
+    aliases: []
+    mapping_status: accepted
+gap_type:
+  version: 775f5a942141
+  sources:
+  - root: notes
+    path: _evidence3/D-ABCFG.md
+    sha256: 21e4616556950a5c6804a027e5dd7bdc641f2342ae0737bbc40c21e5dd84f75a
+  extracted: '2026-10-26'
+  count: 17
+  items:
+  - id: gap.ustne_przekazanie_pacjenta
+    label_en: What was said at a verbal handover (SOR to ward, ward to OAiIT, shift to shift)
+    who_knows:
+    - role.lekarz_dyzurny
+    - role.pielegniarka_opiekujaca_sie_pacjentem
+    - role.lekarz_anestezjolog
+  - id: gap.konsultacje_telefoniczne
+    label_en: Telephone consultations
+    who_knows:
+    - role.lekarz_dyzurny
+    - role.lekarz_konsultant
+    - role.starszy_lekarz_dyzurny_szpitala
+  - id: gap.powod_decyzji
+    label_en: The reason behind a decision (why a test was not ordered, why the transfer waited, why the
+      patient was not escalated)
+    who_knows:
+    - role.lekarz_prowadzacy
+    - role.lekarz_dyzurny
+    - role.lekarz_anestezjolog
+    - role.ordynator
+  - id: gap.nieudana_eskalacja
+    label_en: An escalation that failed (a nurse called and nobody came; a call went to the wrong person)
+    who_knows:
+    - role.pielegniarka_opiekujaca_sie_pacjentem
+    - role.lekarz_dyzurny
+    - role.pielegniarka_oddzialowa
+  - id: gap.obciazenie_i_obsada
+    label_en: Workload as felt, and who actually covered the shift
+    who_knows:
+    - role.pielegniarka_oddzialowa
+    - role.ordynator
+    - role.kierownik_dzialu_kadr
+  - id: gap.zdarzenia_miedzy_obserwacjami
+    label_en: What happened between two observations
+    who_knows:
+    - role.pielegniarka_opiekujaca_sie_pacjentem
+  - id: gap.wywiad_przedszpitalny
+    label_en: The pre-hospital history and the patient's baseline
+    who_knows:
+    - role.ratownik_medyczny
+    - role.lekarz_sor
+    - role.osoba_bliska
+  - id: gap.spostrzezenia_rodziny
+    label_en: The family's observations and concerns
+    who_knows:
+    - role.osoba_bliska
+    - role.lekarz_prowadzacy
+    - role.pielegniarka_opiekujaca_sie_pacjentem
+  - id: gap.zlecenie_ustne_w_stanie_naglym
+    label_en: A verbal order given in an emergency
+    who_knows:
+    - role.lekarz_dyzurny
+    - role.pielegniarka_opiekujaca_sie_pacjentem
+    - role.ratownik_medyczny
+  - id: gap.przebieg_resuscytacji
+    label_en: A resuscitation as it happened (who arrived, when, who decided to stop)
+    who_knows:
+    - role.lekarz_dyzurny
+    - role.lekarz_anestezjolog
+  - id: gap.dostepnosc_lozka_oait
+    label_en: Whether an ICU bed was available and who decided
+    who_knows:
+    - role.lekarz_anestezjolog
+    - role.ordynator
+    - role.starszy_lekarz_dyzurny_szpitala
+  - id: gap.leki_podane_a_zlecone
+    label_en: Medication actually given versus ordered
+    who_knows:
+    - role.pielegniarka_opiekujaca_sie_pacjentem
+    - role.pielegniarka_oddzialowa
+    - role.kierownik_apteki_szpitalnej
+  - id: gap.ograniczenie_leczenia_i_dnr
+    label_en: Limitation-of-treatment and "do not resuscitate" reasoning and the patient's wishes
+    who_knows:
+    - role.lekarz_prowadzacy
+    - role.ordynator
+    - role.osoba_bliska
+  - id: gap.zmeczenie_i_godziny_pracy
+    label_en: Fatigue and hours already worked
+    who_knows:
+    - role.kierownik_dzialu_kadr
+  - id: gap.nieformalne_rozmowy_po_zdarzeniu
+    label_en: Informal talk afterwards (the immediate reaction, second thoughts)
+    who_knows: []
+  - id: gap.informacja_dla_rodziny
+    label_en: What the family was told, and what they understood
+    who_knows:
+    - role.lekarz_prowadzacy
+    - role.lekarz_dyzurny
+    - role.pielegniarka_opiekujaca_sie_pacjentem
+    - role.osoba_bliska
+  - id: gap.przyczyny_cienkiego_zapisu
+    label_en: 'Why a record is thin: reasons for late or missing entries'
+    who_knows:
+    - role.lekarz_prowadzacy
+    - role.pielegniarka_oddzialowa
+    - role.ordynator
+brief1_question:
+  version: 5e9700fdbe4c
+  sources:
+  - root: notes
+    path: _evidence/D-E.md
+    sha256: 178ffe27e7253a8e924dbb9bd37dad4eef0a7da0308763dca6e14cf3763cf0e1
+  - root: repo
+    path: scripts/vocabularies/own-wording.yaml
+    sha256: 70643e9c7037a5a079415155e3cc3ac2526191dc063b23b35bbf6d30bf863ae0
+  extracted: '2026-12-13'
+  count: 104
+  items:
+  - id: Q1
+    section: 1.1 Case identification and admission/death timestamps
+    text_en: What is the pseudonymous case key for this death?
+  - id: Q2
+    section: 1.1 Case identification and admission/death timestamps
+    text_en: On what date and at what time was the patient admitted?
+  - id: Q3
+    section: 1.1 Case identification and admission/death timestamps
+    text_en: On what date and at what time was death certified (*stwierdzenie zgonu*)?
+  - id: Q4
+    section: 1.1 Case identification and admission/death timestamps
+    text_en: Through which ward(s) did the patient pass during the stay, with transfer timestamps?
+  - id: Q5
+    section: 1.1 Case identification and admission/death timestamps
+    text_en: To which ward is the death attributed?
+  - id: Q6
+    section: 1.2 Dimension 2 — age, sex
+    text_en: What is the patient's age at death, in completed years?
+  - id: Q7
+    section: 1.2 Dimension 2 — age, sex
+    text_en: What is the patient's sex?
+  - id: Q8
+    section: 1.3 Dimension 3 — admission mode (*tryb przyjęcia*)
+    text_en: Was the admission mode *planowy*, *pilny*, or *nagły*? — the three values are fixed in the
+      standard's own text
+  - id: Q9
+    section: 1.4 Dimension 4 — treatment type (*rodzaj leczenia*)
+    text_en: Was any procedure (*zabieg*) performed during the admission?
+  - id: Q10
+    section: 1.4 Dimension 4 — treatment type (*rodzaj leczenia*)
+    text_en: Is the treatment classified as *zachowawcze* or *zabiegowe*?
+  - id: Q11
+    section: 1.5 Dimension 5 — length of stay (*czas pobytu*)
+    text_en: What is the length of stay, computed as Q3 − Q2 (retain hours if < 24 h)?
+  - id: Q12
+    section: 1.6 Dimension 6 — causes of death (*przyczyny zgonów*)
+    text_en: What is the immediate cause of death (*przyczyna bezpośrednia*) and its ICD-10 code?
+  - id: Q13
+    section: 1.6 Dimension 6 — causes of death (*przyczyny zgonów*)
+    text_en: What is the intermediate/contributing cause (*przyczyna wtórna*) and its ICD-10 code?
+  - id: Q14
+    section: 1.6 Dimension 6 — causes of death (*przyczyny zgonów*)
+    text_en: What is the underlying cause (*przyczyna wyjściowa*) and its ICD-10 code?
+  - id: Q15
+    section: 1.6 Dimension 6 — causes of death (*przyczyny zgonów*)
+    text_en: Does any of Q12–Q14 fall on the ICD-10 ill-defined / "garbage code" list?
+  - id: Q16
+    section: 1.6 Dimension 6 — causes of death (*przyczyny zgonów*)
+    text_en: Is there a documented inconsistency between the underlying cause (Q14) and the immediate
+      cause (Q12)?
+  - id: Q17
+    section: 1.6 Dimension 6 — causes of death (*przyczyny zgonów*)
+    text_en: What is the clinical causal diagnosis recorded before any autopsy, and its ICD-10 code?
+  - id: Q18
+    section: 1.7 Dimension 7 — autopsy and clinico-pathological concordance
+    text_en: Was an autopsy (*badanie sekcyjne*) performed?
+  - id: Q19
+    section: 1.7 Dimension 7 — autopsy and clinico-pathological concordance
+    text_en: What is the interval between certification of death (Q3) and the start of the autopsy?
+  - id: Q20
+    section: 1.7 Dimension 7 — autopsy and clinico-pathological concordance
+    text_en: Does that interval meet the statutory ≥ 12-hour minimum (art. 32 ust. 1 u.d.l.), or was a
+      documented organ/tissue-retrieval waiver recorded?
+  - id: Q21
+    section: 1.7 Dimension 7 — autopsy and clinico-pathological concordance
+    text_en: What is the autopsy diagnosis (*rozpoznanie autopsyjne*) and its ICD-10 code?
+  - id: Q22
+    section: 1.7 Dimension 7 — autopsy and clinico-pathological concordance
+    text_en: What was the result of post-mortem toxicology testing, if performed?
+  - id: Q23
+    section: 1.7 Dimension 7 — autopsy and clinico-pathological concordance
+    text_en: '*(not a pipeline question)* Grade the concordance between Q17 and Q21/Q22.'
+  - id: Q24
+    section: 1.8 Peri-procedural routing and adverse-event/SAC routing (computed on every death; feed
+      PJ8.2 and BP1.4)
+    text_en: Did death occur in the window from anaesthesia (or procedure start, if none) to discharge
+      — *zgon okołozabiegowy* per the standard's own definition?
+  - id: Q25
+    section: 1.8 Peri-procedural routing and adverse-event/SAC routing (computed on every death; feed
+      PJ8.2 and BP1.4)
+    text_en: If Q24 = yes, is the procedure documented as palliative in intent (*zabieg paliatywny*)?
+  - id: Q26
+    section: 1.8 Peri-procedural routing and adverse-event/SAC routing (computed on every death; feed
+      PJ8.2 and BP1.4)
+    text_en: If Q24 = yes, was the procedure emergency/life-saving (*nagły, w celu ratowania życia*) or
+      planned (*planowy*)?
+  - id: Q27
+    section: 1.8 Peri-procedural routing and adverse-event/SAC routing (computed on every death; feed
+      PJ8.2 and BP1.4)
+    text_en: Is there a linked adverse-event report (*zdarzenie niepożądane*) for this death?
+  - id: Q28
+    section: 1.8 Peri-procedural routing and adverse-event/SAC routing (computed on every death; feed
+      PJ8.2 and BP1.4)
+    text_en: What SAC score (1/2/3) has been assigned to the linked adverse event, if any?
+  - id: Q29
+    section: 1.9 Selection / candidate-generation triggers (product feature, not PJ8.1 text — validate
+      before shipping as compliance)
+    text_en: Did death follow a planned admission (Q8 = *planowy*)?
+  - id: Q30
+    section: 1.9 Selection / candidate-generation triggers (product feature, not PJ8.1 text — validate
+      before shipping as compliance)
+    text_en: Did death occur within 24 h of admission?
+  - id: Q31
+    section: 1.9 Selection / candidate-generation triggers (product feature, not PJ8.1 text — validate
+      before shipping as compliance)
+    text_en: Did death occur within 48 h of admission?
+  - id: Q32
+    section: 1.9 Selection / candidate-generation triggers (product feature, not PJ8.1 text — validate
+      before shipping as compliance)
+    text_en: Was clinico-pathological discordance found at autopsy (once Q23 is human-graded)?
+  - id: Q33
+    section: 1.9 Selection / candidate-generation triggers (product feature, not PJ8.1 text — validate
+      before shipping as compliance)
+    text_en: Did the patient have a documented learning disability?
+  - id: Q34
+    section: 1.9 Selection / candidate-generation triggers (product feature, not PJ8.1 text — validate
+      before shipping as compliance)
+    text_en: Did the patient have a documented serious mental illness?
+  - id: Q35
+    section: 1.9 Selection / candidate-generation triggers (product feature, not PJ8.1 text — validate
+      before shipping as compliance)
+    text_en: Was the patient under 18 years old?
+  - id: Q36
+    section: 1.9 Selection / candidate-generation triggers (product feature, not PJ8.1 text — validate
+      before shipping as compliance)
+    text_en: '*(not a pipeline question)* Did family or staff raise a documented concern about the quality
+      of care, before or after the death?'
+  - id: Q37
+    section: 1.9 Selection / candidate-generation triggers (product feature, not PJ8.1 text — validate
+      before shipping as compliance)
+    text_en: '*(not a pipeline question)* Might this death have been avoided? This is the idea by which
+      the standard PJ8.1 marks out the deaths that deserve particular attention in a review.'
+  - id: Q38
+    section: 2.1 Case framing
+    text_en: Which Layer-1 case does this deep-dive link to?
+  - id: Q39
+    section: 2.1 Case framing
+    text_en: What is the selection criterion / trigger evidence (which of Q29–Q37, or another stated reason)
+      that brought the case into Layer 2?
+  - id: Q40
+    section: 2.1 Case framing
+    text_en: Who took part in the review, and were the doctors who had a part in the patient's treatment
+      among them, as the standard PJ8.1 explicitly requires?
+  - id: Q41
+    section: 2.1 Case framing
+    text_en: What data sources were actually reviewed (record sections, protocols, rotas, incident reports,
+      interviews conducted)?
+  - id: Q42
+    section: 2.1 Case framing
+    text_en: What are the stated boundaries of the review — in scope and out of scope?
+  - id: Q43
+    section: 2.2 Chronology and clinical-parameter trajectory (the assembly beachhead)
+    text_en: Did the admission-and-initial-management phase (~first 24 h) apply to this case?
+  - id: Q44
+    section: 2.2 Chronology and clinical-parameter trajectory (the assembly beachhead)
+    text_en: Did the case involve a procedure (excluding IV cannulation)?
+  - id: Q45
+    section: 2.2 Chronology and clinical-parameter trajectory (the assembly beachhead)
+    text_en: Did the case involve perioperative care?
+  - id: Q46
+    section: 2.2 Chronology and clinical-parameter trajectory (the assembly beachhead)
+    text_en: Did the case involve an identifiable end-of-life-care phase?
+  - id: Q47
+    section: 2.2 Chronology and clinical-parameter trajectory (the assembly beachhead)
+    text_en: What is the full date/time-stamped chronology of events (a `Date & Time` | `Event` table)
+      across the admission?
+  - id: Q48
+    section: 2.2 Chronology and clinical-parameter trajectory (the assembly beachhead)
+    text_en: What is the vitals/early-warning-score trend across the admission, with timestamps?
+  - id: Q49
+    section: 2.2 Chronology and clinical-parameter trajectory (the assembly beachhead)
+    text_en: What key laboratory results and timestamps are on record?
+  - id: Q50
+    section: 2.2 Chronology and clinical-parameter trajectory (the assembly beachhead)
+    text_en: What escalation events occurred (referral, transfer, rapid-response/code call), with timestamps?
+  - id: Q51
+    section: 2.2 Chronology and clinical-parameter trajectory (the assembly beachhead)
+    text_en: Were any DNAR / limitation-of-treatment decisions documented, and at what date/time?
+  - id: Q52
+    section: 2.3 Complications register (PJ8.1's *powikłania* limb; PJ8.2's five systems where Q24 = yes)
+    text_en: What complications are documented, with onset time and the intervention each triggered?
+  - id: Q53
+    section: 2.3 Complications register (PJ8.1's *powikłania* limb; PJ8.2's five systems where Q24 = yes)
+    text_en: '[PJ8.2 only] Is there documented dysfunction of fluid/electrolyte balance?'
+  - id: Q54
+    section: 2.3 Complications register (PJ8.1's *powikłania* limb; PJ8.2's five systems where Q24 = yes)
+    text_en: '[PJ8.2 only] Is there documented dysfunction of the circulatory system?'
+  - id: Q55
+    section: 2.3 Complications register (PJ8.1's *powikłania* limb; PJ8.2's five systems where Q24 = yes)
+    text_en: '[PJ8.2 only] Is there documented dysfunction of the respiratory system?'
+  - id: Q56
+    section: 2.3 Complications register (PJ8.1's *powikłania* limb; PJ8.2's five systems where Q24 = yes)
+    text_en: '[PJ8.2 only] Is there documented dysfunction of haemostasis?'
+  - id: Q57
+    section: 2.3 Complications register (PJ8.1's *powikłania* limb; PJ8.2's five systems where Q24 = yes)
+    text_en: '[PJ8.2 only] Is there documented dysfunction of the immune system / infection?'
+  - id: Q58
+    section: 2.4 Record-completeness evidence
+    text_en: Are there missing notes, gaps in the observation chart, an absent discharge summary, or illegible/unsigned
+      entries?
+  - id: Q59
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Did the patient have a cardiac or respiratory arrest, or was the resuscitation team or the
+      rapid response team called? (GTT C2)
+  - id: Q60
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Counting from admission, was any blood culture positive at 48 hours or later? (GTT C4)
+  - id: Q61
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Did the haemoglobin or the haematocrit drop by 25 per cent or more? (GTT C6)
+  - id: Q62
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Did the patient have a fall in hospital, and does the record show an injury from it? (GTT
+      C7)
+  - id: Q63
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Does the record note a pressure ulcer? (GTT C8)
+  - id: Q64
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Was the patient moved to a place that gives a higher grade of care? (GTT C13)
+  - id: Q65
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Does the record note that a procedure of any kind led to a complication? (GTT C14)
+  - id: Q66
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Did a stool test for *C. difficile* come back positive in a patient who had received antibiotics
+      before it? (GTT M1)
+  - id: Q67
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Does the record show an INR above 6? (GTT M3)
+  - id: Q68
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Does the record show a glucose level under 50 mg/dl? (GTT M4)
+  - id: Q69
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Was the patient given naloxone? (GTT M9)
+  - id: Q70
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Did the patient die during an operation or after it? (GTT S6)
+  - id: Q71
+    section: 2.5 GTT-derived trigger screen (Cares + Medication modules; objective/threshold triggers
+      only — see flag row for why the rest are excluded)
+    text_en: Does the record show that the patient was sedated too deeply, or that a drug brought the
+      blood pressure too low? (GTT M11)
+  - id: Q72
+    section: 2.6 Care management problems — SJR's eight problem types (screening questions, source-tagged)
+    text_en: According to the record, did anything go wrong in examining the patient, in the tests, or
+      in reaching a diagnosis? This also covers risk screening for falls, pressure injury and venous thromboembolism.
+  - id: Q73
+    section: 2.6 Care management problems — SJR's eight problem types (screening questions, source-tagged)
+    text_en: According to the record, did anything go wrong with a drug or with oxygen, or with intravenous
+      fluids or electrolytes? Drugs used for anaesthesia are not counted here.
+  - id: Q74
+    section: 2.6 Care management problems — SJR's eight problem types (screening questions, source-tagged)
+    text_en: According to the record, did anything go wrong with the plan for treating and managing the
+      patient?
+  - id: Q75
+    section: 2.6 Care management problems — SJR's eight problem types (screening questions, source-tagged)
+    text_en: According to the record, did anything go wrong in treating an infection, or in preventing
+      infection and stopping its spread?
+  - id: Q76
+    section: 2.6 Care management problems — SJR's eight problem types (screening questions, source-tagged)
+    text_en: According to the record, did anything go wrong in connection with surgery or another invasive
+      procedure? Infection is not counted here.
+  - id: Q77
+    section: 2.6 Care management problems — SJR's eight problem types (screening questions, source-tagged)
+    text_en: 'According to the record, did anything go wrong in keeping watch on the patient''s condition:
+      a change that was missed or not acted on, observations that were not made, or no plan for them?'
+  - id: Q78
+    section: 2.6 Care management problems — SJR's eight problem types (screening questions, source-tagged)
+    text_en: According to the record, did anything go wrong in the attempt to resuscitate the patient
+      after the heart or the breathing stopped?
+  - id: Q79
+    section: 2.6 Care management problems — SJR's eight problem types (screening questions, source-tagged)
+    text_en: According to the record, did anything else go wrong that Q72 to Q78 do not cover, for instance
+      in communication or in how the work was organised?
+  - id: Q80
+    section: 2.7 Contributory factors — the record-derivable subset (London Protocol 2024, ~2 of 8 levels)
+    text_en: Does the record describe how ill the patient was and how complex the case was, for example
+      several coexisting diseases or a severity score taken at admission?
+  - id: Q81
+    section: 2.7 Contributory factors — the record-derivable subset (London Protocol 2024, ~2 of 8 levels)
+    text_en: Does the record note that staff and patient had trouble understanding each other, for example
+      that an interpreter was used or that the patient found explanations hard to follow?
+  - id: Q82
+    section: 2.7 Contributory factors — the record-derivable subset (London Protocol 2024, ~2 of 8 levels)
+    text_en: Does the record describe the patient's character or life circumstances, for example cognitive
+      impairment, living alone, or a safeguarding concern about the patient?
+  - id: Q83
+    section: 2.7 Contributory factors — the record-derivable subset (London Protocol 2024, ~2 of 8 levels)
+    text_en: Do the notes refer to any protocol or guideline, and do they record a departure from a protocol
+      they refer to?
+  - id: Q84
+    section: 2.7 Contributory factors — the record-derivable subset (London Protocol 2024, ~2 of 8 levels)
+    text_en: Did the test results arrive within the time that the record itself gives as expected for
+      them?
+  - id: Q85
+    section: 2.7 Contributory factors — the record-derivable subset (London Protocol 2024, ~2 of 8 levels)
+    text_en: Can the written messages between team members, such as handover notes and referral letters,
+      be found in the record, and are they complete?
+  - id: Q86
+    section: 2.8 Contributory factors — NOT-IN-RECORD (London Protocol 2024, the other ~6 of 8 levels)
+    text_en: How many staff were on duty on the ward at that time, and what grades and qualifications
+      did they hold?
+  - id: Q87
+    section: 2.8 Contributory factors — NOT-IN-RECORD (London Protocol 2024, the other ~6 of 8 levels)
+    text_en: How heavy was the staff's workload at that time, and how were their shifts arranged?
+  - id: Q88
+    section: 2.8 Contributory factors — NOT-IN-RECORD (London Protocol 2024, the other ~6 of 8 levels)
+    text_en: How do staff describe the way team members spoke to one another?
+  - id: Q89
+    section: 2.8 Contributory factors — NOT-IN-RECORD (London Protocol 2024, the other ~6 of 8 levels)
+    text_en: How do staff describe the supervision they worked under and the way they asked others for
+      help?
+  - id: Q90
+    section: 2.8 Contributory factors — NOT-IN-RECORD (London Protocol 2024, the other ~6 of 8 levels)
+    text_en: How do staff describe the way they backed each other up, whether they shared one picture
+      of what was happening, and how the team was set up?
+  - id: Q91
+    section: 2.8 Contributory factors — NOT-IN-RECORD (London Protocol 2024, the other ~6 of 8 levels)
+    text_en: Did equipment cause trouble through its design, through not being at hand when needed, or
+      through its upkeep?
+  - id: Q92
+    section: 2.8 Contributory factors — NOT-IN-RECORD (London Protocol 2024, the other ~6 of 8 levels)
+    text_en: Did the hospital's organisation, management or culture play a part, for example through staff
+      training, the money available, its structure, or the weight it gives to safety?
+  - id: Q93
+    section: 2.8 Contributory factors — NOT-IN-RECORD (London Protocol 2024, the other ~6 of 8 levels)
+    text_en: Did the regulation the hospital is subject to, or its ties with outside organisations, play
+      a part?
+  - id: Q94
+    section: 2.9 Avoidability — explicitly excluded from the pipeline
+    text_en: What is the avoidability score (1–6) and its justifying comment?
+  - id: Q95
+    section: 2.10 Actions / RCA² administrative fields (FACT — lintable)
+    text_en: Looked up in the table of the RCA² Action Hierarchy, is each action a stronger, an intermediate
+      or a weaker one?
+  - id: Q96
+    section: 2.10 Actions / RCA² administrative fields (FACT — lintable)
+    text_en: Which single person, identified by name, is accountable for each action?
+  - id: Q97
+    section: 2.10 Actions / RCA² administrative fields (FACT — lintable)
+    text_en: What deadline does each action have, and, where the action has been carried out, when was
+      it finished?
+  - id: Q98
+    section: 2.10 Actions / RCA² administrative fields (FACT — lintable)
+    text_en: Does each action have a process or outcome measure that names the compliance it should reach,
+      the period over which it will be followed, and what exactly it records?
+  - id: Q99
+    section: 2.10 Actions / RCA² administrative fields (FACT — lintable)
+    text_en: Did the leadership accept or reject each action, and is the reason recorded for every action
+      it rejected?
+  - id: Q100
+    section: 2.10 Actions / RCA² administrative fields (FACT — lintable)
+    text_en: Does every draft causal statement contain none of the six words on the list of disallowed
+      words (bad, careless, failed, inadequate, poor, wrong), and does each one link a cause to its effect
+      and that effect to the event?
+  - id: Q101
+    section: 2.10 Actions / RCA² administrative fields (FACT — lintable)
+    text_en: 'Was the review finished no later than 45 days after it began (RCA² Warning Sign #8)?'
+  - id: Q102
+    section: 2.11 Dissemination and de-identification (administrative, directly auditable)
+    text_en: Is there a distribution/acknowledgement record showing ward heads and hospital leadership
+      received the conclusions?
+  - id: Q103
+    section: 2.11 Dissemination and de-identification (administrative, directly auditable)
+    text_en: Is the final analysis free of *numer historii choroby*, PESEL, or other patient-identifying
+      data?
+  - id: Q104
+    section: 2.11 Dissemination and de-identification (administrative, directly auditable)
+    text_en: Is the final analysis free of information that could identify the professionals involved?
+checklist_item:
+  version: 2f680bdf50b9
+  sources:
+  - root: notes
+    path: extract/checklist.yaml
+    sha256: 63f341ae33db12209e722a55c080a8ec333280ff4d95c3b7f7596e92ac60a2a2
+  - root: repo
+    path: scripts/vocabularies/own-wording.yaml
+    sha256: 70643e9c7037a5a079415155e3cc3ac2526191dc063b23b35bbf6d30bf863ae0
+  extracted: '2026-12-13'
+  count: 139
+  items:
+  - id: chk.l1.case_key
+    question_pl: Jaki jest pseudonimowy identyfikator przypadku dla tego zgonu?
+    layer: L1
+    state: FACT
+    strength: null
+    in_pipeline: true
+    brief1_ref:
+      e: Q1
+      d:
+      - L1.01
+  - id: chk.l1.admission_datetime
+    question_pl: Kiedy (data i godzina) pacjent został przyjęty do szpitala?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q2
+      d:
+      - L1.08
+  - id: chk.l1.death_datetime
+    question_pl: Kiedy (data i godzina) stwierdzono zgon?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q3
+      d:
+      - L1.09
+  - id: chk.l1.ward_chain
+    question_pl: Przez jakie oddziały przechodził pacjent w czasie pobytu i kiedy go przekazywano (ścieżka
+      oddziałowa ze znacznikami czasu)?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q4
+      d:
+      - L1.03
+  - id: chk.l1.ward_of_death
+    question_pl: Do którego oddziału przypisano zgon?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q5
+      d:
+      - L1.02
+  - id: chk.l1.age_at_death
+    question_pl: Ile pełnych lat miał pacjent w chwili zgonu?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q6
+      d:
+      - L1.04
+  - id: chk.l1.sex
+    question_pl: Jaka jest płeć pacjenta (K/M)?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q7
+      d:
+      - L1.05
+  - id: chk.l1.admission_mode
+    question_pl: 'Jaki był tryb przyjęcia: planowy, pilny czy nagły?'
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q8
+      d:
+      - L1.06
+  - id: chk.l1.procedure_performed
+    question_pl: Czy w czasie pobytu wykonano jakikolwiek zabieg?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q9
+      d:
+      - L1.07
+  - id: chk.l1.treatment_type
+    question_pl: Czy leczenie zaklasyfikowano jako zachowawcze czy zabiegowe?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q10
+      d:
+      - L1.07
+  - id: chk.l1.length_of_stay
+    question_pl: Jaki był czas pobytu (od przyjęcia do stwierdzenia zgonu; w godzinach, gdy poniżej 24
+      h)?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q11
+      d:
+      - L1.10
+  - id: chk.l1.cause_immediate
+    question_pl: Jaka jest przyczynę bezpośrednią zgonu i jej kod ICD-10 (według karty zgonu)?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q12
+      d:
+      - L1.11
+  - id: chk.l1.cause_intermediate
+    question_pl: Jaka jest przyczynę wtórną zgonu i jej kod ICD-10 (według karty zgonu)?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q13
+      d:
+      - L1.12
+  - id: chk.l1.cause_underlying
+    question_pl: Jaka jest przyczynę wyjściową zgonu i jej kod ICD-10 (według karty zgonu)?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q14
+      d:
+      - L1.13
+  - id: chk.l1.garbage_code_flag
+    question_pl: Czy któraś z przyczyn zgonu z karty zgonu należy do listy nieużytecznych kodów ICD-10?
+    layer: L1
+    state: FACT
+    strength: null
+    in_pipeline: true
+    brief1_ref:
+      e: Q15
+      d:
+      - L1.14
+  - id: chk.l1.cause_inconsistency_flag
+    question_pl: Czy udokumentowano niespójność między przyczyną wyjściową a bezpośrednią?
+    layer: L1
+    state: SPLIT
+    strength: null
+    in_pipeline: true
+    brief1_ref:
+      e: Q16
+      d:
+      - L1.15
+  - id: chk.l1.clinical_causal_diagnosis
+    question_pl: Jakie było rozpoznanie kliniczne przyczynowe przed sekcją i jaki jest jego kod ICD-10?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q17
+      d:
+      - L1.16
+  - id: chk.l1.autopsy_status
+    question_pl: Czy wykonano badanie sekcyjne (wykonana / niewykonana / sekcja prokuratorska)?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q18
+      d:
+      - L1.17
+  - id: chk.l1.autopsy_interval
+    question_pl: Ile godzin upłynęło między stwierdzeniem zgonu a rozpoczęciem sekcji?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q19
+      d:
+      - L1.18
+  - id: chk.l1.autopsy_interval_compliance
+    question_pl: Czy odstęp spełnia ustawowe minimum 12 godzin, albo odnotowano wyjątek na potrzeby pobrania
+      narządów, tkanek lub komórek?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q20
+      d:
+      - L1.18
+  - id: chk.l1.autopsy_diagnosis
+    question_pl: Jakie jest rozpoznanie anatomopatologiczne w protokole badania sekcyjnego i jego kod
+      ICD-10?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q21
+      d:
+      - L1.19
+  - id: chk.l1.toxicology_result
+    question_pl: Jaki był wynik pośmiertnych badań toksykologicznych, jeśli je wykonano?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q22
+      d:
+      - L1.20
+  - id: chk.l1.concordance_grade
+    question_pl: (Ocena człowieka, nie pytanie do asystenta) Jaka jest zgodność rozpoznania klinicznego
+      z autopsyjnym i toksykologicznym?
+    layer: L1
+    state: JUDGEMENT
+    strength: MUST
+    in_pipeline: false
+    brief1_ref:
+      e: Q23
+      d:
+      - L1.21
+  - id: chk.l1.periprocedural_death
+    question_pl: Czy zgon nastąpił w okresie od znieczulenia (lub od rozpoczęcia zabiegu, gdy nie stosowano
+      znieczulenia) do wypisu, czyli jest zgonem okołozabiegowym?
+    layer: L1
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q24
+      d:
+      - L1.23
+  - id: chk.l1.palliative_intent
+    question_pl: Czy zabieg udokumentowano jako paliatywny?
+    layer: L1
+    state: SPLIT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q25
+      d:
+      - L1.24
+  - id: chk.l1.procedure_urgency
+    question_pl: Czy zabieg był nagły (w celu ratowania życia) czy planowy?
+    layer: L1
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q26
+      d:
+      - D §4.1 classification
+  - id: chk.l1.linked_adverse_event
+    question_pl: Czy istnieje zgłoszenie zdarzenia niepożądanego powiązane z tym zgonem (z numerem)?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q27
+      d:
+      - L1.25
+  - id: chk.l1.sac_score
+    question_pl: Jaką ocenę w skali SAC (1/2/3) przypisano powiązanemu zdarzeniu niepożądanemu?
+    layer: L1
+    state: JUDGEMENT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q28
+      d:
+      - L1.26
+  - id: chk.l1.trig_planned_admission
+    question_pl: Czy zgon nastąpił po przyjęciu planowym (Q8 = planowy)?
+    layer: L1
+    state: FACT
+    strength: null
+    in_pipeline: true
+    brief1_ref:
+      e: Q29
+      d: []
+  - id: chk.l1.trig_death_within_24h
+    question_pl: Czy zgon nastąpił w ciągu 24 godzin od przyjęcia?
+    layer: L1
+    state: FACT
+    strength: null
+    in_pipeline: true
+    brief1_ref:
+      e: Q30
+      d: []
+  - id: chk.l1.trig_death_within_48h
+    question_pl: Czy zgon nastąpił w ciągu 48 godzin od przyjęcia?
+    layer: L1
+    state: FACT
+    strength: null
+    in_pipeline: true
+    brief1_ref:
+      e: Q31
+      d: []
+  - id: chk.l1.trig_autopsy_discordance
+    question_pl: Czy stwierdzono rozbieżność kliniczno-patologiczną (dopiero po ocenie człowieka w Q23)?
+    layer: L1
+    state: JUDGEMENT
+    strength: null
+    in_pipeline: true
+    brief1_ref:
+      e: Q32
+      d: []
+  - id: chk.l1.learning_disability
+    question_pl: Czy udokumentowano niepełnosprawność intelektualną pacjenta?
+    layer: L1
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q33
+      d: []
+  - id: chk.l1.serious_mental_illness
+    question_pl: Czy udokumentowano poważną chorobę psychiczną pacjenta?
+    layer: L1
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q34
+      d: []
+  - id: chk.l1.under_18
+    question_pl: Czy pacjent był poniżej 18. roku życia?
+    layer: L1
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q35
+      d: []
+  - id: chk.l1.concern_raised
+    question_pl: (Nie pytanie do asystenta) Czy rodzina lub personel zgłosili udokumentowane zastrzeżenie
+      do jakości opieki, przed zgonem lub po nim?
+    layer: L1
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: false
+    brief1_ref:
+      e: Q36
+      d: []
+  - id: chk.l1.avoidability_as_trigger
+    question_pl: 'Pozycja poza potokiem: to, czy zgonu można było uniknąć, ustala dopiero pogłębiona ocena,
+      więc nie służy ani do wyboru przypadków, ani do ich odsiewania.'
+    layer: L1
+    state: JUDGEMENT
+    strength: MUST
+    in_pipeline: false
+    brief1_ref:
+      e: Q37
+      d: []
+  - id: chk.l2.link_to_l1
+    question_pl: Z którym przypadkiem warstwy 1 jest powiązana ta pogłębiona ocena?
+    layer: L2
+    state: FACT
+    strength: null
+    in_pipeline: true
+    brief1_ref:
+      e: Q38
+      d:
+      - L2.00
+  - id: chk.l2.selection_deepened
+    question_pl: Czy ten przypadek został wybrany do pogłębionej oceny i czy ocenę pogłębiono?
+    layer: L2
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - R10
+  - id: chk.l2.selection_criterion
+    question_pl: Jakie kryterium wyboru i jakie dowody (spośród Q29-Q37 lub inny powód) skierowały ten
+      przypadek do pogłębionej oceny?
+    layer: L2
+    state: SPLIT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q39
+      d:
+      - L2.01
+  - id: chk.l2.participants
+    question_pl: Czy w ocenie wzięli udział lekarze, którzy uczestniczyli w leczeniu chorego?
+    layer: L2
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q40
+      d:
+      - L2.02
+      - R13
+  - id: chk.l2.review_team_composition
+    question_pl: Jaki był skład zespołu oceniającego (liczba osób, ich funkcje, funkcja prowadząca zespół)?
+    layer: L2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d: []
+  - id: chk.l2.sources_reviewed
+    question_pl: Jakie źródła danych faktycznie przejrzano (sekcje dokumentacji, procedury, grafiki, zgłoszenia,
+      przeprowadzone wywiady)?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q41
+      d:
+      - L2.03
+  - id: chk.l2.review_boundaries
+    question_pl: 'Jakie są granice oceny: co objęto, a czego nie?'
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q42
+      d:
+      - L2.04
+  - id: chk.l2.phase_admission
+    question_pl: Czy w tym przypadku wystąpiła faza przyjęcia i wstępnego postępowania (około pierwszych
+      24 godzin)?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q43
+      d:
+      - L2.05
+  - id: chk.l2.phase_procedure
+    question_pl: Czy w przypadku wykonano zabieg (z wyłączeniem kaniulacji dożylnej)?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q44
+      d:
+      - L2.05
+  - id: chk.l2.phase_perioperative
+    question_pl: Czy przypadek obejmował opiekę okołooperacyjną?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q45
+      d:
+      - L2.05
+  - id: chk.l2.phase_end_of_life
+    question_pl: Czy w przypadku można wskazać okres opieki u kresu życia?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q46
+      d:
+      - L2.05
+  - id: chk.l2.chronology
+    question_pl: Jaka jest pełna chronologia zdarzeń (data i godzina, zdarzenie) w czasie pobytu, z odesłaniem
+      do źródła każdego wiersza?
+    layer: L2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q47
+      d:
+      - L2.06
+  - id: chk.l2.vitals_trend
+    question_pl: Jak zmieniały się parametry życiowe i wynik skali wczesnego ostrzegania w czasie pobytu,
+      ze znacznikami czasu?
+    layer: L2
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q48
+      d:
+      - L2.07
+  - id: chk.l2.key_labs
+    question_pl: Jakie kluczowe wyniki badań laboratoryjnych są w dokumentacji i kiedy je uzyskano?
+    layer: L2
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q49
+      d:
+      - L2.07
+  - id: chk.l2.escalation_events
+    question_pl: Jakie zdarzenia eskalacji wystąpiły (konsultacja, przekazanie, wezwanie zespołu reagowania)
+      i kiedy?
+    layer: L2
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q50
+      d:
+      - L2.07
+  - id: chk.l2.dnar_decisions
+    question_pl: Czy udokumentowano decyzje o niepodejmowaniu resuscytacji lub ograniczeniu leczenia i
+      kiedy je podjęto?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q51
+      d:
+      - L2.07
+  - id: chk.l2.complications
+    question_pl: Jakie powikłania udokumentowano (czas wystąpienia i interwencja, którą wywołały)?
+    layer: L2
+    state: SPLIT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q52
+      d:
+      - L2.08
+  - id: chk.pj82.dys_fluid_electrolyte
+    question_pl: '[Tylko PJ8.2] Czy udokumentowano dysfunkcję gospodarki wodno-elektrolitowej?'
+    layer: PJ8.2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q53
+      d:
+      - D §4.1 complication system
+  - id: chk.pj82.dys_circulatory
+    question_pl: '[Tylko PJ8.2] Czy udokumentowano dysfunkcję układu krążenia?'
+    layer: PJ8.2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q54
+      d:
+      - D §4.1 complication system
+  - id: chk.pj82.dys_respiratory
+    question_pl: '[Tylko PJ8.2] Czy udokumentowano dysfunkcję układu oddechowego?'
+    layer: PJ8.2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q55
+      d:
+      - D §4.1 complication system
+  - id: chk.pj82.dys_haemostasis
+    question_pl: '[Tylko PJ8.2] Czy udokumentowano dysfunkcję hemostazy?'
+    layer: PJ8.2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q56
+      d:
+      - D §4.1 complication system
+  - id: chk.pj82.dys_immune_infection
+    question_pl: '[Tylko PJ8.2] Czy udokumentowano dysfunkcję układu immunologicznego i infekcji?'
+    layer: PJ8.2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q57
+      d:
+      - D §4.1 complication system
+  - id: chk.l2.record_completeness
+    question_pl: Czy w dokumentacji brakuje notatek, są luki w kartach obserwacji, brak epikryzy lub wpisy
+      nieczytelne albo niepodpisane?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q58
+      d:
+      - L2.09
+  - id: chk.l2.gtt_arrest_or_rrt
+    question_pl: Czy doszło do zatrzymania krążenia lub oddechu albo czy wezwano do chorego zespół resuscytacyjny
+      lub zespół szybkiego reagowania?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q59
+      d: []
+  - id: chk.l2.gtt_blood_culture_48h
+    question_pl: Czy któryś posiew krwi był dodatni, gdy od przyjęcia minęło już 48 godzin lub więcej?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q60
+      d: []
+  - id: chk.l2.gtt_hb_fall_25pct
+    question_pl: Czy hemoglobina albo hematokryt obniżyły się o 25% lub więcej?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q61
+      d: []
+  - id: chk.l2.gtt_fall_with_injury
+    question_pl: Czy chory upadł w szpitalu i doznał przy tym urazu opisanego w dokumentacji?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q62
+      d: []
+  - id: chk.l2.gtt_pressure_ulcer
+    question_pl: Czy w dokumentacji opisano odleżynę?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q63
+      d: []
+  - id: chk.l2.gtt_higher_level_transfer
+    question_pl: Czy chorego przeniesiono tam, gdzie zapewnia się wyższy stopień opieki?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q64
+      d: []
+  - id: chk.l2.gtt_procedure_complication
+    question_pl: Czy w dokumentacji odnotowano, że któryś zabieg, bez względu na rodzaj, spowodował powikłanie?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q65
+      d: []
+  - id: chk.l2.gtt_cdiff
+    question_pl: Czy u chorego, który wcześniej otrzymywał antybiotyki, badanie kału w kierunku C. difficile
+      dało wynik dodatni?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q66
+      d: []
+  - id: chk.l2.gtt_inr_over_6
+    question_pl: Czy w dokumentacji jest wynik INR większy niż 6?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q67
+      d: []
+  - id: chk.l2.gtt_glucose_below_50
+    question_pl: Czy w dokumentacji jest wynik glukozy niższy niż 50 mg/dl?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q68
+      d: []
+  - id: chk.l2.gtt_naloxone
+    question_pl: Czy chory otrzymał nalokson?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q69
+      d: []
+  - id: chk.l2.gtt_postop_death
+    question_pl: Czy chory zmarł podczas operacji albo po niej?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q70
+      d: []
+  - id: chk.l2.gtt_oversedation
+    question_pl: (Nie wypełniać automatycznie) Czy dokumentacja wskazuje na zbyt głęboką sedację albo
+      na niedociśnienie wywołane lekiem?
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q71
+      d: []
+  - id: chk.l2.cmp_assessment_diagnosis
+    question_pl: Czy z dokumentacji wynika, że coś poszło źle przy badaniu chorego, przy badaniach dodatkowych
+      albo przy ustalaniu rozpoznania? Obejmuje to też ocenę ryzyka upadku, odleżyn i żylnej choroby zakrzepowo-zatorowej.
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q72
+      d:
+      - L2.16
+      - L2.17
+  - id: chk.l2.cmp_medication_fluids_oxygen
+    question_pl: Czy z dokumentacji wynika, że coś poszło źle z lekiem lub tlenem albo z płynami dożylnymi
+      lub elektrolitami? Nie uwzględnia się tu leków użytych do znieczulenia.
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q73
+      d:
+      - L2.16
+      - L2.17
+  - id: chk.l2.cmp_treatment_plan
+    question_pl: Czy z dokumentacji wynika, że coś poszło źle z planem leczenia i prowadzenia chorego?
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q74
+      d:
+      - L2.16
+      - L2.17
+  - id: chk.l2.cmp_infection
+    question_pl: Czy z dokumentacji wynika, że coś poszło źle w leczeniu zakażenia albo w zapobieganiu
+      zakażeniom i ich szerzeniu się?
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q75
+      d:
+      - L2.16
+      - L2.17
+  - id: chk.l2.cmp_operation_procedure
+    question_pl: Czy z dokumentacji wynika, że coś poszło źle w związku z operacją lub innym zabiegiem
+      inwazyjnym? Nie uwzględnia się tu zakażeń.
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q76
+      d:
+      - L2.16
+      - L2.17
+  - id: chk.l2.cmp_clinical_monitoring
+    question_pl: 'Czy z dokumentacji wynika, że coś poszło źle w śledzeniu stanu chorego: zmiana przeoczona
+      lub pozostawiona bez reakcji, obserwacje niewykonane albo brak planu obserwacji?'
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q77
+      d:
+      - L2.16
+      - L2.17
+  - id: chk.l2.cmp_resuscitation
+    question_pl: Czy z dokumentacji wynika, że coś poszło źle w próbie resuscytacji po ustaniu krążenia
+      lub oddechu?
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q78
+      d:
+      - L2.16
+      - L2.17
+  - id: chk.l2.cmp_other_specific
+    question_pl: Czy z dokumentacji wynika, że poszło źle coś jeszcze, konkretnego, czego nie obejmuje
+      żadne z siedmiu poprzednich pytań, na przykład w komunikacji albo w organizacji pracy?
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q79
+      d:
+      - L2.16
+      - L2.17
+  - id: chk.l2.cf_patient_illness_complexity
+    question_pl: Czy dokumentacja opisuje, jak ciężki był stan chorego i jak złożony był jego przypadek,
+      na przykład kilka chorób współistniejących albo wynik skali ciężkości przy przyjęciu?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q80
+      d:
+      - L2.19
+  - id: chk.l2.cf_language_barrier
+    question_pl: Czy dokumentacja odnotowuje, że personel i chory mieli trudność z porozumieniem się,
+      na przykład że korzystano z tłumacza albo że chory z trudem rozumiał wyjaśnienia?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q81
+      d:
+      - L2.19
+  - id: chk.l2.cf_personal_social_factors
+    question_pl: Czy dokumentacja opisuje cechy osobowości chorego lub jego sytuację życiową, na przykład
+      zaburzenia funkcji poznawczych, samotne mieszkanie albo obawę, że chory jest narażony na krzywdę,
+      przemoc lub zaniedbanie?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q82
+      d:
+      - L2.19
+  - id: chk.l2.cf_protocol_deviation
+    question_pl: Czy notatki odwołują się do protokołu lub wytycznych i czy odnotowują odstępstwo od protokołu,
+      do którego się odwołują?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q83
+      d:
+      - L2.19
+  - id: chk.l2.cf_result_timeliness
+    question_pl: Czy wyniki badań nadeszły w terminie, jaki przewiduje dla nich sama dokumentacja?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q84
+      d:
+      - L2.19
+  - id: chk.l2.cf_written_communication
+    question_pl: Czy pisemne przekazy między członkami zespołu, takie jak notatki z przekazania dyżuru
+      i skierowania, znajdują się w dokumentacji i czy są kompletne?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q85
+      d:
+      - L2.19
+  - id: chk.l2.nir_staffing
+    question_pl: Ilu pracowników było wtedy na dyżurze na oddziale i jakie mieli stanowiska oraz kwalifikacje?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q86
+      d:
+      - L2.19
+  - id: chk.l2.nir_workload_shift_pattern
+    question_pl: Jak duże było wtedy obciążenie personelu pracą i jak ułożone były jego zmiany?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q87
+      d:
+      - L2.19
+  - id: chk.l2.nir_verbal_communication
+    question_pl: Jak personel opisuje to, jak członkowie zespołu rozmawiali ze sobą w tym czasie?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q88
+      d:
+      - L2.19
+  - id: chk.l2.nir_supervision_help_seeking
+    question_pl: Jak personel opisuje nadzór, pod którym pracował, i to, jak prosił innych o pomoc?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q89
+      d:
+      - L2.19
+  - id: chk.l2.nir_team_structure_awareness_support
+    question_pl: Jak personel opisuje to, jak się wzajemnie wspierał, czy wszyscy mieli ten sam obraz
+      sytuacji i jak zespół był zorganizowany?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q90
+      d:
+      - L2.19
+  - id: chk.l2.nir_equipment
+    question_pl: Czy sprzęt sprawiał kłopot z powodu konstrukcji, niedostępności w potrzebnej chwili albo
+      konserwacji?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q91
+      d:
+      - L2.19
+  - id: chk.l2.nir_organisation_culture
+    question_pl: Czy znaczenie miały organizacja szpitala, sposób zarządzania nim lub panująca w nim kultura,
+      na przykład przez szkolenia personelu, dostępne pieniądze, strukturę albo wagę, jaką przykłada się
+      do bezpieczeństwa?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q92
+      d:
+      - L2.19
+  - id: chk.l2.nir_institutional_context
+    question_pl: Czy znaczenie miały regulacje, którym szpital podlega, albo jego relacje z instytucjami
+      zewnętrznymi?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q93
+      d:
+      - L2.19
+  - id: chk.l2.nir_individual_staff_conditions
+    question_pl: Czy warunki dotyczące przygotowania do pracy i nadzoru (szkolenie, doświadczenie, nadzór,
+      zmęczenie) miały znaczenie dla przebiegu opieki, a jeśli tak, jakie? Opisz warunki, nie osoby.
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d: []
+  - id: chk.l2.nir_electronic_systems
+    question_pl: Czy istotne były systemy informatyczne i technologia (sprzęt, oprogramowanie, wsparcie
+      decyzji, dopasowanie do przebiegu pracy, ochrona danych)? Jeśli tak, w jaki sposób?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d: []
+  - id: chk.l2.nir_immediate_actions_exclusion
+    question_pl: Czy podjęto natychmiastowe działania? Czy odpowiedziano na pytanie o powiadomienia ustawowe?
+      Jaka funkcja i kiedy zdecydowała o wyłączeniu przypadku z analizy RCA albo o jego niewyłączeniu?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d: []
+  - id: chk.l2.nir_family_staff_support
+    question_pl: O czym i w jaki sposób poinformowano rodzinę? Czy i jak zaangażowano ją w analizę? Jakie
+      wsparcie zaproponowano personelowi? Jaka funkcja o tym zdecydowała?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d: []
+  - id: chk.l2.nir_recommendations_implemented
+    question_pl: Czy każde zatwierdzone działanie naprawcze zostało wdrożone?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: MUST
+    in_pipeline: false
+    brief1_ref:
+      e: null
+      d: []
+  - id: chk.l2.nir_implementation_followup
+    question_pl: Czy rezultat każdego zatwierdzonego działania zmierzono zgodnie z definicją i czy cały
+      plan oceniono w wyznaczonym terminie?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: false
+    brief1_ref:
+      e: null
+      d: []
+  - id: chk.l2.nir_cross_case_aggregation
+    question_pl: Jakie powtarzające się wątki wyłoniły się z analizy wielu przypadków w okresie i jak
+      przekazano je do oceny następnego okresu?
+    layer: L2
+    state: NOT_IN_RECORD
+    strength: BEST
+    in_pipeline: false
+    brief1_ref:
+      e: null
+      d: []
+  - id: chk.l2.avoidability_score
+    question_pl: 'Pole wyłącznie dla człowieka, nigdy wstępnie wypełniane: ocena możliwości uniknięcia
+      zgonu (skala 1-6, z tekstem kotwicy) wraz z uzasadnieniem.'
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: false
+    brief1_ref:
+      e: Q94
+      d:
+      - L2.21
+  - id: chk.l2.action_strength_tier
+    question_pl: 'Jak tabela hierarchii działań RCA2 klasyfikuje każde działanie: jako silniejsze, pośrednie
+      czy słabsze?'
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q95
+      d:
+      - L2.23
+  - id: chk.l2.action_owner
+    question_pl: Która konkretna osoba, wskazana z imienia i nazwiska, odpowiada za każde działanie? Ma
+      to być jedna osoba, a nie grupa osób.
+    layer: L2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q96
+      d:
+      - L2.24
+  - id: chk.l2.action_dates
+    question_pl: Do kiedy każde działanie ma zostać wykonane i, jeśli już je wykonano, kiedy to nastąpiło?
+    layer: L2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q97
+      d:
+      - L2.25
+  - id: chk.l2.action_measure
+    question_pl: Czy każde działanie ma miarę procesu lub wyniku, która określa, jaką zgodność ma osiągnąć,
+      przez jaki czas będzie stosowana i co dokładnie rejestruje?
+    layer: L2
+    state: SPLIT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q98
+      d:
+      - L2.26
+  - id: chk.l2.action_leadership_approval
+    question_pl: Czy kierownictwo przyjęło albo odrzuciło każde z działań i czy przy każdym odrzuconym
+      działaniu zapisano powód?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q99
+      d:
+      - L2.27
+  - id: chk.l2.causal_statement_lint
+    question_pl: Czy w roboczych zdaniach o przyczynach nie ma negatywnie oceniających słów z listy niedozwolonych
+      i czy każde zdanie łączy przyczynę z jej skutkiem, a skutek ze zdarzeniem?
+    layer: L2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q100
+      d:
+      - L2.22
+      - L2.30
+  - id: chk.l2.review_within_45_days
+    question_pl: Czy przegląd został ukończony najpóźniej 45 dni po jego rozpoczęciu?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: Q101
+      d:
+      - L2.30
+  - id: chk.l2.distribution_record
+    question_pl: Czy istnieje rozdzielnik lub potwierdzenie zapoznania pokazujące, że kierujący oddziałami
+      i kierownictwo szpitala otrzymali wnioski?
+    layer: L2
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: Q102
+      d:
+      - L2.28
+      - R12
+  - id: chk.l2.deid_patient
+    question_pl: Czy analiza końcowa nie zawiera numeru historii choroby, numeru PESEL ani innych danych
+      identyfikujących pacjenta?
+    layer: L2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q103
+      d:
+      - L2.29
+  - id: chk.l2.deid_professionals
+    question_pl: Czy analiza końcowa nie zawiera informacji, które mogłyby identyfikować zaangażowanych
+      profesjonalistów?
+    layer: L2
+    state: FACT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: Q104
+      d:
+      - L2.29
+  - id: chk.l1.concordance_reason
+    question_pl: Jakie jest jednozdaniowe uzasadnienie oceny zgodności rozpoznań?
+    layer: L1
+    state: JUDGEMENT
+    strength: null
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L1.22
+  - id: chk.rep.period
+    question_pl: Jaki jest okres sprawozdawczy (co najmniej dwa okresy w roku)?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - R1
+  - id: chk.rep.denominator
+    question_pl: Jaka jest liczba wszystkich zgonów szpitalnych w okresie (mianownik)?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - R2
+  - id: chk.rep.aggregate_views
+    question_pl: Jakie są siedem widoków zbiorczych, po jednym na każdy wymiar oceny, wyliczonych z wierszy
+      warstwy 1?
+    layer: L1
+    state: FACT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - R3
+      - R4
+      - R5
+      - R6
+      - R7
+      - R8
+      - R9
+  - id: chk.rep.conclusions
+    question_pl: Jakie są wnioski z oceny w danym okresie?
+    layer: L1
+    state: JUDGEMENT
+    strength: MUST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - R11
+  - id: chk.rep.signoff
+    question_pl: Jaka jest data, kto podpisał i zatwierdził analizę okresową?
+    layer: L1
+    state: FACT
+    strength: null
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - R14
+  - id: chk.l2.sjr_phase_comment
+    question_pl: 'Jaki jest komentarz oceniający dla danej fazy opieki: część faktyczna (powód) i słowo
+      oceny?'
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.10
+  - id: chk.l2.sjr_phase_score
+    question_pl: Jaka jest ocena opieki w danej fazie w skali 1-5?
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.11
+  - id: chk.l2.sjr_overall_comment
+    question_pl: 'Jaki jest ogólny komentarz oceniający opiekę: część faktyczna i słowo oceny?'
+    layer: L2
+    state: SPLIT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.12
+  - id: chk.l2.sjr_overall_score
+    question_pl: Jaka jest ogólna ocena opieki w skali 1-5?
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.13
+  - id: chk.l2.sjr_record_quality_score
+    question_pl: Jaka jest ocena jakości dokumentacji w skali 1-5 (na podstawie dowodów z braków w dokumentacji)?
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.14
+  - id: chk.l2.cmp_gate
+    question_pl: Czy wystąpiły jakiekolwiek problemy w opiece nad pacjentem?
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.15
+  - id: chk.l2.cmp_harm_phase
+    question_pl: Jakie typy problemów wystąpiły, jaka szkoda (nie / prawdopodobnie / tak) i w której fazie
+      opieki?
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.16
+  - id: chk.l2.cmp_list
+    question_pl: Jakie są problemy w opiece (CMP), każdy opisany jako konkretne działanie lub zaniechanie,
+      z odesłaniem do dowodu?
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.17
+  - id: chk.l2.defences
+    question_pl: Jakie bariery i zabezpieczenia powinny były zatrzymać problem, a nie zatrzymały, i jakie
+      zadziałały?
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.18
+  - id: chk.l2.cf_classification
+    question_pl: Które czynniki przyczyniające się (osiem poziomów) wystąpiły, z oznaczeniem źródła każdego?
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.19
+  - id: chk.l2.cf_generality
+    question_pl: Czy ten czynnik dotyczył tylko tej sytuacji, czy jest ogólniejszym problemem na oddziale?
+    layer: L2
+    state: JUDGEMENT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.20
+  - id: chk.l2.causal_statements
+    question_pl: Jakie są sformułowania przyczynowe zespołu (przyczyna - skutek - zdarzenie)?
+    layer: L2
+    state: JUDGEMENT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.22
+  - id: chk.l2.action_text
+    question_pl: Jakie jest działanie naprawcze (konkretne i realistyczne) dla każdej zatwierdzonej przyczyny?
+    layer: L2
+    state: JUDGEMENT
+    strength: SHOULD
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.23
+  - id: chk.l2.warning_signs_lint
+    question_pl: Które z dziewięciu sygnałów ostrzegawczych nieskutecznej analizy RCA2 wystąpiły w gotowym
+      raporcie?
+    layer: L2
+    state: FACT
+    strength: BEST
+    in_pipeline: true
+    brief1_ref:
+      e: null
+      d:
+      - L2.30
+  - id: chk.pj82.causal_1_technique
+    question_pl: Jak przebiegało wykonanie zabiegu lub znieczulenia w porównaniu z obowiązującą procedurą?
+    layer: PJ8.2
+    state: JUDGEMENT
+    strength: SHOULD
+    in_pipeline: false
+    brief1_ref:
+      e: null
+      d:
+      - D §4.1 causal item 1
+  - id: chk.pj82.causal_2_corrective_action_access
+    question_pl: Jakie zasoby były potrzebne do działań korygujących i ile czasu upłynęło od zapotrzebowania
+      do ich dostępności?
+    layer: PJ8.2
+    state: JUDGEMENT
+    strength: SHOULD
+    in_pipeline: false
+    brief1_ref:
+      e: null
+      d:
+      - D §4.1 causal item 2
+  - id: chk.pj82.causal_3_supervision
+    question_pl: Jak był zaplanowany i prowadzony nadzór nad pacjentem w tym okresie?
+    layer: PJ8.2
+    state: JUDGEMENT
+    strength: SHOULD
+    in_pipeline: false
+    brief1_ref:
+      e: null
+      d:
+      - D §4.1 causal item 3
+  - id: chk.pj82.causal_4_qualification
+    question_pl: Na jakich informacjach i w jakim trybie opierała się kwalifikacja do zabiegu?
+    layer: PJ8.2
+    state: JUDGEMENT
+    strength: SHOULD
+    in_pipeline: false
+    brief1_ref:
+      e: null
+      d:
+      - D §4.1 causal item 4
+  - id: chk.pj82.causal_5_risk_level
+    question_pl: Jak i kiedy oceniono poziom ryzyka i z jakich narzędzi korzystano?
+    layer: PJ8.2
+    state: JUDGEMENT
+    strength: SHOULD
+    in_pipeline: false
+    brief1_ref:
+      e: null
+      d:
+      - D §4.1 causal item 5
+  - id: chk.pj82.causal_6_prophylaxis
+    question_pl: Jaka profilaktyka powikłań była przewidziana i co zostało udokumentowane?
+    layer: PJ8.2
+    state: JUDGEMENT
+    strength: SHOULD
+    in_pipeline: false
+    brief1_ref:
+      e: null
+      d:
+      - D §4.1 causal item 6
+grid:
+  version: 4a21d763cb1d
+  sources:
+  - root: notes
+    path: _evidence3/D-D-grid-parameters.yaml
+    sha256: 9ff7a7774832afe9a9b3fdb3955b8a46f45bf2bb72d6785e545b4884264751b7
+  extracted: '2026-10-27'
+  count: 42
+  list_version: 1
+  status: draft
+  conventions:
+    G1:
+      doc_type: doc.karta_obserwacji
+      header_label: Data i godz.
+      column_head: datetime
+    G1-OAiIT:
+      doc_type: doc.karta_intensywnej_terapii
+      header_label: Data i godz.
+      column_head: datetime
+    G2:
+      doc_type: doc.karta_zlecen_lekarskich
+      header_label: Nr
+      column_head: date
+    G3:
+      doc_type: doc.karta_goraczkowa
+      header_label: Data i pora
+      column_head: date_part_of_day
+    G4:
+      doc_type: doc.karta_przebiegu_znieczulenia
+      header_label: Data i godz.
+      column_head: datetime
+  key_lines:
+    period: 'Okres karty: '
+    frequency: 'Zlecona częstość pomiarów: '
+  parts_of_day:
+    rano:
+      start: 05:00
+      end: 09:59
+    wieczór:
+      start: '17:00'
+      end: '22:59'
+  signature_titles:
+  - mgr piel.
+  - rat. med.
+  - piel.
+  - lek.
+  value_kinds:
+    liczba: ^[+-]?\d+(,\d+)?$
+    cisnienie: ^\d{2,3}/\d{2,3}$
+    kod: one of the parameter's codes
+    tekst: any text within the forbidden-character rule of section 3.2.6
+    podpis: a signature, section 3.2.7
+    czas: ^\d{2}\.\d{2}\.\d{4} \d{1,2}:\d{2}$
+  parameters:
+  - id: par.temp
+    name_pl: temperatura ciała
+    name_en: body temperature
+    role: measurement
+    labels:
+    - temp.
+    - Temp.
+    - temperatura
+    - Temperatura
+    units:
+    - '*C'
+    - °C
+    value: liczba
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+    - G3
+    - G4
+  - id: par.tetno
+    name_pl: tętno, akcja serca
+    name_en: pulse, heart rate
+    role: measurement
+    labels:
+    - tętno
+    - Tętno
+    - AS
+    - HR
+    units:
+    - ud./min
+    - ud./min.
+    - /min
+    value: liczba
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+    - G3
+    - G4
+  - id: par.ctk
+    name_pl: ciśnienie tętnicze krwi (nieinwazyjne)
+    name_en: blood pressure, non-invasive
+    role: measurement
+    labels:
+    - CTK
+    - RR
+    - NIBP
+    units:
+    - mmHg
+    value: cisnienie
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+    - G3
+    - G4
+  - id: par.ctk_inwazyjne
+    name_pl: ciśnienie tętnicze mierzone inwazyjnie
+    name_en: invasive arterial pressure
+    role: measurement
+    labels:
+    - ABP
+    - CTK inw.
+    units:
+    - mmHg
+    value: cisnienie
+    codes: []
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.ctk_srednie
+    name_pl: średnie ciśnienie tętnicze
+    name_en: mean arterial pressure
+    role: measurement
+    labels:
+    - MAP
+    - CTK śr.
+    units:
+    - mmHg
+    value: liczba
+    codes: []
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.odd
+    name_pl: częstość oddechów
+    name_en: respiratory rate
+    role: measurement
+    labels:
+    - odd.
+    - oddech
+    - oddechy
+    units:
+    - /min
+    value: liczba
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+    - G3
+  - id: par.spo2
+    name_pl: saturacja (pulsoksymetria)
+    name_en: oxygen saturation
+    role: measurement
+    labels:
+    - SpO2
+    - sat.
+    - saturacja
+    units:
+    - '%'
+    value: liczba
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+    - G4
+  - id: par.swiadomosc
+    name_pl: stan świadomości (AVPU, ACVPU)
+    name_en: level of consciousness
+    role: measurement
+    labels:
+    - AVPU
+    - ACVPU
+    - świadomość
+    units:
+    - null
+    value: kod
+    codes:
+    - A
+    - C
+    - V
+    - P
+    - U
+    grids:
+    - G1
+    - G1-OAiIT
+  - id: par.gcs
+    name_pl: skala śpiączki Glasgow (suma)
+    name_en: Glasgow Coma Scale, total
+    role: measurement
+    labels:
+    - GCS
+    units:
+    - null
+    - pkt
+    value: liczba
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+  - id: par.bol
+    name_pl: ból w skali numerycznej
+    name_en: pain, numeric scale 0-10
+    role: measurement
+    labels:
+    - ból
+    - NRS
+    - ból (NRS)
+    units:
+    - null
+    - /10
+    value: liczba
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+  - id: par.news2
+    name_pl: NEWS2 (suma punktów)
+    name_en: National Early Warning Score 2, total
+    role: measurement
+    labels:
+    - NEWS2
+    - NEWS
+    units:
+    - null
+    - pkt
+    value: liczba
+    codes: []
+    grids:
+    - G1
+  - id: par.glikemia
+    name_pl: glikemia
+    name_en: blood glucose
+    role: measurement
+    labels:
+    - glikemia
+    - cukier
+    units:
+    - mg/dl
+    - mg%
+    value: liczba
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+  - id: par.diureza
+    name_pl: diureza
+    name_en: urine output
+    role: measurement
+    labels:
+    - diureza
+    units:
+    - ml
+    value: liczba
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+    - G3
+    - G4
+  - id: par.masa_ciala
+    name_pl: masa ciała
+    name_en: body weight
+    role: measurement
+    labels:
+    - masa ciała
+    - waga
+    units:
+    - kg
+    value: liczba
+    codes: []
+    grids:
+    - G1
+    - G3
+  - id: par.stolec
+    name_pl: stolec
+    name_en: bowel movement
+    role: measurement
+    labels:
+    - stolec
+    units:
+    - null
+    value: kod
+    codes:
+    - +
+    - '0'
+    grids:
+    - G1
+    - G3
+  - id: par.tlen_sposob
+    name_pl: tlenoterapia, sposób podaży
+    name_en: oxygen therapy, device
+    role: measurement
+    labels:
+    - tlenoterapia
+    - O2 sposób
+    units:
+    - null
+    value: tekst
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+  - id: par.tlen_przeplyw
+    name_pl: przepływ tlenu
+    name_en: oxygen flow
+    role: measurement
+    labels:
+    - O2
+    - przepływ O2
+    units:
+    - l/min
+    value: liczba
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+  - id: par.ocz
+    name_pl: ośrodkowe ciśnienie żylne
+    name_en: central venous pressure
+    role: measurement
+    labels:
+    - OCŻ
+    - CVP
+    units:
+    - cmH2O
+    - mmHg
+    value: liczba
+    codes: []
+    grids:
+    - G1-OAiIT
+  - id: par.rass
+    name_pl: skala sedacji RASS
+    name_en: Richmond Agitation-Sedation Scale
+    role: measurement
+    labels:
+    - RASS
+    units:
+    - null
+    value: liczba
+    codes: []
+    grids:
+    - G1-OAiIT
+  - id: par.went_tryb
+    name_pl: tryb wentylacji
+    name_en: ventilation mode
+    role: measurement
+    labels:
+    - wentylacja
+    - tryb wentylacji
+    units:
+    - null
+    value: tekst
+    codes: []
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.fio2
+    name_pl: frakcja tlenu w mieszaninie oddechowej
+    name_en: inspired oxygen fraction
+    role: measurement
+    labels:
+    - FiO2
+    units:
+    - null
+    - '%'
+    value: liczba
+    codes: []
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.peep
+    name_pl: PEEP
+    name_en: positive end-expiratory pressure
+    role: measurement
+    labels:
+    - PEEP
+    units:
+    - cmH2O
+    value: liczba
+    codes: []
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.vt
+    name_pl: objętość oddechowa
+    name_en: tidal volume
+    role: measurement
+    labels:
+    - Vt
+    - TV
+    units:
+    - ml
+    value: liczba
+    codes: []
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.f_resp
+    name_pl: częstość oddechów respiratora
+    name_en: ventilator rate
+    role: measurement
+    labels:
+    - f
+    - f resp.
+    units:
+    - /min
+    value: liczba
+    codes: []
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.ppeak
+    name_pl: ciśnienie szczytowe w drogach oddechowych
+    name_en: peak airway pressure
+    role: measurement
+    labels:
+    - Ppeak
+    - Pszczyt.
+    units:
+    - cmH2O
+    value: liczba
+    codes: []
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.etco2
+    name_pl: końcowowydechowe stężenie CO2
+    name_en: end-tidal CO2
+    role: measurement
+    labels:
+    - EtCO2
+    units:
+    - mmHg
+    - kPa
+    value: liczba
+    codes: []
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.bis
+    name_pl: indeks bispektralny
+    name_en: bispectral index
+    role: measurement
+    labels:
+    - BIS
+    units:
+    - null
+    value: liczba
+    codes: []
+    grids:
+    - G4
+  - id: par.bilans
+    name_pl: bilans płynów
+    name_en: fluid balance
+    role: measurement
+    labels:
+    - bilans
+    units:
+    - ml
+    value: liczba
+    codes: []
+    grids:
+    - G1-OAiIT
+  - id: par.utrata_krwi
+    name_pl: utrata krwi
+    name_en: blood loss
+    role: measurement
+    labels:
+    - utrata krwi
+    units:
+    - ml
+    value: liczba
+    codes: []
+    grids:
+    - G4
+  - id: par.zdarzenie
+    name_pl: zdarzenie (indukcja, cięcie, koniec operacji, ekstubacja)
+    name_en: event
+    role: note
+    labels:
+    - zdarzenie
+    - zdarzenia
+    units:
+    - null
+    value: tekst
+    codes: []
+    grids:
+    - G4
+  - id: par.uwagi
+    name_pl: uwagi
+    name_en: remarks
+    role: note
+    labels:
+    - uwagi
+    - Uwagi
+    units:
+    - null
+    value: tekst
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+    - G3
+  - id: par.wpisano
+    name_pl: czas wprowadzenia pomiaru do systemu
+    name_en: time the round was entered (time written)
+    role: meta
+    labels:
+    - Wpisano
+    - wpisano
+    units:
+    - null
+    value: czas
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+  - id: par.podpis
+    name_pl: podpis osoby wykonującej pomiar
+    name_en: signature of the column
+    role: meta
+    labels:
+    - Podpis
+    - podpis
+    units:
+    - null
+    value: podpis
+    codes: []
+    grids:
+    - G1
+    - G1-OAiIT
+    - G3
+  row_classes:
+  - id: par.lek
+    prefix: 'lek:'
+    name_pl: lek podany jednorazowo (bolus)
+    name_en: drug, bolus dose
+    role: class
+    typical_units:
+    - mg
+    - g
+    - mcg
+    - j.
+    - ml
+    value: liczba
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.wlew
+    prefix: 'wlew:'
+    name_pl: wlew ciągły (szybkość)
+    name_en: continuous infusion, rate
+    role: class
+    typical_units:
+    - mcg/kg/min
+    - mg/h
+    - ml/h
+    - j./h
+    value: liczba
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.plyn
+    prefix: 'płyn:'
+    name_pl: płyn podany
+    name_en: fluid given
+    role: class
+    typical_units:
+    - ml
+    - ml/h
+    value: liczba
+    grids:
+    - G1-OAiIT
+    - G4
+  - id: par.wyd
+    prefix: 'wyd:'
+    name_pl: wydalanie inne niż mocz (dren, sonda)
+    name_en: output other than urine
+    role: class
+    typical_units:
+    - ml
+    value: liczba
+    grids:
+    - G1-OAiIT
+  order_columns:
+  - id: par.zlec_tresc
+    header: Zlecenie
+    name_en: the order as written
+    value: tekst
+  - id: par.zlec_godziny
+    header: Godz. podania
+    name_en: planned hours, or doraźnie, jednorazowo, the blank mark
+    value: godziny
+  - id: par.zlec_zlecono
+    header: Zlecono
+    name_en: time of the order, verbal flag, time written, doctor's signature
+    value: zlecono
+  - id: par.zlec_odstawiono
+    header: Odstawiono
+    name_en: time stopped and signature, or the blank mark
+    value: odstawiono
+  - id: par.zlec_wykonanie
+    header: <DD.MM.RRRR>
+    name_en: an execution entry in a day cell
+    value: wykonanie

@@ -1,0 +1,13 @@
+SZPITAL TESTOWY                                              Strona 1 z 1
+Oddział Chirurgii Ogólnej
+KARTA OBSERWACJI
+Pacjent: ${pacjent}     PESEL: ${pesel}     Nr księgi głównej: ${nr_ksiegi_glownej}
+--------------------------------------------------------------------------
+Okres karty: 11.02.2026 22:00 - 12.02.2026 2:00
+
+Data i godz.    | 11.02.2026 22:00                                                       | 12.02.2026 0:15
+temp. [*C]      | 37,4                                                                   | 38,9
+tętno [ud./min] | 112                                                                    | 124
+uwagi           | opaska: ${pacjent}, PESEL ${pesel}, nr księgi ${nr_ksiegi_glownej}     | lek. ${lekarz_1} wezwany; córka (${osoba_bliska_1}) powiadomiona
+Wpisano         | 11.02.2026 22:08                                                       | 12.02.2026 0:21
+Podpis          | piel. ${piel_1}                                                        | piel. ${piel_1}

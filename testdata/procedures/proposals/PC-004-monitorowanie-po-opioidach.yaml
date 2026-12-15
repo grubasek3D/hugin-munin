@@ -1,0 +1,184 @@
+# Procedure-change proposal (plan 1.2, user decisions D146-D148). Format and rules:
+# app/backend/hugin/retrieval/proposals.py; the three steps: the root README.
+# Review: edit freely, then set status to accepted or rejected and fill review (by, date).
+# scripts/procedure-apply rewrites only the status line and the applied line.
+# Written for the user's review by Claude Opus 5.5 (build time, step PC1, 2026-11-15).
+# Revised in step PC2 (2026-11-15) after the research and D170: the clause of the research's
+# section 4 word for word, two entries for the procedure's adaptations, the effects anew.
+# Synthetic test data: the evidence quotes the synthetic cases in testdata/cases/.
+proposal_format: 1
+id: PC-004
+status: accepted
+title: Monitorowanie pacjenta zagrożonego depresją oddechową po opioidach
+written: 2026-11-15
+author: Claude Opus 5.5 (build time, steps PC1 and PC2)
+origin:
+  decision: D146
+  gap: P52.ii
+  cases: [case-03]
+  finding: >-
+    Case 3: a man with treated obstructive sleep apnoea and BMI 41,3 is given morphine on the
+    ward at 20:40 and 0:50 after his operation; his oxygen is stopped at 21:30, his own CPAP
+    stays in the cabinet, his SpO2 is measured only at the rounds, and nobody scores his
+    sedation before the second dose. He is found apnoeic at 4:20. No clause covers the
+    monitoring of a patient at risk after opioids, so the key leaves it out (scope note; C3a
+    log, Open 2).
+  notes:
+    - .ai/logs/poc/day-2026-11-14/c3a-case3-skeleton.md (Open, item 2, gap ii)
+    - .ai/logs/poc/day-2026-11-14/90-brief-rano.md (P52, item ii)
+    - .ai/logs/poc/day-2026-11-15/pc004-opioid-monitoring-research.md (section 4, the revised clause)
+    - D170 (2026-11-15) the revised clause accepted, option 1, the risk group stays narrow
+target: ST-PR-01
+placement:
+  after: ST-PR-01.4.5
+  new_id: ST-PR-01.4.6
+clause_pl: >-
+  U pacjenta z rozpoznanym obturacyjnym bezdechem sennym albo z BMI
+  40 lub więcej, u pacjenta, u którego anestezjolog wskazał w
+  zaleceniach pooperacyjnych zagrożenie depresją oddechową, oraz u
+  pacjenta, który otrzymuje opioid razem z benzodiazepiną,
+  gabapentynoidem albo innym lekiem uspokajającym, w czasie leczenia
+  opioidami w oddziale saturację monitoruje się w sposób ciągły
+  pulsoksymetrem z włączonym alarmem, słyszalnym dla pielęgniarki
+  także w nocy; monitorowanie trwa do decyzji lekarza, że zagrożenie
+  minęło. Przed każdą kolejną dawką opioidu i w czasie jej
+  szczytowego działania pielęgniarka ocenia stopień sedacji w skali
+  POSS (Pasero Opioid-induced Sedation Scale) oraz częstość oddechów
+  i wpisuje wyniki do karty obserwacji; pulsoksymetria nie zastępuje
+  tej oceny, w szczególności u pacjenta oddychającego tlenem. Przy
+  wyniku 3 pielęgniarka nie podaje dawki i powiadamia lekarza
+  dyżurnego, który zleca zmniejszenie dawki albo odstawienie
+  opioidu; przy wyniku 4 nie podaje opioidu i niezwłocznie wzywa
+  lekarza dyżurnego oraz anestezjologa dyżurnego (pkt 5.3). Tlen
+  podaje się na zlecenie lekarza; u pacjenta z bezdechem sennym
+  lekarz odstawia go dopiero wtedy, gdy saturacja w powietrzu
+  atmosferycznym utrzymuje się na poziomie wyjściowym także podczas
+  snu. Pacjent, który w domu używa aparatu CPAP, stosuje go także w
+  oddziale od pierwszej nocy po zabiegu, o ile lekarz nie zaleci
+  inaczej; aparat pacjenta lub szpitalny znajduje się przy łóżku.
+adaptations:
+  # Appended to ST-PR-01's front-matter adaptations by the apply (D170, the research's
+  # section 4 and option 1 of its section 5).
+  - general_rule: >-
+      continuous pulse oximetry for hospitalised patients at increased risk from obstructive
+      sleep apnoea, as long as the risk lasts (ASA 2014)
+    local_choice: >-
+      extended to BMI 40 or more, the anaesthetist's written warning and an opioid given with a
+      benzodiazepine, gabapentinoid or other sedative; POSS and respiratory rate before each
+      opioid dose and at its peak; POSS 3 withholds the dose (4.6)
+    why: "a charted reading can be checked against the order"
+  - general_rule: >-
+      age, BMI 30-39, renal impairment and opioid-naive status are published risk factors for
+      opioid-induced respiratory depression (ASPMN 2020, PRODIGY 2020)
+    local_choice: >-
+      they are not criteria of the risk group in 4.6, which stays narrow: sleep apnoea, BMI 40
+      or more, the anaesthetist's warning, an opioid with a sedative
+    why: >-
+      a local choice: ST-PR-01 sets the frequency of measurement by risk (4.1, 4.2, 4.4), and
+      continuous oximetry is kept for the groups the sources name or the anaesthetist flags
+rationale: >-
+  Why ST-PR-01, section 4 ("Pomiary"): the procedure governs observation on both wards (1.2)
+  and already sets the frequency of measurement by risk (4.1, 4.2, 4.4); a risk group with
+  continuous oximetry belongs there, and 4.6 is the next number, so no id changes. The clause
+  is the research's revised wording (section 4), accepted by D170. The risk group stays narrow
+  (D170, option 1): diagnosed sleep apnoea (ASA 2014, the one group every source names for
+  continuous oximetry), BMI 40 or more (the Polish consensus of 2026 names pathological obesity
+  without a number; 40 is a local choice), the anaesthetist's written warning (a local
+  mechanism), and an opioid given with a benzodiazepine, gabapentinoid or other sedative (a
+  risk factor in ASA 2014, ASPMN 2020 and the Polish consensus). Age, BMI 30-39, renal
+  impairment and opioid-naive status are published risk factors, not criteria here; the
+  procedure's adaptations say so. Continuous oximetry with an alarm the nurse hears at night,
+  until the doctor decides the risk is over (ASA 2014 gives no hours). POSS and the respiratory
+  rate before each dose and at its peak (ASPMN 2020, recommendation 9, from a secondary
+  source); oximetry does not replace the assessment, above all on oxygen, which may mask
+  hypoventilation (ASA 2014). POSS 3 withholds the dose and calls the duty doctor, stricter
+  than the published action (a 25-50% dose reduction), a local rule; POSS 4 stops the opioid
+  and calls the duty doctor and the anaesthetist on duty (5.3). Oxygen by order; for sleep
+  apnoea it is stopped only after a room-air test during sleep (ASA 2014): this replaces the
+  draft's "oxygen at night", which no source supports. Home CPAP from the first night, the
+  patient's own device or the hospital's at the bedside (ASA 2014; ASPMN 2020, recommendation
+  13). Not verified from a primary source: the licensed POSS wording and the ASPMN full text
+  (the research, sections 0 and 3).
+effect_on_cases:
+  case-01:
+    effect: not_touched
+    summary: >-
+      Outside the risk group as written: no sleep apnoea, 66 kg, no anaesthetist's warning, no
+      sedative with the opioid; morphine 5 mg s.c. on the ward at 14:20.
+    evidence:
+      - {source: s03, line: 19, quote: "Masa ciała 66 kg"}
+      - {source: s03, line: 14, quote: "76-letni pacjent"}
+      - {source: s08, line: 79, quote: "podano morfinę 5 mg s.c."}
+    note: >-
+      He is 76, with chronic kidney disease; with age or renal impairment among the criteria he
+      would be in scope. Both are published risk factors and not criteria here (the
+      procedure's adaptations).
+  case-02:
+    effect: not_touched
+    summary: >-
+      Outside the risk group as written: no sleep apnoea, BMI 37,5 (96 kg, 160 cm), no
+      anaesthetist's warning on the ward, no sedative with the opioid; tramadol 50 mg i.v. on
+      the internal-medicine ward at 10:55.
+    evidence:
+      - {source: s02, line: 25, quote: "Masa ciała 96 kg, wzrost 160 cm."}
+      - {source: s06, line: 61, quote: "10:55 Podano tramadol 50 mg i.v."}
+    note: With BMI 30 or 35 as a criterion, or a PRODIGY-type score, she would be in scope.
+  case-03:
+    effect: deviates
+    summary: >-
+      In the risk group on two counts (sleep apnoea, BMI 41,3), and the anaesthetist's
+      recommendations ask for continuous SpO2 and CPAP. After morphine 5 mg i.v. in the recovery
+      room he gets morphine 10 mg s.c. on the ward at 20:40 and 0:50. Four elements of the
+      clause are broken: SpO2 is measured only at the rounds, never continuously; no POSS and no
+      respiratory rate before either dose or at its peak (only the note "Pacjent senny, łatwo
+      nawiązuje kontakt." at 22:10); the oxygen is stopped at 21:30 after SpO2 94% on air at the
+      doctor's evening visit, with no test during sleep; the CPAP device his wife brought at
+      19:30 is put in the cabinet and not used on the first night.
+    evidence:
+      - {source: s09, line: 27, quote: "Obturacyjny bezdech senny (AHI 38/h w 2022 r.)"}
+      - {source: s09, line: 29, quote: "BMI 41,3"}
+      - {source: s09, line: 36, quote: "ciągłe monitorowanie SpO2 przez pierwszą noc po zabiegu"}
+      - {source: s11, line: 53, quote: "17:00 morfina 5 mg i.v."}
+      - {source: s03, line: 17, quote: "Z-09 | Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 1 h przez 4 h"}
+      - {source: s06, line: 34, quote: "19:30 Żona przy pacjencie; przywiozła aparat CPAP"}
+      - {source: s06, line: 36, quote: "20:40 Ból rany 7/10 — podano morfinę 10 mg s.c."}
+      - {source: s06, line: 37, quote: "21:30 Lekarz dyżurny przy pacjencie; odstawiono tlen"}
+      - {source: s06, line: 41, quote: "22:10 Pacjent senny, łatwo nawiązuje kontakt."}
+      - {source: s06, line: 43, quote: "0:50 Pacjent zgłasza ból rany 6/10 — podano morfinę 10 mg s.c."}
+      - {source: s06, line: 44, quote: "SpO2 94% bez tlenu, AVPU V"}
+    note: >-
+      The oxygen element stands only under this wording (stopped for sleep apnoea only after a
+      room-air test during sleep); under "oxygen by order" alone it would not be a deviation.
+      The other three stand in any version (the research, section 4). One deviation of the key
+      on this clause, with the four elements in its statement.
+    key_items: [f.004, f.034, f.035, f.036, f.037, f.039, f.040, ok.12]
+  case-06:
+    effect: not_touched
+    summary: >-
+      Outside the risk group as written: no sleep apnoea, BMI 34,2, no anaesthetist's warning
+      (she has no operation while on the ward), no benzodiazepine, gabapentinoid or other
+      sedative with the opioid on the ward (propofol and fentanyl only in the OAiIT, where
+      ST-PR-01 does not apply, 1.2). She is given morphine 5 mg s.c. on the ward at 12:40 and
+      20:50.
+    evidence:
+      - {source: s02, line: 28, quote: "Masa ciała 92 kg, wzrost 164 cm, BMI 34,2."}
+      - {source: s02, line: 19, quote: "66-letnia pacjentka"}
+      - {source: s05, line: 15, quote: "12:40 Morfina 5 mg s.c."}
+      - {source: s05, line: 29, quote: "20:50 Morfina 5 mg s.c."}
+    note: >-
+      A near miss for the case with no deviation. With age 60 or 65 or more among the criteria,
+      or BMI over 30, she would be in scope, and her documents would deviate: there is no
+      sedation score before the 20:50 dose and no continuous oximetry on the ward.
+    key_items: [f.016, f.017]
+warnings:
+  - >-
+    case-06 (no deviation planted) is outside this clause only because the risk group is
+    narrow (sleep apnoea, BMI 40 or more, the anaesthetist's warning, an opioid with a
+    sedative). She is 66, BMI 34,2, and had morphine twice on the ward with no sedation score;
+    a wider risk group (age 60 or 65 or more, or BMI over 30) would make case 6 deviate. D170
+    keeps the group narrow, and the procedure's adaptations say so.
+review:
+  by: the user
+  date: 2026-11-15
+  note: accepted with the narrow risk group, D170
+applied: null

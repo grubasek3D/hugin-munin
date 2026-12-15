@@ -1,0 +1,24 @@
+ZGODY I OŚWIADCZENIA PACJENTA
+Szpital Testowy, Oddział Chirurgii Ogólnej
+
+1. OŚWIADCZENIE PACJENTA O UPOWAŻNIENIU DO UZYSKIWANIA INFORMACJI O STANIE ZDROWIA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}, PESEL ${pesel}, adres: ${pacjent_adres}
+[x] Upoważniam do uzyskiwania informacji o moim stanie zdrowia i udzielonych świadczeniach: ${osoba_bliska_1} (mąż), tel. ${osoba_bliska_1_telefon}.
+[ ] nie upoważniam nikogo
+Upoważnienie do dokumentacji medycznej: [ ] tak [x] nie
+Oświadczenie składam na podstawie ustawy o prawach pacjenta i Rzeczniku Praw Pacjenta. Upoważnienie mogę w każdej chwili zmienić lub odwołać.
+Data: 09.09.2026
+[podpis pacjentki]
+Przyjęła: piel. ${piel_1} [podpis]
+
+2. ZGODA NA PRZYJĘCIE DO SZPITALA I LECZENIE
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}, PESEL ${pesel}, adres: ${pacjent_adres}
+[x] Wyrażam zgodę na przyjęcie do szpitala i leczenie w Oddziale Chirurgii Ogólnej.
+[ ] nie wyrażam zgody
+Oświadczam, że zostałam poinformowana o przysługujących mi prawach pacjenta oraz o tym, że zgodę mogę w każdej chwili wycofać.
+Miałam możliwość zadawania pytań i otrzymałam zrozumiałe odpowiedzi.
+Data: 09.09.2026, godz. 11:35
+[podpis pacjentki]
+Przyjęła: piel. ${piel_1} [podpis]

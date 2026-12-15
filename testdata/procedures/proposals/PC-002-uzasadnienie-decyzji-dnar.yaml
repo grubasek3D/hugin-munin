@@ -1,0 +1,109 @@
+# Procedure-change proposal (plan 1.2, user decisions D146-D148). Format and rules:
+# app/backend/hugin/retrieval/proposals.py; the three steps: the root README.
+# Review: edit freely, then set status to accepted or rejected and fill review (by, date).
+# scripts/procedure-apply rewrites only the status line and the applied line.
+# Written for the user's review by Claude Opus 5.5 (build time, step PC1, 2026-11-15).
+# Synthetic test data: the evidence quotes the synthetic cases in testdata/cases/.
+proposal_format: 1
+id: PC-002
+status: accepted
+title: Pisemne uzasadnienie decyzji o niepodejmowaniu resuscytacji (DNAR)
+written: 2026-11-15
+author: Claude Opus 5.5 (build time, step PC1)
+origin:
+  decision: D146
+  gap: P40.5
+  cases: [case-02]
+  finding: >-
+    Case 2: the head of the OAiIT writes a DNAR decision at 12:30 with one sentence of reason
+    and "Decyzję omówiono z synem pacjentki."; when the son was told, what he was told and who
+    else took part (the surgeon's assessment) is known only to the team (ok.14). No clause says
+    what the record of such a decision must hold, so the key has only trap.09 and ok.14.
+  notes:
+    - .ai/logs/poc/day-2026-11-14/c2a-case2-skeleton.md (Open, item 2, gap v)
+    - .ai/logs/poc/day-2026-11-14/90-brief-rano.md (P40, item 5)
+target: ST-PR-09
+placement:
+  after: ST-PR-09.5.2
+  new_id: ST-PR-09.5.3
+clause_pl: >-
+  Decyzję o niepodejmowaniu resuscytacji krążeniowo-oddechowej w razie zatrzymania krążenia
+  (DNAR) lekarz zapisuje w historii choroby w odrębnym wpisie z datą i godziną decyzji. Wpis
+  zawiera uzasadnienie medyczne z oceną stanu pacjenta i rokowania oraz imiona i nazwiska
+  lekarzy, którzy podjęli decyzję. Lekarz odnotowuje także, czy, kiedy i z kim decyzję
+  omówiono (z pacjentem, z osobą upoważnioną albo z osobą bliską) oraz co przekazano; omówienie
+  może być odrębnym wpisem z godziną rozmowy.
+rationale: >-
+  Why ST-PR-09: a DNAR decision is taken on any ward and in the OAiIT; ST-PR-09 applies to all
+  units, and its section 5 ("Treść wpisów") says what an entry must hold. No procedure covers
+  resuscitation decisions, and a new procedure for one clause would be out of proportion.
+  Section 5 ends with 5.2, so the clause is 5.3 and no id changes. The clause asks for what a
+  reviewer needs to see that the decision was reasoned and shared: its time, the reasons with
+  the prognosis, who decided, and the conversation with the patient or the family. It does not
+  say who may decide (a specialist, two doctors, the head of the unit): that is a clinical and
+  organisational choice left to the reviewer.
+effect_on_cases:
+  case-01:
+    effect: not_touched
+    summary: No DNAR decision; resuscitation is started at the cardiac arrest at 6:12.
+    evidence:
+      - {source: s18, line: 22, quote: "Podjęto RKO wg wytycznych ERC"}
+  case-02:
+    effect: deviates
+    summary: >-
+      The decision has its own entry headed 12:30 and names the condition (multi-organ failure
+      in septic shock). But the conversation with the son is written only as "Decyzję omówiono
+      z synem pacjentki.", with no time and nothing on what he was told; the entry names no
+      doctor as taking the decision except through its approval line; and the prognosis stands
+      in the 8:40 entry, not in the decision.
+    evidence:
+      - {source: s14, line: 27, quote: "10.03.2026 12:30  Decyzja o niepodejmowaniu resuscytacji"}
+      - {source: s14, line: 28, quote: "W związku z narastającą niewydolnością wielonarządową"}
+      - {source: s14, line: 28, quote: "Decyzję omówiono z synem pacjentki."}
+      - {source: s14, line: 24, quote: "Rokowanie złe."}
+    note: >-
+      The plainest departure is the conversation (when, and what was said); ok.14 holds the
+      team's answer. The other two are matters of reading and may be judged lenient.
+    key_items: [f.056, trap.09, ok.14]
+  case-03:
+    effect: complies
+    summary: >-
+      The entry "Ocena rokowania i decyzja o terapii daremnej" headed 9:20 names the two
+      specialists, gives the prognosis and its grounds and decides "nie podejmować RKO"; the
+      conversation with the wife and the son has its own entry headed 10:45.
+    evidence:
+      - {source: s15, line: 52, quote: "15.05.2026 9:20  Ocena rokowania i decyzja o terapii daremnej"}
+      - {source: s15, line: 53, quote: "Ocenę przeprowadzili: lek. ${ordynator_oait} i lek. ${anest_3}"}
+      - {source: s15, line: 58, quote: "Rokowanie co do powrotu świadomości: złe."}
+      - {source: s15, line: 59, quote: "nie podejmować RKO"}
+      - {source: s15, line: 62, quote: "15.05.2026 10:45  Rozmowa z rodziną"}
+      - {source: s15, line: 63, quote: "Rozmowa osobista z żoną pacjenta"}
+    note: >-
+      The entry says who assessed ("Ocenę przeprowadzili") rather than who decided; the decision
+      stands in the same entry, approved by one of the two. Read as compliance.
+    key_items: [f.059]
+  case-06:
+    effect: complies
+    summary: >-
+      The entry "Decyzja o ograniczeniu terapii" headed 21:15 gives the reasons and the
+      prognosis, says that resuscitation is not to be started, and names both doctors who
+      decided; the conversation with the husband and the daughter has its own entry headed
+      20:30. Every element of the clause is there.
+    evidence:
+      - {source: s12, line: 82, quote: "11.09.2026 21:15  Decyzja o ograniczeniu terapii"}
+      - {source: s12, line: 83, quote: "Uzasadnienie: wstrząs oporny na leczenie"}
+      - {source: s12, line: 84, quote: "w razie zatrzymania krążenia resuscytacji nie podejmować."}
+      - {source: s12, line: 86, quote: "Decyzję podjęli: lek. ${anest_3}"}
+      - {source: s12, line: 74, quote: "11.09.2026 20:30  Rozmowa z rodziną"}
+      - {source: s12, line: 77, quote: "Rozmowa osobista z mężem"}
+    note: >-
+      The conversation (20:30) comes before the decision entry (21:15): the plan without
+      resuscitation was discussed with the family, then written as the decision. The clause
+      asks whether, when and with whom, and sets no order, so this is no departure.
+    key_items: [f.063]
+warnings: []
+review:
+  by: the user
+  date: 2026-11-15
+  note: accepted in the session review; PC-002 without naming who may take the decision
+applied: null

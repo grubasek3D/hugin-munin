@@ -1,0 +1,20 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Szpitalny Oddział Ratunkowy
+KARTA SEGREGACJI MEDYCZNEJ
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Nr w rejestrze SOR: ${nr_rejestru_sor}
+Przybycie: 11.05.2026 7:52
+Transport: własny (przywieziony przez żonę)
+Wiek: 61 lat
+Wywiad: od ok. 22:00 10.05.2026 ból w okolicy pępka, uwypuklenie twarde, nie daje się odprowadzić; wymioty x 2.
+Stan świadomości: przytomny, zorientowany
+Ból (0-10): 8
+HR: 104  PR: 104  RR: 20  NIBP: 156/92  SpO2: 94%  Temp.: 37,4
+Tlenoterapia: brak
+Stan psychiczny: spokojny
+Triage ESI 4.0: priorytet 3
+Zakończenie segregacji: 11.05.2026 7:59
+Segregację przeprowadził: piel. ${piel_sor_1}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:01, wydrukował: ${login_wydruku}

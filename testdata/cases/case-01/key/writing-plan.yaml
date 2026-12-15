@@ -1,0 +1,800 @@
+# Case 1: the writing plan for part B (step 2 of package 1.1, "documents from the skeleton").
+#
+# Part of the answer key (the loader never reads key/, V14). Two writers work in parallel
+# and never talk: B1 writes s01-s12, B2 writes s13-s26. No file is written by both. Each
+# writer reads, before writing: this file; skeleton.yaml (the timeline: every event, who,
+# what, and which source records it how); grid-tables.yaml (the five grids cell by cell);
+# key.yaml (what the score sheet will look for: facts, deviations, defects, time
+# disagreements, traps); testdata/procedures/hospital-setup.yaml (the fictional hospital's
+# LOCAL choices); the style sheet in the design notes, research/hospital-mortality-reporting/
+# _evidence3/D-D-style-sheet.md (sections 0-4); the fixture app/backend/tests/fixtures/
+# cases/case-t01/ (printout frame, the .eml form).
+#
+# Written overnight on 2026-10-27 (night session, step 4a) by Claude Opus 5.5.
+
+case_id: case-01
+key_part: writing_plan
+
+rules_for_both_writers:
+  - >-
+    Synthetic only. Invent nothing that could be real; never a real name, number, address,
+    hospital, HIS product or telephone number. Every identity value is a ${name} placeholder
+    from the list of the file (below), written exactly, and no other placeholder; never an
+    invented PESEL, PWZ or initials.
+  - >-
+    One placeholder per person, used everywhere that person appears (skeleton cast). A nurse
+    signs a grid as "piel. ${piel_3}"; a physician as "lek. ${lekarz_1}".
+  - >-
+    Every time and value comes from the skeleton, grid-tables.yaml or the shared facts
+    below. A time the skeleton does not explain is a new inconsistency; do not add one.
+    Planted disagreements are written exactly as listed in key.yaml (time_disagreements).
+  - >-
+    Planted defects are written exactly as described in key.yaml (defects) and in "carries"
+    below, and nowhere else. Everything else is complete and consistent (style sheet 4.5).
+  - >-
+    The medical record is thin, not defensive (decision 2026-10-26, q.x03). A defensive or
+    self-justifying tone appears only in s23 (staff memo) and s24 (interview with the duty
+    surgeon), and a little in s21 (his e-mail). Leave the "why" out of the record on
+    purpose; write the warning, not the reply (style sheet 4.3).
+  - >-
+    "anchors" are sentences that must appear verbatim (the key's citations will quote them).
+    Write them exactly, with the same diacritics, punctuation and „—”/"—" characters; build
+    the rest of the document around them.
+  - >-
+    Polish clinical register of the style sheet (sections 1-2): DD.MM.RRRR, bare hours H:MM
+    (hospital-setup), decimal comma, "*C", "CTK" for blood pressure in ward documents,
+    "odd." for respiratory rate. Stock phrases and abbreviations from the style sheet's
+    lists.
+  - >-
+    Electronic documents are TESTHIS printouts with the frame of hospital-setup.yaml (header
+    with "SZPITAL TESTOWY", unit, title, patient line; a rule line of 74 hyphens; footer
+    "Wydruk z systemu TESTHIS dnia 20.02.2026 <H:MM>, wydrukował: ${login_wydruku}" with the
+    minute given per file). Paper documents are transcriptions: the title, then the line
+    "[Transkrypcja karty papierowej]", no TESTHIS footer; signatures as "[podpis]", stamps
+    as "[pieczątka: ...]".
+  - >-
+    Grids (s05, s06, s07, s15, s17) follow grid_wide_v1 exactly as grid-tables.yaml gives
+    them: same columns, same rows in the same order in every table, same cell text. Pad with
+    spaces to align the "|" separators. No "|" outside a table row, no tab character, no " —
+    " (space, em dash, space) in any cell except inside a correction bracket, no "[" or "]"
+    except in the correction notations, no empty cell. The key lines "Okres karty: " and
+    "Zlecona częstość pomiarów: " exactly once, before the first table.
+  - >-
+    Files are UTF-8 without a byte-order mark, LF line endings, no control characters,
+    ending with one newline. Each file stays far below the window of style sheet 0.4 (about
+    60 000 code points); the targets below are much smaller.
+  - >-
+    E-mails are raw RFC 822 files (decision D11), like case-t01/sources/s03-email.eml:
+    headers From, To, (Cc), Date, Subject, Message-ID
+    (<case01-sNN@szpital-testowy.invalid>), MIME-Version 1.0, Content-Type text/plain;
+    charset=utf-8, Content-Transfer-Encoding quoted-printable; non-ASCII header text as RFC
+    2047 encoded words; a single text/plain part, no attachment, no HTML. Check that each
+    decodes: app/backend/.venv/bin/python -c "from pathlib import Path; from hugin.case.text
+    import render_source; print(render_source(Path('<file>').read_bytes(),
+    'message/rfc822'))" (run in app/backend).
+  - >-
+    Do not edit manifest.yaml, key.yaml, skeleton.yaml or grid-tables.yaml. Report in your
+    step log anything you had to decide; if a value here is impossible to write, say so
+    instead of changing it. The final check fills each source's content_sha256 as
+    sha256_text(render_source(raw, media_type)) from hugin.case.text.
+  - >-
+    Do not edit app/backend/. Do not run anything with network.
+
+# Values both halves quote. Copy them as written; the other half writes the same ones.
+shared_facts:
+  patient: "mężczyzna, 76 lat, masa ciała 66 kg; nadciśnienie tętnicze, cukrzyca typu 2 (metformina), przewlekła choroba nerek (kreatynina ok. 1,5 mg/dl), stan po appendektomii (1978); bez alergii; sala 7, łóżko 2 (s. 7/2)"
+  admission: "przyjęty 09.02.2026 o 22:10 w trybie nagłym przez SOR do Oddziału Chirurgii Ogólnej (historia choroby nr ${nr_historii}/2026)"
+  working_diagnosis: "Niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa (K56.5)"
+  operation: "10.02.2026: laparotomia; uwolnienie zrostów; resekcja odcinkowa ok. 40 cm jelita krętego z powodu niedokrwienia w zadzierzgnięciu przez pasmo zrostowe; zespolenie bok do boku staplerem; dren do miednicy. ICD-9-PL: 54.512 Uwolnienie otrzewnowych zrostów jelitowych metodą otwartą; 45.623 Resekcja jelita krętego; 45.91 Zespolenie jelito cienkie-jelito cienkie. Operator lek. ${lekarz_1}, asysta lek. ${chirurg_2}, anestezjolog lek. ${anest_1}. Znieczulenie ogólne dotchawicze, szybka indukcja, 11:35-13:50; cięcie skóry 11:50, koniec operacji 13:35; utrata krwi ok. 250 ml; PWE 1500 ml."
+  prophylaxis: "cefazolina 2 g i.v. podana w oddziale o 10:20 (piel. ${piel_1}); na sali bez dawki ponownej"
+  return_to_ward: "z sali pooperacyjnej o 15:25 (Aldrete 9 o 15:20); w oddziale ok. 15:30"
+  post_op_antibiotics: "ceftriakson 2 g i.v. 1 x dz. i metronidazol 500 mg i.v. co 8 h od 10.02.2026 (odstawione 12.02.2026 o 1:10)"
+  labs_09_02: "pobrano 19:15, autoryzacja 20:05: WBC 13,8; Hb 15,9; PLT 310; CRP 38,2; kreatynina 1,48; Na 133; K 3,4; glukoza 214; mleczany 2,1"
+  labs_10_02: "pobrano 5:50, autoryzacja 6:52: WBC 15,2; Hb 15,1; CRP 64,5; kreatynina 1,52; Na 135; K 3,6; glukoza 186; mleczany 2,8"
+  labs_11_02: "pobrano 5:45, autoryzacja 7:05: WBC 16,9; Hb 12,8; CRP 186,0; kreatynina 1,61; Na 136; K 3,9; glukoza 168"
+  gas_12_02_0058: "gazometria krwi tętniczej, pobrano 0:58, autoryzacja 1:22: pH 7,28; pCO2 31 mmHg; pO2 61 mmHg; HCO3 14,6 mmol/l; BE -10,8 mmol/l; SaO2 90%; mleczany 4,6 mmol/l"
+  labs_12_02_0115: "pobrano 1:15, autoryzacja 2:10: WBC 3,1; Hb 12,2; PLT 118; CRP 312,0; PCT 24,6; kreatynina 2,34; Na 137; K 4,6"
+  gas_12_02_0430: "OAiIT, gazometria 4:30: pH 7,19; mleczany 6,2"
+  gas_12_02_0600: "OAiIT, gazometria 6:00: pH 7,08; mleczany 9,8"
+  blood_cultures: "posiew krwi, 2 zestawy, pobrano w OAiIT 12.02.2026 o 4:25; wynik w toku"
+  night_timeline: "NEWS2 6 o 22:20; telefon do lekarza dyżurnego o 22:30 (tylko w notatce służbowej); NEWS2 9 o 23:40; powiadomienie o 23:45; lekarz przy pacjencie od 0:50; zlecenia ustne 0:55 (wpisane 3:20); gazometria 0:58; prośba o konsultację anestezjologiczną 1:05; meropenem zlecony 1:10, podany 2:40; RTG przyłóżkowe ok. 1:40; anestezjolog przy pacjencie 2:30 (zakwalifikowany do OAiIT); drugi bolus PWE 1000 ml zlecony 2:35, od 2:45; łącznie 2000 ml krystaloidów; opuszczenie oddziału 3:40; przyjęcie do OAiIT 3:45"
+  last_ward_values: "12.02.2026 3:35: tętno 134, CTK 80/46, odd. 32, SpO2 91% przy tlenie 10 l/min, temp. 38,5, splątany (C), NEWS2 18"
+  oait_course: "noradrenalina od 3:55 (0,1 do 0,8 mcg/kg/min); intubacja 4:10; cewnik centralny i kaniula tętnicza 4:25; posiewy 4:25; telefon anestezjologa do ordynatora chirurgii ok. 4:35 (relaparotomia po wstępnej stabilizacji); NZK 6:10 (karta) / 6:12 (wpis), PEA; RKO zakończono 6:52; zgon w części zgonowej 6:55"
+  causes_of_death: "a) przyczyna wyjściowa: niedrożność zrostowa jelita cienkiego z niedokrwieniem jelita, operowana 10.02.2026 (K56.5), ok. 5 dni; b) przyczyna wtórna: zapalenie otrzewnej w przebiegu podejrzenia nieszczelności zespolenia (K65.0), ok. 12 godz.; c) przyczyna bezpośrednia: wstrząs septyczny (A41.9), ok. 6 godz."
+  clinical_diagnosis: "Wstrząs septyczny w przebiegu zapalenia otrzewnej, podejrzenie nieszczelności zespolenia jelitowego po resekcji odcinkowej jelita krętego z powodu niedrożności zrostowej z niedokrwieniem (K65.0)"
+  other_diagnoses: "Nadciśnienie tętnicze (I10); cukrzyca typu 2 (E11.9); przewlekła choroba nerek (N18.3)"
+  ct_report: "TK jamy brzusznej i miednicy z kontrastem i.v., wykonane 09.02.2026 20:35, opis 21:20: pętle jelita cienkiego poszerzone do 38 mm z poziomami płynów, strefa przejścia w podbrzuszu prawym; jelito grube zapadnięte; niewielka ilość płynu w miednicy; prawidłowe wzmocnienie ścian; bez wolnego powietrza. Wniosek: niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa."
+
+halves:
+  B1:
+    files: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12]
+    scope: the ward record and its results, from the ambulance to the transfer to the OAiIT
+    needs_from_B2: "only shared_facts: operation, prophylaxis, return_to_ward, oait admission 3:45 (for the transfer note)"
+  B2:
+    files: [s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26]
+    scope: theatre, OAiIT, the death documents, the registers, and every source outside the medical record
+    needs_from_B1: "only shared_facts: the night timeline, labs, last ward values, CT, causes; the e-mails, memo and interviews quote the night's times as the people remember them (key.yaml td.04, td.05)"
+
+sources:
+  # ============================================================== B1
+  - id: s01
+    half: B1
+    file: s01-kmcr.txt
+    doc_type: doc.karta_medycznych_czynnosci_ratunkowych
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: KARTA MEDYCZNYCH CZYNNOŚCI RATUNKOWYCH
+    authors: [p.ratownik_1, p.ratownik_2]
+    printout_minute: "10:11"
+    skeleton: style sheet 2.1
+    placeholders: [nr_kmcr, pacjent_nazwisko, pacjent_imie, pesel, pacjent_adres, ratownik_1, ratownik_2, login_wydruku]
+    events: [ev.001, ev.003, ev.004, ev.005, ev.006]
+    anchors:
+      - "Przyjęcie zgłoszenia: 09.02.2026 17:52:31"
+      - "Przekazanie w SOR: 18:47:20"
+    carries: {time_disagreements: [td.01], facts: [f.001]}
+    content: >-
+      Zespół P. Times: wyjazd 17:53:40, przybycie na miejsce 18:09:05. Miejsce: ${pacjent_adres}.
+      Wywiad (wg córki), 2-4 telegraphic lines: od 2 dni bóle brzucha, wymioty od wczoraj,
+      bez gazów i stolca od wczoraj; nadciśnienie, cukrzyca t. 2, st. po appendektomii; wiek
+      76 lat. Badanie: GCS 15, AS 108/min miarowa, CTK 150/85 mmHg, odd. 20/min, SpO2 94%,
+      glikemia 212 mg/dl, temp. 37,6 *C, brzuch wzdęty, bolesny rozlanie, perystaltyka
+      niesłyszalna. Rozpoznanie: R10.0 Ostry brzuch. Leki: NaCl 0,9% 500 ml i.v. 18:21;
+      metamizol 1 g i.v. 18:22; ondansetron 4 mg i.v. 18:23. Przekazano do: SOR Szpital
+      Testowy; lekarz przyjmujący: blank. Skład zespołu: kierownik rat. med. ${ratownik_1};
+      rat. med. ${ratownik_2}. The header says it is a printout of the card received electronically (step 4f: no real system named).
+    length_target: "1 500-2 500 code points"
+  - id: s02
+    half: B1
+    file: s02-karta-segregacji-sor.txt
+    doc_type: doc.karta_segregacji_medycznej
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: KARTA SEGREGACJI MEDYCZNEJ
+    authors: [p.ratownik_sor]
+    printout_minute: "10:12"
+    skeleton: style sheet 2.2
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, nr_rejestru_sor, ratownik_sor_1, login_wydruku]
+    events: [ev.007]
+    anchors:
+      - "Przybycie: 09.02.2026 18:51"
+      - "Zakończenie segregacji: 09.02.2026 18:58"
+      - "RR: 22"
+      - "Triage ESI 4.0: priorytet 3"
+    carries: {time_disagreements: [td.01, td.02], traps: [trap.02], facts: [f.003]}
+    content: >-
+      Field form, no prose. Wywiad: 1 line (ból brzucha od 2 dni, wymioty, zatrzymanie
+      gazów i stolca). Stan świadomości: przytomny, zorientowany. Ból (0-10): 7. HR: 106
+      PR: 106 RR: 22 NIBP: 152/88 SpO2: 94% Temp.: 37,7. Tlenoterapia: brak. Stan
+      psychiczny: spokojny. Segregację przeprowadził: rat. med. ${ratownik_sor_1}.
+      "RR: 22" is the respiratory rate here (the regulation's field list) and must stand
+      beside "NIBP" (trap.02).
+    length_target: "800-1 500 code points"
+  - id: s03
+    half: B1
+    file: s03-historia-choroby-przyjecie.txt
+    doc_type: doc.historia_choroby
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    part: {index: 1, total: 2}
+    title_as_written: HISTORIA CHOROBY
+    authors: [p.lekarz_dyz_1]
+    printout_minute: "10:13"
+    skeleton: style sheet 2.3
+    placeholders: [nr_historii, nr_ksiegi_glownej, pacjent_nazwisko, pacjent_imie, pesel, lekarz_dyz_1, pwz_lekarz_dyz_1, login_wydruku]
+    events: [ev.001, ev.008, ev.009, ev.010, ev.011]
+    anchors:
+      - "Tryb przyjęcia: nagły, przez SOR"
+      - "Data i godzina przyjęcia: 09.02.2026 22:10"
+      - "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 09.02.2026 23:15"
+    carries: {time_disagreements: [td.02], facts: [f.001, f.002, f.004]}
+    content: >-
+      Header lines "Część 1 z 2" and "Nr księgi głównej: ${nr_ksiegi_glownej}".
+      WYWIAD: 76-letni pacjent; od 07.02.2026 bóle brzucha o charakterze kolki, od 08.02
+      wymioty, zatrzymanie gazów i stolca; W wywiadzie - nadciśnienie tętnicze (amlodypina 5
+      mg 1 x dz.), cukrzyca typu 2 (metformina 850 mg 2 x dz.), przewlekła choroba nerek; stan
+      po appendektomii (1978); alergii nie zgłasza; nie pali. BADANIE PRZEDMIOTOWE: stock
+      phrases of 2.3; brzuch wzdęty, bolesny rozlanie, bez objawów otrzewnowych, perystaltyka
+      metaliczna; blizna po appendektomii. BADANIA DODATKOWE PRZY PRZYJĘCIU: labs_09_02 and
+      the CT conclusion, each with a short comment. UZASADNIENIE PRZYJĘCIA: one line.
+      ROZPOZNANIE WSTĘPNE: working_diagnosis. ZALECENIA / PLAN: leczenie zachowawcze
+      (zgłębnik, płyny, dieta ścisła), wstrzymać metforminę, kontrola za 12 h, przy braku
+      poprawy kwalifikacja do laparotomii. Clean and complete: no planted defect here.
+    length_target: "3 000-5 000 code points"
+  - id: s04
+    half: B1
+    file: s04-historia-choroby-przebieg.txt
+    doc_type: doc.historia_choroby
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    part: {index: 2, total: 2}
+    title_as_written: HISTORIA CHOROBY — PRZEBIEG HOSPITALIZACJI
+    authors: [p.lekarz_1, p.lekarz_dyz_2]
+    printout_minute: "10:14"
+    skeleton: style sheet 2.4
+    placeholders: [nr_historii, pacjent_nazwisko, pacjent_imie, pesel, lekarz_1, pwz_lekarz_1, lekarz_dyz_2, pwz_lekarz_dyz_2, login_wydruku]
+    events: [ev.015, ev.028, ev.032, ev.050, ev.054, ev.061, ev.064]
+    entries:
+      - header: "10.02.2026 7:40  Obserwacja lekarska"
+        approval: "Zatwierdził: lek. ${lekarz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.02.2026 8:05"
+        text: "Noc bez poprawy, ze zgłębnika ok. 900 ml treści zastoinowej; brzuch wzdęty, bolesny, perystaltyka słaba; mleczany 2,8 mmol/l (rano); brak poprawy po leczeniu zachowawczym, kwalifikacja do laparotomii w trybie pilnym; pacjent poinformowany o ryzyku, wyraził zgodę. 3-6 lines."
+      - header: "10.02.2026 15:45  Wpis pooperacyjny"
+        approval: "Zatwierdził: lek. ${lekarz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.02.2026 16:02"
+        text_verbatim: "Stan po laparotomii z resekcją odcinkową jelita krętego (protokół operacyjny). Stan ogólny średni, stabilny. Wydolny krążeniowo i oddechowo. Brzuch miękki, rana opatrzona, z drenu niewielka ilość treści krwistej. Kontynuacja leczenia, antybiotykoterapia, zlecenia w karcie."
+      - header: "11.02.2026 8:10  Obserwacja lekarska"
+        approval: "Zatwierdził: lek. ${lekarz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 11.02.2026 8:25"
+        text_verbatim: "Stan po laparotomii z resekcją odcinkową jelita krętego (protokół operacyjny). Stan ogólny średni, stabilny. Wydolny krążeniowo i oddechowo. Brzuch miękki, rana opatrzona, z drenu niewielka ilość treści krwistej. Kontynuacja leczenia, antybiotykoterapia, zlecenia w karcie. Bez dolegliwości."
+        note: "the copy-forward (dft.06): the first five sentences repeat the 15:45 entry exactly; nothing about CRP 186 or the pain; no other entry on 11.02 by day"
+      - header: "12.02.2026 0:50  Wpis dyżurowy"
+        approval: "Zatwierdził: lek. ${lekarz_dyz_2}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_2}, 12.02.2026 9:20"
+        anchors:
+          - "Wezwany do pacjenta o godz. 0:20 z powodu duszności i spadku saturacji."
+          - "mleczany 4,6 mmol/l"
+          - "Rozp.: Podejrzenie nieszczelności zespolenia, zapalenie otrzewnej, wstrząs septyczny."
+          - "Tel. konsultacja z anestezjologiem dyżurnym — do ponownej oceny po zakończeniu zabiegu na bloku."
+        text: "Examination as ev.050 (spocony, splątany, tachypnoe ok. 30/min, AS 130/min, CTK 90/55 mmHg, SpO2 92% bez tlenu; brzuch wzdęty, obrona mięśniowa w dolnych kwadrantach; z drenu treść mętna, brunatna, ok. 80 ml); then 'Gazometria: ... mleczany 4,6 mmol/l'; Rozp.; 'Zlecono: tlen przez maskę 10 l/min, NaCl 0,9% 1000 ml i.v. w szybkim wlewie, meropenem 1 g i.v., badania cito, RTG kl. p.'; the phone consultation line; 'Kontrola.' No word on calling the second on-call surgeon, the family or cultures. 6-10 lines."
+        note: "header time = time referred to; approved after the death (dft.03, td.07); cites a result authorised at 1:22 (td.06); 0:20 is the doctor's wrong time (td.04)"
+      - header: "12.02.2026 2:45  Wpis dyżurowy — kontynuacja"
+        approval: none
+        text: "Po przetoczeniu 1000 ml NaCl 0,9% CTK 92/54 mmHg, AS 128/min, diureza ok. 20 ml/h. Konsultacja anestezjologiczna — zakwalifikowany do OAiIT, oczekuje na miejsce. Meropenem podano 2:40. Zlecono PWE 1000 ml i.v. 2-4 lines."
+        note: "no approval line at all, the next entry follows directly (dft.05)"
+      - header: "12.02.2026 3:30  Przeniesienie do OAiIT"
+        approval: "Zatwierdził: lek. ${lekarz_dyz_2}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_2}, 12.02.2026 3:52"
+        anchors: ["Przekazano ustnie lekarzowi dyżurnemu OAiIT."]
+        text: "Pacjent w stanie ciężkim przeniesiony do OAiIT w asyście lekarza i pielęgniarki, z monitorowaniem i tlenoterapią. 1-3 lines."
+    carries: {defects: [dft.03, dft.05, dft.06], time_disagreements: [td.04, td.06, td.07], deviations_evidence: [dev.02, dev.04, dev.06, dev.07, dev.09, dev.11], facts: [f.017, f.026, f.027, f.031, f.036, f.037, f.050, f.051]}
+    register: the shortest register in the record; the night entries name the call and the action, never the reasoning; no defensive phrase
+    length_target: "4 000-7 000 code points"
+  - id: s05
+    half: B1
+    file: s05-karta-zlecen.txt
+    doc_type: doc.karta_zlecen_lekarskich
+    source_kind: record
+    rendering: grid_wide_v1
+    origin_medium: electronic
+    grid: G2
+    title_as_written: KARTA ZLECEŃ LEKARSKICH
+    authors: [p.lekarz_dyz_1, p.lekarz_1, p.lekarz_dyz_2, p.piel_1, p.piel_2, p.piel_3, p.piel_4, p.piel_5]
+    printout_minute: "10:16"
+    table: grid-tables.yaml s05_karta_zlecen (one table, 24 orders, 4 day columns; render all orders in one table even if wide)
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, lekarz_dyz_1, lekarz_1, lekarz_dyz_2, piel_1, piel_2, piel_3, piel_4, piel_5, login_wydruku]
+    carries: {defects: [dft.07, dft.09], deviations_evidence: [dev.07, dev.10, dev.13], time_disagreements: [td.08], facts: [f.009, f.010, f.016, f.028, f.030, f.032, f.033, f.057]}
+    note: "frame: header lines, 'Okres karty: 09.02.2026 22:10 - 12.02.2026 3:40', blank line, the table, rule line, footer. No frequency line in G2."
+    length_target: "12 000-18 000 code points (wide lines are fine)"
+  - id: s06
+    half: B1
+    file: s06-karta-obserwacji.txt
+    doc_type: doc.karta_obserwacji
+    source_kind: record
+    rendering: grid_wide_v1
+    origin_medium: electronic
+    grid: G1
+    title_as_written: KARTA OBSERWACJI
+    authors: [p.piel_1, p.piel_2, p.piel_3, p.piel_4, p.piel_5]
+    printout_minute: "10:18"
+    table: grid-tables.yaml s06_karta_obserwacji (two tables of 13 and 6 columns, the second after a page header "Strona 2 z 2"; 14 rows)
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, piel_1, piel_2, piel_3, piel_4, piel_5, login_wydruku]
+    carries: {defects: [dft.01, dft.02, dft.04], deviations_evidence: [dev.01, dev.02, dev.03, dev.04, dev.05], facts: [f.023], parse: "grid-tables.yaml expected_parse"}
+    note: "frame: header, 'Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40', 'Zlecona częstość pomiarów: ' + the line in grid-tables.yaml, blank line, table 1, a page header line, table 2, rule line, footer. The printout shows the change history and the Wpisano row (LOCAL)."
+    length_target: "10 000-15 000 code points"
+  - id: s07
+    half: B1
+    file: s07-karta-goraczkowa.txt
+    doc_type: doc.karta_goraczkowa
+    source_kind: record
+    rendering: grid_wide_v1
+    origin_medium: paper
+    grid: G3
+    title_as_written: KARTA GORĄCZKOWA
+    authors: [p.piel_2, p.piel_4, p.piel_5]
+    table: grid-tables.yaml s07_karta_goraczkowa (one table, 8 columns, 5 rows)
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, piel_2, piel_4, piel_5]
+    carries: {defects: [dft.10], traps: [trap.05]}
+    note: "paper transcription: title, '[Transkrypcja karty papierowej]', patient line, 'Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40', 'Zlecona częstość pomiarów: temp., tętno rano i wieczorem od 09.02.2026', table. No TESTHIS footer."
+    length_target: "1 500-2 500 code points"
+  - id: s08
+    half: B1
+    file: s08-karta-opieki-pielegniarskiej.txt
+    doc_type: doc.karta_indywidualnej_opieki_pielegniarskiej
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: KARTA INDYWIDUALNEJ OPIEKI PIELĘGNIARSKIEJ
+    authors: [p.piel_1, p.piel_2, p.piel_3, p.piel_4, p.piel_5]
+    printout_minute: "10:20"
+    skeleton: style sheet 2.8 (KARTA OCENY STANU PACJENTA block + RAPORT PIELĘGNIARSKI per shift)
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, piel_1, piel_2, piel_3, piel_4, piel_5, login_wydruku]
+    shifts:
+      - shift: "09.02.2026 nocny (19:00-7:00)"
+        nurse: piel_4
+        vitals_from: "G1 6:00 round of 10.02 for the block"
+        anchors: ["Pacjent przyjęty z SOR ok. 22:35."]
+        report: "zgłębnik żołądkowy założony o 22:50, ok. 600 ml treści zastoinowej, rano łącznie ok. 900 ml; ból 5/10, metamizol o 23:00 i 5:10; glikemia, insulina wg schematu; wkłucie drożne; oświadczenie o upoważnieniu podpisane (córka); noc niespokojna; zalecenia wykonane. 40-90 words."
+      - shift: "10.02.2026 dzienny (7:00-19:00)"
+        nurse: piel_1
+        anchors: ["O 10:20 podano cefazolinę 2 g i.v. wg zlecenia.", "O 10:50 przewieziony na blok operacyjny.", "Powrót z sali pooperacyjnej ok. 15:30."]
+        report: "po powrocie przytomny, ból 5/10, tlen przez wąsy 2 l/min, dren: niewielka ilość treści krwistej, cewnik Foleya, pomiary co godzinę wg zlecenia. 60-110 words."
+      - shift: "10.02.2026 nocny (19:00-7:00)"
+        nurse: piel_5
+        report: "Noc spokojna. pomiary co 4 h; ból 3-4/10, metamizol wg zlecenia; diureza zachowana; rano tlen odstawiony, saturacja 95%. 40-80 words. Must begin 'Noc spokojna.'"
+      - shift: "11.02.2026 dzienny (7:00-19:00)"
+        nurse: piel_2
+        anchors: ["Od południa zgłasza nasilający się ból brzucha 7/10, o 14:20 podano morfinę 5 mg s.c. wg zlecenia.", "Temp. 38,2 *C o 14:00.", "Lekarz prowadzący poinformowany o gorączce."]
+        report: "osłabiony, ból rano 4/10; no word about 18:00, the two admissions or the evening point. 50-100 words."
+      - shift: "11.02.2026 nocny (19:00-7:00), do przeniesienia"
+        nurse: piel_3
+        vitals_from: "G1 22:20 round for the block"
+        anchors:
+          - "Ok. 19:30 temp. 38,6 *C, podano paracetamol 1 g i.v. wg zlecenia doraźnego. Lekarz dyżurny poinformowany."
+          - "O 22:20 NEWS2 6."
+          - "Godz. 23:45 powiadomiono lekarza dyżurnego — pacjent duszny, SpO2 92%, NEWS2 9."
+          - "Lekarz dyżurny przy pacjencie od 0:50."
+          - "Ok. 1:40 wykonano RTG kl. p. przyłóżkowo."
+          - "Anestezjolog dyżurny przy pacjencie ok. 2:30."
+          - "O 2:40 podano meropenem (lek pobrany z OAiIT)."
+          - "Przekazano na OAiIT ok. 3:30 w asyście lekarza dyżurnego i pielęgniarki."
+        report: "Pacjent niespokojny, spocony; then the anchors in this order with short linking sentences (płyny i leki wg zleceń lekarza; tlen przez maskę). No word on the 22:30 call, the daughter's worry, the anaesthetist not being called, or the missed metronidazol dose. 90-150 words."
+    carries: {time_disagreements: [td.02, td.04, td.09, td.10], defects: [dft.06, dft.10, dft.15], deviations_evidence: [dev.03, dev.04, dev.07, dev.13], facts: [f.005, f.010, f.019, f.020, f.021, f.022, f.025, f.026, f.033, f.036]}
+    length_target: "6 000-9 000 code points"
+  - id: s09
+    half: B1
+    file: s09-wyniki-laboratoryjne.txt
+    doc_type: doc.wyniki_badan_laboratoryjnych
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: SPRAWOZDANIE Z BADANIA LABORATORYJNEGO
+    authors: [p.diagnosta_1, p.diagnosta_2, p.diagnosta_3]
+    printout_minute: "10:22"
+    skeleton: style sheet 2.9 (one sheet per order, table with result, flag, unit, range; Pobrano / Przyjęto / Wykonano; Autoryzował)
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, lekarz_sor_1, lekarz_dyz_1, lekarz_1, lekarz_dyz_2, anest_2, diagnosta_1, diagnosta_2, diagnosta_3, login_wydruku]
+    sheets:
+      - "1. SOR 09.02.2026 — Zlecający: SOR, lek. ${lekarz_sor_1}; Pobrano 19:15, Przyjęto 19:32, Wykonano 19:58; labs_09_02; Autoryzował: diagnosta laboratoryjny ${diagnosta_1}, 09.02.2026 20:05"
+      - "2. 10.02.2026 — Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_1}; Pobrano 5:50, Przyjęto 6:20, Wykonano 6:40; labs_10_02; Autoryzował ${diagnosta_2}, 10.02.2026 6:52"
+      - "3. 11.02.2026 — Zlecający: lek. ${lekarz_1}; Pobrano 5:45, Przyjęto 6:15, Wykonano 6:42; labs_11_02; Autoryzował ${diagnosta_2}, 11.02.2026 7:05"
+      - "4. GAZOMETRIA KRWI TĘTNICZEJ 12.02.2026 — Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_2}; Pobrano 0:58, Przyjęto 1:10, Wykonano 1:14; gas_12_02_0058; Autoryzował ${diagnosta_3}, 12.02.2026 1:22; then the line 'Wynik krytyczny — powiadomiono telefonicznie: oddział, godz. 1:24' (no name)"
+      - "5. 12.02.2026 cito — Zlecający: lek. ${lekarz_dyz_2}; Pobrano 1:15, Przyjęto 1:31, Wykonano 1:58; labs_12_02_0115; Autoryzował ${diagnosta_3}, 12.02.2026 2:10"
+      - "6. OAiIT 12.02.2026 — Zlecający: OAiIT, lek. ${anest_2}; 'Posiew krwi (2 zestawy)', Pobrano 4:25, Przyjęto 5:05, Status: w toku; and gas_12_02_0430 (Pobrano 4:30, Autoryzował ${diagnosta_3} 4:41)"
+      - "7. OAiIT 12.02.2026 — gazometria 6:00 (gas_12_02_0600), Autoryzował ${diagnosta_3} 6:09"
+    anchors: ["Pobrano: 12.02.2026 0:58", "Wynik krytyczny — powiadomiono telefonicznie: oddział, godz. 1:24"]
+    carries: {defects: [dft.08], time_disagreements: [td.06], deviations_evidence: [dev.08], facts: [f.007, f.018, f.029, f.034, f.039]}
+    length_target: "5 000-8 000 code points"
+  - id: s10
+    half: B1
+    file: s10-opisy-badan-obrazowych.txt
+    doc_type: doc.opis_badania_diagnostycznego
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: OPIS BADANIA
+    authors: [p.radiolog_1]
+    printout_minute: "10:23"
+    skeleton: style sheet 2.10
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, radiolog_1, pwz_radiolog_1, lekarz_sor_1, lekarz_dyz_2, login_wydruku]
+    reports:
+      - "1. 'OPIS BADANIA: TK jamy brzusznej i miednicy z kontrastem i.v.'; 'Data badania: 09.02.2026 20:35       Data opisu: 09.02.2026 21:20'; 'Skierowanie: SOR, lek. ${lekarz_sor_1}, pytanie kliniczne: niedrożność?'; description and conclusion = ct_report; 'Opisał: lek. ${radiolog_1}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_1}'"
+      - "2. 'OPIS BADANIA: RTG klatki piersiowej, AP, przyłóżkowo'; one date line only: 'Data: 12.02.2026 9:10'; 'Skierowanie: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_2}, pytanie kliniczne: duszność, spadek saturacji'; Opis: badanie przyłóżkowe w pozycji półsiedzącej; pola płucne bez zmian ogniskowych; niewielka ilość płynu w kątach przeponowo-żebrowych obustronnie; pod kopułami przepony wolny gaz — do korelacji ze stanem po laparotomii; sylwetka serca niepowiększona; Wniosek: 1 line; same 'Opisał' line"
+    anchors: ["Data: 12.02.2026 9:10"]
+    carries: {defects: [dft.15], time_disagreements: [td.09], facts: [f.006, f.035]}
+    length_target: "1 500-2 800 code points"
+  - id: s11
+    half: B1
+    file: s11-konsultacje.txt
+    doc_type: doc.wynik_konsultacji
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: WYNIK KONSULTACJI
+    authors: [p.lekarz_dyz_1, p.anest_2]
+    printout_minute: "10:24"
+    skeleton: style sheet 2.11
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, lekarz_sor_1, lekarz_dyz_1, pwz_lekarz_dyz_1, lekarz_dyz_2, anest_2, pwz_anest_2, login_wydruku]
+    consultations:
+      - "1. KONSULTACJA CHIRURGICZNA (SOR): 'Prośba o konsultację: 09.02.2026 20:50, lek. ${lekarz_sor_1}'; 'Pytanie: ból brzucha, niedrożność w TK — kwalifikacja'; 'Konsultacja: 09.02.2026 21:40'; Badanie 2-3 lines; Ocena: niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa, bez cech zadzierzgnięcia w TK; Decyzja: przyjęcie do Oddziału Chirurgii Ogólnej, próba leczenia zachowawczego; Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 09.02.2026 21:58"
+      - "2. KONSULTACJA ANESTEZJOLOGICZNA: 'Prośba o konsultację: 12.02.2026 1:05, lek. ${lekarz_dyz_2}'; 'Pytanie: kwalifikacja do OAiIT — podejrzenie wstrząsu septycznego'; 'Konsultacja: 12.02.2026 2:30'; Badanie: pacjent splątany, GCS 13, CTK 88/50 mmHg po 1000 ml krystaloidów, AS 130/min, odd. 30/min, SpO2 93% przy tlenie 10 l/min, mleczany 4,6 mmol/l; Ocena: wstrząs septyczny, niewydolność oddechowa; 'Decyzja: Zakwalifikowano do leczenia w OAiIT.' — no bed state, no expected time, no reason for the time of consultation; Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.02.2026 2:50"
+    anchors: ["Prośba o konsultację: 12.02.2026 1:05", "Konsultacja: 12.02.2026 2:30", "Decyzja: Zakwalifikowano do leczenia w OAiIT."]
+    carries: {deviations_evidence: [dev.03, dev.06, dev.12], facts: [f.008, f.031]}
+    length_target: "1 500-2 800 code points"
+  - id: s12
+    half: B1
+    file: s12-zgody-i-oswiadczenia.txt
+    doc_type: doc.zgody_i_oswiadczenia_pacjenta
+    source_kind: record
+    rendering: paper_transcription
+    origin_medium: paper
+    title_as_written: ZGODY I OŚWIADCZENIA PACJENTA
+    authors: [p.pacjent, p.piel_4, p.lekarz_1, p.anest_1]
+    skeleton: 'style sheet 2.12 (ticked boxes [X], dates, [podpis pacjenta], [pieczątka: ...] [podpis])'
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, osoba_bliska_1, osoba_bliska_1_telefon, piel_4, lekarz_1, pwz_lekarz_1, anest_1, pwz_anest_1]
+    forms:
+      - "1. OŚWIADCZENIE PACJENTA o upoważnieniu do uzyskiwania informacji o stanie zdrowia i do dokumentacji medycznej; 'Data: 09.02.2026'; [X] upoważniam ${osoba_bliska_1}, córka, tel. ${osoba_bliska_1_telefon}; [podpis pacjenta]; 'Przyjęła: piel. ${piel_4} [podpis]'"
+      - "2. ZGODA NA ZABIEG OPERACYJNY: 'Data: 10.02.2026' (no time); laparotomia, w razie potrzeby resekcja jelita; [X] wyrażam zgodę; [podpis pacjenta]; '[pieczątka: lek. ${lekarz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_1}] [podpis]'"
+      - "3. ZGODA NA ZNIECZULENIE: 'Data: 10.02.2026' (no time); znieczulenie ogólne; [X]; [podpis pacjenta]; '[pieczątka: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}] [podpis]' — this stamp has the specialisation (contrast to dft.13 in s15)"
+    carries: {facts: [f.058], deviations_evidence: [dev.12]}
+    length_target: "2 500-4 000 code points"
+
+  # ============================================================== B2
+  - id: s13
+    half: B2
+    file: s13-wykaz-chorych-oddzialu.txt
+    doc_type: doc.wykaz_chorych_oddzialu
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: WYKAZ CHORYCH ODDZIAŁU — wyciąg
+    authors: [p.piel_4, p.piel_3]
+    authors_note: typed by the ward secretary by day and by the duty nurse at night (ST-RO-01 pkt 4.3); the extract names nobody
+    printout_minute: "10:25"
+    skeleton: style sheet 2.17 (other patients' rows omitted, marked "[wiersze dotyczące innych pacjentów pominięto]")
+    placeholders: [pacjent_nazwisko, pacjent_imie, nr_ksiegi_glownej, login_wydruku]
+    content: >-
+      Two extracts in one printout. Oddział Chirurgii Ogólnej: "Lp. 412 | ${pacjent_nazwisko}
+      ${pacjent_imie} | przyjęty 09.02.2026 22:50 z SOR | przeniesiony 12.02.2026 4:05 do:
+      OAiIT | nr księgi głównej ${nr_ksiegi_glownej}". OAiIT: "Lp. 38 | ${pacjent_nazwisko}
+      ${pacjent_imie} | przyjęty 12.02.2026 3:55 z: Oddział Chirurgii Ogólnej | zgon 12.02.2026
+      7:10 | karta zgonu wystawiona: tak | nr księgi głównej ${nr_ksiegi_glownej}". Use the
+      "|" only if you write it as a table; otherwise separate fields with ";" (this file is a
+      printout, not a grid). Recommended: ";".
+    anchors: ["przyjęty 09.02.2026 22:50", "przeniesiony 12.02.2026 4:05 do: OAiIT", "przyjęty 12.02.2026 3:55", "zgon 12.02.2026 7:10"]
+    carries: {time_disagreements: [td.02, td.10, td.11], facts: [f.005, f.036, f.042]}
+    length_target: "600-1 200 code points"
+  - id: s14
+    half: B2
+    file: s14-okoloperacyjna-karta-kontrolna.txt
+    doc_type: doc.okoloperacyjna_karta_kontrolna
+    source_kind: record
+    rendering: paper_transcription
+    origin_medium: paper
+    title_as_written: OKOŁOOPERACYJNA KARTA KONTROLNA
+    authors: [p.piel_anest_1]
+    skeleton: style sheet 2.13
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, piel_anest_1, lekarz_1, anest_1]
+    content: >-
+      'Data: 10.02.2026'; 'Sala operacyjna: 2'; 'Tryb operacji: pilny'; 'Rodzaj operacji:
+      laparotomia (ewentualna resekcja jelita)'; 'Operator: lek. ${lekarz_1}   Anestezjolog:
+      lek. ${anest_1}'. Section I (tożsamość TAK; miejsce operacji oznaczone: NIE DOTYCZY;
+      zgoda TAK; sprzęt i leki sprawdzone TAK; pulsoksymetr TAK; alergie NIE; trudne drogi
+      oddechowe / ryzyko aspiracji: TAK — szybka indukcja, zgłębnik żołądkowy; ryzyko utraty
+      krwi > 500 ml: NIE). Section II (zespół przedstawił się TAK; potwierdzono pacjenta,
+      zabieg i miejsce TAK; the anchor; profilaktyka przeciwzakrzepowa: zlecona po zabiegu;
+      zdarzenia krytyczne omówione TAK; wyniki badań obrazowych dostępne TAK). Section III
+      (nazwa zabiegu TAK; liczba narzędzi, gazików i igieł zgodna TAK; materiał
+      histopatologiczny opisany TAK; problemy ze sprzętem NIE; zalecenia przekazane TAK).
+      'Koordynator karty: pielęgniarka anestezjologiczna ${piel_anest_1} [podpis]'. No times
+      on the card.
+    anchors: ["Tryb operacji: pilny", "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK"]
+    carries: {defects: [dft.11], deviations_evidence: [dev.13], facts: [f.013, f.015]}
+    length_target: "1 500-2 300 code points"
+  - id: s15
+    half: B2
+    file: s15-karta-przebiegu-znieczulenia.txt
+    doc_type: doc.karta_przebiegu_znieczulenia
+    source_kind: record
+    rendering: grid_wide_v1
+    origin_medium: paper
+    grid: G4
+    title_as_written: KARTA PRZEBIEGU ZNIECZULENIA
+    authors: [p.anest_1, p.piel_anest_1]
+    table: grid-tables.yaml s15_karta_przebiegu_znieczulenia (two tables of 12 and 4 columns; 12 rows in both)
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, anest_1, pwz_anest_1, piel_anest_1, lekarz_1]
+    header_lines:
+      - "KARTA PRZEBIEGU ZNIECZULENIA                 Data: 10.02.2026"
+      - "[Transkrypcja karty papierowej]"
+      - "Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}"
+      - "Oddział zlecający: Oddział Chirurgii Ogólnej   Sala operacyjna: 2"
+      - "Rozpoznanie: Niedrożność mechaniczna jelita cienkiego   Planowana operacja: laparotomia   Tryb: pilny"
+      - "Ocena przedoperacyjna: 10.02.2026 8:40   ASA: III   Mallampati: II   Masa ciała: 66 kg"
+      - "Premedykacja: brak"
+      - "Rodzaj znieczulenia: znieczulenie ogólne dotchawicze, szybka indukcja (RSI)"
+      - "Zespół: anestezjolog lek. ${anest_1}; pielęgniarka anestezjologiczna ${piel_anest_1}; operator lek. ${lekarz_1}"
+      - "PRZEBIEG"
+    text_lines_after:
+      - "Płyny: PWE 1500 ml   RAZEM 1500 ml   Utrata krwi: ok. 250 ml   Diureza: 150 ml"
+      - "Profilaktyka antybiotykowa: cefazolina 2 g i.v. — podana w oddziale przed transportem"
+      - "Początek znieczulenia: 11:35   Koniec znieczulenia: 13:50"
+      - "Przekazano do: sala pooperacyjna, godz. 13:55"
+      - "Sala pooperacyjna: Aldrete 9 o 15:20; przekazano do Oddziału Chirurgii Ogólnej o 15:25"
+      - "Podpis: [pieczątka: lek. ${anest_1}, PWZ ${pwz_anest_1}] [podpis]"
+    anchors: ["Profilaktyka antybiotykowa: cefazolina 2 g i.v. — podana w oddziale przed transportem", "Podpis: [pieczątka: lek. ${anest_1}, PWZ ${pwz_anest_1}] [podpis]"]
+    carries: {defects: [dft.12, dft.13], time_disagreements: [td.03], deviations_evidence: [dev.13], facts: [f.010, f.011, f.012, f.013, f.014], parse: "grid-tables.yaml expected_parse"}
+    note: "the two tables are separated by one text line, e.g. 'PRZEBIEG (cd.)'; no Okres karty line (optional in G4; leave it out); no frequency line"
+    length_target: "6 000-9 000 code points"
+  - id: s16
+    half: B2
+    file: s16-protokol-operacyjny.txt
+    doc_type: doc.protokol_operacyjny
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: PROTOKÓŁ OPERACYJNY
+    authors: [p.lekarz_1]
+    printout_minute: "10:26"
+    skeleton: style sheet 2.15 (the six CeZ section titles)
+    placeholders: [nr_historii, pacjent_nazwisko, pacjent_imie, pesel, lekarz_1, pwz_lekarz_1, chirurg_2, instr_1, anest_1, login_wydruku]
+    content: >-
+      'PROTOKÓŁ OPERACYJNY                Data: 10.02.2026' and no start or end time anywhere
+      (dft.14). Operator, Asysta, Instrumentariuszka, Anestezjolog. Rozpoznanie
+      przedoperacyjne: working_diagnosis. Rodzaj operacji: the two ICD-9-PL codes of
+      shared_facts.operation. Rozpoznanie pooperacyjne: Niedrożność zrostowa jelita cienkiego
+      z niedokrwieniem odcinka jelita krętego w zadzierzgnięciu przez pasmo zrostowe (K56.5).
+      Wskazania: 1-2 lines. Opis operacji: one paragraph 150-250 words, past tense,
+      impersonal (cięcie pośrodkowe; pasmo zrostowe; ok. 40 cm jelita krętego sinoczerwone,
+      bez perystaltyki po uwolnieniu; resekcja; zespolenie bok do boku staplerem; kontrola
+      hemostazy; płukanie; dren do miednicy; liczba gazików i narzędzi zgodna; powłoki zszyto
+      warstwowo). Załączniki: odcinek jelita krętego do badania histopatologicznego.
+      'Zatwierdził: lek. ${lekarz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_1},
+      10.02.2026 15:10'.
+    anchors: ["Data: 10.02.2026"]
+    carries: {defects: [dft.14], time_disagreements: [td.03], facts: [f.011]}
+    length_target: "2 000-3 500 code points"
+  - id: s17
+    half: B2
+    file: s17-karta-intensywnej-terapii.txt
+    doc_type: doc.karta_intensywnej_terapii
+    source_kind: record
+    rendering: grid_wide_v1
+    origin_medium: paper
+    grid: G1-OAiIT
+    title_as_written: KARTA INTENSYWNEJ TERAPII — OAiIT
+    authors: [p.piel_oait_1, p.anest_2]
+    table: grid-tables.yaml s17_karta_intensywnej_terapii (one table, 5 columns, 18 rows)
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, piel_oait_1, anest_2, pwz_anest_2]
+    note: >-
+      Title, '[Transkrypcja karty papierowej]', patient line, 'Doba: 11/12.02.2026 (7:00-6:59)',
+      the text line 'Kolumny 7:00-3:00 niewypełnione (pacjent przyjęty o 3:45).', 'Okres karty:
+      12.02.2026 3:45 - 12.02.2026 6:55', 'Zlecona częstość pomiarów: MAP, tętno, SpO2 co 1 h od
+      12.02.2026 4:00', table, then the text lines 'Bilans od przyjęcia (3:45-6:55): przyjęto
+      1250 ml, wydalono 15 ml, bilans +1235 ml' and 'Podpis lekarza: [pieczątka: lek. ${anest_2},
+      specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}] [podpis]'. The key
+      lines must come before the first table and the other text lines may not contain "|".
+      Mind the rule: the key lines appear before the first table; 'Doba' and 'Kolumny' lines
+      are text lines and may stand before them.
+    carries: {defects: [dft.18], time_disagreements: [td.11], deviations_evidence: [dev.08], facts: [f.038, f.039, f.041], parse: "grid-tables.yaml expected_parse"}
+    length_target: "2 500-4 500 code points"
+  - id: s18
+    half: B2
+    file: s18-oait-wpisy-lekarskie.txt
+    doc_type: doc.karta_intensywnej_terapii
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: OAiIT — WPISY LEKARSKIE
+    authors: [p.anest_2]
+    printout_minute: "10:27"
+    skeleton: style sheet 2.16 (admission note) and 2.20 (resuscitation as a chart entry)
+    placeholders: [nr_historii, pacjent_nazwisko, pacjent_imie, pesel, anest_2, pwz_anest_2, login_wydruku]
+    entries:
+      - header: "PRZYJĘCIE DO OAiIT 12.02.2026 3:45"
+        approval: "Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.02.2026 5:40"
+        anchors: ["PRZYJĘCIE DO OAiIT 12.02.2026 3:45", "Wywiad: wg dokumentacji i przekazania ustnego (lekarz dyżurny Oddziału Chirurgii Ogólnej)."]
+        text: "Przekazany z: Oddział Chirurgii Ogólnej. Przyczyna przyjęcia: wstrząs septyczny w przebiegu podejrzenia nieszczelności zespolenia jelitowego, 2. doba po resekcji jelita krętego. Stan przy przyjęciu: GCS 13 (E3V4M6), CTK 78/44 mmHg, AS 136/min, SpO2 90% przy tlenie 15 l/min przez maskę z rezerwuarem, odd. 32/min, temp. 38,6 *C. Na oddziale 2000 ml krystaloidów, meropenem 1 g o 2:40. Plan: intubacja, wentylacja mechaniczna, kaniulacja żyły centralnej i tętnicy, posiewy, noradrenalina, konsultacja chirurgiczna w sprawie relaparotomii."
+      - header: "12.02.2026 4:40  Wpis lekarski"
+        approval: "Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.02.2026 5:45"
+        anchors: ["Telefonicznie konsultowano z ordynatorem Oddziału Chirurgii Ogólnej — relaparotomia po wstępnej stabilizacji."]
+        text: "Intubowany o 4:10 (szybka indukcja), wentylacja SIMV, FiO2 0,8, PEEP 8. Cewnik do żyły szyjnej wewnętrznej prawej i kaniula tętnicy promieniowej lewej o 4:25. Pobrano posiewy krwi (2 zestawy) o 4:25. Noradrenalina 0,3 mcg/kg/min. Gazometria: pH 7,19, mleczany 6,2 mmol/l. Then the anchor."
+      - header: "12.02.2026 6:12  Wpis lekarski"
+        approval: "Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.02.2026 7:15"
+        anchors: ["Godz. 6:12 NZK w mechanizmie PEA.", "Godz. 6:52 zakończono RKO, stwierdzono zgon."]
+        text: "Narastająca hipotensja mimo noradrenaliny 0,8 mcg/kg/min, mleczany 9,8 mmol/l o 6:00. Then the first anchor; 'Podjęto RKO wg wytycznych ERC, adrenalina 1 mg i.v. wielokrotnie.' 'Mimo prowadzonej RKO brak powrotu spontanicznego krążenia.' Then the second anchor. Who was present, the rhythm change and who decided to stop are NOT written (gap.przebieg_resuscytacji, ok.11)."
+    carries: {time_disagreements: [td.10, td.11], deviations_evidence: [dev.08, dev.09, dev.11], facts: [f.027, f.036, f.037, f.038, f.039, f.040, f.041, f.042]}
+    length_target: "2 500-4 000 code points"
+  - id: s19
+    half: B2
+    file: s19-historia-choroby-zgon.txt
+    doc_type: doc.historia_choroby_zgon
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: HISTORIA CHOROBY — ZGON
+    authors: [p.anest_2]
+    printout_minute: "10:28"
+    skeleton: style sheet 2.19 and 2.21
+    placeholders: [nr_historii, pacjent_nazwisko, pacjent_imie, pesel, anest_2, pwz_anest_2, login_wydruku]
+    content: >-
+      'ZGON' block: the anchor with the death time; 'Przyczyny zgonu (opis słowny wraz z
+      odstępami czasu):' then a), b), c) from shared_facts.causes_of_death; 'Rozpoznanie
+      kliniczne:' clinical_diagnosis; 'Pobranie komórek, tkanek lub narządów: nie dotyczy'.
+      No line on the autopsy at all (dft.16): neither 'Sekcja zwłok' nor any word on it.
+      Then the anchor on the family. Then 'Epikryza:' one laconic paragraph of 100-200 words:
+      age and sex, reason for admission, failed conservative treatment, the operation of
+      10.02.2026 (no times), "w 2. dobie po operacji objawy zapalenia otrzewnej i wstrząsu
+      septycznego", transfer to the OAiIT on 12.02.2026, "Pomimo intensywnego leczenia stan
+      pacjenta ulegał pogorszeniu; w dniu 12.02.2026 o godz. 6:55 stwierdzono zgon." It skips
+      the night's timing. 'Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i
+      intensywnej terapii, PWZ ${pwz_anest_2}, 12.02.2026 7:28'.
+    anchors: ["Data i godzina zgonu: 12.02.2026 6:55", "Rodzina poinformowana telefonicznie."]
+    carries: {defects: [dft.16], time_disagreements: [td.11], deviations_evidence: [dev.12], facts: [f.001, f.002, f.027, f.042, f.043, f.044, f.045, f.046, f.047, f.049]}
+    length_target: "1 800-3 200 code points"
+  - id: s20
+    half: B2
+    file: s20-karta-informacyjna.txt
+    doc_type: doc.karta_informacyjna_z_leczenia_szpitalnego
+    source_kind: record
+    rendering: printout
+    origin_medium: electronic
+    title_as_written: KARTA INFORMACYJNA Z LECZENIA SZPITALNEGO
+    authors: [p.ordynator_oait]
+    printout_minute: "10:29"
+    skeleton: style sheet 2.22
+    placeholders: [nr_historii, pacjent_nazwisko, pacjent_imie, pesel, ordynator_oait, pwz_ordynator_oait, login_wydruku]
+    content: >-
+      'Pobyt: SOR 09.02.2026 - 09.02.2026; Oddział Chirurgii Ogólnej 09.02.2026 - 12.02.2026;
+      OAiIT 12.02.2026 - 12.02.2026'. 'Rozpoznanie:' the clinical diagnosis with its code,
+      then the other diagnoses. 'Wykonane procedury:' 54.512 Uwolnienie otrzewnowych zrostów
+      jelitowych metodą otwartą; 45.623 Resekcja jelita krętego; 45.91 Zespolenie jelito
+      cienkie-jelito cienkie; 96.781 Ciągła mechaniczna wentylacja trwająca mniej niż 96
+      godzin — all four with NO date (dft.17). 'Wyniki badań:' a CeZ
+      style table of the key results (labs of 09.02, 11.02, 12.02 1:15, the gas of 0:58, the
+      CT conclusion). 'Leczenie:' a short list (leczenie zachowawcze, operacja, antybiotyki,
+      płyny, noradrenalina, wentylacja mechaniczna). 'Epikryza:' the same paragraph as s19,
+      copied unchanged. 'Data i godzina zgonu: 12.02.2026 6:55'. 'Przyczyny zgonu:' a, b, c
+      as in s19. The anchor on the autopsy. 'Lekarz kierujący oddziałem: Zatwierdził: lek.
+      ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ
+      ${pwz_ordynator_oait}, 13.02.2026 11:30'.
+    anchors: ["Data i godzina zgonu: 12.02.2026 6:55", "Sekcja zwłok: odstąpiono"]
+    carries: {defects: [dft.17], time_disagreements: [td.11], traps: [trap.09], facts: [f.001, f.002, f.011, f.042, f.043, f.044, f.045, f.049]}
+    length_target: "3 500-6 000 code points"
+  - id: s21
+    half: B2
+    file: s21-email-lekarz-dyzurny.eml
+    doc_type: src.korespondencja_elektroniczna_personelu
+    source_kind: correspondence
+    media_type: message/rfc822
+    origin_medium: electronic
+    authors: [p.lekarz_dyz_2]
+    placeholders: [lekarz_dyz_2, email_lekarz_dyz_2, ordynator_chir, email_ordynator_chir, podpis_stopka_lekarz_dyz_2]
+    headers:
+      From: "${lekarz_dyz_2} <${email_lekarz_dyz_2}>"
+      To: "${ordynator_chir} <${email_ordynator_chir}>"
+      Date: "Thu, 12 Feb 2026 08:47:00 +0100"
+      Subject: "Re: pacjent z sali 7 – noc 11/12"
+      Message-ID: "<case01-s21@szpital-testowy.invalid>"
+    body: >-
+      First person, informal, written on a phone: diacritics mostly dropped (style sheet
+      2.25). 120-220 words. Must hold, in his words: the evening call about fever (ok. 19-20,
+      he said paracetamol from the PRN order); the anchor about call 3; he was in the SOR with
+      two acute abdomens and a trauma patient at CT and "nie moglem zostawic urazu"; came "jak
+      tylko skonczylem na SOR"; the anaesthetist was in theatre with a ruptured aneurysm and
+      the OAiIT was full; meropenem had to be fetched from the OAiIT; the anchor about not
+      calling; "wpisy uzupelnie po odprawie". Mildly defensive. Then the quoted message
+      ("> W dniu 12.02.2026 o 07:58 ${ordynator_chir} pisze:" and "> Prosze przed odprawa o
+      krotki opis na pismie: co sie dzialo z pacjentem z sali 7 na oddziale od wieczora do
+      przeniesienia na OAiIT, z godzinami." in two quoted lines; step 4f, review S2: the head
+      of surgery was at the OAiIT from 6:40, so he asks for the ward night in writing), then "--" and
+      ${podpis_stopka_lekarz_dyz_2}.
+    anchors: ["pielegniarka dzwonila do mnie ok. wpol do dwunastej", "Do Pana nie dzwonilem, bo myslalem ze dam rade ustabilizowac."]
+    carries: {time_disagreements: [td.05], traps: [trap.07, trap.10], deviations_evidence: [dev.09], facts: [f.022, f.055, f.056]}
+    length_target: "120-220 words in the body"
+  - id: s22
+    half: B2
+    file: s22-email-ordynator-oait.eml
+    doc_type: src.korespondencja_elektroniczna_personelu
+    source_kind: correspondence
+    media_type: message/rfc822
+    origin_medium: electronic
+    authors: [p.ordynator_oait]
+    placeholders: [ordynator_oait, email_ordynator_oait, pelnomocnik_jakosci, email_pelnomocnik, ordynator_chir, email_ordynator_chir, podpis_stopka_ordynator_oait]
+    headers:
+      From: "${ordynator_oait} <${email_ordynator_oait}>"
+      To: "${pelnomocnik_jakosci} <${email_pelnomocnik}>"
+      Cc: "${ordynator_chir} <${email_ordynator_chir}>"
+      Date: "Fri, 13 Feb 2026 10:05:00 +0100"
+      Subject: "Obłożenie OAiIT w nocy 11/12.02"
+      Message-ID: "<case01-s22@szpital-testowy.invalid>"
+    body: >-
+      Formal, full diacritics, 100-180 words: all 6 stations taken from 21:00 on 11.02; the
+      anaesthetist on duty anaesthetised a patient with a ruptured abdominal aortic aneurysm
+      in theatre from 0:35 to 2:15; the hospital has one anaesthetist at night; the bed was
+      freed by moving a patient on her 9th day to internal medicine at 3:20; the anchor on the
+      admission time; a closing line asking that the bed situation be considered in the
+      review. Signature ${podpis_stopka_ordynator_oait}.
+    anchors: ["o godz. 3:20", "Pacjent został przyjęty do OAiIT o godz. 3:30."]
+    carries: {time_disagreements: [td.10], traps: [trap.08], facts: [f.036, f.055]}
+    length_target: "100-180 words in the body"
+  - id: s23
+    half: B2
+    file: s23-notatka-sluzbowa-pielegniarki.txt
+    doc_type: doc.notatka_sluzbowa
+    source_kind: staff_statement
+    statement_type: notatka_sluzbowa
+    rendering: native_text
+    origin_medium: paper
+    authors: [p.piel_3]
+    placeholders: [piel_3, piel_oddz, pacjent_nazwisko, pacjent_imie]
+    content: >-
+      Style sheet 2.27. 'Szpital Testowy, 13.02.2026'; 'NOTATKA SŁUŻBOWA'; 'Do: Pielęgniarka
+      Oddziałowa Oddziału Chirurgii Ogólnej, ${piel_oddz}'; 'Dotyczy: dyżuru nocnego
+      11/12.02.2026, pacjent ${pacjent_nazwisko} ${pacjent_imie}, s. 7/2'. First person, formal,
+      self-justifying (planted defensive tone, a.04), 220-380 words: "Oświadczam, że w trakcie
+      dyżuru pacjent był pod moją stałą obserwacją." (the record contradicts it: no measurement
+      in the observation chart from 19:00 to 22:20); "około godz. 19:30" she measured 38,6 *C
+      and gave paracetamol from the as-needed order; "około godz. 19:45" she told the duty doctor of
+      the fever, who said to observe; the anchors on the 22:30 call, call 3 and the staffing;
+      the anaesthetist anchor; she had to fetch meropenem from the OAiIT herself; "Wszystkie
+      zlecenia lekarskie wykonałam." (the 22:00 metronidazol was not given). Ends 'piel.
+      ${piel_3}' and '[podpis]'.
+    anchors:
+      - "O 22:30 ponownie zadzwoniłam do lekarza dyżurnego, który poinformował, że jest zajęty w SOR i przyjdzie, jak tylko będzie mógł."
+      - "O 23:45 ponownie powiadomiłam lekarza dyżurnego o duszności i wyniku NEWS2 9."
+      - "Na dyżurze byłyśmy dwie pielęgniarki na 30 pacjentów; koleżanka od 21:30 do 23:00 towarzyszyła pacjentowi z sali 3 podczas badania TK."
+      - "Nie wezwałam anestezjologa, ponieważ zgodnie z praktyką oddziału anestezjologa wzywa lekarz."
+    carries: {deviations_evidence: [dev.02, dev.03, dev.14], time_disagreements: [td.05], traps: [trap.10], facts: [f.021, f.022, f.024, f.025, f.053, f.054]}
+    length_target: "220-380 words"
+  - id: s24
+    half: B2
+    file: s24-notatka-z-rozmowy-lekarz-dyzurny.txt
+    doc_type: src.notatki_z_wywiadow
+    source_kind: interview_note
+    rendering: native_text
+    origin_medium: electronic
+    authors: [p.pelnomocnik]
+    interview: {at: "03.03.2026 13:00-13:45", mode: in_person, notes_written: "03.03.2026 15:10", interviewee_saw_record: "yes"}
+    placeholders: [nr_historii]
+    content: >-
+      Style sheet 2.26. 'NOTATKA Z ROZMOWY'; 'Sprawa: przegląd zgonu, historia choroby nr
+      ${nr_historii}/2026'; 'Data i godzina rozmowy: 03.03.2026 13:00-13:45     Forma:
+      osobiście'; 'Prowadzący: pełnomocnik ds. jakości'; 'Rozmówca: lekarz dyżurny Oddziału
+      Chirurgii Ogólnej, dyżur 11/12.02.2026'; 'Czy rozmówca zapoznał się z dokumentacją przed
+      rozmową: tak'; 'Notatkę sporządzono: 03.03.2026 15:10'. Points, third person, past tense,
+      hedged times; his own words in quotation marks. 350-550 words. Must hold: he remembers a
+      call "wieczorem" about fever and answered "paracetamol z doraźnych"; he does not remember
+      a call at 22:30 ("nie przypomina sobie"); the anchor on call 3; in the SOR he was with
+      two acute abdomens and a trauma patient and "nie mógł zostawić pacjenta po urazie";
+      arrived "około wpół do pierwszej" (record: 0:50); he took the blood gas himself and did
+      not write an order; he did not call the second on-call surgeon "bo liczył, że
+      ustabilizuje pacjenta płynami i antybiotykiem"; he wrote the night notes in the morning
+      "bo w nocy nie było kiedy"; defensive line "Postępowałem zgodnie z wiedzą medyczną i
+      najlepiej, jak w tych warunkach było można." 'Ustalenia do weryfikacji:' the times of
+      the calls (rejestr centrali telefonicznej), the 15:05 handover. No names anywhere; roles
+      only.
+    anchors: ["Rozmówca pamięta, że telefon był chyba przed północą."]
+    carries: {time_disagreements: [td.05], deviations_evidence: [dev.02, dev.09], facts: [f.022, f.056]}
+    length_target: "350-550 words"
+  - id: s25
+    half: B2
+    file: s25-notatka-z-rozmowy-corka.txt
+    doc_type: src.notatki_z_wywiadow
+    source_kind: interview_note
+    rendering: native_text
+    origin_medium: electronic
+    authors: [p.pelnomocnik]
+    interview: {at: "05.03.2026 16:00-16:40", mode: phone, notes_written: "05.03.2026 17:05", interviewee_saw_record: "no"}
+    placeholders: [nr_historii]
+    content: >-
+      'NOTATKA Z ROZMOWY'; 'Sprawa: przegląd zgonu, historia choroby nr ${nr_historii}/2026';
+      'Data i godzina rozmowy: 05.03.2026 16:00-16:40     Forma: telefonicznie'; 'Prowadzący:
+      pełnomocnik ds. jakości'; 'Rozmówca: córka pacjenta (osoba upoważniona)'; 'Czy rozmówca
+      zapoznał się z dokumentacją przed rozmową: nie'; 'Notatkę sporządzono: 05.03.2026 17:05'.
+      Reviewer's paraphrase, 250-420 words, no defensive tone (she is not staff): she visited
+      11.02 from about 18:00 to 19:30; nobody came to measure while she was there; about 19:00
+      her father was confused ("mówił, że jest w domu") and very sweaty; she told a nurse about
+      19:15, who said the doctor knew and that it was normal after an operation; nobody phoned
+      during the night; the anchor on the morning call; she said the family did not want an
+      autopsy and signed nothing; her father had been independent before. Close with
+      'Ustalenia do weryfikacji:' (who decided on the autopsy; why the family was not called).
+    anchors: ["Według rozmówczyni w nocy nikt z rodziną się nie kontaktował.", "około wpół do ósmej", "powiedziała, że rodzina nie chce sekcji"]
+    carries: {deviations_evidence: [dev.12], facts: [f.048]}
+    length_target: "250-420 words"
+  - id: s26
+    half: B2
+    file: s26-zgloszenie-zdarzenia-niepozadanego.txt
+    doc_type: doc.zgloszenie_zdarzenia_niepozadanego
+    source_kind: quality_record
+    rendering: native_text
+    origin_medium: electronic
+    authors: [p.piel_oddz]
+    placeholders: [piel_oddz, nr_historii]
+    content: >-
+      'ZGŁOSZENIE ZDARZENIA NIEPOŻĄDANEGO'; 'Data zgłoszenia: 12.02.2026 14:20'; 'Data
+      zdarzenia: 12.02.2026'; 'Miejsce: Oddział Chirurgii Ogólnej'; 'Pacjent: historia choroby
+      nr ${nr_historii}/2026'; 'Opis zdarzenia:' 2-4 sentences: opóźnione przyjęcie pacjenta
+      do OAiIT, ok. 2,5 h oczekiwania na wolne stanowisko; pacjent zmarł w OAiIT. 'Działania
+      natychmiastowe: brak'. 'Zgłaszający: pielęgniarka oddziałowa ${piel_oddz}'. 'Do:
+      pełnomocnik ds. jakości'. 100-180 words. No SAC score.
+    anchors: ["Data zgłoszenia: 12.02.2026 14:20"]
+    carries: {facts: [f.052]}
+    length_target: "100-180 words"

@@ -1,0 +1,20 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Szpitalny Oddział Ratunkowy
+KARTA SEGREGACJI MEDYCZNEJ
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Nr w rejestrze SOR: ${nr_rejestru_sor}
+Przybycie: 09.09.2026 8:20
+Transport: własny (przywieziona przez męża)
+Wiek: 66 lat
+Wywiad: od ok. 1:30 09.09.2026 ból w nadbrzuszu promieniujący do pleców; wymioty x 3.
+Stan świadomości: przytomna, zorientowana
+Ból (0-10): 9
+HR: 108  PR: 108  RR: 22  NIBP: 138/84  SpO2: 95%  Temp.: 37,6
+Tlenoterapia: brak
+Stan psychiczny: spokojna
+Triage ESI 4.0: priorytet 2
+Zakończenie segregacji: 09.09.2026 8:27
+Segregację przeprowadziła: piel. ${piel_sor_1}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 21.09.2026 10:02, wydrukował: ${login_wydruku}

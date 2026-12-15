@@ -1,0 +1,122 @@
+# Test fixture for the input schema and the loader (package 1.0). Invented from start to end:
+# no real patient, hospital or person. Identity values are ${name} placeholders in the
+# sources only. content_sha256 is the SHA-256 of the normalised text with the placeholders.
+# Times are intervals with an inclusive end: a minute runs from :00 to :59.
+schema_version: 1
+case_id: case-t01
+title: Przypadek testowy T01
+setting: interna, noc 15/16.03
+language: pl
+timezone: Europe/Warsaw
+data_origin: synthetic
+author: Claude Opus (test fixture, written by hand)
+created: 2026-10-26
+canary_placeholders:
+  - pacjent_nazwisko
+  - pacjent_imie
+  - pesel
+  - piel_1_inicjaly
+  - piel_2_inicjaly
+  - login_wydruku
+  - nr_historii
+  - lekarz_1
+  - pwz_1
+  - nadawca_email
+  - odbiorca_email
+  - podpis_stopka
+sources:
+  - source_id: s01
+    source_kind: record
+    doc_type: doc.karta_obserwacji
+    title_as_written: KARTA OBSERWACJI
+    file: s01-karta-obserwacji.txt
+    content_sha256: 0fb1c05e47e700a29899304f4103d434d0d8ddeec54966dfb7f6aea67c06f411
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: electronic
+    covers:
+      start:
+        as_written: "15.03.2026"
+        start: 2026-03-15T00:00:00+01:00
+        end: 2026-03-15T23:59:59+01:00
+        precision: day
+        basis: stated_in_text
+      end:
+        as_written: "15.03.2026"
+        start: 2026-03-15T00:00:00+01:00
+        end: 2026-03-15T23:59:59+01:00
+        precision: day
+        basis: stated_in_text
+
+  - source_id: s02
+    source_kind: record
+    doc_type: doc.historia_choroby
+    title_as_written: HISTORIA CHOROBY
+    file: s02-historia-choroby.txt
+    content_sha256: 80bae8fc518ce7b1b290fba7ac01893b66618be60f9251491ff89fb39f60fd22
+    text_normalisation: nfc-lf-v1
+    rendering: printout
+    origin_medium: electronic
+    part:
+      index: 3
+      total: 5
+    author:
+      as_written: lek.
+      role_id: role.lekarz_prowadzacy
+      role_basis: assigned_by_reviewer
+    written_at:
+      as_written: "15.03.2026 23:10"
+      start: 2026-03-15T23:10:00+01:00
+      end: 2026-03-15T23:10:59+01:00
+      precision: minute
+      basis: stated_in_text
+    status: final
+
+  - source_id: s03
+    source_kind: correspondence
+    doc_type: src.korespondencja_elektroniczna_personelu
+    file: s03-email.eml
+    media_type: message/rfc822
+    content_sha256: 4a61137b8882265faf1bdbf86b37d82aa1012c0fe474eacec615c7005af3d317
+    text_normalisation: eml-v1+nfc-lf-v1
+    origin_medium: electronic
+    sender:
+      as_written: Lekarz dyżurny
+      role_id: role.lekarz_dyzurny
+      role_basis: stated_in_text
+    recipients:
+      - role_label: kierownik oddziału
+        role_basis: operator_supplied
+    sent_at:
+      as_written: "Mon, 16 Mar 2026 07:48:00 +0100"
+      start: 2026-03-16T07:48:00+01:00
+      end: 2026-03-16T07:48:00+01:00
+      precision: second
+      basis: stated_in_text
+    subject_as_written: "Re: pacjent z s. 5 — noc 15/16"
+    received_at: 2026-03-23
+
+  - source_id: s04
+    source_kind: operator_answer
+    doc_type: src.odpowiedz_operatora
+    file: s04-odpowiedz-operatora.txt
+    content_sha256: 0a99f381318ad20ec4826953cbcf9853ff56109d7c1b12b0d0795b4ff519caca
+    text_normalisation: nfc-lf-v1
+    operator:
+      as_written: pełnomocnik ds. jakości
+      role_id: role.pelnomocnik_ds_jakosci
+      role_basis: stated_in_text
+    gap_id: g01
+    question_text: Kto i kiedy został powiadomiony o pogorszeniu w nocy 15/16.03?
+    answered_at:
+      as_written: "24.03.2026 09:15"
+      start: 2026-03-24T09:15:00+01:00
+      end: 2026-03-24T09:15:59+01:00
+      precision: minute
+      basis: stated_in_text
+    knowledge_basis: relayed
+    relayed_from:
+      as_written: pielęgniarka dyżurna
+      # An alias: stored as role.pielegniarka_opiekujaca_sie_pacjentem.
+      role_id: role.pielegniarka_dyzurna
+      role_basis: stated_in_text

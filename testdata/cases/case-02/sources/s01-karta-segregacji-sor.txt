@@ -1,0 +1,20 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Szpitalny Oddział Ratunkowy
+KARTA SEGREGACJI MEDYCZNEJ
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Nr w rejestrze SOR: ${nr_rejestru_sor}
+Przybycie: 06.03.2026 19:52
+Transport: własny (przywieziona przez syna)
+Wiek: 71 lat
+Wywiad: od 2 dni zaczerwienienie i obrzęk podudzia lewego, od dziś gorączka z dreszczami, cukrzyca.
+Stan świadomości: przytomna, zorientowana
+Ból (0-10): 8
+HR: 112  PR: 112  RR: 22  NIBP: 104/62  SpO2: 95%  Temp.: 38,9
+Tlenoterapia: brak
+Stan psychiczny: spokojna
+Triage ESI 4.0: priorytet 3
+Zakończenie segregacji: 06.03.2026 20:01
+Segregację przeprowadził: piel. ${piel_sor_1}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 25.03.2026 9:02, wydrukował: ${login_wydruku}

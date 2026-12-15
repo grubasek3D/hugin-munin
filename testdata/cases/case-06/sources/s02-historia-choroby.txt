@@ -1,0 +1,121 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chirurgii Ogólnej
+HISTORIA CHOROBY nr ${nr_historii}/2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Nr księgi głównej: ${nr_ksiegi_glownej}
+Adres: ${pacjent_adres}
+Osoba upoważniona do informacji: mąż ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}
+--------------------------------------------------------------------------
+Tryb przyjęcia: nagły, przez SOR
+Data i godzina przyjęcia: 09.09.2026 10:50
+Oddział: Oddział Chirurgii Ogólnej, s. 3/2
+Skierowanie: SOR, lek. ${lekarz_sor_1}
+
+BADANIE PRZY PRZYJĘCIU
+
+09.09.2026 11:45  Badanie lekarskie przy przyjęciu
+
+WYWIAD
+66-letnia pacjentka przyjęta z SOR w trybie nagłym: od ok. 1:30 09.09.2026 silny ból w nadbrzuszu promieniujący do pleców; trzykrotnie wymiotowała.
+W wywiadzie - nadciśnienie tętnicze leczone amlodypiną 5 mg 1 x dz. i ramiprylem 5 mg 1 x dz.; niedoczynność tarczycy leczona lewotyroksyną 75 µg 1 x dz.; otyłość.
+Dwa napady kolki żółciowej w 2025 r.
+Kamica pęcherzyka żółciowego — zakwalifikowana w poradni chirurgicznej 03.2026 do planowej cholecystektomii laparoskopowej, oczekuje na zabieg (termin 11.2026).
+Alkoholu nie pije.
+Nie pali. Alergii nie zgłasza. Mieszka z mężem.
+
+BADANIE PRZEDMIOTOWE
+Stan ogólny średni. Przytomna, zorientowana auto- i allopsychicznie, kontakt logiczny.
+Masa ciała 92 kg, wzrost 164 cm, BMI 34,2.
+Tętno 104/min, CTK 132/80 mmHg, SpO2 95% bez tlenu, temp. 37,7 *C.
+Osłuchowo nad polami płucnymi szmer pęcherzykowy prawidłowy, bez zmian osłuchowych.
+Tony serca czyste, czynność serca miarowa.
+Brzuch otyły, wzdęty, tkliwy w nadbrzuszu, z obronnym napięciem mięśni; objaw Blumberga ujemny; perystaltyka osłabiona.
+Obrzęków obwodowych nie stwierdza się.
+
+BADANIA DODATKOWE PRZY PRZYJĘCIU
+Badania laboratoryjne w SOR 09.09.2026 (pobrano 8:45, autoryzacja 9:20):
+Lipaza 3860 U/l, amylaza 2140 U/l — znacznie podwyższone.
+WBC 16,4 K/µl, CRP 38,0 mg/l — podwyższone.
+Glukoza 182 mg/dl — podwyższona.
+Bilirubina całkowita 1,6 mg/dl, ALT 184 U/l — podwyższone.
+Kreatynina 1,02 mg/dl, wapń całkowity 2,24 mmol/l, Hct 46%, mleczany 2,1 mmol/l — w normie.
+USG jamy brzusznej (09.09.2026 9:30): kamica pęcherzyka żółciowego; przewód żółciowy wspólny 6 mm, bez widocznych złogów; trzustka powiększona, hipoechogeniczna, z cienką warstwą płynu okołotrzustkowego; bez wolnego płynu w jamie otrzewnej.
+W SOR podano: PWE 1000 ml i.v. (od 8:50), metamizol 1 g i.v. (8:55), morfinę 3 mg i.v. (9:00), ondansetron 4 mg i.v. (9:00).
+Konsultacja chirurgiczna w SOR (10:15): BISAP 2 pkt, bez cech zapalenia dróg żółciowych.
+
+ROZPOZNANIE WSTĘPNE
+Ostre żółciopochodne zapalenie trzustki (K85.1).
+
+PLAN
+Leczenie zachowawcze: nic doustnie, nawadnianie PWE 125 ml/h, leczenie przeciwbólowe, pomiary co 4 h z NEWS2, leki doustne wstrzymane. Badania kontrolne 10.09.2026 rano. Pacjentka poinformowana o rozpoznaniu i planie leczenia.
+Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 09.09.2026 12:20
+
+PRZEBIEG HOSPITALIZACJI
+
+10.09.2026 8:30  Obchód
+Obchód z lek. ${chirurg_1}, specjalistą chirurgii ogólnej.
+Noc spokojna, ból 3-4/10, o 6:00 temp. 38,0 *C, odd. 21/min, tętno 106/min, CTK 118/70 mmHg, NEWS2 4.
+Brzuch wzdęty, tkliwy w nadbrzuszu, perystaltyka osłabiona.
+CRP 196 mg/l, hematokryt 49%, kreatynina 1,38 mg/dl, mocznik 64 mg/dl, wapń 1,96 mmol/l, bilirubina 1,3 mg/dl (pobrano 6:10).
+Przewidywana ciężka postać ostrego zapalenia trzustki.
+Bez cech zapalenia dróg żółciowych (bilirubina 1,3 mg/dl, przewód żółciowy wspólny 6 mm) — bez wskazań do ECPW.
+Plan: PWE 200 ml/h, pomiary co 2 h z NEWS2, cewnik Foleya z pomiarem diurezy przy każdym pomiarze, badania kontrolne o 14:00; TK jamy brzusznej po 72 h od początku objawów, jeżeli nie będzie poprawy.
+W razie pogorszenia konsultacja anestezjologiczna.
+Pacjentka poinformowana o stanie i planie leczenia.
+Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.09.2026 9:15
+
+10.09.2026 14:40  Ocena wyników badań kontrolnych
+Kreatynina 1,62 mg/dl (6:10 — 1,38 mg/dl), mocznik 78 mg/dl, wapń 1,88 mmol/l, mleczany 2,4 mmol/l.
+Diureza 110 ml/2 h. NEWS2 4 (14:00).
+Odstawiono ketoprofen.
+Nawadnianie bez zmian (200 ml/h), pomiary co 2 h.
+Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.09.2026 14:50
+
+10.09.2026 18:25  Wezwanie do pacjentki — NEWS2 5
+Powiadomiony przez pielęgniarkę o 18:05 (tel. 444); przy pacjentce od 18:25.
+Pacjentka omówiona na odprawie o 15:05.
+Przytomna, logiczna. Duszność przy mówieniu. Odd. 22/min, SpO2 94% bez tlenu, tętno 110/min, CTK 112/66 mmHg, temp. 38,2 *C (NEWS2 5).
+Płuca: osłabiony szmer pęcherzykowy u podstaw. Brzuch wzdęty, tkliwy, bez objawów otrzewnowych. Diureza ok. 40 ml/h.
+Ocena: pogorszenie w przebiegu ciężkiego OZT; bez cech zapalenia dróg żółciowych.
+Zlecono: tlen przez wąsy donosowe 2 l/min, PWE 500 ml w szybkim wlewie, pomiary co 1 h z NEWS2.
+Gazometria krwi tętniczej (18:40, tlen 2 l/min): pH 7,38, pCO2 32 mmHg, pO2 66 mmHg, mleczany 2,6 mmol/l.
+RTG klatki piersiowej przyłóżkowe (18:50): niewielka ilość płynu w obu jamach opłucnej, niedodma u podstawy lewego płuca.
+Po tlenie SpO2 96%.
+W razie dalszego pogorszenia — konsultacja anestezjologiczna (333).
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 10.09.2026 19:35
+
+11.09.2026 0:15  Wezwanie do pacjentki — NEWS2 8
+Wezwany przez pielęgniarkę o 0:05 (tel. 444); przy pacjentce od 0:15.
+Anestezjolog dyżurny wezwany przez pielęgniarkę o 0:05 (tel. 333). O 0:10 prośba o konsultację anestezjologiczną zgłoszona telefonicznie (333) — anestezjolog zajęty w SOR przy pacjencie po urazie, przybędzie ok. 0:50.
+Uzgodniono do czasu konsultacji: tlen przez maskę z rezerwuarem 15 l/min, PWE 500 ml w szybkim wlewie, gazometria krwi tętniczej, EKG, pomiary co 30 min.
+Duszność spoczynkowa. Odd. 25/min, SpO2 93% przy tlenie 2 l/min, tętno 108/min, CTK 114/66 mmHg, temp. 38,0 *C, przytomna, logiczna (NEWS2 8).
+Płuca: trzeszczenia u podstaw obustronnie. Brzuch wzdęty, napięty, tkliwy. Diureza 20 ml/h.
+Zlecenia ustne przy pacjentce o 0:20; wpisane do karty zleceń o 0:55.
+Gazometria krwi tętniczej (0:25, tlen 15 l/min): pH 7,30, pCO2 34 mmHg, pO2 58 mmHg, HCO3 16,4 mmol/l, mleczany 3,4 mmol/l.
+EKG (0:30): częstoskurcz zatokowy 112/min.
+Ocena: ostra niewydolność oddechowa w przebiegu ciężkiego OZT.
+O 0:35 powiadomiony telefonicznie lekarz drugiego dyżuru, lek. ${chirurg_1} — plan zaakceptowany; bez wskazań do leczenia operacyjnego, przyjazd niewymagany.
+Anestezjolog przy pacjentce od 0:48; zakwalifikowana do OAiIT o 0:58 — brak wolnego stanowiska.
+Do czasu przyjęcia w oddziale pod opieką lekarza dyżurnego, pomiary co 30 min, leczenie uzgodnione z anestezjologiem.
+1:50 przekazanie do OAiIT w asyście lekarza dyżurnego i pielęgniarki, z monitorowaniem i tlenem.
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:20
+
+11.09.2026 2:05  Powiadomienie rodziny
+Próba telefonicznego powiadomienia męża pacjentki, ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}, o pogorszeniu stanu i przeniesieniu do OAiIT — bez odpowiedzi.
+Ponowna próba w ciągu godziny.
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:10
+
+11.09.2026 2:30  Karta przekazania pacjentki do OAiIT (SBAR)
+S: Ostra niewydolność oddechowa w przebiegu ciężkiego ostrego żółciopochodnego zapalenia trzustki; przeniesiona do OAiIT o 1:50.
+B: 66 lat; kamica pęcherzyka żółciowego (oczekuje na planową cholecystektomię), nadciśnienie tętnicze, niedoczynność tarczycy, otyłość; przyjęta 09.09.2026 10:50 z OZT żółciopochodnym; pogorszenie 10.09.2026 od 18:00 (NEWS2 5) i 11.09.2026 o 0:00 (NEWS2 8).
+A: Leki: metamizol 1 g i.v. co 6 h, ostatnia dawka 11.09.2026 0:25; morfina 5 mg s.c. 09.09.2026 12:40 i 20:50; ondansetron 4 mg i.v. 09.09.2026 14:30; pantoprazol 40 mg i.v. 10.09.2026 20:05; enoksaparyna 40 mg s.c. 10.09.2026 20:10; ketoprofen 100 mg i.v. ostatnio 10.09.2026 8:05, odstawiony 10.09.2026 14:40; PWE 200 ml/h we wlewie ciągłym (kolejna butelka 11.09.2026 0:20); PWE 500 ml w szybkim wlewie 10.09.2026 18:40 i 11.09.2026 0:22; tlen 15 l/min przez maskę z rezerwuarem od 11.09.2026 0:20; antybiotyków nie podawano. Badania: gazometria 10.09.2026 18:40 i 11.09.2026 0:25, EKG 0:30, RTG klatki piersiowej 10.09.2026 18:50, badania 10.09.2026 6:10 i 14:10. Oczekujące: brak. Otwarte problemy: powiadomienie męża (próba 2:05 bez odpowiedzi).
+R: Dalsze leczenie w OAiIT; ponowić powiadomienie rodziny.
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:35
+Przyjął: lek. ${anest_1}, 11.09.2026 2:40
+
+11.09.2026 2:50  Powiadomienie rodziny
+Powiadomiono telefonicznie męża pacjentki, ${osoba_bliska_1} (osoba upoważniona), o nagłym pogorszeniu stanu, przeniesieniu do OAiIT, możliwej intubacji i poważnym rokowaniu.
+Mąż przyjedzie rano.
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 3:00
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 21.09.2026 10:04, wydrukował: ${login_wydruku}

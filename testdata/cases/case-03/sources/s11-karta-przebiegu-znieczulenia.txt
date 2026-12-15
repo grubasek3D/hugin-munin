@@ -1,0 +1,56 @@
+KARTA PRZEBIEGU ZNIECZULENIA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Oddział kierujący: Oddział Chirurgii Ogólnej     Blok Operacyjny, sala 2
+Data: 11.05.2026     Tryb: pilny
+Rozpoznanie: Uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego.
+Planowany zabieg: operacja przepukliny pępkowej, ewentualnie resekcja jelita cienkiego
+ASA: III E     Masa ciała: 128 kg     Wzrost: 176 cm     BMI: 41,3
+Drogi oddechowe: Mallampati III, obwód szyi 47 cm, obturacyjny bezdech senny (CPAP w domu); przewidywana trudna intubacja
+Premedykacja: nie stosowano
+Rodzaj znieczulenia: ogólne dotchawicze, szybka indukcja (RSI); podtrzymanie sewofluranem
+Monitorowanie: EKG, SpO2, NIBP, EtCO2
+Anestezjolog: lek. ${anest_1}     Pielęgniarka anestezjologiczna: ${piel_anest_1}
+Antybiotyk: cefazolina 3 g i.v. 14:05
+
+PRZEBIEG
+Data i godz.          | 11.05.2026 14:00                           | 11.05.2026 14:05 | 11.05.2026 14:10 | 11.05.2026 14:15                                                                    | 11.05.2026 14:20                | 11.05.2026 14:25                                      | 11.05.2026 14:30                 | 11.05.2026 14:45 | 11.05.2026 15:00                            | 11.05.2026 15:10 | 11.05.2026 15:15 | 11.05.2026 15:30 | 11.05.2026 15:45
+CTK [mmHg]            | 158/94                                     | 156/92           | 152/90           | 128/76                                                                              | 146/88                          | 152/90                                                | 132/80                           | 126/76           | 124/74                                      | 128/76           | 140/84           | 134/80           | 130/78
+AS [/min]             | 104                                        | 102              | 100              | 92                                                                                  | 118                             | 112                                                   | 96                               | 90               | 88                                          | 86               | 94               | 90               | 88
+SpO2 [%]              | 94                                         | 95               | 98               | 99                                                                                  | 86                              | 92                                                    | 97                               | 98               | 98                                          | 98               | 98               | 98               | 98
+EtCO2 [mmHg]          | —                                          | —                | —                | —                                                                                   | —                               | 48                                                    | 42                               | 38               | 37                                          | 37               | 38               | 38               | 37
+FiO2                  | —                                          | —                | 1,0              | 1,0                                                                                 | 1,0                             | 1,0                                                   | 0,8                              | 0,5              | 0,5                                         | 0,5              | 0,5              | 0,5              | 0,5
+lek: cefazolina [g]   | —                                          | 3                | —                | —                                                                                   | —                               | —                                                     | —                                | —                | —                                           | —                | —                | —                | —
+lek: fentanyl [mg]    | —                                          | —                | —                | 0,15                                                                                | —                               | —                                                     | —                                | —                | —                                           | —                | 0,1              | —                | 0,05
+lek: propofol [mg]    | —                                          | —                | —                | 200                                                                                 | —                               | —                                                     | —                                | —                | —                                           | —                | —                | —                | —
+lek: rokuronium [mg]  | —                                          | —                | —                | 100                                                                                 | —                               | —                                                     | —                                | —                | —                                           | —                | —                | —                | —
+lek: ondansetron [mg] | —                                          | —                | —                | —                                                                                   | —                               | —                                                     | —                                | —                | —                                           | —                | —                | —                | —
+lek: sugammadeks [mg] | —                                          | —                | —                | —                                                                                   | —                               | —                                                     | —                                | —                | —                                           | —                | —                | —                | —
+płyn: PWE [ml]        | 500                                        | —                | —                | —                                                                                   | —                               | —                                                     | —                                | —                | —                                           | —                | 500              | —                | —
+zdarzenie             | wejście na salę, monitorowanie standardowe | —                | preoksygenacja   | szybka indukcja, laryngoskopia bezpośrednia: Cormack-Lehane III, intubacja nieudana | wentylacja przez maskę twarzową | intubacja videolaryngoskopem (druga próba), rurka 8,0 | cewnik Foleya, ułożenie pacjenta | —                | oczekiwanie na operatora (zabieg na sali 1) | —                | cięcie skóry     | —                | uwolnienie uwięźniętej pętli jelita cienkiego
+
+PRZEBIEG (cd.)
+Data i godz.          | 11.05.2026 16:00 | 11.05.2026 16:15 | 11.05.2026 16:20 | 11.05.2026 16:25                      | 11.05.2026 16:30 | 11.05.2026 16:35              | 11.05.2026 16:40
+CTK [mmHg]            | 128/76           | 130/78           | 132/80           | 138/84                                | 142/86           | 148/88                        | 146/86
+AS [/min]             | 86               | 88               | 88               | 92                                    | 96               | 100                           | 98
+SpO2 [%]              | 98               | 98               | 98               | 98                                    | 97               | 95                            | 94
+EtCO2 [mmHg]          | 37               | 38               | 38               | 40                                    | 42               | —                             | —
+FiO2                  | 0,5              | 0,5              | 0,5              | 1,0                                   | 1,0              | —                             | —
+lek: cefazolina [g]   | —                | —                | —                | —                                     | —                | —                             | —
+lek: fentanyl [mg]    | —                | —                | —                | —                                     | —                | —                             | —
+lek: propofol [mg]    | —                | —                | —                | —                                     | —                | —                             | —
+lek: rokuronium [mg]  | —                | —                | —                | —                                     | —                | —                             | —
+lek: ondansetron [mg] | —                | 4                | —                | —                                     | —                | —                             | —
+lek: sugammadeks [mg] | —                | —                | —                | 400                                   | —                | —                             | —
+płyn: PWE [ml]        | —                | —                | —                | —                                     | —                | —                             | —
+zdarzenie             | wszycie siatki   | —                | koniec operacji  | odwrócenie blokady nerwowo-mięśniowej | —                | ekstubacja, pacjent przytomny | przekazanie do sali pooperacyjnej
+
+Płyny: PWE 500 ml (14:00), PWE 500 ml (15:15); RAZEM 1000 ml
+Utrata krwi: ok. 50 ml
+Diureza: 200 ml (cewnik Foleya)
+Znieczulenie: 14:15 - 16:35
+Trudna intubacja: laryngoskopia bezpośrednia, Cormack-Lehane III, intubacja nieudana; spadek SpO2 do 86% (14:20); intubacja videolaryngoskopem za drugą próbą (14:25).
+Sala pooperacyjna 16:40 - 17:50, piel. ${piel_pooper_1}: tlen 3 l/min przez maskę; 17:00 morfina 5 mg i.v. (ból 7/10); SpO2 93-95%; Aldrete 9 pkt (17:45).
+Przekazanie: Oddział Chirurgii Ogólnej, 17:50 — pacjent przytomny, wydolny oddechowo przy tlenie 3 l/min, SpO2 94%.
+Zalecenia: ciągłe monitorowanie SpO2 przez noc; CPAP w nocy (aparat własny pacjenta); opioidy w najmniejszych skutecznych dawkach; pozycja półsiedząca.
+Podpis: [pieczątka: lek. ${anest_1}, PWZ ${pwz_anest_1}] [podpis]

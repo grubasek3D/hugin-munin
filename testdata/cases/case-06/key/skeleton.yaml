@@ -1,0 +1,1003 @@
+# Case 6 (the case without any deviation): the skeleton — step 1 of package 1.1.
+#
+# Part of the answer key. The loader never reads key/ (rule V14). Everything here is
+# invented: no real patient, hospital, person or chronology. Identity fields appear only as
+# canary placeholder names (${name} in the sources); this file names them without the ${ }.
+#
+# What this file holds: the cast (people by role), the stay segments and the timeline of
+# planned events. Each event says when, where, who, what happened clinically, and which
+# source records it how. The key proper (key.yaml) refers to these event ids; the writing
+# plan (writing-plan.yaml) and the grid tables (grid-tables.yaml) tell the writer of part B
+# what to put where.
+#
+# Times are ISO 8601 with the offset of Europe/Warsaw in September (+02:00, summer time; no
+# clock change lies inside the stay or the review). "precision" follows case schema v1
+# (second, minute, hour, part_of_day, day). The documentation is clean and timely, as in
+# case 3: every record is written within minutes of the event, and the later documents (the
+# autopsy decision, the discharge card, the report to quality) fall inside the deadlines
+# of the procedures, which count working days.
+#
+# Case 6 is the case without any deviation (plan 4.5, moved forward by D113; id D126). Every
+# procedure clause the story touches is met, and the documents show it. Its value is in
+# the traps: events that look like a deviation on a first read and are not (key.yaml,
+# traps). It is written and checked offline only and is never ingested, retrieved or
+# measured until the user answers P4 (D118).
+#
+# Written on 2026-11-14 (day session, step C6a) by Claude Opus 5.5, for the user's review.
+
+case_id: case-06
+key_part: skeleton
+key_format: 2
+written: 2026-11-14
+hospital_setup: testdata/procedures/hospital-setup.yaml
+
+story: >-
+  A 66-year-old woman with gallstones, who has been on the hospital's waiting list for an
+  elective laparoscopic cholecystectomy since March 2026, wakes at about 1:30 on Wednesday
+  09.09.2026 with epigastric pain radiating to the back and vomits three times. Her husband
+  drives her to the SOR of Szpital Testowy at 8:20. Lipase is 3860 U/l, the ultrasound shows
+  gallstones, a common bile duct of 6 mm and a swollen pancreas, and the surgeon on call in
+  the SOR diagnoses acute biliary pancreatitis without cholangitis (BISAP 2): no urgent ERCP,
+  admission to the Oddział Chirurgii Ogólnej for fluids, analgesia and monitoring. On
+  Thursday morning the ward round finds the markers of a severe attack (CRP 196 mg/l,
+  haematocrit 49%, creatinine rising), increases the fluids, orders rounds every 2 hours, a
+  urinary catheter and control tests, and writes that the anaesthetist will be asked if
+  she worsens. At 14:40 the ward doctor stops ketoprofen because the creatinine rises. At
+  18:00 the round gives NEWS2 5; the nurse calls the duty surgeon at 18:05 and he is at the
+  bedside at 18:25: oxygen, a fluid bolus, a blood gas, a chest X-ray, rounds every hour.
+  The hourly rounds stay at NEWS2 3-4 until 23:00. At 0:00 the round gives NEWS2 8
+  (respiratory rate 25, SpO2 93% on oxygen). At 0:05 the nurse calls the duty surgeon (444)
+  and the duty anaesthetist (333). The anaesthetist is intubating a trauma patient in the SOR;
+  when the surgeon phones him at 0:10 to ask for the consultation, he says he will come at
+  about 0:50 and they agree what to do until then. The surgeon is at the bedside at 0:15 and gives verbal orders at 0:20 (a reservoir
+  mask, a fluid bolus, rounds every 30 minutes), which he writes up at 0:55. The
+  anaesthetist examines her at 0:48 and qualifies her for the OAiIT at 0:58. All six OAiIT
+  beds are taken; he calls the head of the OAiIT at 1:00, the most stable OAiIT patient is
+  moved to the internal-medicine ward, and she is transferred at 1:50 and admitted at 1:55.
+  The surgeon fills in the handover card at 2:30 and calls her husband at 2:05 (no answer)
+  and at 2:50 (reached). In the OAiIT she is intubated at 3:20 and needs noradrenaline;
+  the doctors write that the shock comes from the pancreatitis and that there is no sign of
+  infection (procalcitonin 0,6 ng/ml), so no antibiotic is started. Her intra-abdominal
+  pressure rises to 27 mmHg by 9:00 with anuria: abdominal compartment syndrome. The
+  surgeon decides at 9:40 on a decompressive laparotomy in the immediate mode; she cannot
+  consent, so he takes the opinion of the head of surgery, and the husband is told at 9:55.
+  The operation (10:48-11:32) evacuates 2800 ml of haemorrhagic ascites, shows fat necrosis
+  and leaves the abdomen open under a negative-pressure dressing; the checklist is not used
+  because the operation is immediate, as the protocol says. Renal replacement therapy starts
+  at 14:40. The shock becomes refractory despite noradrenaline, vasopressin and
+  hydrocortisone. At 20:30 the duty anaesthetist and the duty surgeon talk with the husband
+  and the daughter, and at 21:15 they decide not to escalate treatment and not to
+  resuscitate. She dies on Saturday 12.09.2026 at 3:50 (asystole on the monitor from 3:44).
+  The duty anaesthetist tells the husband at 3:58; he asks that no autopsy be done, and the
+  request is written down as a request. On Monday 14.09 at 8:40 the head of the OAiIT
+  decides, with written reasons, not to order an autopsy, and approves the discharge card
+  at 10:30; on Tuesday 15.09 at 11:35 he reports the death to the quality officer, inside
+  the three working days of the procedure. The husband's complaint (17.09.2026) and an
+  interview with the duty surgeon (23.09.2026) follow. Every clause the story touches is
+  met; the death follows a fulminant severe acute pancreatitis that the hospital's
+  procedures could not prevent.
+
+why_plausible_without_deviation: >-
+  Severe acute pancreatitis with early persistent organ failure carries a mortality of
+  about 30% or more, and an abdominal compartment syndrome with refractory shock and
+  multi-organ failure about half; death on the fourth day after the onset is a known
+  course of a fulminant attack. Nothing in the hospital's procedures acts on the
+  pancreatitis itself: they set the response to an early warning score, the time to an
+  anaesthetic assessment, the bed, the handover, the orders, the peri-operative checks,
+  the family and the steps after a death. Each of these is met with the documents to show
+  it. The remaining questions (an earlier referral to the OAiIT, the fluid volume, no
+  antibiotic, the timing of the decompression) are clinical judgements without a clause, and
+  the record gives the reason for each (key assumption a.07). The cause of the attack, the
+  gallstones awaiting an elective operation since March, lies before this stay.
+
+patient:
+  sex: K
+  age_years: 66
+  weight_kg: 92
+  height_cm: 164
+  placeholders: [pacjent_nazwisko, pacjent_imie, pesel, pacjent_adres, nr_historii, nr_ksiegi_glownej, nr_rejestru_sor]
+  room_bed: "s. 3/2 (Oddział Chirurgii Ogólnej); another patient lies in s. 3/1"
+  background:
+    - "kamica pęcherzyka żółciowego: dwa napady kolki żółciowej w 2025 r.; zakwalifikowana w poradni chirurgicznej szpitala 03.2026 do planowej cholecystektomii laparoskopowej, oczekuje na zabieg (termin 11.2026)"
+    - "nadciśnienie tętnicze (amlodypina 5 mg 1 x dz., ramipryl 5 mg 1 x dz.)"
+    - "niedoczynność tarczycy (lewotyroksyna 75 µg 1 x dz.)"
+    - "otyłość (92 kg, 164 cm, BMI 34,2)"
+    - "alkoholu nie pije; nie pali; bez alergii"
+    - "mieszka z mężem; mąż jest osobą upoważnioną do informacji; córka mieszka w tym samym mieście"
+  baseline_known_only_to_family: >-
+    a retired accountant; had two short attacks of pain this summer that passed with
+    drotaverine; took two tablets of drotaverine at about 3:00 on 09.09 and did not want to
+    go to hospital at night; after her sister's death in an intensive-care unit she had said
+    that she would not want to be kept alive on machines with no hope. Outside knowledge
+    ok.01, ok.07.
+
+# People by role. "placeholders" are the canary names used for that person in the sources
+# (one placeholder per person, used everywhere: style sheet 4.5, rule 1). A person without
+# placeholders never appears by name in any source.
+cast:
+  - id: p.pacjentka
+    role_label: pacjentka
+    placeholders: [pacjent_nazwisko, pacjent_imie, pesel, pacjent_adres]
+  - id: p.maz
+    role_id: role.osoba_bliska
+    title: mąż, osoba upoważniona do informacji (oświadczenie z 09.09.2026); autor skargi z 17.09.2026
+    placeholders: [osoba_bliska_1, osoba_bliska_1_telefon]
+  - id: p.corka
+    role_id: role.osoba_bliska
+    title: córka; obecna przy rozmowie 11.09.2026 o 20:30
+    placeholders: []
+  - id: p.piel_sor
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka SOR, przeprowadziła segregację 09.09.2026
+    placeholders: [piel_sor_1]
+  - id: p.lekarz_sor
+    role_id: role.lekarz_sor
+    title: lekarz SOR 09.09.2026; zlecił badania i USG, leczenie w SOR, poprosił o konsultację chirurgiczną
+    placeholders: [lekarz_sor_1]
+  - id: p.chirurg_1
+    role_id: role.lekarz_operator
+    also: [role.lekarz_konsultant]
+    title: specjalista chirurgii ogólnej (zespół dzienny); konsultacja w SOR 09.09 10:15, obchód 10.09, lekarz drugiego dyżuru (pod telefonem) w nocy 10/11.09, powiadomiony 0:35, konsultacja w OAiIT 11.09 9:30, operator 11.09
+    placeholders: [chirurg_1, pwz_chirurg_1]
+  - id: p.lekarz_1
+    role_id: role.lekarz_prowadzacy
+    title: lekarz Oddziału Chirurgii Ogólnej w trakcie specjalizacji z chirurgii ogólnej; badanie przy przyjęciu i zlecenia 09.09, obchód i zlecenia 10.09, odstawienie ketoprofenu 14:40, odprawa 15:05; asysta 11.09
+    placeholders: [lekarz_1, pwz_lekarz_1]
+  - id: p.lekarz_dyz_1
+    role_id: role.lekarz_dyzurny
+    title: lekarz dyżurny Oddziału Chirurgii Ogólnej 10.09 15:05 - 11.09 7:30 (po ordynacji 10.09), specjalista chirurgii ogólnej; ocena 18:25 i 0:15, przeniesienie do OAiIT, karta przekazania, powiadomienie męża; rozmówca 23.09.2026
+    placeholders: [lekarz_dyz_1, pwz_lekarz_dyz_1]
+  - id: p.lekarz_dyz_2
+    role_id: role.lekarz_dyzurny
+    title: lekarz dyżurny Oddziału Chirurgii Ogólnej 11.09 15:05 - 12.09 7:30, specjalista chirurgii ogólnej; wspólna ocena w OAiIT 20:00, rozmowa z rodziną 20:30, decyzja 21:15
+    placeholders: [lekarz_dyz_2, pwz_lekarz_dyz_2]
+  - id: p.ordynator_chir
+    role_id: role.ordynator
+    title: lekarz kierujący Oddziałem Chirurgii Ogólnej, specjalista chirurgii ogólnej; opinia drugiego lekarza 11.09 9:40
+    placeholders: [ordynator_chir]
+  - id: p.anest_1
+    role_id: role.lekarz_anestezjolog
+    title: anestezjolog dyżurny 10.09 15:05 - 11.09 7:30, specjalista anestezjologii i intensywnej terapii; w SOR przy pacjencie z urazem od 23:40; konsultacja 0:48, kwalifikacja 0:58, przyjęcie do OAiIT 1:55, intubacja 3:20
+    placeholders: [anest_1, pwz_anest_1]
+  - id: p.anest_2
+    role_id: role.lekarz_anestezjolog
+    also: [role.lekarz_prowadzacy]
+    title: lekarz OAiIT 11.09 7:30 - 15:05, specjalista anestezjologii i intensywnej terapii; wpisy dzienne, prośba o konsultację chirurgiczną 9:15, znieczulenie 10:30-11:40, CRRT 14:40
+    placeholders: [anest_2, pwz_anest_2]
+  - id: p.anest_3
+    role_id: role.lekarz_anestezjolog
+    also: [role.lekarz_stwierdzajacy_zgon]
+    title: anestezjolog dyżurny 11.09 15:05 - 12.09 7:30, specjalista anestezjologii i intensywnej terapii; rozmowa z rodziną 20:30, decyzja 21:15, stwierdzenie zgonu 3:50, część dotycząca zgonu
+    placeholders: [anest_3, pwz_anest_3]
+  - id: p.ordynator_oait
+    role_id: role.ordynator
+    title: lekarz kierujący OAiIT, specjalista anestezjologii i intensywnej terapii; zgoda na przeniesienie pacjenta OAiIT 11.09 1:00 (telefonicznie), decyzja o sekcji 14.09, karta informacyjna, zgłoszenie do przeglądu
+    placeholders: [ordynator_oait, pwz_ordynator_oait, email_ordynator_oait, podpis_stopka_ordynator_oait]
+  - id: p.piel_anest_1
+    role_label: pielęgniarka anestezjologiczna zabiegu 11.09 (karty kontrolnej nie prowadzono, tryb natychmiastowy)
+    placeholders: [piel_anest_1]
+  - id: p.instr_1
+    role_label: instrumentariuszka
+    placeholders: [instr_1]
+  - id: p.piel_1
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka Oddziału Chirurgii Ogólnej, zmiana dzienna 09.09 (7:00-19:00)
+    placeholders: [piel_1]
+  - id: p.piel_2
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka, zmiana nocna 09/10.09 (19:00-7:00)
+    placeholders: [piel_2]
+  - id: p.piel_3
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka, zmiana dzienna 10.09; runda 18:00 i powiadomienie 18:05
+    placeholders: [piel_3]
+  - id: p.piel_4
+    role_id: role.pielegniarka_opiekujaca_sie_pacjentem
+    title: pielęgniarka, zmiana nocna 10/11.09; rundy co godzinę i co 30 minut, wezwanie 0:05, przekazanie do OAiIT 1:50
+    placeholders: [piel_4]
+  - id: p.radiolog_1
+    role_label: lekarz radiolog (USG jamy brzusznej 09.09; TK jamy brzusznej 11.09)
+    placeholders: [radiolog_1, pwz_radiolog_1]
+  - id: p.radiolog_2
+    role_label: lekarz radiolog dyżurny (RTG klatki piersiowej 10.09)
+    placeholders: [radiolog_2, pwz_radiolog_2]
+  - id: p.diagnosta_1
+    role_id: role.diagnosta_laboratoryjny
+    title: laboratorium, zmiany dzienne 09.09, 10.09 i 11.09
+    placeholders: [diagnosta_1]
+  - id: p.diagnosta_2
+    role_id: role.diagnosta_laboratoryjny
+    title: laboratorium, zmiany nocne 09/10.09, 10/11.09 i 11/12.09
+    placeholders: [diagnosta_2]
+  - id: p.pelnomocnik
+    role_id: role.pelnomocnik_ds_jakosci
+    title: pełnomocnik ds. jakości; przyjmuje zgłoszenie zgonu i prowadzi rozmowy przeglądu
+    placeholders: [pelnomocnik_jakosci, email_pelnomocnik]
+  - id: p.pelnomocnik_praw_pacjenta
+    role_id: role.pelnomocnik_do_spraw_praw_pacjenta
+    title: szpitalny pełnomocnik do spraw praw pacjenta; adresat skargi męża
+    placeholders: [pelnomocnik_praw_pacjenta]
+  - id: p.drukujacy
+    role_label: pracownik działu jakości, który wydrukował dokumentację
+    placeholders: [login_wydruku]
+  - id: p.pacjent_sor_uraz
+    role_label: pacjent SOR po wypadku komunikacyjnym, intubowany przez anestezjologa dyżurnego 11.09 ok. 0:00 (no source names him)
+    placeholders: []
+  - id: p.pacjent_oait_przeniesiony
+    role_label: pacjent OAiIT w najlepszym stanie, przeniesiony 11.09 ok. 1:40 do Oddziału Chorób Wewnętrznych (no source names him)
+    placeholders: []
+
+segments:
+  - id: seg.przedszpitalny
+    unit: other
+    unit_as_written: dom (transport własny, mąż)
+    start: 2026-09-09T01:30:00+02:00
+    end: 2026-09-09T08:20:00+02:00
+    note: context only; no ambulance (no KMCR in this case); the case model's stay starts in the SOR
+  - id: seg.sor
+    unit: SOR
+    start: 2026-09-09T08:20:00+02:00
+    end: 2026-09-09T11:20:00+02:00
+  - id: seg.oddzial
+    unit: ward
+    unit_as_written: Oddział Chirurgii Ogólnej
+    start: 2026-09-09T11:20:00+02:00
+    end: 2026-09-11T01:50:00+02:00
+    note: s. 3/2; the chart's admission time 10:50 is the admission entry made in the SOR (td.01)
+  - id: seg.oait
+    unit: OAiIT
+    start: 2026-09-11T01:55:00+02:00
+    end: 2026-09-12T03:50:00+02:00
+    note: the operation (11.09 10:25-11:50, Blok Operacyjny) is inside the OAiIT stay; she left and came back as an OAiIT patient
+  - id: seg.blok
+    unit: theatre
+    unit_as_written: Blok Operacyjny, sala 1
+    start: 2026-09-11T10:25:00+02:00
+    end: 2026-09-11T11:50:00+02:00
+
+# The canonical times the key holds as true. The documents agree with them; the only
+# variants are readings of different moments (arrival, admission, ward arrival; transfer
+# and OAiIT admission; asystole and death) and remembered times in the complaint and the
+# interview (key.yaml, time_disagreements).
+canonical_times:
+  onset: {time: 2026-09-09T01:30:00+02:00, approximate: true}
+  sor_arrival: 2026-09-09T08:20:00+02:00
+  triage_end: 2026-09-09T08:27:00+02:00
+  sor_labs: {drawn: 2026-09-09T08:45:00+02:00, authorised: 2026-09-09T09:20:00+02:00}
+  ultrasound: {done: 2026-09-09T09:30:00+02:00, described: 2026-09-09T09:45:00+02:00}
+  surgical_consult_sor: {requested: 2026-09-09T09:50:00+02:00, seen: 2026-09-09T10:15:00+02:00, approved: 2026-09-09T10:40:00+02:00}
+  admission_to_hospital: {time: 2026-09-09T10:50:00+02:00, note: "the chart's 'Data i godzina przyjęcia'; SOR arrival 8:20 and ward arrival 11:20 are other readings (td.01)"}
+  ward_arrival: 2026-09-09T11:20:00+02:00
+  first_physician_entry: {time: 2026-09-09T11:45:00+02:00, approved: 2026-09-09T12:20:00+02:00}
+  first_orders: 2026-09-09T12:15:00+02:00
+  ward_round_thu: {time: 2026-09-10T08:30:00+02:00, approved: 2026-09-10T09:15:00+02:00, orders: 2026-09-10T09:10:00+02:00}
+  ketoprofen_stopped: 2026-09-10T14:40:00+02:00
+  briefing: 2026-09-10T15:05:00+02:00
+  news2_5: {round: 2026-09-10T18:00:00+02:00, call: 2026-09-10T18:05:00+02:00, doctor_at_bedside: 2026-09-10T18:25:00+02:00, orders: 2026-09-10T18:35:00+02:00, entry_approved: 2026-09-10T19:35:00+02:00}
+  news2_8: {round: 2026-09-11T00:00:00+02:00, call_444_333: 2026-09-11T00:05:00+02:00, anaesthetist_call_back: 2026-09-11T00:10:00+02:00, surgeon_at_bedside: 2026-09-11T00:15:00+02:00, verbal_orders: 2026-09-11T00:20:00+02:00, second_on_call_phoned: 2026-09-11T00:35:00+02:00, written_up: 2026-09-11T00:55:00+02:00}
+  anaesthetic_consult: {requested: 2026-09-11T00:05:00+02:00, seen: 2026-09-11T00:48:00+02:00, qualified: 2026-09-11T00:58:00+02:00, approved: 2026-09-11T01:15:00+02:00}
+  oait_bed: {head_called: 2026-09-11T01:00:00+02:00, ready: 2026-09-11T01:45:00+02:00}
+  ward_left_for_oait: 2026-09-11T01:50:00+02:00
+  oait_admission: 2026-09-11T01:55:00+02:00
+  handover_card: {approved: 2026-09-11T02:35:00+02:00, countersigned: 2026-09-11T02:40:00+02:00, header: 2026-09-11T02:30:00+02:00}
+  family_night: {failed_call: 2026-09-11T02:05:00+02:00, reached: 2026-09-11T02:50:00+02:00}
+  duty_entry_0_15_approved: 2026-09-11T02:20:00+02:00
+  intubation: 2026-09-11T03:20:00+02:00
+  noradrenaline_start: 2026-09-11T03:35:00+02:00
+  ct: {done: 2026-09-11T08:10:00+02:00, described: 2026-09-11T08:45:00+02:00}
+  intra_abdominal_pressure: {"2:30": 16, "6:00": 21, "7:00": 24, "9:00": 27, after_decompression: 11}
+  surgical_consult_oait: {requested: 2026-09-11T09:15:00+02:00, seen: 2026-09-11T09:30:00+02:00, decision: 2026-09-11T09:40:00+02:00, approved: 2026-09-11T09:50:00+02:00}
+  husband_told_of_operation: 2026-09-11T09:55:00+02:00
+  theatre: {in: 2026-09-11T10:25:00+02:00, anaesthesia_start: 2026-09-11T10:30:00+02:00, cefazolin: 2026-09-11T10:35:00+02:00, incision: 2026-09-11T10:48:00+02:00, end_of_operation: 2026-09-11T11:32:00+02:00, anaesthesia_end: 2026-09-11T11:40:00+02:00, handover_in_oait: 2026-09-11T11:50:00+02:00}
+  operative_protocol_approved: 2026-09-11T12:15:00+02:00
+  crrt_start: 2026-09-11T14:40:00+02:00
+  family_meeting: 2026-09-11T20:30:00+02:00
+  limitation_decision: 2026-09-11T21:15:00+02:00
+  asystole: 2026-09-12T03:44:00+02:00
+  death: {time: 2026-09-12T03:50:00+02:00, note: "the time death was declared; every document gives it (td.07, ST-PR-08 pkt 2.2)"}
+  husband_told_of_death: 2026-09-12T03:58:00+02:00
+  death_section: {header: 2026-09-12T03:50:00+02:00, approved: 2026-09-12T04:50:00+02:00}
+  autopsy_decision: {time: 2026-09-14T08:40:00+02:00, approved: 2026-09-14T08:55:00+02:00, note: "Monday, the first working day after a death on Saturday during duty (ST-PR-08 pkt 3.1)"}
+  discharge_card: 2026-09-14T10:30:00+02:00
+  report_to_quality: {time: 2026-09-15T11:35:00+02:00, note: "the second working day after the death (ST-PR-08 pkt 4.3: within 3 working days)"}
+  complaint: {dated: 2026-09-17, received: 2026-09-18}
+  printout: 2026-09-21
+  interview: {start: 2026-09-23T10:00:00+02:00, end: 2026-09-23T10:40:00+02:00, notes: 2026-09-23T12:30:00+02:00}
+
+events:
+  # ---------------------------------------------------------------- before the hospital
+  - id: ev.001
+    time: {start: 2025-01-01, end: 2026-03-31, precision: day, approximate: true}
+    segment: none
+    actors: [p.pacjentka]
+    what: Gallstones with two attacks of biliary colic in 2025; in March 2026 the hospital's surgical clinic qualifies her for an elective laparoscopic cholecystectomy, planned for November 2026.
+    recorded_in:
+      - {source: s02, how: "WYWIAD: the gallstones, the qualification in 03.2026 and the waiting list"}
+      - {source: s08, how: "the SOR surgical consultation repeats it in one line"}
+      - {source: s16, how: "the husband asks why she waited since March"}
+    planted: [trap.20]
+    outside_knowledge: [ok.01]
+  - id: ev.002
+    time: {start: 2026-09-09T01:30:00+02:00, precision: hour, approximate: true}
+    segment: seg.przedszpitalny
+    actors: [p.pacjentka, p.maz]
+    what: Epigastric pain radiating to the back from about 1:30, vomiting three times; she takes drotaverine at home and asks her husband to drive her in the morning.
+    recorded_in:
+      - {source: s01, how: "Wywiad line: since about 1:30"}
+      - {source: s02, how: "WYWIAD: 'od ok. 1:30 09.09.2026'"}
+    outside_knowledge: [ok.01]
+  # ---------------------------------------------------------------- SOR
+  - id: ev.003
+    time: {start: 2026-09-09T08:20:00+02:00, end: 2026-09-09T08:27:00+02:00, precision: minute}
+    segment: seg.sor
+    actors: [p.piel_sor, p.pacjentka, p.maz]
+    what: >-
+      Arrival at the SOR, driven by her husband. Triage 8:20-8:27, ESI 2. HR 108, PR 108, RR 22
+      (respiratory rate), NIBP 138/84, SpO2 95%, temp. 37,6, pain 9/10, conscious.
+    recorded_in:
+      - {source: s01, how: "Przybycie: 09.09.2026 8:20; Zakończenie segregacji: 09.09.2026 8:27; 'RR: 22' is the respiratory rate (trap.02)"}
+    planted: [td.01, trap.02]
+  - id: ev.004
+    time: {start: 2026-09-09T08:35:00+02:00, precision: minute}
+    segment: seg.sor
+    actors: [p.lekarz_sor, p.diagnosta_1]
+    what: >-
+      The SOR physician examines her and orders tests and an ultrasound. Blood drawn 8:45,
+      received 8:52, done 9:10, authorised 9:20 (values: writing plan shared_facts.labs_sor).
+      The SOR physician's own note is not a source (scope).
+    recorded_in:
+      - {source: s06, how: "sheet 1, Zlecający: SOR, lek. ${lekarz_sor_1}; Pobrano 8:45, Przyjęto 8:52, Wykonano 9:10, Autoryzował 9:20"}
+      - {source: s02, how: "BADANIA DODATKOWE PRZY PRZYJĘCIU quotes these results"}
+  - id: ev.005
+    time: {start: 2026-09-09T08:50:00+02:00, end: 2026-09-09T09:00:59+02:00, precision: minute}
+    segment: seg.sor
+    actors: [p.lekarz_sor]
+    what: "SOR treatment: PWE 1000 ml i.v. from 8:50; metamizol 1 g i.v. 8:55; morfina 3 mg i.v. 9:00; ondansetron 4 mg i.v. 9:00."
+    recorded_in:
+      - {source: s02, how: "'W SOR podano: ...' with the four drugs and their times"}
+      - {source: s05, how: "admission note: 'w SOR otrzymała leki przeciwbólowe i.v. i płyny'"}
+  - id: ev.006
+    time: {start: 2026-09-09T09:30:00+02:00, precision: minute}
+    segment: seg.sor
+    actors: [p.radiolog_1]
+    what: Abdominal ultrasound at 9:30, described at 9:45 - gallstones, common bile duct 6 mm without visible stones, an enlarged hypoechoic pancreas with a thin layer of peripancreatic fluid, no free fluid.
+    recorded_in:
+      - {source: s07, how: "report 1 with both times"}
+      - {source: s02, how: "'USG jamy brzusznej (09.09.2026 9:30)' with its conclusion"}
+    planted: [td.02]
+  - id: ev.007
+    time: {start: 2026-09-09T09:50:00+02:00, end: 2026-09-09T10:40:00+02:00, precision: minute}
+    segment: seg.sor
+    actors: [p.lekarz_sor, p.chirurg_1]
+    what: >-
+      The SOR physician asks for a surgical consultation at 9:50; the surgeon examines her at
+      10:15 and approves the result at 10:40: acute biliary pancreatitis (K85.1), BISAP 2, no
+      sign of cholangitis (bilirubin 1,6 mg/dl, no fever above 38, duct 6 mm), so no urgent
+      ERCP; admission to the Oddział Chirurgii Ogólnej for conservative treatment.
+    recorded_in:
+      - {source: s08, how: "consultation 1 with the request and examination times"}
+  - id: ev.008
+    time: {start: 2026-09-09T10:50:00+02:00, precision: minute}
+    segment: seg.sor
+    actors: [p.chirurg_1]
+    what: Admission to hospital in the emergency mode through the SOR (the chart's admission time).
+    recorded_in:
+      - {source: s02, how: "'Data i godzina przyjęcia: 09.09.2026 10:50'"}
+      - {source: s14, how: "'Data i godzina przyjęcia: 09.09.2026 10:50'"}
+    planted: [td.01]
+  # ---------------------------------------------------------------- ward, Wednesday
+  - id: ev.009
+    time: {start: 2026-09-09T11:20:00+02:00, end: 2026-09-09T11:40:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_1, p.pacjentka]
+    what: Arrival on the ward, s. 3/2. First round at 11:30 (NEWS2 2), entered 11:40.
+    recorded_in:
+      - {source: s05, how: "'11:20 Pacjentka przyjęta do oddziału z SOR'"}
+      - {source: s04, how: "column 09.09.2026 11:30"}
+    planted: [td.01]
+  - id: ev.010
+    time: {start: 2026-09-09T11:35:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.pacjentka, p.piel_1]
+    what: She signs the statement authorising her husband to receive information and the consent to hospital treatment.
+    recorded_in:
+      - {source: s09, how: "two paper forms, dated 09.09.2026 11:35"}
+      - {source: s02, how: "the header line 'Osoba upoważniona do informacji: mąż ...'"}
+  - id: ev.011
+    time: {start: 2026-09-09T11:45:00+02:00, end: 2026-09-09T12:20:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_1]
+    what: >-
+      Admission examination by the ward doctor (entry 11:45, approved 12:20); the orders
+      Z-01 to Z-10 at 12:15 (nothing by mouth, PWE 125 ml/h, rounds every 4 hours, metamizol,
+      morphine "doraźnie" with its condition and maximum daily dose, ondansetron, pantoprazol,
+      enoxaparin, ketoprofen, oral drugs held); tests for the next morning ordered by
+      referral.
+    recorded_in:
+      - {source: s02, how: "the admission part"}
+      - {source: s03, how: "Z-01 to Z-10, Zlecono 09.09.2026 12:15"}
+  - id: ev.012
+    time: {start: 2026-09-09T12:30:00+02:00, end: 2026-09-09T22:10:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_1, p.piel_2]
+    what: >-
+      Wednesday care: PWE bags 12:30 and 20:30; morphine 5 mg s.c. 12:40 and 20:50;
+      ondansetron 14:30; metamizol 18:05; pantoprazol and ketoprofen 20:05; enoxaparin 20:10.
+      Rounds 14:00, 18:00 and 22:00 (NEWS2 2, 1, 2). The 19:00 report at the bedside.
+    recorded_in:
+      - {source: s03, how: "the executions with time and signature"}
+      - {source: s04, how: "columns 14:00, 18:00, 22:00"}
+      - {source: s05, how: "the day and night blocks"}
+  - id: ev.013
+    time: {start: 2026-09-10T00:00:00+02:00, end: 2026-09-10T06:10:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_2]
+    what: The night 09/10.09 - rounds 2:00 and 6:00 (NEWS2 2 and 4; at 6:00 temp. 38,0 and odd. 21); metamizol 0:05 and 6:05; PWE bag 4:30. She sleeps in short stretches.
+    recorded_in:
+      - {source: s04, how: "columns 2:00 and 6:00"}
+      - {source: s03, how: "Z-04 and Z-02 executions"}
+      - {source: s05, how: "the night report"}
+  # ---------------------------------------------------------------- ward, Thursday
+  - id: ev.014
+    time: {start: 2026-09-10T06:10:00+02:00, end: 2026-09-10T07:05:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.diagnosta_2]
+    what: Morning tests drawn at 6:10, authorised at 7:05 - CRP 196 mg/l, haematocrit 49%, creatinine 1,38 mg/dl, urea 64 mg/dl, calcium 1,96 mmol/l, bilirubin 1,3 mg/dl (shared_facts.labs_thu_6).
+    recorded_in:
+      - {source: s06, how: "sheet 2"}
+      - {source: s02, how: "the ward-round entry quotes them"}
+  - id: ev.015
+    time: {start: 2026-09-10T08:30:00+02:00, end: 2026-09-10T09:15:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_1, p.chirurg_1]
+    what: >-
+      Ward round by the ward doctor with the specialist surgeon (entry 8:30, approved 9:15):
+      predicted severe pancreatitis; no cholangitis (bilirubin falling to 1,3, duct 6 mm), so no
+      ERCP; fluids raised to 200 ml/h, rounds every 2 hours, a urinary catheter with diuresis
+      at every round, control tests at 14:00, CT after 72 hours if there is no improvement; "w
+      razie pogorszenia konsultacja anestezjologiczna"; the patient is told her condition. Orders
+      at 9:10 (Z-11, Z-12, Z-13); Z-02 and Z-03 stopped at 9:10.
+    recorded_in:
+      - {source: s02, how: "the daily entry"}
+      - {source: s03, how: "Z-11 to Z-13 and the stops of Z-02 and Z-03"}
+  - id: ev.016
+    time: {start: 2026-09-10T08:05:00+02:00, end: 2026-09-10T16:10:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_3]
+    what: Thursday day care - ketoprofen 8:05; PWE 200 ml/h bags 9:20 and 14:20; Foley catheter 9:40; metamizol 12:05; rounds 10:00, 12:00, 14:00, 16:00 (NEWS2 2, 4, 4, 4) with diuresis.
+    recorded_in:
+      - {source: s03, how: "the executions"}
+      - {source: s04, how: "columns 10:00-16:00"}
+      - {source: s05, how: "the day block"}
+  - id: ev.017
+    time: {start: 2026-09-10T14:10:00+02:00, end: 2026-09-10T14:35:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.diagnosta_1]
+    what: Control tests drawn at 14:10, authorised at 14:35 - creatinine 1,62 mg/dl, urea 78 mg/dl, calcium 1,88 mmol/l, haematocrit 47%, venous lactate 2,4 mmol/l.
+    recorded_in:
+      - {source: s06, how: "sheet 3"}
+      - {source: s02, how: "the 14:40 entry"}
+  - id: ev.018
+    time: {start: 2026-09-10T14:40:00+02:00, end: 2026-09-10T14:50:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_1]
+    what: The ward doctor reads the control tests and stops ketoprofen (Z-09) at 14:40 because of the rising creatinine; short entry approved 14:50. The 20:00 dose is then not due.
+    recorded_in:
+      - {source: s02, how: "entry 14:40"}
+      - {source: s03, how: "Z-09 Odstawiono 10.09.2026 14:40 lek. ${lekarz_1}"}
+    planted: [trap.12]
+  - id: ev.019
+    time: {start: 2026-09-10T15:05:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_1, p.lekarz_dyz_1]
+    what: At the 15:05 briefing the ward doctor hands the patient over to the duty surgeon orally (ST-PR-04 pkt 5.1).
+    recorded_in:
+      - {source: s02, how: "the 18:25 entry: 'Pacjentka omówiona na odprawie o 15:05.'"}
+      - {source: s17, how: "the duty surgeon remembers the briefing"}
+    outside_knowledge: [ok.02]
+  - id: ev.020
+    time: {start: 2026-09-10T16:00:00+02:00, end: 2026-09-10T19:30:00+02:00, precision: minute, approximate: true}
+    segment: seg.oddzial
+    actors: [p.maz]
+    what: The husband visits from about 16:00 to 19:30; he sees the doctor come at 18:25 and the oxygen started; he raises no concern with the staff.
+    recorded_in:
+      - {source: s04, how: "16:00 uwagi 'mąż przy pacjentce'"}
+      - {source: s16, how: "the complaint's account of Thursday"}
+    outside_knowledge: [ok.09]
+  - id: ev.021
+    time: {start: 2026-09-10T18:00:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_3]
+    what: The 18:00 round gives NEWS2 5 (odd. 22, SpO2 94% without oxygen, tętno 110, CTK 112/66, temp. 38,2, AVPU A); no element scores 3.
+    recorded_in:
+      - {source: s04, how: "column 10.09.2026 18:00"}
+      - {source: s05, how: "the 18:00 line"}
+    planted: [trap.03]
+  - id: ev.022
+    time: {start: 2026-09-10T18:05:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_3, p.lekarz_dyz_1]
+    what: The nurse calls the duty surgeon on 444 in the SBAR form and writes the time, his name, the score and his answer ("przyjdzie do pacjentki").
+    recorded_in:
+      - {source: s05, how: "'18:05 Powiadomiono telefonicznie (444) lekarza dyżurnego ...'"}
+      - {source: s04, how: "18:00 uwagi"}
+    planted: [trap.03]
+  - id: ev.023
+    time: {start: 2026-09-10T18:25:00+02:00, end: 2026-09-10T19:35:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_1, p.radiolog_2, p.diagnosta_1]
+    what: >-
+      The duty surgeon at the bedside at 18:25 (20 minutes after the call): orders at 18:35
+      (oxygen 2 l/min, PWE 500 ml fast, rounds every hour; Z-12 stopped); arterial gas 18:40
+      (authorised 18:55); portable chest X-ray 18:50 (described 19:20: small bilateral
+      effusions, left basal atelectasis); plan: hourly rounds, reassessment, anaesthetic
+      consultation if she worsens. Entry 18:25, approved 19:35.
+    recorded_in:
+      - {source: s02, how: "entry 18:25"}
+      - {source: s03, how: "Z-14, Z-15, Z-16; the stop of Z-12"}
+      - {source: s06, how: "sheet 4"}
+      - {source: s07, how: "report 2"}
+      - {source: s05, how: "'18:25 Lekarz dyżurny przy pacjentce'"}
+    planted: [trap.03, td.03]
+    outside_knowledge: [ok.03, ok.09]
+  - id: ev.024
+    time: {start: 2026-09-10T18:35:00+02:00, end: 2026-09-10T18:40:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_3]
+    what: Oxygen 2 l/min by nasal cannula from 18:35; PWE 500 ml fast from 18:40.
+    recorded_in:
+      - {source: s03, how: "Z-15 execution 18:40"}
+      - {source: s05, how: "the 18:35 and 18:40 lines"}
+      - {source: s04, how: "19:00 uwagi"}
+  - id: ev.025
+    time: {start: 2026-09-10T19:00:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_3, p.piel_4]
+    what: Shift change with the report at the bedside.
+    recorded_in:
+      - {source: s05, how: "the day report and the start of the night block"}
+  - id: ev.026
+    time: {start: 2026-09-10T19:00:00+02:00, end: 2026-09-10T23:10:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4]
+    what: >-
+      Hourly rounds 19:00-23:00 (NEWS2 3, 3, 3, 3, 4); diuresis 45, 40, 35, 30, 25 ml; PWE bag
+      19:20; pantoprazol 20:05; enoxaparin 20:10. The 21:00 diuresis is typed as 3 and changed
+      to 35 at 21:15 with the change history printed.
+    recorded_in:
+      - {source: s04, how: "columns 19:00-23:00"}
+      - {source: s03, how: "the executions"}
+      - {source: s05, how: "the night block"}
+    planted: [trap.11]
+  - id: ev.027
+    time: {start: 2026-09-10T23:10:00+02:00, end: 2026-09-11T00:00:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4, p.pacjentka]
+    what: The nurse looks in at about 23:30 (she dozes); a few minutes before midnight she wakes breathless, and the nurse is at her bed for the 0:00 round.
+    recorded_in: []
+    outside_knowledge: [ok.10]
+  # ---------------------------------------------------------------- ward, the night to Friday
+  - id: ev.028
+    time: {start: 2026-09-11T00:00:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4]
+    what: The 0:00 round gives NEWS2 8 (odd. 25 - 3 points, SpO2 93% on oxygen 2 l/min, tętno 108, CTK 114/66, temp. 38,0, AVPU A); entered at 0:40.
+    recorded_in:
+      - {source: s04, how: "column 11.09.2026 0:00, Wpisano 0:40"}
+      - {source: s05, how: "the 0:00 line"}
+    planted: [trap.04, trap.10]
+  - id: ev.029
+    time: {start: 2026-09-11T00:05:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4, p.lekarz_dyz_1, p.anest_1]
+    what: The nurse calls the duty surgeon (444) and the duty anaesthetist (333) in the SBAR form; the surgeon answers that he is coming; the anaesthetist's phone is answered in the SOR.
+    recorded_in:
+      - {source: s05, how: "'0:05 Powiadomiono telefonicznie ...' with both numbers, names and answers"}
+      - {source: s04, how: "0:00 uwagi"}
+      - {source: s08, how: "'Godzina zgłoszenia: 0:05'"}
+      - {source: s02, how: "'Wezwany przez pielęgniarkę o 0:05 (tel. 444)'"}
+    planted: [trap.04, td.05]
+  - id: ev.030
+    time: {start: 2026-09-11T00:10:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.anest_1, p.lekarz_dyz_1]
+    what: >-
+      The duty surgeon, on his way to the ward, phones the anaesthetist (333) at 0:10 to ask
+      for the consultation. The anaesthetist, intubating a trauma patient in the SOR since
+      23:40, cannot leave before about 0:50; they agree on what to do until he comes (a
+      reservoir mask 15 l/min, PWE 500 ml fast, an arterial gas, an ECG, rounds every 30
+      minutes). The surgeon writes it in his entry; the anaesthetist in his consultation.
+    recorded_in:
+      - {source: s02, how: "the 0:15 entry, 'O 0:10 prośba o konsultację anestezjologiczną zgłoszona telefonicznie (333) ...'"}
+      - {source: s08, how: "consultation 2, the line on the delay"}
+    planted: [trap.05]
+    outside_knowledge: [ok.05]
+  - id: ev.031
+    time: {start: 2026-09-11T00:15:00+02:00, end: 2026-09-11T02:20:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_1, p.piel_4, p.diagnosta_2]
+    what: >-
+      The duty surgeon at the bedside at 0:15 (10 minutes after the call). At 0:20 he gives
+      verbal orders at the bedside (reservoir mask 15 l/min, PWE 500 ml fast, rounds every 30
+      minutes); the nurse starts them at 0:20 and 0:22 and gives the 0:00 metamizol at 0:25. He
+      draws an arterial gas at 0:25 (authorised 0:41) and the ECG is done at 0:30 (sinus
+      tachycardia 112/min). His entry is headed 0:15 and approved at 2:20, inside his duty.
+    recorded_in:
+      - {source: s02, how: "entry 0:15, approved 2:20"}
+      - {source: s03, how: "Z-17, Z-18, Z-19 and the Z-04 execution 0:25"}
+      - {source: s05, how: "the 0:15-0:25 lines"}
+      - {source: s06, how: "sheet 5"}
+    planted: [trap.04, trap.09, trap.23, trap.24, td.10]
+  - id: ev.032
+    time: {start: 2026-09-11T00:30:00+02:00, end: 2026-09-11T01:40:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.piel_4]
+    what: Rounds every 30 minutes - 0:30, 1:00, 1:30 (NEWS2 9, 10, 11), entered at 1:15, 1:20 and 1:40.
+    recorded_in:
+      - {source: s04, how: "columns 0:30, 1:00, 1:30 with their Wpisano"}
+      - {source: s05, how: "the night block"}
+    planted: [trap.10]
+  - id: ev.069
+    # Added in step C6c (out of number order): ST-RO-01 pkt 2.3 asks the duty doctor to call
+    # the second on-call surgeon when a ward patient's life is threatened; without this call
+    # the night of 10/11.09 would hold an unplanned departure.
+    time: {start: 2026-09-11T00:35:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_1, p.chirurg_1]
+    what: >-
+      At 0:35, after the gas and the ECG, the duty surgeon phones the second on-call
+      surgeon (on call from home) and gives him the state and the plan; the second surgeon
+      agrees, sees no indication for an operation and does not need to come in. The duty
+      surgeon writes it in his 0:15 entry.
+    recorded_in:
+      - {source: s02, how: "the 0:15 entry: 'O 0:35 powiadomiony telefonicznie lekarz drugiego dyżuru, ...'"}
+    planted: [trap.25]
+  - id: ev.033
+    time: {start: 2026-09-11T00:48:00+02:00, end: 2026-09-11T01:15:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.anest_1]
+    what: >-
+      The anaesthetist examines her at 0:48 and qualifies her for the OAiIT at 0:58 (acute
+      respiratory failure with SpO2 93% on 15 l/min, odd. 26, lactate 3,4, oliguria, in severe
+      acute pancreatitis); no free bed (6 of 6). Consultation approved at 1:15 with the
+      request and examination times, the assessment, the decision with its reason, the bed
+      and the expected time of admission (about 1:45).
+    recorded_in:
+      - {source: s08, how: "consultation 2"}
+      - {source: s02, how: "the 0:15 entry ends with the qualification at 0:58"}
+      - {source: s05, how: "'0:48 Anestezjolog dyżurny przy pacjentce'"}
+    planted: [trap.05, trap.06, td.05]
+  - id: ev.034
+    time: {start: 2026-09-11T00:55:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_1]
+    what: The surgeon writes up the verbal orders of 0:20 in the order sheet with "ustnie" and stops Z-14 and Z-16.
+    recorded_in:
+      - {source: s03, how: "Zlecono '11.09.2026 0:20 ustnie, wpisano 11.09.2026 0:55 lek. ${lekarz_dyz_1}'; Odstawiono 0:55"}
+    planted: [trap.09]
+  - id: ev.035
+    time: {start: 2026-09-11T01:00:00+02:00, end: 2026-09-11T01:45:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.anest_1, p.ordynator_oait, p.pacjent_oait_przeniesiony]
+    what: >-
+      At 1:00 the anaesthetist calls the head of the OAiIT; they move the OAiIT patient in
+      the best condition to the internal-medicine ward (he leaves about 1:40); the bed is
+      ready at 1:45, 47 minutes after the qualification.
+    recorded_in:
+      - {source: s08, how: "consultation 2: the head informed at 1:00, the transfer of another patient, the expected time"}
+      - {source: s05, how: "'1:45 Telefon z OAiIT - stanowisko przygotowane'"}
+    planted: [trap.06]
+    outside_knowledge: [ok.04, ok.08]
+  - id: ev.036
+    time: {start: 2026-09-11T00:58:00+02:00, end: 2026-09-11T01:50:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_1, p.anest_1, p.piel_4]
+    what: Until the transfer she stays on the ward under the duty surgeon, with rounds every 30 minutes and the supportive treatment the anaesthetist agreed with him (oxygen 15 l/min, fluids 200 ml/h, the bolus).
+    recorded_in:
+      - {source: s02, how: "the 0:15 entry's last lines"}
+      - {source: s04, how: "columns 1:00 and 1:30"}
+      - {source: s05, how: "the lines to 1:45"}
+    planted: [trap.06]
+  - id: ev.037
+    time: {start: 2026-09-11T01:50:00+02:00, precision: minute}
+    segment: seg.oddzial
+    actors: [p.lekarz_dyz_1, p.piel_4]
+    what: Transfer to the OAiIT at 1:50 by the duty surgeon and the nurse, with a monitor and oxygen; oral SBAR handover; the nurse hands over the order sheet, the chart and the list of orders done and not done.
+    recorded_in:
+      - {source: s05, how: "'1:50 Pacjentka przekazana do OAiIT ...'"}
+      - {source: s02, how: "the handover card: 'przeniesiona do OAiIT o 1:50'"}
+    planted: [td.06, trap.07]
+  # ---------------------------------------------------------------- OAiIT
+  - id: ev.038
+    time: {start: 2026-09-11T01:55:00+02:00, end: 2026-09-11T02:52:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_1, p.diagnosta_2]
+    what: >-
+      Admission to the OAiIT at 1:55 (entry approved 3:00): high-flow oxygen 60 l/min, FiO2
+      0,8; arterial line and central line by 2:20; blood cultures 2:15; tests 2:10 (authorised
+      2:52: procalcitonin 0,6 ng/ml, creatinine 1,94, lactate 3,6, calcium 1,74);
+      intra-abdominal pressure 16 mmHg at 2:30. Assessment: shock and respiratory failure in
+      severe acute pancreatitis (SIRS), no sign of infection; no antibiotic.
+    recorded_in:
+      - {source: s12, how: "entry 1:55"}
+      - {source: s06, how: "sheet 6"}
+    planted: [td.06, trap.13, trap.16]
+  - id: ev.039
+    time: {start: 2026-09-11T02:05:00+02:00, end: 2026-09-11T02:10:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.lekarz_dyz_1]
+    what: The duty surgeon calls the husband at 2:05 - no answer; entry approved 2:10.
+    recorded_in:
+      - {source: s02, how: "entry 2:05"}
+    planted: [trap.08]
+    outside_knowledge: [ok.06]
+  - id: ev.040
+    time: {start: 2026-09-11T02:30:00+02:00, end: 2026-09-11T02:40:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.lekarz_dyz_1, p.anest_1]
+    what: The surgeon fills in the handover card in the SBAR form at 2:30 (approved 2:35, 45 minutes after the transfer); the anaesthetist countersigns it at 2:40.
+    recorded_in:
+      - {source: s02, how: "entry 2:30 'Karta przekazania pacjentki do OAiIT (SBAR)' with 'Przyjął: ... 2:40'"}
+    planted: [trap.07]
+  - id: ev.041
+    time: {start: 2026-09-11T02:50:00+02:00, end: 2026-09-11T03:00:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.lekarz_dyz_1, p.maz]
+    what: >-
+      Second call at 2:50: the husband answers. The surgeon tells him of the deterioration,
+      the transfer to the OAiIT, that intubation may be needed and that the state is serious;
+      the husband will come in the morning. Entry with the date, time, name, relation, form
+      and content, approved 3:00 (1 h 52 min after the decision at 0:58).
+    recorded_in:
+      - {source: s02, how: "entry 2:50"}
+      - {source: s16, how: "the husband remembers 'około trzeciej'"}
+      - {source: s17, how: "the surgeon remembers 'przed trzecią'"}
+    planted: [trap.08, td.08, td.09]
+    outside_knowledge: [ok.06]
+  - id: ev.042
+    time: {start: 2026-09-11T03:20:00+02:00, end: 2026-09-11T03:50:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_1]
+    what: SpO2 86% on high-flow oxygen; rapid-sequence intubation at 3:20; ventilation PEEP 12, FiO2 0,8; hypotension after induction, noradrenaline from 3:35. Entry approved 3:50.
+    recorded_in:
+      - {source: s12, how: "entry 3:20"}
+      - {source: s10, how: "'zaintubowana 11.09.2026 o 3:20 w OAiIT'"}
+  - id: ev.043
+    time: {start: 2026-09-11T06:00:00+02:00, end: 2026-09-11T06:42:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.diagnosta_2]
+    what: Tests 6:00 (authorised 6:42) - creatinine 2,46, potassium 5,6, calcium 1,68, lactate 4,2, pH 7,22; intra-abdominal pressure 21 mmHg at 6:00; anuria from 6:00.
+    recorded_in:
+      - {source: s06, how: "sheet 7"}
+      - {source: s12, how: "the 7:45 entry"}
+  - id: ev.044
+    time: {start: 2026-09-11T07:45:00+02:00, end: 2026-09-11T08:05:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_2]
+    what: Morning entry (7:45, approved 8:05) - intra-abdominal pressure 24 mmHg at 7:00, noradrenaline 0,35 mcg/kg/min, anuria; abdominal CT without contrast ordered.
+    recorded_in:
+      - {source: s12, how: "entry 7:45"}
+  - id: ev.045
+    time: {start: 2026-09-11T08:10:00+02:00, end: 2026-09-11T08:45:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.radiolog_1]
+    what: Abdominal CT without contrast at 8:10 (acute kidney injury), described at 8:45 - severe acute pancreatitis with extensive peripancreatic collections, a large volume of ascites, a round-belly sign and a flattened inferior vena cava; necrosis not assessable without contrast.
+    recorded_in:
+      - {source: s07, how: "report 3 with both times"}
+      - {source: s12, how: "the 9:15 entry cites 'TK jamy brzusznej bez kontrastu (8:10)'"}
+    planted: [td.04]
+  - id: ev.046
+    time: {start: 2026-09-11T08:30:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_2, p.maz]
+    what: The husband arrives; the OAiIT doctor tells him in person of the night and the present state.
+    recorded_in:
+      - {source: s12, how: "the 9:15 entry, '8:30 mąż pacjentki poinformowany osobiście ...'"}
+  - id: ev.047
+    time: {start: 2026-09-11T09:00:00+02:00, end: 2026-09-11T09:15:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_2]
+    what: Intra-abdominal pressure 27 mmHg at 9:00, peak airway pressure 36 cmH2O, noradrenaline 0,45 mcg/kg/min, anuria; the OAiIT doctor asks for a surgical consultation at 9:15.
+    recorded_in:
+      - {source: s12, how: "entry 9:15, approved 10:10"}
+      - {source: s08, how: "consultation 3, 'Godzina zgłoszenia: 9:15'"}
+      - {source: s10, how: "the state before anaesthesia"}
+  - id: ev.048
+    time: {start: 2026-09-11T09:30:00+02:00, end: 2026-09-11T09:50:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.chirurg_1, p.ordynator_chir, p.anest_2]
+    what: >-
+      The surgeon examines her at 9:30 and decides at 9:40: abdominal compartment syndrome
+      (IAP 27 mmHg, abdominal perfusion pressure 41 mmHg, anuria, rising airway pressures),
+      decompressive laparotomy in the immediate mode. She is sedated and cannot consent; the
+      operation is urgent, so he operates without consent (art. 34 ust. 7 of the act on the
+      medical profession) after the opinion of the head of surgery, who agrees. Consultation
+      approved 9:50.
+    recorded_in:
+      - {source: s08, how: "consultation 3"}
+      - {source: s11, how: "the protocol's line on consent"}
+      - {source: s12, how: "the 9:15 entry"}
+    planted: [trap.14, trap.15]
+    outside_knowledge: [ok.13]
+  - id: ev.049
+    time: {start: 2026-09-11T09:55:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_2, p.chirurg_1, p.maz]
+    what: The OAiIT doctor and the surgeon tell the husband in person about the operation, why it cannot wait and why his wife cannot consent.
+    recorded_in:
+      - {source: s12, how: "the 9:15 entry, '9:55 ...'"}
+      - {source: s16, how: "the husband: 'nikt nas nie pytał o zgodę'"}
+    planted: [trap.15]
+  - id: ev.050
+    time: {start: 2026-09-11T10:25:00+02:00, end: 2026-09-11T11:50:00+02:00, precision: minute}
+    segment: seg.blok
+    actors: [p.anest_2, p.piel_anest_1]
+    what: >-
+      The anaesthesia record - in theatre 10:25, anaesthesia 10:30-11:40 (continued from the
+      OAiIT), cefazolin 2 g 10:35 (13 minutes before the incision), PWE 1000 ml, blood loss
+      about 100 ml, a fall of pressure after the decompression treated with noradrenaline,
+      handed over in the OAiIT at 11:50. Signed and stamped with the specialisation.
+    recorded_in:
+      - {source: s10, how: "the paper anaesthesia record (rendered grid)"}
+    planted: [trap.14]
+  - id: ev.051
+    time: {start: 2026-09-11T10:48:00+02:00, end: 2026-09-11T12:15:00+02:00, precision: minute}
+    segment: seg.blok
+    actors: [p.chirurg_1, p.lekarz_1, p.instr_1, p.anest_2]
+    what: >-
+      Decompressive laparotomy 10:48-11:32: 2800 ml of haemorrhagic ascites evacuated; fat
+      necrosis of the omentum and mesocolon; the peripancreatic region swollen and dark, not
+      opened; bowel oedematous and viable; temporary closure with a negative-pressure
+      dressing; IAP 11 mmHg after. No material for histopathology; the peritoneal fluid sent
+      for culture. The protocol notes that the checklist was not used because the operation
+      was immediate, and the consent line. Protocol approved 12:15.
+    recorded_in:
+      - {source: s11, how: "the operative protocol"}
+    planted: [trap.14, trap.15]
+    outside_knowledge: [ok.13]
+  - id: ev.052
+    time: {start: 2026-09-11T11:50:00+02:00, end: 2026-09-11T12:20:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_2]
+    what: Back in the OAiIT at 11:50 with her own OAiIT doctor (no handover between units); entry approved 12:20 - IAP 11 mmHg, peak pressure 26, noradrenaline 0,5.
+    recorded_in:
+      - {source: s12, how: "entry 11:50"}
+    planted: [trap.16]
+  - id: ev.053
+    time: {start: 2026-09-11T13:50:00+02:00, end: 2026-09-11T14:45:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_2, p.diagnosta_1]
+    what: Tests 13:50 (authorised 14:12) - potassium 6,2, creatinine 2,88, lactate 5,1, pH 7,18; decision on continuous renal replacement therapy at 14:20; the husband, present in the OAiIT, is told in person at 14:30; started at 14:40; entry 14:20 approved 14:45.
+    recorded_in:
+      - {source: s06, how: "sheet 8"}
+      - {source: s12, how: "entry 14:20"}
+  - id: ev.054
+    time: {start: 2026-09-11T15:05:00+02:00, end: 2026-09-11T17:25:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_3]
+    what: The duty anaesthetist takes over at 15:05. Rising noradrenaline (0,9 mcg/kg/min); vasopressin 0,03 j./min and hydrocortisone 200 mg/24 h from 16:30; gas on the OAiIT analyser at 16:30 with lactate 6,4. Entry 17:00, approved 17:25.
+    recorded_in:
+      - {source: s12, how: "entry 17:00"}
+  - id: ev.055
+    time: {start: 2026-09-11T19:00:00+02:00, end: 2026-09-11T19:40:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.diagnosta_2]
+    what: Tests 19:00 (authorised 19:40) - lactate 8,4, pH 7,09, platelets 96, INR 1,9, haematocrit 38%.
+    recorded_in:
+      - {source: s06, how: "sheet 9"}
+      - {source: s12, how: "the 20:30 entry"}
+  - id: ev.056
+    time: {start: 2026-09-11T20:00:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_3, p.lekarz_dyz_2]
+    what: The duty anaesthetist and the duty surgeon assess her together - refractory shock and multi-organ failure; no surgical option.
+    recorded_in:
+      - {source: s12, how: "the 20:30 entry"}
+  - id: ev.057
+    time: {start: 2026-09-11T20:30:00+02:00, end: 2026-09-11T21:00:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_3, p.lekarz_dyz_2, p.maz, p.corka]
+    what: Talk in person with the husband and the daughter; they are told the prognosis and the plan not to escalate treatment or resuscitate; they agree; the husband says she would not want to be kept alive on machines with no hope. Entry approved 21:00.
+    recorded_in:
+      - {source: s12, how: "entry 20:30"}
+    outside_knowledge: [ok.07]
+  - id: ev.058
+    time: {start: 2026-09-11T21:15:00+02:00, end: 2026-09-11T21:40:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_3, p.lekarz_dyz_2]
+    what: Decision at 21:15 by the two specialists - no escalation of treatment and no resuscitation in a cardiac arrest; the current treatment continues. Entry approved 21:40.
+    recorded_in:
+      - {source: s12, how: "entry 21:15"}
+      - {source: s13, how: "the death entry refers to it"}
+    planted: [trap.16]
+  - id: ev.059
+    time: {start: 2026-09-12T03:44:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_3]
+    what: Bradycardia, then asystole on the monitor at 3:44; no resuscitation, as decided.
+    recorded_in:
+      - {source: s13, how: "'3:44 bradykardia, następnie asystolia ...'"}
+    planted: [td.07, trap.16]
+  - id: ev.060
+    time: {start: 2026-09-12T03:50:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_3]
+    what: Death declared at 3:50 by the duty anaesthetist.
+    recorded_in:
+      - {source: s13, how: "the header and 'Data i godzina zgonu: 12.09.2026 3:50'"}
+      - {source: s14, how: "'Data i godzina zgonu: 12.09.2026 3:50'"}
+      - {source: s15, how: "the e-mail"}
+    planted: [td.07]
+  - id: ev.061
+    time: {start: 2026-09-12T03:58:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_3, p.maz]
+    what: The duty anaesthetist tells the husband of the death by phone at 3:58; the husband asks that no autopsy be done.
+    recorded_in:
+      - {source: s13, how: "the notification line and the request line"}
+    planted: [trap.17]
+  - id: ev.062
+    time: {start: 2026-09-12T04:35:00+02:00, end: 2026-09-12T04:50:00+02:00, precision: minute}
+    segment: seg.oait
+    actors: [p.anest_3]
+    what: The death section (header 3:50, approved 4:50) - the time of death, the cause chain with ICD-10 codes and intervals, the notification, the husband's oral request written as a request, and "Decyzję w sprawie sekcji zwłok podejmie lekarz kierujący OAiIT"; the karta zgonu is issued (not a source).
+    recorded_in:
+      - {source: s13, how: "entry 1"}
+    planted: [trap.17]
+  # ---------------------------------------------------------------- after the death
+  - id: ev.063
+    time: {start: 2026-09-14T08:40:00+02:00, end: 2026-09-14T08:55:00+02:00, precision: minute}
+    segment: none
+    actors: [p.ordynator_oait]
+    what: >-
+      Monday, the first working day - the head of the OAiIT decides not to order an autopsy
+      and writes the reasons in the death section (peri-operative death considered; cause
+      established clinically, by CT and at the laparotomy; the husband's oral request; no
+      written objection). Entry 8:40, approved 8:55.
+    recorded_in:
+      - {source: s13, how: "entry 2"}
+      - {source: s14, how: "the autopsy line"}
+    planted: [trap.17]
+    outside_knowledge: [ok.12]
+  - id: ev.064
+    time: {start: 2026-09-14T10:30:00+02:00, precision: minute}
+    segment: none
+    actors: [p.ordynator_oait]
+    what: The head of the OAiIT approves the discharge card (death variant) at 10:30 - dates and times, unit chain, diagnoses, causes of death, the autopsy annotation, procedures with their dates.
+    recorded_in:
+      - {source: s14, how: "the approval line"}
+    planted: [trap.19, td.01]
+  - id: ev.065
+    time: {start: 2026-09-15T11:35:00+02:00, precision: minute}
+    segment: none
+    actors: [p.ordynator_oait, p.pelnomocnik]
+    what: Tuesday, the second working day - the head of the OAiIT reports the death to the quality officer by e-mail (a peri-operative death and a death within 48 hours of the transfer to the OAiIT).
+    recorded_in:
+      - {source: s15, how: "the e-mail, Date header 15 Sep 2026 11:35"}
+    planted: [trap.18, td.07]
+  - id: ev.066
+    time: {start: 2026-09-17, end: 2026-09-18, precision: day}
+    segment: none
+    actors: [p.maz, p.pelnomocnik_praw_pacjenta]
+    what: The husband's written complaint to the hospital's patient-rights officer, dated 17.09.2026, received 18.09.2026 - delays at night, the wait for the OAiIT, the late call, the operation without the family's consent, the waiting list.
+    recorded_in:
+      - {source: s16, how: "the letter (lay, emotional, remembered times)"}
+    planted: [trap.21, td.08]
+    outside_knowledge: [ok.09]
+  - id: ev.067
+    time: {start: 2026-09-21, precision: day}
+    segment: none
+    actors: [p.drukujacy]
+    what: The quality department prints the electronic record from TESTHIS (10:02-10:18).
+    recorded_in:
+      - {source: all_printouts, how: "footer 'Wydruk z systemu TESTHIS dnia 21.09.2026 <H:MM>, wydrukował: ${login_wydruku}'"}
+    planted: [trap.01, td.11]
+  - id: ev.068
+    time: {start: 2026-09-23T10:00:00+02:00, end: 2026-09-23T10:40:00+02:00, precision: minute}
+    segment: none
+    actors: [p.pelnomocnik, p.lekarz_dyz_1]
+    what: The quality officer interviews the duty surgeon of the night 10/11.09; the note is written at 12:30. He doubts aloud whether he should have called the anaesthetist at 18:25.
+    recorded_in:
+      - {source: s17, how: "the interview note (defensive, self-doubting voice)"}
+    planted: [trap.22, td.09]
+    outside_knowledge: [ok.02, ok.03, ok.11, ok.14]

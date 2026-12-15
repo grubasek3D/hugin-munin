@@ -1,0 +1,25 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Zakład Diagnostyki Obrazowej
+OPIS BADANIA
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Badanie: USG Doppler żył kończyny dolnej lewej
+Zlecający: Oddział Chorób Wewnętrznych, lek. ${lekarz_dyz_2}
+Pytanie kliniczne: obrzęk, zaczerwienienie i ból podudzia lewego — zakrzepica żył głębokich?
+Data opisu: 09.03.2026 8:40
+
+OPIS:
+Żyła udowa wspólna drożna, podatna na ucisk, z prawidłowym przepływem.
+Żyła udowa drożna, podatna na ucisk, z prawidłowym przepływem.
+Żyła podkolanowa drożna, podatna na ucisk, z prawidłowym przepływem.
+Żyły głębokie goleni (piszczelowe tylne, strzałkowe) drożne, podatne na ucisk, z prawidłowym przepływem.
+Znaczny obrzęk tkanki podskórnej podudzia.
+Wzdłuż powięzi powierzchownej podudzia pasma płynu grubości do 4 mm.
+
+WNIOSKI:
+Bez cech zakrzepicy żył głębokich kończyny dolnej lewej.
+Obraz tkanek miękkich może odpowiadać zapaleniu tkanki podskórnej; nie można wykluczyć procesu zapalnego powięzi — do korelacji klinicznej.
+
+Opisał: lek. ${radiolog_1}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_1}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 25.03.2026 9:11, wydrukował: ${login_wydruku}

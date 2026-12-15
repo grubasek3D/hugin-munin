@@ -1,0 +1,24 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chirurgii Ogólnej
+WYNIK KONSULTACJI
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+KONSULTACJA CHIRURGICZNA (SOR)
+Prośba o konsultację: 09.02.2026 20:50, lek. ${lekarz_sor_1}
+Pytanie: ból brzucha, niedrożność w TK — kwalifikacja
+Konsultacja: 09.02.2026 21:40
+Badanie: Pacjent przytomny, w kontakcie logicznym, odwodniony. Brzuch wzdęty, bolesny rozlanie, bez objawów otrzewnowych, perystaltyka metaliczna. Blizna po appendektomii. Wrota przepuklinowe wolne.
+Ocena: Niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa, bez cech zadzierzgnięcia w TK.
+Decyzja: Przyjęcie do Oddziału Chirurgii Ogólnej, próba leczenia zachowawczego (zgłębnik żołądkowy, płyny i.v., dieta ścisła), ponowna ocena w ciągu 12 h.
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 09.02.2026 21:58
+
+KONSULTACJA ANESTEZJOLOGICZNA
+Prośba o konsultację: 12.02.2026 1:05, lek. ${lekarz_dyz_2}
+Pytanie: kwalifikacja do OAiIT — podejrzenie wstrząsu septycznego
+Konsultacja: 12.02.2026 2:30
+Badanie: Pacjent splątany, GCS 13, CTK 88/50 mmHg po 1000 ml krystaloidów, AS 130/min, odd. 30/min, SpO2 93% przy tlenie 10 l/min, mleczany 4,6 mmol/l.
+Ocena: Wstrząs septyczny, niewydolność oddechowa.
+Decyzja: Zakwalifikowano do leczenia w OAiIT.
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.02.2026 2:50
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:24, wydrukował: ${login_wydruku}

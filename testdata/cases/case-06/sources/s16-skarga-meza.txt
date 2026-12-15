@@ -1,0 +1,31 @@
+${osoba_bliska_1}
+${pacjent_adres}
+tel. ${osoba_bliska_1_telefon}
+
+                                                                17.09.2026
+
+Pełnomocnik do spraw praw pacjenta
+Szpital Testowy
+${pelnomocnik_praw_pacjenta}
+
+[pieczątka wpływu] Wpłynęło: 18.09.2026
+
+SKARGA
+
+Dotyczy: leczenia mojej żony ${pacjent_imie} ${pacjent_nazwisko}
+
+Piszę w sprawie mojej żony, która zmarła w Państwa szpitalu, na OIOM-ie, w sobotę 12 września nad ranem. Do dziś nie mogę zrozumieć, jak to się stało.
+
+Żona od marca czekała na operację woreczka żółciowego. W poradni tego szpitala powiedziano nam, że kamienie trzeba usunąć, ale termin dostała dopiero na listopad. Nie rozumiem, dlaczego chory człowiek ma czekać tyle miesięcy. Gdyby ją zoperowano wcześniej, może do tego wszystkiego by nie doszło.
+
+W środę rano zawiozłem żonę na SOR, bo w nocy dostała silnego bólu brzucha i wymiotowała. Przyjęli ją na chirurgię, dostawała kroplówki i leki przeciwbólowe. Lekarze mówili, że to zapalenie trzustki od kamieni. W czwartek po południu byłem u niej. Wieczorem przyszedł lekarz i podłączyli ją do tlenu. Wróciłem do domu, bo myślałem, że lekarze wszystkiego pilnują i że będzie lepiej.
+
+Telefon ze szpitala dostałem dopiero około trzeciej w nocy. Lekarz powiedział mi, że koło północy żonie bardzo się pogorszyło, że jest już na OIOM-ie i że może trzeba będzie podłączyć ją do respiratora. Rano w szpitalu dowiedziałem się, że na miejsce na OIOM-ie żona czekała prawie dwie godziny, a anestezjolog przyszedł dopiero po godzinie. Nikt mi nie wyjaśnił, dlaczego nie zadzwoniono do mnie wcześniej, od razu, kiedy żonie się pogorszyło.
+
+W piątek rano powiedziano mi, że żona musi mieć operację brzucha. Powiedziano mi to, gdy już była decyzja. Żona była uśpiona, ja byłem w szpitalu, a nikt nas nie pytał o zgodę na operację. Wieczorem razem z córką rozmawialiśmy z lekarzami. Usłyszeliśmy, że nic więcej nie da się zrobić. W sobotę nad ranem zadzwonili, że żona nie żyje.
+
+Proszę o pisemne wyjaśnienie, dlaczego żona tak długo czekała na operację woreczka, dlaczego w nocy tak długo czekała na OIOM i na anestezjologa, dlaczego nie powiadomiono mnie wcześniej i dlaczego operowano ją bez zgody rodziny. Chcę też wiedzieć, czy moją żonę można było uratować, gdyby wszystko zrobiono szybciej.
+
+Z poważaniem,
+[podpis]
+${osoba_bliska_1}

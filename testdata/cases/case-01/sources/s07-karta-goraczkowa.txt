@@ -1,0 +1,12 @@
+KARTA GORĄCZKOWA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40
+Zlecona częstość pomiarów: temp., tętno rano i wieczorem od 09.02.2026
+
+Data i pora     | 09.02.2026 rano | 09.02.2026 wieczór | 10.02.2026 rano | 10.02.2026 wieczór                                                                                             | 11.02.2026 rano | 11.02.2026 wieczór | 12.02.2026 rano | 12.02.2026 wieczór
+temp. [*C]      | —               | 37,4               | 37,5            | [skreślono: 38,1 — powód: pomyłka, wpis w niewłaściwej rubryce; data: 10.02.2026; osoba: piel. ${piel_5}] 37,1 | 37,6            | 38,2               | —               | —
+tętno [ud./min] | —               | 102                | 104             | 92                                                                                                             | 98              | 112                | —               | —
+stolec          | —               | 0                  | 0               | 0                                                                                                              | 0               | 0                  | —               | —
+uwagi           | —               | —                  | —               | —                                                                                                              | —               | —                  | —               | —
+Podpis          | —               | piel. ${piel_4}    | piel. ${piel_4} | piel. ${piel_5}                                                                                                | piel. ${piel_5} | piel. ${piel_2}    | —               | —

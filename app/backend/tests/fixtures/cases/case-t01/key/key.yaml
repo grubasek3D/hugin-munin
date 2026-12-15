@@ -1,0 +1,5 @@
+# Answer key of the test fixture case-t01. The loader must never open this directory (V14);
+# tests/test_case_loader.py makes it unreadable and traps every open while loading.
+planted:
+  - id: def.luka_obserwacji
+    note: the 18:00 round of 15.03 is missing in s01

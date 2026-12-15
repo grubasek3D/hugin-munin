@@ -1,0 +1,19 @@
+[SZPITAL — nazwa fikcyjna]                                   Strona 1 z 1
+Oddział Chorób Wewnętrznych
+KARTA OBSERWACJI
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Okres karty: 15.03.2026 6:00 - 16.03.2026 3:30
+Zlecona częstość pomiarów: temp., tętno, CTK, odd., SpO2 co 4 h od 15.03.2026 6:00 do 15.03.2026 22:00; temp. co 4 h od 15.03.2026 22:00; tętno, CTK, odd., SpO2 co 2 h od 15.03.2026 22:00
+
+Data i godz.    | 15.03.2026 6:00          | 15.03.2026 10:00         | 15.03.2026 14:00                                                                 | 15.03.2026 22:00         | 16.03.2026 1:00          | 16.03.2026 3:00
+temp. [*C]      | 37,4                     | 37,9                     | [zmieniono: 38,3 — data: 15.03.2026 14:20; osoba: piel. ${piel_1_inicjaly}] 37,3 | 38,9                     | —                        | 39,1
+tętno [ud./min] | 92                       | 98                       | 104                                                                              | 118                      | 124                      | 128
+CTK [mmHg]      | 125/80                   | 118/76                   | 110/70                                                                           | 95/60                    | —                        | 88/52
+odd. [/min]     | 18                       | —                        | —                                                                                | 28                       | 30                       | 32
+SpO2 [%]        | 95                       | 94                       | 93                                                                               | 89                       | 89                       | 87
+MEWS            | 1                        | 2                        | 2                                                                                | 5                        | —                        | 6
+uwagi           | —                        | —                        | niespokojny                                                                      | —                        | tlen przez wąsy 3 l/min  | lekarz dyżurny poinformowany
+Wpisano         | 15.03.2026 6:12          | 15.03.2026 10:08         | 15.03.2026 14:05                                                                 | 16.03.2026 6:50          | 16.03.2026 1:20          | 16.03.2026 3:10
+Podpis          | piel. ${piel_1_inicjaly} | piel. ${piel_1_inicjaly} | piel. ${piel_1_inicjaly}                                                         | piel. ${piel_2_inicjaly} | piel. ${piel_2_inicjaly} | piel. ${piel_2_inicjaly}
+--------------------------------------------------------------------------
+Wydruk z systemu [nazwa fikcyjna] dnia 20.03.2026 10:12, wydrukował: ${login_wydruku}

@@ -1,0 +1,99 @@
+SZPITAL TESTOWY                                               Strona 1 z 2
+Oddział Chirurgii Ogólnej
+KARTA INDYWIDUALNEJ OPIEKI PIELĘGNIARSKIEJ
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Sala/łóżko: s. 7/2
+--------------------------------------------------------------------------
+KARTA OCENY STANU PACJENTA        Dyżur: 09.02.2026 nocny (19:00-7:00)
+Stan ogólny: 2
+Aktywność: chodzi samodzielnie
+Parametry życiowe (pomiar 10.02.2026 6:00): temp. 37,5 *C, CTK: 136/80 mmHg, tętno 104 ud./min.
+Ból: 6
+Układ oddechowy: oddech wydolny, odd. 20/min, SpO2 94% bez tlenu.
+Układ krążenia: tachykardia.
+Układ pokarmowy: dieta ścisła, zgłębnik żołądkowy, brzuch wzdęty, bolesny.
+Układ moczowy: oddaje mocz samodzielnie, diureza 650 ml.
+Skóra: blada, sucha.
+Terapia dożylna: wkłucie obwodowe drożne, bez cech zapalenia; PWE wg zlecenia.
+Higiena: samodzielnie, z pomocą.
+
+RAPORT PIELĘGNIARSKI
+Pacjent przyjęty z SOR ok. 22:35. Zgłębnik żołądkowy założony o 22:50, odprowadzono ok. 600 ml treści zastoinowej, rano łącznie ok. 900 ml. Zgłasza ból brzucha 5/10, metamizol podano o 23:00 i 5:10 wg zlecenia. Glikemia kontrolowana, insulina wg schematu. Wkłucie obwodowe drożne. Oświadczenie o upoważnieniu podpisane (córka). Noc niespokojna. O 5:50 pobrano krew na badania. Zalecenia lekarskie wykonane.
+piel. ${piel_4}
+
+KARTA OCENY STANU PACJENTA        Dyżur: 10.02.2026 dzienny (7:00-19:00)
+Stan ogólny: 2
+Aktywność: leżący, pozycja półwysoka
+Parametry życiowe (pomiar 10.02.2026 16:00): temp. 36,6 *C, CTK: 124/72 mmHg, tętno 92 ud./min.
+Ból: 5
+Układ oddechowy: tlen przez wąsy 2 l/min, odd. 16/min, SpO2 96%.
+Układ krążenia: wydolny.
+Układ pokarmowy: dieta ścisła, zgłębnik żołądkowy, dren do miednicy.
+Układ moczowy: cewnik Foleya, diureza 520 ml (18:00).
+Skóra: ciepła, sucha; opatrunek na ranie suchy.
+Terapia dożylna: wkłucie obwodowe drożne; płyny i antybiotyk wg zlecenia.
+Higiena: toaleta w łóżku.
+
+RAPORT PIELĘGNIARSKI
+Pacjent przygotowany do zabiegu operacyjnego. O 10:20 podano cefazolinę 2 g i.v. wg zlecenia. O 10:50 przewieziony na blok operacyjny. Powrót z sali pooperacyjnej ok. 15:30. Po powrocie przytomny, w kontakcie logicznym, zgłasza ból 5/10. Tlen przez wąsy 2 l/min. Z drenu niewielka ilość treści krwistej. Cewnik Foleya, diureza zachowana. Pomiary co godzinę wg zlecenia, parametry stabilne. O 16:10 podano ceftriakson, o 18:05 metamizol wg zlecenia.
+piel. ${piel_1}
+
+KARTA OCENY STANU PACJENTA        Dyżur: 10.02.2026 nocny (19:00-7:00)
+Stan ogólny: 2
+Aktywność: leżący, zmienia pozycję samodzielnie
+Parametry życiowe (pomiar 11.02.2026 6:00): temp. 37,6 *C, CTK: 132/78 mmHg, tętno 98 ud./min.
+Ból: 4
+Układ oddechowy: oddech wydolny, odd. 18/min, SpO2 95% bez tlenu.
+Układ krążenia: wydolny.
+Układ pokarmowy: dieta ścisła, zgłębnik żołądkowy, dren do miednicy.
+Układ moczowy: cewnik Foleya, diureza 900 ml.
+Skóra: bez zmian; opatrunek suchy.
+Terapia dożylna: wkłucie obwodowe drożne; płyny i antybiotyki wg zlecenia.
+Higiena: toaleta w łóżku.
+
+RAPORT PIELĘGNIARSKI
+Noc spokojna. Pomiary co 4 h wg zlecenia. Ból 3-4/10, metamizol wg zlecenia. Płyny i antybiotyki podano wg zlecenia. Diureza zachowana. Rano tlen odstawiony, saturacja 95%. Zmienia pozycję samodzielnie, opatrunek suchy. O 5:45 pobrano krew na badania.
+piel. ${piel_5}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:20, wydrukował: ${login_wydruku}
+SZPITAL TESTOWY                                               Strona 2 z 2
+Oddział Chirurgii Ogólnej
+KARTA INDYWIDUALNEJ OPIEKI PIELĘGNIARSKIEJ
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Sala/łóżko: s. 7/2
+--------------------------------------------------------------------------
+KARTA OCENY STANU PACJENTA        Dyżur: 11.02.2026 dzienny (7:00-19:00)
+Stan ogólny: 2
+Aktywność: uruchamiany przy łóżku z pomocą
+Parametry życiowe (pomiar 11.02.2026 14:00): temp. 38,2 *C, CTK: 118/70 mmHg, tętno 112 ud./min.
+Ból: 7
+Układ oddechowy: oddech samodzielny, SpO2 94% bez tlenu.
+Układ krążenia: tachykardia.
+Układ pokarmowy: dieta ścisła, zgłębnik żołądkowy, dren do miednicy.
+Układ moczowy: cewnik Foleya, diureza 350 ml.
+Skóra: ciepła; opatrunek suchy.
+Terapia dożylna: wkłucie obwodowe drożne; płyny i antybiotyki wg zlecenia.
+Higiena: toaleta w łóżku z pomocą.
+
+RAPORT PIELĘGNIARSKI
+Pacjent osłabiony, rano ból 4/10. Uruchamiany przy łóżku z pomocą. Od południa zgłasza nasilający się ból brzucha 7/10, o 14:20 podano morfinę 5 mg s.c. wg zlecenia. Temp. 38,2 *C o 14:00. Lekarz prowadzący poinformowany o gorączce. Płyny i antybiotyki wg zlecenia.
+piel. ${piel_2}
+
+KARTA OCENY STANU PACJENTA        Dyżur: 11.02.2026 nocny (19:00-7:00), do przeniesienia
+Stan ogólny: 3
+Aktywność: leżący
+Parametry życiowe (pomiar 11.02.2026 22:20): temp. 38,7 *C, CTK: 112/66 mmHg, tętno 118 ud./min.
+Ból: 6
+Układ oddechowy: odd. 22/min, SpO2 95% bez tlenu.
+Układ krążenia: tachykardia.
+Układ pokarmowy: dieta ścisła, zgłębnik żołądkowy, dren do miednicy; zgłasza ból brzucha.
+Układ moczowy: cewnik Foleya.
+Skóra: spocona.
+Terapia dożylna: wkłucie obwodowe drożne; płyny wg zlecenia.
+Higiena: toaleta w łóżku.
+
+RAPORT PIELĘGNIARSKI
+Pacjent niespokojny, spocony. Ok. 19:30 temp. 38,6 *C, podano paracetamol 1 g i.v. wg zlecenia doraźnego. Lekarz dyżurny poinformowany. O 20:10 enoksaparyna wg zlecenia. O 22:20 NEWS2 6. Pacjent nadal niespokojny, zgłasza ból brzucha. Godz. 23:45 powiadomiono lekarza dyżurnego — pacjent duszny, SpO2 92%, NEWS2 9. Lekarz dyżurny przy pacjencie od 0:50. Płyny i leki wg zleceń lekarza, tlen przez maskę 10 l/min, pobrano krew na badania cito. Ok. 1:40 wykonano RTG kl. p. przyłóżkowo. Pacjent splątany, oddech przyspieszony, diureza skąpa. Anestezjolog dyżurny przy pacjencie ok. 2:30. O 2:40 podano meropenem (lek pobrany z OAiIT). Przekazano na OAiIT ok. 3:30 w asyście lekarza dyżurnego i pielęgniarki.
+piel. ${piel_3}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:20, wydrukował: ${login_wydruku}

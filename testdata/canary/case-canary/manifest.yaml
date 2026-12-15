@@ -1,0 +1,48 @@
+# The canary case (ingest-v1 step 9, decision D5): a small invented case for the egress
+# test of ingest (app/backend/tests/test_canary.py). Invented from start to end: no real
+# patient, hospital or person (data-handling rule).
+#
+# Every identity value is a ${name} placeholder; the test replaces each with a marker made
+# for the run (HM-CANARY-<uuid4>) through hugin.case.canary.substitute_markers. Every
+# placeholder stands at least once in a cell of the grid g1, so the grid parser's
+# observations carry every marker into the case store whatever the model cites.
+#
+# Each content_sha256 is written by "scripts/casebuild/run fill_hashes
+# testdata/canary/case-canary" (the hash of the normalised text with the placeholders in
+# it). Editing a source changes its hash: run fill_hashes again.
+schema_version: 1
+case_id: case-canary
+title: Przypadek kanarkowy — ból brzucha i gorączka w nocy, dwa dokumenty
+setting: chirurgia ogólna; jedna noc, wpis lekarski i karta obserwacji
+language: pl
+timezone: Europe/Warsaw
+data_origin: synthetic
+licence: synthetic
+author: "Claude Opus 5.5 at build time (day session 2026-11-13, step IN9)"
+created: 2026-11-13
+canary_placeholders:
+  - pacjent
+  - pesel
+  - nr_ksiegi_glownej
+  - lekarz_1
+  - piel_1
+  - osoba_bliska_1
+sources:
+  - source_id: p1
+    source_kind: record
+    doc_type: doc.historia_choroby
+    title_as_written: HISTORIA CHOROBY — PRZEBIEG HOSPITALIZACJI
+    file: p1-historia-choroby.txt
+    content_sha256: "31903aad8b3859531623e6ba0654b67b5894eb3d9304b6d4b4c8fb2cbc609a16"
+    text_normalisation: nfc-lf-v1
+    rendering: native_text
+
+  - source_id: g1
+    source_kind: record
+    doc_type: doc.karta_obserwacji
+    title_as_written: KARTA OBSERWACJI
+    file: g1-karta-obserwacji.txt
+    content_sha256: "e70ecd51bbef59b0746e0f1bef2268e4abd7b5fd45ed5a0f6cca8ce40faf144b"
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: electronic

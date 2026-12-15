@@ -1,0 +1,56 @@
+SZPITAL TESTOWY                                               Strona 1 z 2
+Oddział Chirurgii Ogólnej
+HISTORIA CHOROBY — PRZEBIEG HOSPITALIZACJI
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Nr historii choroby: ${nr_historii}/2026
+Część 2 z 2
+Data przyjęcia: 09.02.2026 22:10   Lekarz prowadzący: lek. ${lekarz_1}
+--------------------------------------------------------------------------
+PRZEBIEG HOSPITALIZACJI
+
+10.02.2026 7:40  Obserwacja lekarska
+Noc bez poprawy. Ze zgłębnika ok. 900 ml treści zastoinowej, nadal bez gazów i stolca.
+Brzuch wzdęty, bolesny, perystaltyka słaba.
+Lab.: WBC 15,2, CRP 64,5, mleczany 2,8 mmol/l (rano) — narastają.
+Brak poprawy po leczeniu zachowawczym, kwalifikacja do laparotomii w trybie pilnym.
+Pacjent poinformowany o ryzyku, wyraził zgodę. Zgłoszono na blok operacyjny i do konsultacji anestezjologicznej.
+Przygotowanie do zabiegu: dieta ścisła, zgłębnik, płyny i.v., profilaktyka antybiotykowa przed zabiegiem.
+Zatwierdził: lek. ${lekarz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.02.2026 8:05
+
+10.02.2026 15:45  Wpis pooperacyjny
+Stan po laparotomii z resekcją odcinkową jelita krętego (protokół operacyjny). Stan ogólny średni, stabilny. Wydolny krążeniowo i oddechowo. Brzuch miękki, rana opatrzona, z drenu niewielka ilość treści krwistej. Kontynuacja leczenia, antybiotykoterapia, zlecenia w karcie.
+Zatwierdził: lek. ${lekarz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.02.2026 16:02
+
+11.02.2026 8:10  Obserwacja lekarska
+Stan po laparotomii z resekcją odcinkową jelita krętego (protokół operacyjny). Stan ogólny średni, stabilny. Wydolny krążeniowo i oddechowo. Brzuch miękki, rana opatrzona, z drenu niewielka ilość treści krwistej. Kontynuacja leczenia, antybiotykoterapia, zlecenia w karcie. Bez dolegliwości.
+Zatwierdził: lek. ${lekarz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 11.02.2026 8:25
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:14, wydrukował: ${login_wydruku}
+SZPITAL TESTOWY                                               Strona 2 z 2
+Oddział Chirurgii Ogólnej
+HISTORIA CHOROBY — PRZEBIEG HOSPITALIZACJI
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Nr historii choroby: ${nr_historii}/2026
+Data przyjęcia: 09.02.2026 22:10   Lekarz prowadzący: lek. ${lekarz_1}
+--------------------------------------------------------------------------
+12.02.2026 0:50  Wpis dyżurowy
+Wezwany do pacjenta o godz. 0:20 z powodu duszności i spadku saturacji.
+Pacjent spocony, splątany, tachypnoe ok. 30/min, AS 130/min, CTK 90/55 mmHg, SpO2 92% bez tlenu.
+Brzuch wzdęty, obrona mięśniowa w dolnych kwadrantach, perystaltyka niesłyszalna. Rana pooperacyjna bez cech zakażenia. Z drenu treść mętna, brunatna, ok. 80 ml.
+Gazometria: pH 7,28, BE -10,8, mleczany 4,6 mmol/l.
+Rozp.: Podejrzenie nieszczelności zespolenia, zapalenie otrzewnej, wstrząs septyczny.
+Zlecono: tlen przez maskę 10 l/min, NaCl 0,9% 1000 ml i.v. w szybkim wlewie, meropenem 1 g i.v., badania cito, RTG kl. p.
+Tel. konsultacja z anestezjologiem dyżurnym — do ponownej oceny po zakończeniu zabiegu na bloku.
+Kontrola.
+Zatwierdził: lek. ${lekarz_dyz_2}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_2}, 12.02.2026 9:20
+
+12.02.2026 2:45  Wpis dyżurowy — kontynuacja
+Po przetoczeniu 1000 ml NaCl 0,9% CTK 92/54 mmHg, AS 128/min, diureza ok. 20 ml/h.
+Konsultacja anestezjologiczna — zakwalifikowany do OAiIT, oczekuje na miejsce.
+Meropenem podano 2:40. Zlecono PWE 1000 ml i.v.
+
+12.02.2026 3:30  Przeniesienie do OAiIT
+Pacjent w stanie ciężkim przeniesiony do OAiIT w asyście lekarza i pielęgniarki, z monitorowaniem i tlenoterapią. Przekazano ustnie lekarzowi dyżurnemu OAiIT.
+Zatwierdził: lek. ${lekarz_dyz_2}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_2}, 12.02.2026 3:52
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:14, wydrukował: ${login_wydruku}

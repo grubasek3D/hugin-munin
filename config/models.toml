@@ -1,0 +1,56 @@
+# Model registry: one [[models]] table per model id, and [roles], the id the app uses for each
+# role. The only place where a model's name, address and key reference live, and where the
+# chat model is chosen (.ai/rules/backend.md). HUGIN_ACTIVE_MODEL (environment or
+# app/backend/.env) or --model override [roles] chat for one run; neither belongs in the
+# repository. The call log records which configuration answered as the SHA-256 of the entry.
+#
+#   id                 what the app, [roles] and HUGIN_ACTIVE_MODEL call the model
+#   served_name        the model name the server expects in the request
+#   endpoint | socket  base URL ending in /v1, or the absolute path of a unix socket; one of
+#                      the two. Its address must also be in HUGIN_EGRESS_ALLOW.
+#   key_ref            name of the key in the secret source, never the key. Locally the
+#                      environment, then app/backend/.env. Optional; no value, no key sent.
+#   context_window     tokens the server holds: prompt and answer together
+#   adapter            openai_compat (the only one)
+#   modes              chat; json_schema if the server can force a JSON Schema on the answer;
+#                      tokenize if the server counts tokens at /tokenize on its root, beside
+#                      /v1 (llama.cpp; an endpoint must then end in /v1). Without it the app
+#                      estimates 1.4 characters per token
+#   quirks             strip_think: drop <think>...</think> from the answer text
+#   connect_timeout_s, read_timeout_s
+#                      explicit timeouts; read covers the whole generation, thinking included
+
+# The model the app uses, by role: one registry id per role. Changing the model is a change
+# of this value. The only role is chat: every call and token count of the app.
+[roles]
+chat = "qwen4-35b-a3b"
+
+# Dev model router on devbox (home-llm-server, llama.cpp router mode). The router loads
+# one model at a time; asking for another id swaps the weights.
+# Qwen4-35B-A3B. The router serves these ids only on its b13151 engine (home-llm-server,
+# config/models-b13151.ini). The Qwen3.6 entries were removed on 2026-12-12; a return to them
+# needs the entries back and the weights downloaded again.
+[[models]]
+id = "qwen4-35b-a3b"
+served_name = "qwen4-35b-a3b"
+endpoint = "http://127.0.0.1:8081/v1"
+key_ref = "LLAMA_API_KEY"
+context_window = 32768
+adapter = "openai_compat"
+modes = ["chat", "json_schema", "tokenize"]
+quirks = ["strip_think"]
+connect_timeout_s = 5
+read_timeout_s = 900
+
+# Same weights, thinking on.
+[[models]]
+id = "qwen4-35b-a3b-think"
+served_name = "qwen4-35b-a3b-think"
+endpoint = "http://127.0.0.1:8081/v1"
+key_ref = "LLAMA_API_KEY"
+context_window = 32768
+adapter = "openai_compat"
+modes = ["chat", "json_schema", "tokenize"]
+quirks = ["strip_think"]
+connect_timeout_s = 5
+read_timeout_s = 900

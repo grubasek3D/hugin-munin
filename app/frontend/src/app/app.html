@@ -1,0 +1,91 @@
+<header class="page-header">
+  <h1>Hugin Munin — eksplorator przypadku</h1>
+  @if (loaded(); as data) {
+    <ul class="page-labels" aria-label="Skąd są dane">
+      <li class="page-label page-label--origin">{{ originLabel() }}</li>
+      <li class="page-label page-label--facts">{{ factsLabel() }}</li>
+      <li class="page-label page-label--run">
+        klauzule z zapisanego przebiegu wyszukiwania
+        <code>{{ data.run.run_id }}</code>
+      </li>
+    </ul>
+    <p class="page-case">
+      Przypadek <code>{{ data.detail.case_id }}</code>
+      @if (data.detail.title; as title) {
+        — {{ title }}
+      }
+    </p>
+  }
+  <p class="page-status" role="status" aria-live="polite">{{ status() }}</p>
+  @if (errors().length > 0) {
+    <div class="page-error" role="alert">
+      @for (message of errors(); track $index) {
+        <p>Błąd: {{ message }}</p>
+      }
+    </div>
+  }
+</header>
+
+@if (loaded(); as data) {
+  <main class="layout">
+    <section class="pane pane--facts" aria-labelledby="facts-heading">
+      <h2 id="facts-heading">Fakty ({{ data.facts.facts.length }})</h2>
+      <p class="pane-label">
+        <strong class="facts-label">{{ factsLabel() }}</strong>; klucz napisał(a):
+        {{ data.facts.key_author }}
+      </p>
+      <app-fact-list
+        [facts]="data.facts.facts"
+        [selectedId]="selectedId()"
+        (factSelected)="select($event)"
+      />
+    </section>
+
+    <section class="pane pane--source" aria-labelledby="source-heading">
+      <h2 id="source-heading">Źródło</h2>
+      @if (selectedFact(); as fact) {
+        <p class="fact-statement">
+          <code>{{ fact.fact_id }}</code> {{ fact.statement_pl }}
+        </p>
+        @if (fragmentList(); as fragments) {
+          @for (cited of fragments; track $index) {
+            <app-source-fragment
+              [fragment]="cited.text"
+              [quote]="cited.citation.quote"
+              [source]="source(cited.text.source_id)"
+            />
+          } @empty {
+            <p class="hint">Klucz nie podaje cytatu dla tego faktu.</p>
+          }
+        }
+      } @else {
+        <p class="hint">Wybierz fakt z listy: tu pojawi się cytowany fragment źródła.</p>
+      }
+    </section>
+
+    <section class="pane pane--clauses" aria-labelledby="clauses-heading">
+      <h2 id="clauses-heading">Klauzule procedur</h2>
+      <div class="controls">
+        <label for="variant-select">Wariant indeksu</label>
+        <select id="variant-select" #variantSelect (change)="chooseVariant(variantSelect.value)">
+          @for (name of data.run.variants; track name) {
+            <option [value]="name" [selected]="name === variant()">{{ name }}</option>
+          }
+        </select>
+        <label for="search-select">Wyszukiwanie</label>
+        <select id="search-select" #searchSelect (change)="chooseSearch(searchSelect.value)">
+          @for (option of data.run.searches; track searchKey(option)) {
+            <option [value]="searchKey(option)" [selected]="option === search()">
+              {{ searchLabel(option.search, option.ef_search) }}
+            </option>
+          }
+        </select>
+      </div>
+      @if (clauseList(); as clauses) {
+        <app-clause-ranking [clauses]="clauses" />
+      } @else if (!selectedFact()) {
+        <p class="hint">Wybierz fakt z listy: tu pojawi się top {{ data.run.max_k }} klauzul.</p>
+      }
+    </section>
+  </main>
+}

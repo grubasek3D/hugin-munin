@@ -1,0 +1,25 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+HISTORIA CHOROBY — CZĘŚĆ DOTYCZĄCA ZGONU
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Historia choroby nr ${nr_historii}/2026
+
+ZGON
+Data i godzina zgonu: 10.03.2026 15:42
+Oddział, w którym nastąpił zgon: OAiIT
+Zgon stwierdził: lek. ${ordynator_oait}
+
+Przyczyny zgonu:
+  Przyczyna bezpośrednia: wstrząs septyczny z niewydolnością wielonarządową (A41.9) — ok. 2 dni
+  Przyczyna wtórna: martwicze zapalenie powięzi podudzia i uda lewego (M72.6) — ok. 4 dni
+  Przyczyna wyjściowa: zakażenie otarcia naskórka podudzia lewego u chorej z cukrzycą typu 2 (T79.3) — ok. 7 dni
+
+Rozpoznanie kliniczne: Wstrząs septyczny w przebiegu martwiczego zapalenia powięzi podudzia i uda lewego (M72.6). Stan po nacięciu i wycięciu tkanek martwiczych oraz fasciotomii podudzia lewego (09.03.2026). Niewydolność wielonarządowa.
+Pobranie komórek, tkanek lub narządów: nie dotyczy
+
+Okoliczności: zgon w 2. dobie po zabiegu operacyjnym, w przebiegu wstrząsu septycznego; decyzja o niepodejmowaniu resuscytacji z 10.03.2026 12:30.
+
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 10.03.2026 16:30
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 25.03.2026 9:16, wydrukował: ${login_wydruku}

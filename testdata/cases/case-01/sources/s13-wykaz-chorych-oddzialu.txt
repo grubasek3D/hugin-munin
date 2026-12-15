@@ -1,0 +1,19 @@
+SZPITAL TESTOWY                                              Strona 1 z 1
+Oddział Chirurgii Ogólnej; Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+WYKAZ CHORYCH ODDZIAŁU — wyciąg
+--------------------------------------------------------------------------
+Pola: Lp.; pacjent; przyjęcie; wypis, przeniesienie albo zgon; karta zgonu; nr księgi głównej
+
+Oddział Chirurgii Ogólnej
+Zakres: 09.02.2026 - 12.02.2026
+[wiersze dotyczące innych pacjentów pominięto]
+Lp. 412; ${pacjent_nazwisko} ${pacjent_imie}; przyjęty 09.02.2026 22:50 z SOR; przeniesiony 12.02.2026 4:05 do: OAiIT; nr księgi głównej ${nr_ksiegi_glownej}
+[wiersze dotyczące innych pacjentów pominięto]
+
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+Zakres: 12.02.2026 - 12.02.2026
+[wiersze dotyczące innych pacjentów pominięto]
+Lp. 38; ${pacjent_nazwisko} ${pacjent_imie}; przyjęty 12.02.2026 3:55 z: Oddział Chirurgii Ogólnej; zgon 12.02.2026 7:10; karta zgonu wystawiona: tak; nr księgi głównej ${nr_ksiegi_glownej}
+[wiersze dotyczące innych pacjentów pominięto]
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:25, wydrukował: ${login_wydruku}

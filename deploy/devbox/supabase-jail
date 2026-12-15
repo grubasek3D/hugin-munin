@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# Run one command in the Supabase CLI's network jail on devbox (package 0.7; settings in
+# supabase-jail.conf next to this script): a transient systemd user unit with no network,
+# which reaches Docker only through its socket, and the stack only through two bridges.
+#
+#   deploy/devbox/supabase-jail tools/supabase/supabase start --network-id NETWORK
+#
+# During a start the CLI connects to the stack itself: to the database on 54622 (migrations)
+# and to the API on 54621 (health). In the jail 127.0.0.1 is the jail's own loopback, so each
+# port gets a bridge: on the host, socat from a unix socket to 127.0.0.1:PORT; in the jail,
+# socat from 127.0.0.1:PORT to that socket. No other port of the host is in reach.
+#
+# SUPABASE_JAIL_TRACE=FILE runs the command under strace (connect, sendto, sendmsg) into
+# FILE, a record of everything it tried to reach; FILE must be outside /tmp, /run, /home.
+# The command runs in this checkout's root, PATH /usr/local/bin:/usr/bin:/bin, and no other
+# variable of the caller's is passed. The exit status is the command's.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo="$(cd "$here/../.." && pwd)"
+PORTS=(54621 54622)
+JAIL_PATH=/usr/local/bin:/usr/bin:/bin
+BRIDGES=/run/hugin-poc/ports
+
+fail() { echo "${0##*/}: $*" >&2; exit 1; }
+
+if [[ "${1:-}" == --in-jail ]]; then
+  shift
+  # systemd drops PrivateNetwork= with only a log line when it cannot set it up (0.5).
+  interfaces="$(awk -F: 'NR > 2 { gsub(/ /, "", $1); printf "%s ", $1 }' /proc/self/net/dev)"
+  [[ "$interfaces" == "lo " ]] || fail "not in the network jail, interfaces: $interfaces"
+  pids=()
+  trap 'kill "${pids[@]}" 2>/dev/null || true' EXIT
+  for port in "${PORTS[@]}"; do
+    socat -d0 "TCP-LISTEN:$port,bind=127.0.0.1,fork,reuseaddr" \
+      "UNIX-CONNECT:$BRIDGES/$port.sock" &
+    pids+=($!)
+  done
+  for port in "${PORTS[@]}"; do
+    hex="$(printf '%04X' "$port")"
+    for _ in $(seq 50); do
+      awk -v p=":$hex" '$2 ~ p"$" && $4 == "0A" { found = 1 } END { exit !found }' \
+        /proc/net/tcp && break
+      sleep 0.1
+    done
+  done
+  status=0
+  if [[ -n "${SUPABASE_JAIL_TRACE:-}" ]]; then
+    strace -f -qq -e trace=connect,sendto,sendmsg -o "$SUPABASE_JAIL_TRACE" -- "$@" \
+      || status=$?
+  else
+    "$@" || status=$?
+  fi
+  exit "$status"
+fi
+
+(($#)) || { echo "usage: ${0##*/} COMMAND [ARGS...]" >&2; exit 64; }
+[[ -n "${XDG_RUNTIME_DIR:-}" ]] || fail "XDG_RUNTIME_DIR is not set"
+type -P socat >/dev/null || fail "socat not found"
+
+props=()
+while IFS= read -r line || [[ -n "$line" ]]; do
+  [[ -z "$line" || "$line" == \#* || "$line" == \[* ]] && continue
+  props+=(-p "$line")
+done <"$here/supabase-jail.conf"
+
+bridges="$(mktemp -d "$XDG_RUNTIME_DIR/hugin-poc-ports.XXXXXX")"
+pids=()
+trap 'kill "${pids[@]}" 2>/dev/null || true; rm -rf "$bridges"' EXIT
+for port in "${PORTS[@]}"; do
+  socat -d0 "UNIX-LISTEN:$bridges/$port.sock,fork,mode=0600" "TCP:127.0.0.1:$port" &
+  pids+=($!)
+done
+for port in "${PORTS[@]}"; do
+  for _ in $(seq 50); do
+    [[ -S "$bridges/$port.sock" ]] && break
+    sleep 0.1
+  done
+  [[ -S "$bridges/$port.sock" ]] || fail "the bridge for port $port did not start"
+done
+
+passed=(-E PATH="$JAIL_PATH")
+[[ -n "${SUPABASE_JAIL_TRACE:-}" ]] && passed+=(-E SUPABASE_JAIL_TRACE)
+
+status=0
+systemd-run --user --pipe --wait --collect --quiet \
+  --description="supabase-jail ${1##*/}" \
+  --working-directory="$repo" \
+  "${props[@]}" -p "BindReadOnlyPaths=$bridges:$BRIDGES" "${passed[@]}" \
+  -- /bin/bash "$here/${0##*/}" --in-jail "$@" || status=$?
+exit "$status"

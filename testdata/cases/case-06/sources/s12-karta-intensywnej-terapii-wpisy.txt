@@ -1,0 +1,89 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+KARTA INTENSYWNEJ TERAPII — WPISY LEKARSKIE
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+11.09.2026 1:55  Przyjęcie do OAiIT
+Przyjęta z Oddziału Chirurgii Ogólnej w asyście lekarza dyżurnego chirurgii i pielęgniarki.
+Przekazanie ustne przy łóżku (SBAR); karta przekazania w historii choroby, potwierdzona przez lekarza OAiIT o 2:40.
+W wywiadzie: ostre żółciopochodne zapalenie trzustki od 09.09.2026 (przyjęta przez SOR do Oddziału Chirurgii Ogólnej); kamica pęcherzyka żółciowego w oczekiwaniu na planową cholecystektomię; nadciśnienie tętnicze; niedoczynność tarczycy; otyłość (BMI 34,2). W oddziale pogorszenie od 10.09.2026 wieczorem, w nocy narastająca niewydolność oddechowa.
+Stan przy przyjęciu: przytomna, odd. 26/min, SpO2 93%, tętno 114/min, CTK 102/58 mmHg, temp. 38,1 *C.
+Tlenoterapia wysokoprzepływowa 60 l/min, FiO2 0,8.
+Kaniula w tętnicy promieniowej lewej i cewnik w żyle szyjnej wewnętrznej prawej (2:20).
+Posiewy krwi — 2 zestawy (2:15).
+Badania 2:10 (autoryzacja 2:52): kreatynina 1,94 mg/dl, wapń 1,74 mmol/l, mleczany 3,6 mmol/l, PCT 0,6 ng/ml.
+Ciśnienie śródbrzuszne 16 mmHg (2:30).
+Ocena:
+Wstrząs i niewydolność oddechowa w przebiegu ciężkiego ostrego zapalenia trzustki (SIRS); bez cech zakażenia — bez antybiotykoterapii.
+Plan: przy dalszym spadku saturacji intubacja; płyny i.v.; pomiary ciśnienia śródbrzusznego; wyniki posiewów krwi do kontroli, antybiotyk przy cechach zakażenia.
+Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}, 11.09.2026 3:00
+
+11.09.2026 3:20  Intubacja
+SpO2 86% przy tlenoterapii wysokoprzepływowej.
+Intubacja w szybkiej indukcji o 3:20, rurka 7,5, bez trudności.
+Wentylacja mechaniczna: PEEP 12 cmH2O, FiO2 0,8.
+Sedacja: propofol, fentanyl.
+Spadek CTK do 78/44 mmHg po indukcji.
+Noradrenalina od 3:35, 0,15 mcg/kg/min.
+Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}, 11.09.2026 3:50
+
+11.09.2026 7:45  Wpis poranny
+Stan bardzo ciężki. W sedacji (propofol, fentanyl), RASS -4.
+Wentylowana mechanicznie, FiO2 0,8, PEEP 12 cmH2O.
+Badania 6:00: kreatynina 2,46 mg/dl, K 5,6 mmol/l, mleczany 4,2 mmol/l, pH 7,22.
+Ciśnienie śródbrzuszne 21 mmHg (6:00), 24 mmHg (7:00).
+Bezmocz od 6:00.
+Noradrenalina 0,35 mcg/kg/min.
+Zlecono TK jamy brzusznej bez kontrastu.
+Kontrast niewskazany z powodu ostrego uszkodzenia nerek.
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 11.09.2026 8:05
+
+11.09.2026 9:15  Narastające ciśnienie śródbrzuszne
+TK jamy brzusznej bez kontrastu (8:10): duża ilość płynu w jamie otrzewnej, objaw okrągłego brzucha.
+Brzuch znacznie wzdęty, napięty.
+Ciśnienie śródbrzuszne 27 mmHg (9:00); MAP 68 mmHg; ciśnienie szczytowe 36 cmH2O; noradrenalina 0,45 mcg/kg/min.
+8:30 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście o przebiegu nocy i stanie pacjentki.
+Poproszono o konsultację chirurgiczną (9:15).
+Decyzja chirurga (9:40): laparotomia odbarczająca w trybie natychmiastowym.
+9:55 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście (lek. ${anest_2} i lek. ${chirurg_1}) o konieczności pilnej laparotomii odbarczającej i o tym, że pacjentka nie może wyrazić zgody.
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 11.09.2026 10:10
+
+11.09.2026 11:50  Powrót z bloku operacyjnego
+Po laparotomii odbarczającej (10:48-11:32) ciśnienie śródbrzuszne 11 mmHg.
+Ciśnienie szczytowe 26 cmH2O; noradrenalina 0,5 mcg/kg/min.
+Wentylacja mechaniczna kontynuowana, FiO2 0,7, PEEP 12 cmH2O.
+Opatrunek podciśnieniowy szczelny.
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 11.09.2026 12:20
+
+11.09.2026 14:20  Ciągła terapia nerkozastępcza
+Bezmocz.
+K 6,2 mmol/l, kreatynina 2,88 mg/dl, pH 7,18 (13:50).
+Cewnik dializacyjny w żyle udowej prawej.
+CVVHDF od 14:40.
+Mąż pacjentki, ${osoba_bliska_1}, obecny w OAiIT, poinformowany osobiście o rozpoczęciu ciągłej terapii nerkozastępczej (14:30).
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 11.09.2026 14:45
+
+11.09.2026 17:00  Wpis
+Dyżur od 15:05.
+Narastające zapotrzebowanie na leki wazopresyjne.
+Noradrenalina 0,9 mcg/kg/min; od 16:30 wazopresyna 0,03 j./min i hydrokortyzon 200 mg/dobę.
+Gazometria 16:30 (analizator OAiIT): mleczany 6,4 mmol/l.
+MAP 58-62 mmHg. Bezmocz, CVVHDF.
+Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 11.09.2026 17:25
+
+11.09.2026 20:30  Rozmowa z rodziną
+Wspólna ocena o 20:00 z lekarzem dyżurnym chirurgii lek. ${lekarz_dyz_2}: wstrząs oporny na leczenie, niewydolność wielonarządowa; bez możliwości leczenia zabiegowego.
+Mleczany 8,4 mmol/l, pH 7,09, płytki 96 tys./µl, INR 1,9 (19:00).
+Rozmowa osobista z mężem (${osoba_bliska_1}) i córką pacjentki, w obecności lek. ${lekarz_dyz_2}: przedstawiono stan, złe rokowanie i plan — bez eskalacji leczenia, bez resuscytacji w razie zatrzymania krążenia.
+Mąż przekazał, że pacjentka nie chciałaby utrzymywania przy życiu bez nadziei na poprawę.
+Rodzina przyjęła plan.
+Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 11.09.2026 21:00
+
+11.09.2026 21:15  Decyzja o ograniczeniu terapii
+Uzasadnienie: wstrząs oporny na leczenie (noradrenalina 0,9 mcg/kg/min, wazopresyna, hydrokortyzon), niewydolność wielonarządowa (oddechowa, krążeniowa, nerek, krzepnięcia), narastająca kwasica mleczanowa; rokowanie złe.
+Bez eskalacji leczenia; w razie zatrzymania krążenia resuscytacji nie podejmować.
+Dotychczasowe leczenie kontynuowane.
+Decyzję podjęli: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii; lek. ${lekarz_dyz_2}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_2}.
+Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 11.09.2026 21:40
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 21.09.2026 10:16, wydrukował: ${login_wydruku}

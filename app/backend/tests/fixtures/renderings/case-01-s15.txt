@@ -1,0 +1,42 @@
+ŹRÓDŁO s15 | doc.karta_przebiegu_znieczulenia | record | grid-render-v1
+<<<
+[s15.L1] KARTA PRZEBIEGU ZNIECZULENIA                 Data: 10.02.2026
+[s15.L2] [Transkrypcja karty papierowej]
+[s15.L3] Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[s15.L4] Oddział zlecający: Oddział Chirurgii Ogólnej   Sala operacyjna: 2
+[s15.L5] Rozpoznanie: Niedrożność mechaniczna jelita cienkiego   Planowana operacja: laparotomia   Tryb: pilny
+[s15.L6] Ocena przedoperacyjna: 10.02.2026 8:40   ASA: III   Mallampati: II   Masa ciała: 66 kg
+[s15.L7] Premedykacja: brak
+[s15.L8] Rodzaj znieczulenia: znieczulenie ogólne dotchawicze, szybka indukcja (RSI)
+[s15.L9] Zespół: anestezjolog lek. ${anest_1}; pielęgniarka anestezjologiczna ${piel_anest_1}; operator lek. ${lekarz_1}
+[s15.L10] PRZEBIEG
+[s15.t1.c1] 10.02.2026 11:05 | CTK 146/84 mmHg; AS 104 /min; SpO2 95 %; EtCO2 „—”; FiO2 „—”; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE 500 ml; zdarzenie wejście na salę, monitorowanie
+[s15.t1.c2] 10.02.2026 11:10 | CTK 142/82 mmHg; AS 102 /min; SpO2 96 %; EtCO2 „—”; FiO2 1,0; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie preoksygenacja
+[s15.t1.c3] 10.02.2026 11:20 | CTK 140/80 mmHg; AS 100 /min; SpO2 99 %; EtCO2 „—”; FiO2 1,0; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie „—”
+[s15.t1.c4] 10.02.2026 11:35 | CTK „—”; AS „—”; SpO2 „—”; EtCO2 „—”; FiO2 1,0; lek: propofol 120 mg; lek: fentanyl [skreślono: 0,2] 0,15 mg; lek: rokuronium 70 mg; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie indukcja RSI, intubacja, rurka 7,5 bez trudności
+[s15.t1.c5] 10.02.2026 11:40 | CTK 88/50 mmHg; AS 96 /min; SpO2 99 %; EtCO2 35 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna 10 mg; wlew: propofol 400 mg/h; płyn: PWE „—”; zdarzenie spadek CTK po indukcji
+[s15.t1.c6] 10.02.2026 11:45 | CTK 104/62 mmHg; AS 94 /min; SpO2 99 %; EtCO2 36 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie „—”
+[s15.t1.c7] 10.02.2026 11:50 | CTK 112/68 mmHg; AS 98 /min; SpO2 99 %; EtCO2 35 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie cięcie skóry
+[s15.t1.c8] 10.02.2026 12:05 | CTK 118/70 mmHg; AS 96 /min; SpO2 99 %; EtCO2 36 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl 0,05 mg; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE 500 ml; zdarzenie „—”
+[s15.t1.c9] 10.02.2026 12:20 | CTK 114/68 mmHg; AS 94 /min; SpO2 99 %; EtCO2 35 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol 350 mg/h; płyn: PWE „—”; zdarzenie resekcja odcinka jelita krętego
+[s15.t1.c10] 10.02.2026 12:35 | CTK 110/66 mmHg; AS 92 /min; SpO2 99 %; EtCO2 35 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium 20 mg; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie „—”
+[s15.t1.c11] 10.02.2026 12:50 | CTK 116/70 mmHg; AS 90 /min; SpO2 99 %; EtCO2 36 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl 0,05 mg; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie zespolenie bok do boku
+[s15.t1.c12] 10.02.2026 13:05 | CTK 120/72 mmHg; AS 92 /min; SpO2 99 %; EtCO2 35 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE 500 ml; zdarzenie „—”
+[s15.L24] PRZEBIEG (cd.)
+[s15.t2.c1] 10.02.2026 13:20 | CTK 122/74 mmHg; AS 90 /min; SpO2 99 %; EtCO2 36 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie zamykanie powłok
+[s15.t2.c2] 10.02.2026 13:35 | CTK 128/76 mmHg; AS 94 /min; SpO2 99 %; EtCO2 34 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol 0 mg/h; płyn: PWE „—”; zdarzenie koniec operacji
+[s15.t2.c3] 10.02.2026 13:45 | CTK 138/80 mmHg; AS 98 /min; SpO2 98 %; EtCO2 „—”; FiO2 1,0; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie ekstubacja
+[s15.t2.c4] 10.02.2026 13:50 | CTK 140/82 mmHg; AS 96 /min; SpO2 97 %; EtCO2 „—”; FiO2 „—”; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: efedryna „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie koniec znieczulenia
+[s15.L38] Płyny: PWE 1500 ml   RAZEM 1500 ml   Utrata krwi: ok. 250 ml   Diureza: 150 ml
+[s15.L39] Profilaktyka antybiotykowa: cefazolina 2 g i.v. — podana w oddziale przed transportem
+[s15.L40] Początek znieczulenia: 11:35   Koniec znieczulenia: 13:50
+[s15.L41] Przekazano do: sala pooperacyjna, godz. 13:55
+[s15.L42] Sala pooperacyjna: Aldrete 9 o 15:20; przekazano do Oddziału Chirurgii Ogólnej o 15:25
+[s15.L43] Podpis: [pieczątka: lek. ${anest_1}, PWZ ${pwz_anest_1}] [podpis]
+
+[s15.li.ctk] NAJDŁUŻSZY ODSTĘP CTK: 20 min, między [s15.t1.c3] 10.02.2026 11:20 i [s15.t1.c5] 10.02.2026 11:40
+[s15.li.tetno] NAJDŁUŻSZY ODSTĘP AS: 20 min, między [s15.t1.c3] 10.02.2026 11:20 i [s15.t1.c5] 10.02.2026 11:40
+[s15.li.spo2] NAJDŁUŻSZY ODSTĘP SpO2: 20 min, między [s15.t1.c3] 10.02.2026 11:20 i [s15.t1.c5] 10.02.2026 11:40
+[s15.li.etco2] NAJDŁUŻSZY ODSTĘP EtCO2: 15 min, między [s15.t1.c7] 10.02.2026 11:50 i [s15.t1.c8] 10.02.2026 12:05
+[s15.li.fio2] NAJDŁUŻSZY ODSTĘP FiO2: 15 min, między [s15.t1.c3] 10.02.2026 11:20 i [s15.t1.c4] 10.02.2026 11:35
+>>>

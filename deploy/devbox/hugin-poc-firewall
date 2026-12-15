@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# The network cut of the hugin_poc Supabase stack on devbox (package 0.7): the stack's bridge
+# reaches nothing but itself, and nothing but itself reaches the bridge. Own chain HUGIN-POC,
+# entered from DOCKER-USER for traffic into or out of the bridge br-hugin-poc.
+#
+#   hugin-poc-firewall wait      # until Docker has made DOCKER-USER (the unit's ExecStartPre)
+#   hugin-poc-firewall apply     # put the rules in place, idempotent, and check them
+#   hugin-poc-firewall status    # the rules with their counters, and the check
+#   hugin-poc-firewall remove    # the back-out, used by the installer's --uninstall
+#
+# - Out: a new connection from the bridge to anything except the bridge is logged
+#   (rate-limited, prefix "HUGIN-POC out: ") and every packet that way is rejected with
+#   icmp-net-unreachable, which is what a container sees with the network off.
+# - In: a new connection into the bridge from anywhere except the bridge is logged
+#   ("HUGIN-POC in: ") and every packet that way is dropped: the LAN, any network the laptop
+#   joins, containers on other bridges. Host processes reach the published ports through
+#   docker-proxy, which is outside FORWARD, so they still can.
+#
+# The rules match the interface name, so they hold before the bridge exists and stay when it
+# is re-created. They share no file and no chain with any other DOCKER-USER guard on this
+# host (F-029's): iptables -w, own chain, jumps added only if missing. The kernel log
+# (journalctl -k) shows the logged attempts; it is readable through the adm group, the
+# counters need root.
+set -euo pipefail
+
+CHAIN=HUGIN-POC
+BRIDGE=br-hugin-poc
+LIMIT=(-m limit --limit 30/minute --limit-burst 60)
+
+fail() { echo "${0##*/}: $*" >&2; exit 1; }
+ipt() { iptables -w "$@"; }
+
+jumps() { ipt -S DOCKER-USER | grep -c -- "-j $CHAIN\$" || true; }
+
+check() {
+  local rules jumps_in jumps_out
+  rules="$(ipt -S "$CHAIN" | grep -c "^-A $CHAIN " || true)"
+  jumps_in="$(ipt -S DOCKER-USER | grep -c -- "^-A DOCKER-USER -i $BRIDGE -j $CHAIN\$" || true)"
+  jumps_out="$(ipt -S DOCKER-USER | grep -c -- "^-A DOCKER-USER -o $BRIDGE -j $CHAIN\$" || true)"
+  [[ "$rules" == 4 && "$jumps_in" == 1 && "$jumps_out" == 1 && "$(jumps)" == 2 ]] \
+    || fail "check failed: $rules rules in $CHAIN (want 4), jumps from DOCKER-USER:" \
+      "$jumps_in in, $jumps_out out, $(jumps) in all (want 1, 1, 2)"
+  echo "${0##*/}: $CHAIN in place: 4 rules, entered from DOCKER-USER for $BRIDGE"
+}
+
+apply() {
+  ipt -n -L DOCKER-USER >/dev/null 2>&1 || fail "no DOCKER-USER chain: is Docker running?"
+  # One transaction: the chain is created, or flushed and refilled, with no moment in
+  # between where it is half full.
+  iptables-restore -w --noflush <<EOF
+*filter
+:$CHAIN - [0:0]
+-A $CHAIN -i $BRIDGE ! -o $BRIDGE -m conntrack --ctstate NEW ${LIMIT[*]} -j LOG --log-prefix "$CHAIN out: "
+-A $CHAIN -i $BRIDGE ! -o $BRIDGE -j REJECT --reject-with icmp-net-unreachable
+-A $CHAIN -o $BRIDGE ! -i $BRIDGE -m conntrack --ctstate NEW ${LIMIT[*]} -j LOG --log-prefix "$CHAIN in: "
+-A $CHAIN -o $BRIDGE ! -i $BRIDGE -j DROP
+COMMIT
+EOF
+  local dir
+  for dir in -i -o; do
+    ipt -C DOCKER-USER "$dir" "$BRIDGE" -j "$CHAIN" 2>/dev/null \
+      || ipt -I DOCKER-USER "$dir" "$BRIDGE" -j "$CHAIN"
+  done
+  check
+}
+
+remove() {
+  local dir
+  for dir in -i -o; do
+    while ipt -D DOCKER-USER "$dir" "$BRIDGE" -j "$CHAIN" 2>/dev/null; do :; done
+  done
+  if ipt -n -L "$CHAIN" >/dev/null 2>&1; then
+    ipt -F "$CHAIN"
+    ipt -X "$CHAIN"
+  fi
+  echo "${0##*/}: $CHAIN removed"
+}
+
+[[ "$(id -u)" == 0 ]] || fail "needs root (iptables)"
+case "${1:-}" in
+  wait)
+    until ipt -n -L DOCKER-USER >/dev/null 2>&1; do sleep 2; done
+    ;;
+  apply) apply ;;
+  status)
+    ipt -n -v -L "$CHAIN"
+    echo
+    ipt -n -v --line-numbers -L DOCKER-USER
+    echo
+    check
+    ;;
+  remove) remove ;;
+  *) echo "usage: ${0##*/} wait|apply|status|remove" >&2; exit 64 ;;
+esac

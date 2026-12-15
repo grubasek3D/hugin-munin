@@ -1,0 +1,39 @@
+OKOŁOOPERACYJNA KARTA KONTROLNA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Data: 11.05.2026     Tryb operacji: pilny
+Oddział kierujący: Oddział Chirurgii Ogólnej
+Blok Operacyjny, sala 2
+Zabieg: operacja uwięźniętej przepukliny pępkowej
+
+I. PRZED ZNIECZULENIEM (14:05)
+  Tożsamość pacjenta potwierdzona (opaska identyfikacyjna, rozmowa z pacjentem): TAK
+  Miejsce operacji oznaczone: TAK
+  Zgoda na zabieg i znieczulenie: TAK
+  Sprzęt i leki anestezjologiczne sprawdzone: TAK
+  Pulsoksymetr założony i sprawny: TAK
+  Alergie: NIE
+  Trudne drogi oddechowe / ryzyko aspiracji: TAK — videolaryngoskop przygotowany, szybka indukcja
+  Ryzyko utraty krwi > 500 ml: NIE
+  Potwierdziła: ${piel_anest_1} [podpis]
+
+II. PRZED NACIĘCIEM (15:10)
+  Członkowie zespołu przedstawili się z imienia, nazwiska i funkcji: TAK
+  Potwierdzono tożsamość pacjenta, rodzaj zabiegu i miejsce operacji: TAK
+  Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK (cefazolina 3 g i.v., 14:05)
+  Profilaktyka przeciwzakrzepowa: zaplanowana po zabiegu
+  Omówiono przewidywane zdarzenia krytyczne (operator, anestezjolog, pielęgniarki): TAK
+  Wyniki badań obrazowych dostępne na sali: TAK
+  Potwierdziła: ${piel_anest_1} [podpis]
+
+III. PRZED OPUSZCZENIEM SALI OPERACYJNEJ (16:30)
+  Nazwa wykonanego zabiegu: plastyka przepukliny pępkowej z siatką
+  Liczba narzędzi, gazików i igieł zgodna: TAK (instrumentariuszka ${instr_1})
+  Materiał do badania histopatologicznego oznakowany: TAK (worek przepuklinowy)
+  Problemy ze sprzętem: NIE
+  Zalecenia pooperacyjne: wg karty przebiegu znieczulenia
+  Potwierdziła: ${piel_anest_1} [podpis]
+
+Operator: lek. ${chirurg_1} [podpis]
+Anestezjolog: lek. ${anest_1} [podpis]
+Koordynator karty: ${piel_anest_1} [podpis]

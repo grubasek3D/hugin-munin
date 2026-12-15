@@ -1,0 +1,116 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chorób Wewnętrznych
+KARTA INDYWIDUALNEJ OPIEKI PIELĘGNIARSKIEJ
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Sala/łóżko: s. 4/1
+Okres karty: 06.03.2026 23:25 - 09.03.2026 13:40
+--------------------------------------------------------------------------
+Zmiana nocna 06/07.03.2026
+Pacjentka przyjęta do oddziału z SOR ok. 23:25. Ułożona w s. 4/1, dzwonek w zasięgu ręki.
+Przekazana z wkłuciem obwodowym; w SOR otrzymała antybiotyk i.v. o 21:20, paracetamol 1 g i.v., NaCl 0,9% 1000 ml i.v. i insulinę 8 j. s.c.
+23:40 Pacjentka przytomna, zorientowana. Podudzie lewe zaczerwienione, obrzęknięte, bolesne. Temp. 38,3 *C. Masa ciała 96 kg.
+23:50 Lekarz dyżurny poinformowany telefonicznie o przyjęciu pacjentki, zlecenia w systemie.
+0:05 Glikemia wg zlecenia; 0:10 podano insulinę 4 j. s.c. wg schematu.
+0:20 Skarży się na silny ból podudzia lewego, nie może zasnąć. Podano metamizol 1 g i.v.
+2:00 Nie śpi z powodu bólu. Temp. 38,6 *C.
+2:10 Podano paracetamol 1 g i.v.
+5:50 Pobrano krew na badania laboratoryjne wg zlecenia.
+6:00 Temp. 37,9 *C. Diureza 450 ml.
+6:05 Podano amoksycylinę z kwasem klawulanowym 1,2 g i.v. Glikemia; 6:10 insulina s.c. wg schematu.
+RAPORT PIELĘGNIARSKI
+Pacjentka przytomna, w kontakcie logicznym. Noc nieprzespana z powodu bólu podudzia lewego.
+Gorączkuje do 38,6 *C. Podudzie lewe zaczerwienione, obrzęknięte. Wkłucie obwodowe drożne.
+Wpisała: piel. ${piel_1}, 07.03.2026 6:58
+
+Zmiana dzienna 07.03.2026
+8:10 Podłączono NaCl 0,9% 1000 ml i.v. 125 ml/h wg zlecenia.
+10:00 Pacjentka niespokojna, skarży się na silny ból nogi. Temp. 38,4 *C, tętno 106 ud./min., CTK 108/62 mmHg.
+10:15 Pacjentka badana przez lekarza dyżurnego.
+10:30 Podano metamizol 1 g i.v. z powodu bólu.
+12:10 Glikemia; 12:15 insulina s.c. wg schematu.
+12:30 Pacjentka na badaniu USG w Zakładzie Diagnostyki Obrazowej, powrót 13:10.
+14:10 Podano amoksycylinę z kwasem klawulanowym 1,2 g i.v.
+17:00 Syn zaniepokojony stanem matki (ciemne zabarwienie skóry podudzia, silny ból), prosi o rozmowę z lekarzem. Poinformowano, że lekarz dyżurny przebywa w SOR.
+18:00 Temp. 38,7 *C. Na podudziu lewym pęcherze, skóra ciemnoczerwona.
+18:05 Glikemia; 18:10 insulina s.c. wg schematu.
+18:30 Podano paracetamol 1 g i.v. z powodu gorączki.
+RAPORT PIELĘGNIARSKI
+Pacjentka niespokojna, przy każdym ruchu skarży się na ból nogi. Gorączkuje do 38,7 *C.
+Kończyna dolna lewa uniesiona, zimne okłady na podudzie wg zlecenia; pęcherze zabezpieczone jałowym opatrunkiem.
+Toaleta w łóżku, zmiana pozycji. Diureza 300 ml.
+Wpisała: piel. ${piel_2}, 07.03.2026 18:55
+
+Zmiana nocna 07/08.03.2026
+20:10 Podano enoksaparynę 40 mg s.c.
+20:15 Podłączono NaCl 0,9% 1000 ml i.v. 125 ml/h.
+22:00 Pacjentka nie śpi, skarży się na ból nogi. Temp. 38,5 *C.
+23:35 Podano amoksycylinę z kwasem klawulanowym 1,2 g i.v.
+6:00 Skóra podudzia lewego sinoczerwona, pęcherze. Temp. 38,6 *C.
+6:10 Podano amoksycylinę z kwasem klawulanowym 1,2 g i.v. Glikemia; 6:15 insulina s.c. wg schematu.
+6:20 Podano metamizol 1 g i.v. z powodu bólu.
+RAPORT PIELĘGNIARSKI
+Noc niespokojna, pacjentka budzi się z powodu bólu nogi, mówi, że „noga pali”.
+Gorączkuje. Skóra podudzia lewego sinoczerwona, pęcherze. Kończyna uniesiona, okłady zmieniane.
+Diureza 250 ml.
+Wpisała: piel. ${piel_3}, 08.03.2026 6:55
+
+Zmiana dzienna 08.03.2026
+8:05 Podłączono NaCl 0,9% 1000 ml i.v. 125 ml/h.
+10:00 Pacjentka płaczliwa, skarży się na bardzo silny ból nogi. Na podudziu lewym pęcherze z treścią krwistą, skóra sinofioletowa. Temp. 38,9 *C, tętno 112 ud./min., CTK 106/60 mmHg, odd. 22/min.
+10:40 Powiadomiono telefonicznie lekarza dyżurnego o stanie pacjentki (NEWS2 6). Lekarz zlecił telefonicznie NaCl 0,9% 1000 ml i.v. i tramadol 50 mg i.v.
+10:55 Podano tramadol 50 mg i.v., podłączono NaCl 0,9% 1000 ml i.v.
+12:05 Glikemia; 12:10 insulina s.c. wg schematu.
+14:00 Temp. 39,0 *C, tętno 118 ud./min., CTK 102/58 mmHg, NEWS2 6.
+14:05 Podano amoksycylinę z kwasem klawulanowym 1,2 g i.v.
+14:15 Ponownie powiadomiono lekarza dyżurnego.
+14:30 Podano paracetamol 1 g i.v.
+15:20 Pacjentka oceniona przez lekarza dyżurnego, zlecono klindamycynę.
+18:00 Temp. 38,8 *C, tętno 118 ud./min., NEWS2 6.
+18:10 Glikemia; 18:15 insulina s.c. wg schematu.
+RAPORT PIELĘGNIARSKI
+Pacjentka płaczliwa, boi się o nogę, skarży się na bardzo silny ból. Pęcherze z treścią krwistą, skóra podudzia sinofioletowa.
+Gorączkuje do 39,0 *C. Toaleta w łóżku. Diureza 200 ml.
+Wpisała: piel. ${piel_4}, 08.03.2026 18:55
+
+Zmiana nocna 08/09.03.2026
+19:30 Klindamycyna — brak leku w apteczce oddziałowej; dawka z godz. 16:00 nie została podana (wg raportu zmiany dziennej). Lekarz dyżurny poinformowany telefonicznie.
+20:10 Podłączono NaCl 0,9% 1000 ml i.v. 125 ml/h.
+20:15 Podano enoksaparynę 40 mg s.c.
+22:00 Pacjentka niespokojna, spocona, oddech przyspieszony. Temp. 39,1 *C, odd. 24/min.
+22:10 Podano amoksycylinę z kwasem klawulanowym 1,2 g i.v.
+22:20 Powiadomiono lekarza dyżurnego (CTK 92/54, tętno 124, NEWS2 9). Lekarz w SOR, poinformował, że przyjdzie.
+22:30 Podano paracetamol 1 g i.v.
+23:10 Pacjentka skarży się na duszność. Tętno 128 ud./min., odd. 26/min, NEWS2 10.
+23:15 Ponownie powiadomiono lekarza dyżurnego (CTK 86/50).
+0:20 Lekarz dyżurny przy pacjentce.
+0:25 Glikemia; 0:30 insulina s.c. wg schematu.
+0:40 NaCl 0,9% 1000 ml i.v. we wlewie szybkim; 0:45 tlen przez wąsy donosowe 4 l/min.
+0:45 Pobrano krew na posiewy (2 zestawy) i badania cito.
+0:50 Lekarz dyżurny zgłosił konsultację anestezjologiczną; anestezjolog na bloku operacyjnym.
+1:10 Założono cewnik Foleya, diureza godzinowa. Podano metamizol 1 g i.v. z powodu bólu.
+1:30 Konsultacja chirurgiczna.
+2:00 PWE 500 ml i.v.
+2:40 Meropenem i klindamycynę pobrano z apteczki OAiIT. 2:55 Podano meropenem 1 g i.v. i klindamycynę 600 mg i.v.
+3:40 Anestezjolog przy pacjentce — zakwalifikowana do OAiIT, brak wolnego stanowiska.
+6:05 Glikemia; 6:10 insulina s.c. wg schematu.
+RAPORT PIELĘGNIARSKI
+Stan ciężki. Pacjentka przytomna, spocona, płaczliwa, skarży się na ból nogi i duszność. Skóra podudzia i dolnej części uda lewego sinofioletowa, pęcherze z treścią krwistą.
+Pomiary co 1 h wg zlecenia. Płyny i.v. od 0:40: NaCl 0,9% 1000 ml, PWE 500 ml. Diureza przez cewnik 15-30 ml/h, mocz ciemny.
+Dieta ścisła. Oczekuje na zabieg operacyjny i miejsce w OAiIT.
+Wpisała: piel. ${piel_5}, 09.03.2026 6:55
+
+Zmiana dzienna 09.03.2026
+8:10 Podano klindamycynę 600 mg i.v.
+8:15 Obchód lekarski.
+8:50 Podłączono PWE 1000 ml i.v. 250 ml/h wg zlecenia.
+9:15 Lekarz prowadzący rozmawiał telefonicznie z synem pacjentki.
+11:05 Podano meropenem 1 g i.v.
+12:10 Glikemia wg zlecenia.
+13:35 Temp. 39,1 *C, tętno 130 ud./min., CTK 84/44 mmHg, NEWS2 14.
+13:40 Pacjentka przekazana na Blok Operacyjny w asyście pielęgniarki.
+RAPORT PIELĘGNIARSKI
+Stan ciężki. Pacjentka przytomna, bardzo osłabiona, pyta, czy straci nogę.
+Tlen przez wąsy donosowe 4 l/min. Diureza 10-15 ml/h. Dieta ścisła, toaleta przed zabiegiem.
+Wpisała: piel. ${piel_6}, 09.03.2026 14:00
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 25.03.2026 9:08, wydrukował: ${login_wydruku}

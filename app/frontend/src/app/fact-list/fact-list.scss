@@ -1,0 +1,48 @@
+// Imported by src/styles.scss and nested under the host element: see fact-list.ts.
+app-fact-list {
+  display: block;
+
+  .fact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fact-list__fact {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0.25rem 0.5rem;
+    width: 100%;
+    margin: 0 0 0.25rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--accent);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--accent);
+      background: var(--selected);
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+  }
+
+  .fact-list__id {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .fact-list__note {
+    grid-column: 2;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+}

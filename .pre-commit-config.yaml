@@ -1,0 +1,53 @@
+# Leak-guard + lint hooks. Install once, from app/backend so the tools resolve in its venv:
+#   poetry run pre-commit install
+repos:
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        # Content hashes, not secrets: a SHA-256 in a case manifest or the vocabularies file,
+        # and a vocabulary block's version (the first 12 hex digits of its content hash). Only
+        # lines that hold nothing else are let through; the quotes are how detect-secrets
+        # rewrites a YAML line before it applies the filter.
+        args:
+          - --baseline
+          - .secrets.baseline
+          - --exclude-lines
+          - '^\s*((content_)?sha256: "?[0-9a-f]{64}"?|version: "?[0-9a-f]{12}"?)$'
+        # testdata/recorded-run/ holds the published record of one ingest run and its model
+        # calls: call ids, content hashes and prompt hashes, hundreds of hex strings and no
+        # secret. The user allowed this one directory on 2026-12-12 (D196); the names test
+        # (scripts/lib/check_names.py) still scans it for secret shapes in the export.
+        exclude: '(^|/)(poetry\.lock|package-lock\.json)$|^testdata/recorded-run/'
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.14
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        files: ^app/backend/
+      - id: ruff-format
+        files: ^app/backend/
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: check-merge-conflict
+
+  # Invariants that a regex can hold (.ai/rules/security.md, data-handling.md).
+  - repo: local
+    hooks:
+      - id: no-wildcard-bind
+        name: no 0.0.0.0 bind in app code (bind address comes from config)
+        language: pygrep
+        entry: '0\.0\.0\.0'
+        files: ^app/
+      - id: no-telemetry-sdk
+        name: no telemetry or tracing SDKs
+        language: pygrep
+        entry: '^\s*(import|from)\s+(sentry_sdk|posthog|opentelemetry|datadog|ddtrace|langsmith)\b'
+        files: ^app/backend/.*\.py$

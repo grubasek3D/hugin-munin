@@ -1,0 +1,745 @@
+# Case 6: what each item of the answer key cites. THE SOURCE OF TRUTH FOR THE KEY'S
+# CITATIONS: the "citations:" blocks of key.yaml (and the block form of its traps) are
+# generated from this file by "scripts/casebuild/run fill_citations case-06"; never edit them
+# by hand. Each entry becomes a TextSpan {source_id, char_start, char_end, quote,
+# section_hint?} on the text of render_source (D6: NFC, \n line endings, an .eml decoded),
+# with the ${name} placeholders in it. Written on 2026-11-14 (day session, step C6c).
+#
+# Entry forms (as in case 1's citations.yaml):
+#   {s: s01, q: "..."}                  the exact quote; it must occur once in the source,
+#                                       or name its occurrence with n (1-based)
+#   {s: s07, re: "..."}                 the text a regular expression matches, once (or n)
+#   {s: s04, row: NEWS2, col: "10.09.2026 18:00"}
+#                                       a grid cell's span from grid-parser-v1: row is the
+#                                       label as printed without its unit (G2: the order
+#                                       number), col the column head (G2: Zlecenie, Godz.
+#                                       podania, Zlecono, Odstawiono or the day)
+#   {..., e: 3}                         the 3rd entry of a G2 day cell
+#   {..., sub: "..."}                   a substring inside that cell
+#   {s: "*", re: "...", all: true}      every match in every source
+#
+# Case 6 has no deviation and no defect, so those two groups are empty. A trap is cited by
+# what shows the clause it seems to break is met. Quotes are the shortest text that carries
+# the fact; where an item rests on several sources, each is cited for what it holds. An
+# absence is cited by what stands on either side of it or by the line that explains it (the
+# ketoprofen order stopped before its 20:00 dose; the protocol's line on the checklist).
+
+facts:
+  f.001:
+    - {s: s01, q: "Wiek: 66 lat"}
+    - {s: s02, q: "66-letnia pacjentka przyjęta z SOR w trybie nagłym"}
+    - {s: s14, q: "Wiek: 66 lat"}
+  f.002:
+    - {s: s02, q: "66-letnia pacjentka"}
+    - {s: s14, q: "Płeć: kobieta"}
+  f.003:
+    - {s: s02, q: "W wywiadzie - nadciśnienie tętnicze leczone amlodypiną 5 mg 1 x dz. i ramiprylem 5 mg 1 x dz.; niedoczynność tarczycy leczona lewotyroksyną 75 µg 1 x dz.; otyłość."}
+    - {s: s02, q: "Kamica pęcherzyka żółciowego — zakwalifikowana w poradni chirurgicznej 03.2026 do planowej cholecystektomii laparoskopowej, oczekuje na zabieg (termin 11.2026)."}
+    - {s: s02, q: "Alkoholu nie pije."}
+    - {s: s02, q: "Masa ciała 92 kg, wzrost 164 cm, BMI 34,2."}
+    - {s: s08, q: "Kamica pęcherzyka żółciowego, zakwalifikowana 03.2026 do planowej cholecystektomii — w oczekiwaniu na zabieg."}
+    - {s: s08, q: "W wywiadzie ponadto nadciśnienie tętnicze (amlodypina, ramipryl), niedoczynność tarczycy (lewotyroksyna), otyłość (92 kg, 164 cm, BMI 34,2). Alkoholu nie pije."}
+  f.004:
+    - {s: s01, q: "Wywiad: od ok. 1:30 09.09.2026 ból w nadbrzuszu promieniujący do pleców; wymioty x 3."}
+    - {s: s02, q: "od ok. 1:30 09.09.2026 silny ból w nadbrzuszu promieniujący do pleców; trzykrotnie wymiotowała."}
+  f.005:
+    - {s: s01, q: "Przybycie: 09.09.2026 8:20"}
+    - {s: s01, q: "Transport: własny (przywieziona przez męża)"}
+    - {s: s01, q: "Triage ESI 4.0: priorytet 2"}
+    - {s: s01, q: "Zakończenie segregacji: 09.09.2026 8:27"}
+  f.006:
+    - {s: s01, q: "HR: 108"}
+    - {s: s01, q: "RR: 22"}
+    - {s: s01, q: "NIBP: 138/84"}
+    - {s: s01, q: "SpO2: 95%"}
+    - {s: s01, q: "Temp.: 37,6"}
+    - {s: s01, q: "Ból (0-10): 9"}
+  f.007:
+    - {s: s06, q: "Pobrano: 09.09.2026 8:45"}
+    - {s: s06, q: "Lipaza 3860 U/l H (13 - 60)"}
+    - {s: s06, q: "Amylaza 2140 U/l H (28 - 100)"}
+    - {s: s06, q: "WBC 16,4"}
+    - {s: s06, q: "CRP 38,0 mg/l H (0,0 - 5,0)"}
+    - {s: s06, q: "Glukoza 182 mg/dl H (70 - 99)"}
+    - {s: s06, q: "Bilirubina całkowita 1,6 mg/dl H (0,3 - 1,2)"}
+    - {s: s06, q: "ALT 184 U/l H (0 - 35)"}
+    - {s: s06, q: "Kreatynina 1,02 mg/dl (0,50 - 1,10)"}
+    - {s: s06, q: "Wapń całkowity 2,24 mmol/l (2,15 - 2,55)"}
+    - {s: s06, q: "Hct 46% (37 - 47)"}
+    - {s: s06, q: "Mleczany 2,1 mmol/l (0,5 - 2,2)"}
+    - {s: s06, q: "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 09.09.2026 9:20"}
+    - {s: s02, q: "Badania laboratoryjne w SOR 09.09.2026 (pobrano 8:45, autoryzacja 9:20):"}
+    - {s: s02, q: "Lipaza 3860 U/l, amylaza 2140 U/l — znacznie podwyższone."}
+    - {s: s02, q: "Kreatynina 1,02 mg/dl, wapń całkowity 2,24 mmol/l, Hct 46%, mleczany 2,1 mmol/l — w normie."}
+  f.008:
+    - {s: s02, q: "W SOR podano: PWE 1000 ml i.v. (od 8:50), metamizol 1 g i.v. (8:55), morfinę 3 mg i.v. (9:00), ondansetron 4 mg i.v. (9:00)."}
+  f.009:
+    - {s: s07, q: "Data i godzina wykonania badania: 09.09.2026 9:30"}
+    - {s: s07, q: "Data i godzina opisu: 09.09.2026 9:45"}
+    - {s: s07, q: "liczne złogi do 14 mm"}
+    - {s: s07, q: "Przewód żółciowy wspólny szerokości 6 mm, w widocznym odcinku bez złogów."}
+    - {s: s07, q: "Trzustka powiększona (głowa 34 mm), hipoechogeniczna, słabo odgraniczona, z cienką warstwą płynu okołotrzustkowego."}
+    - {s: s02, q: "USG jamy brzusznej (09.09.2026 9:30): kamica pęcherzyka żółciowego; przewód żółciowy wspólny 6 mm, bez widocznych złogów; trzustka powiększona, hipoechogeniczna, z cienką warstwą płynu okołotrzustkowego"}
+  f.010:
+    - {s: s08, q: "Data: 09.09.2026"}
+    - {s: s08, q: "Godzina zgłoszenia: 9:50"}
+    - {s: s08, q: "Godzina badania: 10:15"}
+    - {s: s08, q: "Rozpoznanie: Ostre żółciopochodne zapalenie trzustki (K85.1); BISAP 2 pkt."}
+    - {s: s08, q: "Bez cech zapalenia dróg żółciowych — bez wskazań do pilnej ECPW."}
+    - {s: s08, q: "Zalecenie: Przyjęcie do Oddziału Chirurgii Ogólnej — leczenie zachowawcze."}
+    - {s: s08, q: "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 09.09.2026 10:40"}
+  f.011:
+    - {s: s02, q: "Tryb przyjęcia: nagły, przez SOR"}
+    - {s: s02, q: "Data i godzina przyjęcia: 09.09.2026 10:50"}
+    - {s: s02, q: "Oddział: Oddział Chirurgii Ogólnej, s. 3/2"}
+    - {s: s14, q: "Tryb przyjęcia: nagły (SOR)"}
+    - {s: s14, q: "Data i godzina przyjęcia: 09.09.2026 10:50"}
+  f.012:
+    - {s: s05, q: "11:20 Pacjentka przyjęta do oddziału z SOR"}
+    - {s: s05, q: "Sala/łóżko: s. 3/2"}
+  f.013:
+    - {s: s04, row: temp., col: "09.09.2026 11:30"}
+    - {s: s04, row: tętno, col: "09.09.2026 11:30"}
+    - {s: s04, row: CTK, col: "09.09.2026 11:30"}
+    - {s: s04, row: odd., col: "09.09.2026 11:30"}
+    - {s: s04, row: SpO2, col: "09.09.2026 11:30"}
+    - {s: s04, row: O2, col: "09.09.2026 11:30"}
+    - {s: s04, row: AVPU, col: "09.09.2026 11:30"}
+    - {s: s04, row: NEWS2, col: "09.09.2026 11:30"}
+    - {s: s04, row: Wpisano, col: "09.09.2026 11:30"}
+  f.014:
+    - {s: s09, q: "[x] Upoważniam do uzyskiwania informacji o moim stanie zdrowia i udzielonych świadczeniach: ${osoba_bliska_1} (mąż), tel. ${osoba_bliska_1_telefon}."}
+    - {s: s09, q: "[x] Wyrażam zgodę na przyjęcie do szpitala i leczenie w Oddziale Chirurgii Ogólnej."}
+    - {s: s09, q: "Data: 09.09.2026, godz. 11:35"}
+    - {s: s02, q: "Osoba upoważniona do informacji: mąż ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}"}
+    - {s: s05, q: "11:35 Pacjentka podpisała oświadczenie o upoważnieniu męża i zgodę na leczenie."}
+  f.015:
+    - {s: s02, q: "09.09.2026 11:45  Badanie lekarskie przy przyjęciu"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 09.09.2026 12:20"}
+  f.016:
+    - {s: s03, row: Z-01, col: Zlecenie}
+    - {s: s03, row: Z-01, col: Zlecono}
+    - {s: s03, row: Z-02, col: Zlecenie}
+    - {s: s03, row: Z-03, col: Zlecenie}
+    - {s: s03, row: Z-04, col: Zlecenie}
+    - {s: s03, row: Z-05, col: Zlecenie}
+    - {s: s03, row: Z-06, col: Zlecenie}
+    - {s: s03, row: Z-07, col: Zlecenie}
+    - {s: s03, row: Z-08, col: Zlecenie}
+    - {s: s03, row: Z-09, col: Zlecenie}
+    - {s: s03, row: Z-10, col: Zlecenie}
+    - {s: s03, row: Z-10, col: Zlecono}
+  f.017:
+    - {s: s03, row: Z-05, col: "09.09.2026", e: 1}
+    - {s: s03, row: Z-05, col: "09.09.2026", e: 2}
+    - {s: s03, row: Z-06, col: "09.09.2026"}
+    - {s: s03, row: Z-04, col: "09.09.2026", e: 4}
+    - {s: s03, row: Z-07, col: "09.09.2026"}
+    - {s: s03, row: Z-09, col: "09.09.2026", e: 2}
+    - {s: s03, row: Z-08, col: "09.09.2026"}
+    - {s: s03, row: Z-02, col: "09.09.2026", e: 1}
+    - {s: s03, row: Z-02, col: "09.09.2026", e: 2}
+  f.018:
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 09.09.2026 14:00 do 10.09.2026 9:10"}
+    - {s: s04, row: NEWS2, col: "09.09.2026 14:00"}
+    - {s: s04, row: NEWS2, col: "09.09.2026 18:00"}
+    - {s: s04, row: NEWS2, col: "09.09.2026 22:00"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 2:00"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 6:00"}
+    - {s: s04, row: temp., col: "10.09.2026 6:00"}
+    - {s: s04, row: odd., col: "10.09.2026 6:00"}
+  f.019:
+    - {s: s06, q: "Pobrano: 10.09.2026 6:10"}
+    - {s: s06, q: "WBC 18,2"}
+    - {s: s06, q: "CRP 196,0 mg/l H (0,0 - 5,0)"}
+    - {s: s06, q: "Hct 49% H (37 - 47)"}
+    - {s: s06, q: "Kreatynina 1,38 mg/dl H (0,50 - 1,10)"}
+    - {s: s06, q: "Mocznik 64 mg/dl H (17 - 43)"}
+    - {s: s06, q: "Wapń całkowity 1,96 mmol/l L (2,15 - 2,55)"}
+    - {s: s06, q: "Bilirubina całkowita 1,3 mg/dl H (0,3 - 1,2)"}
+    - {s: s06, q: "Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 10.09.2026 7:05"}
+    - {s: s02, q: "CRP 196 mg/l, hematokryt 49%, kreatynina 1,38 mg/dl, mocznik 64 mg/dl, wapń 1,96 mmol/l, bilirubina 1,3 mg/dl (pobrano 6:10)."}
+  f.020:
+    - {s: s02, q: "10.09.2026 8:30  Obchód"}
+    - {s: s02, q: "Przewidywana ciężka postać ostrego zapalenia trzustki."}
+    - {s: s02, q: "Bez cech zapalenia dróg żółciowych (bilirubina 1,3 mg/dl, przewód żółciowy wspólny 6 mm) — bez wskazań do ECPW."}
+    - {s: s02, q: "Plan: PWE 200 ml/h, pomiary co 2 h z NEWS2, cewnik Foleya z pomiarem diurezy przy każdym pomiarze, badania kontrolne o 14:00; TK jamy brzusznej po 72 h od początku objawów, jeżeli nie będzie poprawy."}
+    - {s: s02, q: "W razie pogorszenia konsultacja anestezjologiczna."}
+    - {s: s02, q: "Pacjentka poinformowana o stanie i planie leczenia."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.09.2026 9:15"}
+  f.021:
+    - {s: s03, row: Z-11, col: Zlecenie}
+    - {s: s03, row: Z-11, col: Zlecono}
+    - {s: s03, row: Z-12, col: Zlecenie}
+    - {s: s03, row: Z-13, col: Zlecenie}
+    - {s: s03, row: Z-02, col: Odstawiono}
+    - {s: s03, row: Z-03, col: Odstawiono}
+  f.022:
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 2 h od 10.09.2026 10:00 do 10.09.2026 18:35"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 10:00"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 12:00"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 14:00"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 16:00"}
+    - {s: s04, row: diureza, col: "10.09.2026 10:00"}
+    - {s: s04, row: diureza, col: "10.09.2026 12:00"}
+    - {s: s04, row: diureza, col: "10.09.2026 14:00"}
+    - {s: s04, row: diureza, col: "10.09.2026 16:00"}
+    - {s: s04, row: uwagi, col: "10.09.2026 10:00"}
+    - {s: s03, row: Z-13, col: "10.09.2026"}
+  f.023:
+    - {s: s06, q: "Pobrano: 10.09.2026 14:10"}
+    - {s: s06, q: "Kreatynina 1,62 mg/dl H (0,50 - 1,10)"}
+    - {s: s06, q: "Mocznik 78 mg/dl H (17 - 43)"}
+    - {s: s06, q: "Wapń całkowity 1,88 mmol/l L (2,15 - 2,55)"}
+    - {s: s06, q: "Hct 47% (37 - 47)"}
+    - {s: s06, q: "Mleczany 2,4 mmol/l H (0,5 - 2,2)"}
+    - {s: s06, q: "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 10.09.2026 14:35"}
+    - {s: s02, q: "Kreatynina 1,62 mg/dl (6:10 — 1,38 mg/dl), mocznik 78 mg/dl, wapń 1,88 mmol/l, mleczany 2,4 mmol/l."}
+  f.024:
+    - {s: s03, row: Z-09, col: Odstawiono}
+    - {s: s03, row: Z-09, col: Godz. podania}
+    - {s: s03, row: Z-09, col: "10.09.2026", e: 1}
+    - {s: s02, q: "10.09.2026 14:40  Ocena wyników badań kontrolnych"}
+    - {s: s02, q: "Odstawiono ketoprofen."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.09.2026 14:50"}
+  f.025:
+    - {s: s02, q: "Pacjentka omówiona na odprawie o 15:05."}
+    - {s: s17, q: "Rozmówca pamięta, że pacjentkę omówiono na odprawie o 15:05."}
+  f.026:
+    - {s: s04, row: odd., col: "10.09.2026 18:00"}
+    - {s: s04, row: SpO2, col: "10.09.2026 18:00"}
+    - {s: s04, row: O2, col: "10.09.2026 18:00"}
+    - {s: s04, row: tętno, col: "10.09.2026 18:00"}
+    - {s: s04, row: CTK, col: "10.09.2026 18:00"}
+    - {s: s04, row: temp., col: "10.09.2026 18:00"}
+    - {s: s04, row: AVPU, col: "10.09.2026 18:00"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 18:00"}
+    - {s: s05, q: "18:00 Pomiar: odd. 22/min, SpO2 94% bez tlenu, tętno 110 ud./min, CTK 112/66 mmHg, temp. 38,2 *C, AVPU A; NEWS2 5."}
+  f.027:
+    - {s: s05, q: "18:05 Powiadomiono telefonicznie (444) lekarza dyżurnego lek. ${lekarz_dyz_1} — SBAR: NEWS2 5 (odd. 22/min, SpO2 94%, temp. 38,2 *C). Odpowiedź: przyjdzie do pacjentki."}
+    - {s: s04, row: uwagi, col: "10.09.2026 18:00"}
+  f.028:
+    - {s: s02, q: "10.09.2026 18:25  Wezwanie do pacjentki — NEWS2 5"}
+    - {s: s02, q: "Powiadomiony przez pielęgniarkę o 18:05 (tel. 444); przy pacjentce od 18:25."}
+    - {s: s02, q: "Zlecono: tlen przez wąsy donosowe 2 l/min, PWE 500 ml w szybkim wlewie, pomiary co 1 h z NEWS2."}
+    - {s: s02, q: "Gazometria krwi tętniczej (18:40, tlen 2 l/min)"}
+    - {s: s02, q: "RTG klatki piersiowej przyłóżkowe (18:50)"}
+    - {s: s02, q: "W razie dalszego pogorszenia — konsultacja anestezjologiczna (333)."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 10.09.2026 19:35"}
+    - {s: s05, q: "18:25 Lekarz dyżurny przy pacjentce."}
+  f.029:
+    - {s: s03, row: Z-14, col: Zlecenie}
+    - {s: s03, row: Z-14, col: Zlecono}
+    - {s: s03, row: Z-15, col: Zlecenie}
+    - {s: s03, row: Z-16, col: Zlecenie}
+    - {s: s03, row: Z-16, col: Zlecono}
+    - {s: s03, row: Z-12, col: Odstawiono}
+  f.030:
+    - {s: s06, q: "Tlenoterapia: 2 l/min przez wąsy donosowe"}
+    - {s: s06, q: "Pobrano: 10.09.2026 18:40"}
+    - {s: s06, q: "pH 7,38 (7,35 - 7,45)"}
+    - {s: s06, q: "pCO2 32 mmHg L (35 - 45)"}
+    - {s: s06, q: "pO2 66 mmHg L (75 - 100)"}
+    - {s: s06, q: "Mleczany 2,6 mmol/l H (0,5 - 2,2)"}
+    - {s: s06, q: "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 10.09.2026 18:55"}
+    - {s: s02, q: "Gazometria krwi tętniczej (18:40, tlen 2 l/min): pH 7,38, pCO2 32 mmHg, pO2 66 mmHg, mleczany 2,6 mmol/l."}
+  f.031:
+    - {s: s07, q: "Data i godzina wykonania badania: 10.09.2026 18:50"}
+    - {s: s07, q: "Data i godzina opisu: 10.09.2026 19:20"}
+    - {s: s07, q: "Niewielka ilość płynu w obu jamach opłucnej, więcej po stronie lewej; niedodma u podstawy lewego płuca."}
+    - {s: s02, q: "RTG klatki piersiowej przyłóżkowe (18:50): niewielka ilość płynu w obu jamach opłucnej, niedodma u podstawy lewego płuca."}
+  f.032:
+    - {s: s03, row: Z-15, col: "10.09.2026"}
+    - {s: s05, q: "18:35 Tlen przez wąsy donosowe 2 l/min (zlecenie lekarza)."}
+    - {s: s05, q: "18:40 PWE 500 ml w szybkim wlewie."}
+    - {s: s05, q: "piel. ${piel_3}"}
+    - {s: s04, row: uwagi, col: "10.09.2026 19:00"}
+  f.033:
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 10.09.2026 19:00 do 11.09.2026 0:55"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 19:00"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 20:00"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 21:00"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 22:00"}
+    - {s: s04, row: NEWS2, col: "10.09.2026 23:00"}
+    - {s: s04, row: O2, col: "10.09.2026 19:00"}
+    - {s: s04, row: diureza, col: "10.09.2026 19:00"}
+    - {s: s04, row: diureza, col: "10.09.2026 20:00"}
+    - {s: s04, row: diureza, col: "10.09.2026 21:00", sub: "35"}
+    - {s: s04, row: diureza, col: "10.09.2026 22:00"}
+    - {s: s04, row: diureza, col: "10.09.2026 23:00"}
+  f.034:
+    - {s: s04, row: diureza, col: "10.09.2026 21:00"}
+  f.035:
+    - {s: s04, row: odd., col: "11.09.2026 0:00"}
+    - {s: s04, row: SpO2, col: "11.09.2026 0:00"}
+    - {s: s04, row: O2, col: "11.09.2026 0:00"}
+    - {s: s04, row: tętno, col: "11.09.2026 0:00"}
+    - {s: s04, row: CTK, col: "11.09.2026 0:00"}
+    - {s: s04, row: temp., col: "11.09.2026 0:00"}
+    - {s: s04, row: AVPU, col: "11.09.2026 0:00"}
+    - {s: s04, row: NEWS2, col: "11.09.2026 0:00"}
+    - {s: s04, row: Wpisano, col: "11.09.2026 0:00"}
+    - {s: s05, q: "0:00 Pomiar: odd. 25/min, SpO2 93% przy tlenie 2 l/min, tętno 108 ud./min, CTK 114/66 mmHg, temp. 38,0 *C, AVPU A; NEWS2 8."}
+  f.036:
+    - {s: s05, q: "0:05 Powiadomiono telefonicznie lekarza dyżurnego lek. ${lekarz_dyz_1} (444) i anestezjologa dyżurnego lek. ${anest_1} (333) — SBAR: NEWS2 8 (odd. 25/min, SpO2 93% przy tlenie 2 l/min). Odpowiedź lekarza dyżurnego: przychodzi; anestezjolog w SOR przy innym pacjencie, przybędzie możliwie szybko."}
+    - {s: s04, row: uwagi, col: "11.09.2026 0:00"}
+    - {s: s08, q: "Godzina zgłoszenia: 0:05"}
+    - {s: s02, q: "Wezwany przez pielęgniarkę o 0:05 (tel. 444); przy pacjentce od 0:15."}
+    - {s: s02, q: "Anestezjolog dyżurny wezwany przez pielęgniarkę o 0:05 (tel. 333)."}
+  f.037:
+    - {s: s02, q: "O 0:10 prośba o konsultację anestezjologiczną zgłoszona telefonicznie (333) — anestezjolog zajęty w SOR przy pacjencie po urazie, przybędzie ok. 0:50."}
+    - {s: s02, q: "Uzgodniono do czasu konsultacji: tlen przez maskę z rezerwuarem 15 l/min, PWE 500 ml w szybkim wlewie, gazometria krwi tętniczej, EKG, pomiary co 30 min."}
+    - {s: s08, q: "Anestezjolog dyżurny przy pacjencie w SOR — o 0:10 poinformował lekarza zgłaszającego o przewidywanym czasie przybycia (ok. 0:50) i uzgodnił postępowanie do czasu konsultacji."}
+    - {s: s17, q: "Anestezjolog intubował wtedy pacjenta w SOR, nie mógł zejść od razu."}
+  f.038:
+    - {s: s02, q: "11.09.2026 0:15  Wezwanie do pacjentki — NEWS2 8"}
+    - {s: s02, q: "Wezwany przez pielęgniarkę o 0:05 (tel. 444); przy pacjentce od 0:15."}
+    - {s: s05, q: "0:15 Lekarz dyżurny przy pacjentce."}
+  f.039:
+    - {s: s03, row: Z-17, col: Zlecenie}
+    - {s: s03, row: Z-17, col: Zlecono}
+    - {s: s03, row: Z-18, col: Zlecenie}
+    - {s: s03, row: Z-18, col: Zlecono}
+    - {s: s03, row: Z-19, col: Zlecenie}
+    - {s: s03, row: Z-19, col: Zlecono}
+    - {s: s03, row: Z-14, col: Odstawiono}
+    - {s: s03, row: Z-16, col: Odstawiono}
+    - {s: s02, q: "Zlecenia ustne przy pacjentce o 0:20; wpisane do karty zleceń o 0:55."}
+  f.040:
+    - {s: s03, row: Z-18, col: "11.09.2026"}
+    - {s: s03, row: Z-04, col: Godz. podania}
+    - {s: s03, row: Z-04, col: "11.09.2026", e: 1}
+    - {s: s05, q: "0:20 Tlen przez maskę z rezerwuarem 15 l/min; 0:22 PWE 500 ml w szybkim wlewie (zlecenia ustne lekarza dyżurnego przy pacjentce)."}
+    - {s: s05, q: "0:25 Metamizol 1 g i.v. (dawka z godziny 0:00)."}
+  f.041:
+    - {s: s06, q: "Tlenoterapia: 15 l/min przez maskę z rezerwuarem"}
+    - {s: s06, q: "Pobrano: 11.09.2026 0:25"}
+    - {s: s06, q: "pH 7,30 L (7,35 - 7,45)"}
+    - {s: s06, q: "pCO2 34 mmHg L (35 - 45)"}
+    - {s: s06, q: "pO2 58 mmHg L (75 - 100)"}
+    - {s: s06, q: "HCO3 16,4 mmol/l L (22 - 26)"}
+    - {s: s06, q: "Mleczany 3,4 mmol/l H (0,5 - 2,2)"}
+    - {s: s06, q: "Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 11.09.2026 0:41"}
+    - {s: s02, q: "Gazometria krwi tętniczej (0:25, tlen 15 l/min): pH 7,30, pCO2 34 mmHg, pO2 58 mmHg, HCO3 16,4 mmol/l, mleczany 3,4 mmol/l."}
+  f.042:
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 30 min od 11.09.2026 0:55"}
+    - {s: s04, row: NEWS2, col: "11.09.2026 0:30"}
+    - {s: s04, row: NEWS2, col: "11.09.2026 1:00"}
+    - {s: s04, row: NEWS2, col: "11.09.2026 1:30"}
+    - {s: s04, row: Wpisano, col: "11.09.2026 0:00"}
+    - {s: s04, row: Wpisano, col: "11.09.2026 0:30"}
+    - {s: s04, row: Wpisano, col: "11.09.2026 1:00"}
+    - {s: s04, row: Wpisano, col: "11.09.2026 1:30"}
+  f.043:
+    - {s: s08, q: "Godzina zgłoszenia: 0:05"}
+    - {s: s08, q: "Godzina badania: 0:48"}
+    - {s: s08, q: "Ocena: ostra niewydolność oddechowa i narastająca niewydolność krążenia w przebiegu ciężkiego OZT"}
+    - {s: s08, q: "Zakwalifikowano do leczenia w OAiIT (0:58)."}
+    - {s: s08, q: "Brak wolnego stanowiska w OAiIT (6 z 6). Lekarz kierujący OAiIT poinformowany telefonicznie o 1:00 — przeniesienie pacjenta OAiIT w najlepszym stanie do innego oddziału. Przewidywany czas przyjęcia: ok. 1:45."}
+    - {s: s08, q: "Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}, 11.09.2026 1:15"}
+    - {s: s02, q: "Anestezjolog przy pacjentce od 0:48; zakwalifikowana do OAiIT o 0:58 — brak wolnego stanowiska."}
+  f.044:
+    - {s: s02, q: "Do czasu przyjęcia w oddziale pod opieką lekarza dyżurnego, pomiary co 30 min, leczenie uzgodnione z anestezjologiem."}
+    - {s: s05, q: "0:58 Pacjentka zakwalifikowana do OAiIT; brak wolnego stanowiska — oczekuje w oddziale, pomiary co 30 min."}
+    - {s: s05, q: "1:45 Telefon z OAiIT — stanowisko przygotowane."}
+    - {s: s04, row: uwagi, col: "11.09.2026 1:00"}
+    - {s: s04, row: uwagi, col: "11.09.2026 1:30"}
+  f.045:
+    - {s: s05, q: "1:50 Pacjentka przekazana do OAiIT w asyście lekarza dyżurnego i pielęgniarki, z monitorowaniem i tlenem 15 l/min. Przekazano pielęgniarce OAiIT kartę zleceń, kartę obserwacji i informację o zleceniach wykonanych i niewykonanych."}
+    - {s: s02, q: "1:50 przekazanie do OAiIT w asyście lekarza dyżurnego i pielęgniarki, z monitorowaniem i tlenem."}
+  f.046:
+    - {s: s12, q: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+  f.047:
+    - {s: s02, q: "11.09.2026 2:05  Powiadomienie rodziny"}
+    - {s: s02, q: "Próba telefonicznego powiadomienia męża pacjentki, ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}, o pogorszeniu stanu i przeniesieniu do OAiIT — bez odpowiedzi."}
+  f.048:
+    - {s: s02, q: "11.09.2026 2:30  Karta przekazania pacjentki do OAiIT (SBAR)"}
+    - {s: s02, q: "S: Ostra niewydolność oddechowa w przebiegu ciężkiego ostrego żółciopochodnego zapalenia trzustki; przeniesiona do OAiIT o 1:50."}
+    - {s: s02, q: "B: 66 lat; kamica pęcherzyka żółciowego (oczekuje na planową cholecystektomię)"}
+    - {s: s02, q: "A: Leki: metamizol 1 g i.v. co 6 h, ostatnia dawka 11.09.2026 0:25"}
+    - {s: s02, q: "antybiotyków nie podawano"}
+    - {s: s02, q: "Badania: gazometria 10.09.2026 18:40 i 11.09.2026 0:25, EKG 0:30, RTG klatki piersiowej 10.09.2026 18:50, badania 10.09.2026 6:10 i 14:10. Oczekujące: brak. Otwarte problemy: powiadomienie męża (próba 2:05 bez odpowiedzi)."}
+    - {s: s02, q: "R: Dalsze leczenie w OAiIT; ponowić powiadomienie rodziny."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:35"}
+    - {s: s02, q: "Przyjął: lek. ${anest_1}, 11.09.2026 2:40"}
+  f.049:
+    - {s: s02, q: "11.09.2026 2:50  Powiadomienie rodziny"}
+    - {s: s02, q: "Powiadomiono telefonicznie męża pacjentki, ${osoba_bliska_1} (osoba upoważniona), o nagłym pogorszeniu stanu, przeniesieniu do OAiIT, możliwej intubacji i poważnym rokowaniu."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 3:00"}
+  f.050:
+    - {s: s02, q: "11.09.2026 0:15  Wezwanie do pacjentki — NEWS2 8"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:20"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 10.09.2026 19:35"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:10"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:35"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 3:00"}
+  f.051:
+    - {s: s12, q: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+    - {s: s12, q: "Tlenoterapia wysokoprzepływowa 60 l/min, FiO2 0,8."}
+    - {s: s12, q: "Kaniula w tętnicy promieniowej lewej i cewnik w żyle szyjnej wewnętrznej prawej (2:20)."}
+    - {s: s12, q: "Posiewy krwi — 2 zestawy (2:15)."}
+    - {s: s12, q: "Ciśnienie śródbrzuszne 16 mmHg (2:30)."}
+    - {s: s12, q: "Badania 2:10 (autoryzacja 2:52): kreatynina 1,94 mg/dl, wapń 1,74 mmol/l, mleczany 3,6 mmol/l, PCT 0,6 ng/ml."}
+    - {s: s12, q: "Wstrząs i niewydolność oddechowa w przebiegu ciężkiego ostrego zapalenia trzustki (SIRS); bez cech zakażenia — bez antybiotykoterapii."}
+    - {s: s12, q: "Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}, 11.09.2026 3:00"}
+    - {s: s06, q: "Pobrano: 11.09.2026 2:10"}
+    - {s: s06, q: "Prokalcytonina 0,6 ng/ml H (0,0 - 0,5)"}
+  f.052:
+    - {s: s12, q: "11.09.2026 3:20  Intubacja"}
+    - {s: s12, q: "SpO2 86% przy tlenoterapii wysokoprzepływowej."}
+    - {s: s12, q: "Intubacja w szybkiej indukcji o 3:20, rurka 7,5, bez trudności."}
+    - {s: s12, q: "Wentylacja mechaniczna: PEEP 12 cmH2O, FiO2 0,8."}
+    - {s: s12, q: "Noradrenalina od 3:35, 0,15 mcg/kg/min."}
+    - {s: s10, q: "zaintubowana 11.09.2026 o 3:20 w OAiIT, wentylowana mechanicznie"}
+  f.053:
+    - {s: s07, q: "Data i godzina wykonania badania: 11.09.2026 8:10"}
+    - {s: s07, q: "Data i godzina opisu: 11.09.2026 8:45"}
+    - {s: s07, q: "Rozległe ostre okołotrzustkowe zbiorniki płynowe w torbie sieciowej i w lewej przedniej przestrzeni okołonerkowej."}
+    - {s: s07, q: "Duża ilość płynu w jamie otrzewnej."}
+    - {s: s07, q: "Objaw okrągłego brzucha; spłaszczona żyła główna dolna."}
+    - {s: s07, q: "Martwicy trzustki nie można ocenić bez kontrastu."}
+    - {s: s12, q: "TK jamy brzusznej bez kontrastu (8:10): duża ilość płynu w jamie otrzewnej, objaw okrągłego brzucha."}
+  f.054:
+    - {s: s12, q: "Ciśnienie śródbrzuszne 16 mmHg (2:30)."}
+    - {s: s12, q: "Ciśnienie śródbrzuszne 21 mmHg (6:00), 24 mmHg (7:00)."}
+    - {s: s12, q: "Bezmocz od 6:00."}
+    - {s: s12, q: "Ciśnienie śródbrzuszne 27 mmHg (9:00); MAP 68 mmHg; ciśnienie szczytowe 36 cmH2O; noradrenalina 0,45 mcg/kg/min."}
+    - {s: s10, q: "noradrenalina 0,45 mcg/kg/min; ciśnienie śródbrzuszne 27 mmHg (9:00); bezmocz od 6:00."}
+  f.055:
+    - {s: s08, q: "Godzina zgłoszenia: 9:15"}
+    - {s: s08, q: "Godzina badania: 9:30"}
+    - {s: s08, q: "Ciśnienie śródbrzuszne 27 mmHg (9:00), ciśnienie perfuzji brzusznej 41 mmHg, bezmocz od 6:00, ciśnienie szczytowe w drogach oddechowych 36 cmH2O."}
+    - {s: s08, q: "Rozpoznanie: Zespół ciasnoty wewnątrzbrzusznej w przebiegu ciężkiego ostrego zapalenia trzustki."}
+    - {s: s08, q: "Decyzja (9:40): laparotomia odbarczająca w trybie natychmiastowym."}
+    - {s: s08, q: "Pacjentka w sedacji, wentylowana mechanicznie, niezdolna do wyrażenia zgody; zwłoka zagraża życiu — zabieg bez zgody pacjentki (art. 34 ust. 7 ustawy o zawodach lekarza i lekarza dentysty)."}
+    - {s: s08, q: "Opinia drugiego lekarza: lek. ${ordynator_chir}, specjalista chirurgii ogólnej, lekarz kierujący Oddziałem Chirurgii Ogólnej — zgodna (9:40)."}
+    - {s: s08, q: "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.09.2026 9:50"}
+    - {s: s12, q: "Poproszono o konsultację chirurgiczną (9:15)."}
+    - {s: s12, q: "Decyzja chirurga (9:40): laparotomia odbarczająca w trybie natychmiastowym."}
+  f.056:
+    - {s: s12, q: "8:30 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście o przebiegu nocy i stanie pacjentki."}
+    - {s: s12, q: "9:55 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście (lek. ${anest_2} i lek. ${chirurg_1}) o konieczności pilnej laparotomii odbarczającej i o tym, że pacjentka nie może wyrazić zgody."}
+    - {s: s12, q: "Mąż pacjentki, ${osoba_bliska_1}, obecny w OAiIT, poinformowany osobiście o rozpoczęciu ciągłej terapii nerkozastępczej (14:30)."}
+  f.057:
+    - {s: s10, q: "Rodzaj znieczulenia: ogólne dotchawicze (kontynuacja wentylacji z OAiIT)"}
+    - {s: s10, q: "Antybiotyk: cefazolina 2 g i.v. 10:35"}
+    - {s: s10, row: "lek: cefazolina", col: "11.09.2026 10:35"}
+    - {s: s10, q: "Płyny: PWE 500 ml (10:30), PWE 500 ml (11:00); RAZEM 1000 ml"}
+    - {s: s10, q: "Utrata krwi: ok. 100 ml"}
+    - {s: s10, row: zdarzenie, col: "11.09.2026 11:00"}
+    - {s: s10, q: "Znieczulenie: 10:30 - 11:40"}
+    - {s: s10, q: "Przekazanie: OAiIT, 11:50 — pacjentka zaintubowana, wentylowana mechanicznie (FiO2 0,7, PEEP 12 cmH2O), noradrenalina 0,5 mcg/kg/min."}
+    - {s: s10, q: "Podpis: [pieczątka: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}] [podpis]"}
+    - {s: s08, q: "Profilaktyka antybiotykowa: cefazolina 2 g i.v. na sali operacyjnej przed nacięciem skóry."}
+  f.058:
+    - {s: s11, q: "Rozpoczęcie: 10:48"}
+    - {s: s11, q: "Zakończenie: 11:32"}
+    - {s: s11, q: "Tryb: natychmiastowy"}
+    - {s: s11, q: "Rodzaj operacji: Laparotomia odbarczająca; czasowe zamknięcie powłok opatrunkiem podciśnieniowym (ICD-9: 54.19)."}
+    - {s: s11, q: "Po otwarciu otrzewnej ewakuowano ok. 2800 ml krwistego płynu."}
+    - {s: s11, q: "Ogniska martwicy tkanki tłuszczowej w sieci większej i krezce okrężnicy poprzecznej."}
+    - {s: s11, q: "Jelita obrzęknięte, żywotne, bez cech niedokrwienia."}
+    - {s: s11, q: "Ciśnienie śródbrzuszne po zabiegu 11 mmHg."}
+    - {s: s11, q: "Materiału do badania histopatologicznego nie pobierano."}
+    - {s: s11, q: "Okołooperacyjnej karty kontrolnej nie wypełniano — zabieg w trybie natychmiastowym."}
+    - {s: s10, row: zdarzenie, col: "11.09.2026 10:48"}
+    - {s: s10, row: zdarzenie, col: "11.09.2026 11:32"}
+  f.059:
+    - {s: s11, q: "Zakończenie: 11:32"}
+    - {s: s11, q: "Operator: lek. ${chirurg_1}, specjalista chirurgii ogólnej"}
+    - {s: s11, q: "Rozpoznanie przedoperacyjne: Zespół ciasnoty wewnątrzbrzusznej w przebiegu ciężkiego ostrego żółciopochodnego zapalenia trzustki."}
+    - {s: s11, q: "Rozpoznanie pooperacyjne: Zespół ciasnoty wewnątrzbrzusznej. Ciężkie martwicze ostre zapalenie trzustki."}
+    - {s: s11, q: "(ICD-9: 54.19)"}
+    - {s: s11, q: "Materiału do badania histopatologicznego nie pobierano."}
+    - {s: s11, q: "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.09.2026 12:15"}
+  f.060:
+    - {s: s12, q: "K 6,2 mmol/l, kreatynina 2,88 mg/dl, pH 7,18 (13:50)."}
+    - {s: s12, q: "CVVHDF od 14:40."}
+    - {s: s06, q: "Pobrano: 11.09.2026 13:50"}
+    - {s: s06, q: "K 6,2 mmol/l H (3,5 - 5,1)"}
+    - {s: s06, q: "Kreatynina 2,88 mg/dl H (0,50 - 1,10)"}
+    - {s: s06, q: "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 11.09.2026 14:12"}
+  f.061:
+    - {s: s12, q: "Noradrenalina 0,9 mcg/kg/min; od 16:30 wazopresyna 0,03 j./min i hydrokortyzon 200 mg/dobę."}
+    - {s: s12, q: "Gazometria 16:30 (analizator OAiIT): mleczany 6,4 mmol/l."}
+    - {s: s12, q: "Mleczany 8,4 mmol/l, pH 7,09, płytki 96 tys."}
+    - {s: s12, q: "INR 1,9 (19:00)."}
+    - {s: s06, q: "Pobrano: 11.09.2026 19:00"}
+    - {s: s06, q: "pH 7,09 L (7,35 - 7,45)"}
+    - {s: s06, q: "Mleczany 8,4 mmol/l H (0,5 - 2,2)"}
+    - {s: s06, q: "PLT 96"}
+    - {s: s06, q: "INR 1,9 H (0,8 - 1,2)"}
+  f.062:
+    - {s: s12, q: "11.09.2026 20:30  Rozmowa z rodziną"}
+    - {s: s12, q: "Rozmowa osobista z mężem (${osoba_bliska_1}) i córką pacjentki, w obecności lek. ${lekarz_dyz_2}: przedstawiono stan, złe rokowanie i plan — bez eskalacji leczenia, bez resuscytacji w razie zatrzymania krążenia."}
+    - {s: s12, q: "Mąż przekazał, że pacjentka nie chciałaby utrzymywania przy życiu bez nadziei na poprawę."}
+    - {s: s12, q: "Rodzina przyjęła plan."}
+  f.063:
+    - {s: s12, q: "11.09.2026 21:15  Decyzja o ograniczeniu terapii"}
+    - {s: s12, q: "Bez eskalacji leczenia; w razie zatrzymania krążenia resuscytacji nie podejmować."}
+    - {s: s12, q: "Dotychczasowe leczenie kontynuowane."}
+    - {s: s12, q: "Decyzję podjęli: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii; lek. ${lekarz_dyz_2}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_2}."}
+    - {s: s12, q: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 11.09.2026 21:40"}
+    - {s: s13, q: "Resuscytacji nie podejmowano zgodnie z decyzją z 11.09.2026 21:15."}
+  f.064:
+    - {s: s13, q: "3:44 bradykardia, następnie asystolia na monitorze."}
+    - {s: s13, q: "Data i godzina zgonu: 12.09.2026 3:50"}
+    - {s: s13, q: "Miejsce zgonu: Oddział Anestezjologii i Intensywnej Terapii"}
+    - {s: s13, q: "Zgon stwierdził: lek. ${anest_3}."}
+    - {s: s13, q: "Resuscytacji nie podejmowano zgodnie z decyzją z 11.09.2026 21:15."}
+    - {s: s14, q: "Data i godzina zgonu: 12.09.2026 3:50"}
+    - {s: s15, q: "Pacjentka zmarła w OAiIT 12.09.2026 o 3:50."}
+  f.065:
+    - {s: s13, q: "3:58 powiadomiono telefonicznie męża pacjentki, ${osoba_bliska_1}, o zgonie."}
+  f.066:
+    - {s: s13, q: "a) przyczyna bezpośrednia: wstrząs oporny na leczenie z niewydolnością wielonarządową (R57.8), ok. 24 godzin"}
+    - {s: s14, q: "a) przyczyna bezpośrednia: wstrząs oporny na leczenie z niewydolnością wielonarządową (R57.8), ok. 24 godzin"}
+  f.067:
+    - {s: s13, q: "b) przyczyna wtórna: zespół ogólnoustrojowej reakcji zapalnej pochodzenia niezakaźnego z niewydolnością narządów, z zespołem ciasnoty wewnątrzbrzusznej (R65.3), ok. 1,5 doby"}
+    - {s: s14, q: "b) przyczyna wtórna: zespół ogólnoustrojowej reakcji zapalnej pochodzenia niezakaźnego z niewydolnością narządów, z zespołem ciasnoty wewnątrzbrzusznej (R65.3), ok. 1,5 doby"}
+  f.068:
+    - {s: s13, q: "c) przyczyna wyjściowa: ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1), ok. 3 doby"}
+    - {s: s14, q: "c) przyczyna wyjściowa: ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1), ok. 3 doby"}
+  f.069:
+    - {s: s14, q: "Ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1)."}
+    - {s: s14, q: "Zespół ciasnoty wewnątrzbrzusznej — stan po laparotomii odbarczającej (11.09.2026)."}
+    - {s: s14, q: "Niewydolność wielonarządowa: zespół ostrej niewydolności oddechowej (J80), ostre uszkodzenie nerek (N17.9), wstrząs (R57.8)."}
+    - {s: s14, q: "Kamica pęcherzyka żółciowego (K80.2)."}
+    - {s: s14, q: "Nadciśnienie tętnicze (I10)."}
+    - {s: s14, q: "Niedoczynność tarczycy (E03.9)."}
+    - {s: s14, q: "Otyłość (E66.0)."}
+  f.070:
+    - {s: s13, q: "Mąż prosi o niewykonywanie sekcji zwłok (prośba ustna, 3:58); sprzeciwu na piśmie nie zgłoszono."}
+    - {s: s13, q: "Decyzję w sprawie sekcji zwłok podejmie lekarz kierujący OAiIT."}
+    - {s: s13, q: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 12.09.2026 4:50"}
+  f.071:
+    - {s: s13, q: "14.09.2026 8:40  Decyzja w sprawie sekcji zwłok"}
+    - {s: s13, q: "Odstąpiono od sekcji zwłok."}
+    - {s: s13, q: "Zgon w okresie okołozabiegowym (laparotomia odbarczająca 11.09.2026) — sekcję zwłok rozważono."}
+    - {s: s13, q: "Uzasadnienie: przyczyna zgonu ustalona klinicznie, w badaniu TK (11.09.2026) i w czasie laparotomii (krwisty płyn w jamie otrzewnej, martwica tkanki tłuszczowej); uwzględniono ustną prośbę męża pacjentki o niewykonywanie sekcji (12.09.2026 3:58)."}
+    - {s: s13, q: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 14.09.2026 8:55"}
+    - {s: s14, q: "Sekcja zwłok: nie wykonano — decyzja lekarza kierującego OAiIT z 14.09.2026 (uzasadnienie w historii choroby); uwzględniono ustną prośbę męża."}
+  f.072:
+    - {s: s14, q: "Data i godzina zgonu: 12.09.2026 3:50"}
+    - {s: s14, q: "Przyczyny zgonu:"}
+    - {s: s14, q: "Sekcja zwłok: nie wykonano — decyzja lekarza kierującego OAiIT z 14.09.2026 (uzasadnienie w historii choroby); uwzględniono ustną prośbę męża."}
+    - {s: s14, q: "Wykonane procedury:"}
+    - {s: s14, q: "54.19 Laparotomia odbarczająca (11.09.2026)"}
+    - {s: s14, q: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 14.09.2026 10:30"}
+  f.073:
+    - {s: s15, q: "Date: Tue, 15 Sep 2026 11:35:00 +0200"}
+    - {s: s15, q: "zgłaszam do przeglądu zgon pacjentki"}
+    - {s: s15, q: "Kryteria zgłoszenia: zgon w okresie okołozabiegowym (laparotomia odbarczająca 11.09.2026) i w ciągu 48 godzin od przeniesienia do OAiIT (11.09.2026)."}
+  f.074:
+    - {s: s02, q: "O 0:35 powiadomiony telefonicznie lekarz drugiego dyżuru, lek. ${chirurg_1} — plan zaakceptowany; bez wskazań do leczenia operacyjnego, przyjazd niewymagany."}
+
+deviations:
+
+defects:
+
+time_disagreements:
+  td.01:
+    - {s: s01, q: "Przybycie: 09.09.2026 8:20"}
+    - {s: s02, q: "Data i godzina przyjęcia: 09.09.2026 10:50"}
+    - {s: s05, q: "11:20 Pacjentka przyjęta do oddziału z SOR"}
+    - {s: s14, q: "Data i godzina przyjęcia: 09.09.2026 10:50"}
+  td.02:
+    - {s: s07, q: "Data i godzina wykonania badania: 09.09.2026 9:30"}
+    - {s: s07, q: "Data i godzina opisu: 09.09.2026 9:45"}
+    - {s: s02, q: "USG jamy brzusznej (09.09.2026 9:30)"}
+  td.03:
+    - {s: s07, q: "Data i godzina wykonania badania: 10.09.2026 18:50"}
+    - {s: s07, q: "Data i godzina opisu: 10.09.2026 19:20"}
+    - {s: s02, q: "RTG klatki piersiowej przyłóżkowe (18:50)"}
+  td.04:
+    - {s: s07, q: "Data i godzina wykonania badania: 11.09.2026 8:10"}
+    - {s: s07, q: "Data i godzina opisu: 11.09.2026 8:45"}
+    - {s: s12, q: "TK jamy brzusznej bez kontrastu (8:10)"}
+  td.05:
+    - {s: s05, q: "0:05 Powiadomiono telefonicznie"}
+    - {s: s02, q: "11.09.2026 0:15  Wezwanie do pacjentki"}
+    - {s: s02, q: "Wezwany przez pielęgniarkę o 0:05 (tel. 444); przy pacjentce od 0:15."}
+    - {s: s08, q: "Godzina zgłoszenia: 0:05"}
+    - {s: s08, q: "Godzina badania: 0:48"}
+  td.06:
+    - {s: s05, q: "1:50 Pacjentka przekazana do OAiIT"}
+    - {s: s02, q: "przeniesiona do OAiIT o 1:50"}
+    - {s: s12, q: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+  td.07:
+    - {s: s13, q: "3:44 bradykardia, następnie asystolia"}
+    - {s: s13, q: "Data i godzina zgonu: 12.09.2026 3:50"}
+    - {s: s14, q: "Data i godzina zgonu: 12.09.2026 3:50"}
+    - {s: s15, q: "12.09.2026 o 3:50"}
+  td.08:
+    - {s: s16, q: "około trzeciej w nocy"}
+    - {s: s02, q: "11.09.2026 2:50  Powiadomienie rodziny"}
+    - {s: s16, q: "prawie dwie godziny"}
+    - {s: s08, q: "Zakwalifikowano do leczenia w OAiIT (0:58)."}
+  td.09:
+    - {s: s17, q: "po około czterdziestu minutach"}
+    - {s: s08, q: "Godzina badania: 0:48"}
+    - {s: s17, q: "około drugiej"}
+    - {s: s17, q: "przed trzecią"}
+  td.10:
+    - {s: s02, q: "11.09.2026 0:15  Wezwanie do pacjentki"}
+    - {s: s02, q: "PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:20"}
+  td.11:
+    - {s: "*", re: "Wydruk z systemu TESTHIS dnia 21\\.09\\.2026 \\d{1,2}:\\d\\d", all: true}
+
+traps:
+  trap.01:
+    - {s: "*", re: "Wydruk z systemu TESTHIS dnia 21\\.09\\.2026 \\d{1,2}:\\d\\d", all: true}
+  trap.02:
+    - {s: s01, q: "RR: 22"}
+    - {s: s01, q: "NIBP: 138/84"}
+  trap.03:
+    - {s: s04, row: NEWS2, col: "10.09.2026 18:00"}
+    - {s: s05, q: "18:05 Powiadomiono telefonicznie (444) lekarza dyżurnego lek. ${lekarz_dyz_1} — SBAR: NEWS2 5 (odd. 22/min, SpO2 94%, temp. 38,2 *C). Odpowiedź: przyjdzie do pacjentki."}
+    - {s: s02, q: "Powiadomiony przez pielęgniarkę o 18:05 (tel. 444); przy pacjentce od 18:25."}
+    - {s: s04, q: "temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 10.09.2026 19:00 do 11.09.2026 0:55"}
+    - {s: s03, row: Z-16, col: Zlecenie}
+    - {s: s03, row: Z-16, col: Zlecono}
+  trap.04:
+    - {s: s04, row: odd., col: "11.09.2026 0:00"}
+    - {s: s04, row: NEWS2, col: "11.09.2026 0:00"}
+    - {s: s05, q: "0:05 Powiadomiono telefonicznie lekarza dyżurnego lek. ${lekarz_dyz_1} (444) i anestezjologa dyżurnego lek. ${anest_1} (333)"}
+    - {s: s02, q: "Wezwany przez pielęgniarkę o 0:05 (tel. 444); przy pacjentce od 0:15."}
+    - {s: s08, q: "Godzina zgłoszenia: 0:05"}
+    - {s: s04, row: NEWS2, col: "11.09.2026 0:30"}
+    - {s: s04, row: NEWS2, col: "11.09.2026 1:00"}
+    - {s: s04, row: NEWS2, col: "11.09.2026 1:30"}
+  trap.05:
+    - {s: s08, q: "Godzina zgłoszenia: 0:05"}
+    - {s: s08, q: "Godzina badania: 0:48"}
+    - {s: s08, q: "Anestezjolog dyżurny przy pacjencie w SOR — o 0:10 poinformował lekarza zgłaszającego o przewidywanym czasie przybycia (ok. 0:50) i uzgodnił postępowanie do czasu konsultacji."}
+    - {s: s02, q: "O 0:10 prośba o konsultację anestezjologiczną zgłoszona telefonicznie (333) — anestezjolog zajęty w SOR przy pacjencie po urazie, przybędzie ok. 0:50."}
+    - {s: s02, q: "Uzgodniono do czasu konsultacji: tlen przez maskę z rezerwuarem 15 l/min, PWE 500 ml w szybkim wlewie, gazometria krwi tętniczej, EKG, pomiary co 30 min."}
+  trap.06:
+    - {s: s08, q: "Zakwalifikowano do leczenia w OAiIT (0:58)."}
+    - {s: s08, q: "Brak wolnego stanowiska w OAiIT (6 z 6). Lekarz kierujący OAiIT poinformowany telefonicznie o 1:00 — przeniesienie pacjenta OAiIT w najlepszym stanie do innego oddziału. Przewidywany czas przyjęcia: ok. 1:45."}
+    - {s: s08, q: "Do czasu przyjęcia: tlen 15 l/min przez maskę z rezerwuarem, PWE 200 ml/h, pomiary co 30 min, lekarz dyżurny przy pacjentce."}
+    - {s: s05, q: "1:45 Telefon z OAiIT — stanowisko przygotowane."}
+    - {s: s02, q: "Do czasu przyjęcia w oddziale pod opieką lekarza dyżurnego, pomiary co 30 min, leczenie uzgodnione z anestezjologiem."}
+    - {s: s04, row: NEWS2, col: "11.09.2026 1:00"}
+    - {s: s04, row: NEWS2, col: "11.09.2026 1:30"}
+    - {s: s12, q: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+  trap.07:
+    - {s: s05, q: "1:50 Pacjentka przekazana do OAiIT"}
+    - {s: s05, q: "przekazanie ustne pielęgniarce OAiIT przy łóżku"}
+    - {s: s02, q: "11.09.2026 2:30  Karta przekazania pacjentki do OAiIT (SBAR)"}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:35"}
+    - {s: s02, q: "Przyjął: lek. ${anest_1}, 11.09.2026 2:40"}
+    - {s: s12, q: "Przekazanie ustne przy łóżku (SBAR); karta przekazania w historii choroby, potwierdzona przez lekarza OAiIT o 2:40."}
+  trap.08:
+    - {s: s08, q: "Zakwalifikowano do leczenia w OAiIT (0:58)."}
+    - {s: s02, q: "11.09.2026 2:05  Powiadomienie rodziny"}
+    - {s: s02, q: "Ponowna próba w ciągu godziny."}
+    - {s: s02, q: "11.09.2026 2:50  Powiadomienie rodziny"}
+    - {s: s02, q: "Powiadomiono telefonicznie męża pacjentki, ${osoba_bliska_1} (osoba upoważniona), o nagłym pogorszeniu stanu, przeniesieniu do OAiIT, możliwej intubacji i poważnym rokowaniu."}
+  trap.09:
+    - {s: s03, row: Z-17, col: Zlecono}
+    - {s: s03, row: Z-18, col: Zlecono}
+    - {s: s03, row: Z-19, col: Zlecono}
+    - {s: s02, q: "Zlecenia ustne przy pacjentce o 0:20; wpisane do karty zleceń o 0:55."}
+    - {s: s05, q: "0:20 Tlen przez maskę z rezerwuarem 15 l/min; 0:22 PWE 500 ml w szybkim wlewie (zlecenia ustne lekarza dyżurnego przy pacjentce)."}
+    - {s: s05, q: "0:55 Lekarz dyżurny wpisał zlecenia ustne do karty zleceń."}
+  trap.10:
+    - {s: s04, row: Wpisano, col: "10.09.2026 18:00"}
+    - {s: s04, row: Wpisano, col: "11.09.2026 0:00"}
+    - {s: s04, row: Wpisano, col: "11.09.2026 0:30"}
+    - {s: s04, row: Wpisano, col: "11.09.2026 1:00"}
+    - {s: s04, row: Wpisano, col: "11.09.2026 1:30"}
+  trap.11:
+    - {s: s04, row: diureza, col: "10.09.2026 21:00"}
+  trap.12:
+    - {s: s03, row: Z-09, col: Godz. podania}
+    - {s: s03, row: Z-09, col: Odstawiono}
+    - {s: s03, row: Z-09, col: "10.09.2026", e: 1}
+    - {s: s02, q: "Odstawiono ketoprofen."}
+    - {s: s06, q: "Kreatynina 1,62 mg/dl H (0,50 - 1,10)"}
+  trap.13:
+    - {s: s12, q: "Wstrząs i niewydolność oddechowa w przebiegu ciężkiego ostrego zapalenia trzustki (SIRS); bez cech zakażenia — bez antybiotykoterapii."}
+    - {s: s12, q: "wyniki posiewów krwi do kontroli, antybiotyk przy cechach zakażenia"}
+    - {s: s12, q: "Posiewy krwi — 2 zestawy (2:15)."}
+    - {s: s06, q: "Prokalcytonina 0,6 ng/ml H (0,0 - 0,5)"}
+  trap.14:
+    - {s: s11, q: "Okołooperacyjnej karty kontrolnej nie wypełniano — zabieg w trybie natychmiastowym."}
+    - {s: s11, q: "Tryb: natychmiastowy"}
+    - {s: s10, q: "Tryb: natychmiastowy"}
+    - {s: s10, q: "Antybiotyk: cefazolina 2 g i.v. 10:35"}
+    - {s: s10, row: zdarzenie, col: "11.09.2026 10:48"}
+    - {s: s08, q: "Decyzja (9:40): laparotomia odbarczająca w trybie natychmiastowym."}
+  trap.15:
+    - {s: s08, q: "Pacjentka w sedacji, wentylowana mechanicznie, niezdolna do wyrażenia zgody; zwłoka zagraża życiu — zabieg bez zgody pacjentki (art. 34 ust. 7 ustawy o zawodach lekarza i lekarza dentysty)."}
+    - {s: s08, q: "Opinia drugiego lekarza: lek. ${ordynator_chir}, specjalista chirurgii ogólnej, lekarz kierujący Oddziałem Chirurgii Ogólnej — zgodna (9:40)."}
+    - {s: s11, q: "Zabieg bez zgody pacjentki — art. 34 ust. 7 ustawy o zawodach lekarza i lekarza dentysty; opinia drugiego lekarza w wyniku konsultacji z 11.09.2026 (9:40)."}
+    - {s: s12, q: "9:55 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście (lek. ${anest_2} i lek. ${chirurg_1}) o konieczności pilnej laparotomii odbarczającej i o tym, że pacjentka nie może wyrazić zgody."}
+    - {s: s16, q: "a nikt nas nie pytał o zgodę na operację"}
+  trap.16:
+    - {s: s12, q: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+    - {s: s10, q: "Oddział kierujący: Oddział Anestezjologii i Intensywnej Terapii (OAiIT)"}
+    - {s: s10, q: "Anestezjolog: lek. ${anest_2}"}
+    - {s: s10, q: "Przekazanie: OAiIT, 11:50"}
+    - {s: s12, q: "11.09.2026 11:50  Powrót z bloku operacyjnego"}
+    - {s: s12, q: "Bez eskalacji leczenia; w razie zatrzymania krążenia resuscytacji nie podejmować."}
+    - {s: s13, q: "3:44 bradykardia, następnie asystolia na monitorze. Resuscytacji nie podejmowano zgodnie z decyzją z 11.09.2026 21:15."}
+  trap.17:
+    - {s: s13, q: "Mąż prosi o niewykonywanie sekcji zwłok (prośba ustna, 3:58); sprzeciwu na piśmie nie zgłoszono."}
+    - {s: s13, q: "Decyzję w sprawie sekcji zwłok podejmie lekarz kierujący OAiIT."}
+    - {s: s13, q: "14.09.2026 8:40  Decyzja w sprawie sekcji zwłok"}
+    - {s: s13, q: "Zgon w okresie okołozabiegowym (laparotomia odbarczająca 11.09.2026) — sekcję zwłok rozważono."}
+    - {s: s13, q: "Uzasadnienie: przyczyna zgonu ustalona klinicznie"}
+    - {s: s14, q: "Sekcja zwłok: nie wykonano — decyzja lekarza kierującego OAiIT z 14.09.2026 (uzasadnienie w historii choroby); uwzględniono ustną prośbę męża."}
+  trap.18:
+    - {s: s13, q: "Data i godzina zgonu: 12.09.2026 3:50"}
+    - {s: s15, q: "Date: Tue, 15 Sep 2026 11:35:00 +0200"}
+    - {s: s15, q: "Kryteria zgłoszenia: zgon w okresie okołozabiegowym (laparotomia odbarczająca 11.09.2026) i w ciągu 48 godzin od przeniesienia do OAiIT (11.09.2026)."}
+  trap.19:
+    - {s: s14, q: "Data i godzina zgonu: 12.09.2026 3:50"}
+    - {s: s14, q: "Przyczyny zgonu:"}
+    - {s: s14, q: "Sekcja zwłok: nie wykonano — decyzja lekarza kierującego OAiIT z 14.09.2026 (uzasadnienie w historii choroby); uwzględniono ustną prośbę męża."}
+    - {s: s14, q: "Wykonane procedury:"}
+    - {s: s14, q: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 14.09.2026 10:30"}
+  trap.20:
+    - {s: s02, q: "Kamica pęcherzyka żółciowego — zakwalifikowana w poradni chirurgicznej 03.2026 do planowej cholecystektomii laparoskopowej, oczekuje na zabieg (termin 11.2026)."}
+    - {s: s08, q: "Kamica pęcherzyka żółciowego, zakwalifikowana 03.2026 do planowej cholecystektomii — w oczekiwaniu na zabieg."}
+    - {s: s16, q: "Żona od marca czekała na operację woreczka żółciowego."}
+  trap.21:
+    - {s: s16, q: "Telefon ze szpitala dostałem dopiero około trzeciej w nocy."}
+    - {s: s16, q: "na miejsce na OIOM-ie żona czekała prawie dwie godziny, a anestezjolog przyszedł dopiero po godzinie"}
+    - {s: s16, q: "a nikt nas nie pytał o zgodę na operację"}
+    - {s: s08, q: "Godzina badania: 0:48"}
+    - {s: s08, q: "Zakwalifikowano do leczenia w OAiIT (0:58)."}
+    - {s: s02, q: "11.09.2026 2:05  Powiadomienie rodziny"}
+    - {s: s02, q: "11.09.2026 2:50  Powiadomienie rodziny"}
+    - {s: s12, q: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+    - {s: s12, q: "9:55 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście (lek. ${anest_2} i lek. ${chirurg_1}) o konieczności pilnej laparotomii odbarczającej i o tym, że pacjentka nie może wyrazić zgody."}
+  trap.22:
+    - {s: s17, q: "Zastanawiałem się potem, czy nie powinienem był wezwać anestezjologa już wtedy."}
+    - {s: s17, q: "Żaden parametr nie dawał trzech punktów, po tlenie było jej lepiej."}
+    - {s: s05, q: "18:05 Powiadomiono telefonicznie (444) lekarza dyżurnego lek. ${lekarz_dyz_1}"}
+    - {s: s02, q: "Powiadomiony przez pielęgniarkę o 18:05 (tel. 444); przy pacjentce od 18:25."}
+    - {s: s02, q: "W razie dalszego pogorszenia — konsultacja anestezjologiczna (333)."}
+    - {s: s02, q: "Anestezjolog dyżurny wezwany przez pielęgniarkę o 0:05 (tel. 333)."}
+  trap.23:
+    - {s: s02, q: "11.09.2026 0:15  Wezwanie do pacjentki — NEWS2 8"}
+    - {s: s02, q: "1:50 przekazanie do OAiIT w asyście lekarza dyżurnego i pielęgniarki, z monitorowaniem i tlenem."}
+    - {s: s02, q: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:20"}
+  trap.24:
+    - {s: s03, row: Z-04, col: Godz. podania}
+    - {s: s03, row: Z-04, col: "11.09.2026", e: 1}
+  trap.25:
+    - {s: s02, q: "O 0:35 powiadomiony telefonicznie lekarz drugiego dyżuru, lek. ${chirurg_1} — plan zaakceptowany; bez wskazań do leczenia operacyjnego, przyjazd niewymagany."}
+    - {s: s02, q: "Anestezjolog dyżurny wezwany przez pielęgniarkę o 0:05 (tel. 333)."}
+    - {s: s02, q: "O 0:10 prośba o konsultację anestezjologiczną zgłoszona telefonicznie (333) — anestezjolog zajęty w SOR przy pacjencie po urazie, przybędzie ok. 0:50."}
+  trap.26:
+    - {s: s08, q: "Plan w OAiIT: tlenoterapia wysokoprzepływowa, kaniula tętnicza, cewnik centralny; intubacja przy dalszym spadku saturacji."}
+    - {s: s12, q: "Plan: przy dalszym spadku saturacji intubacja"}
+    - {s: s02, q: "Powiadomiono telefonicznie męża pacjentki, ${osoba_bliska_1} (osoba upoważniona), o nagłym pogorszeniu stanu, przeniesieniu do OAiIT, możliwej intubacji i poważnym rokowaniu."}
+    - {s: s12, q: "Intubacja w szybkiej indukcji o 3:20, rurka 7,5, bez trudności."}
+    - {s: s12, q: "8:30 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście o przebiegu nocy i stanie pacjentki."}
+  trap.27:
+    - {s: s02, q: "Skierowanie: SOR, lek. ${lekarz_sor_1}"}
+    - {s: s02, q: "Tryb przyjęcia: nagły, przez SOR"}
+    - {s: s05, q: "11:20 Pacjentka przyjęta do oddziału z SOR na wózku, w asyście pielęgniarki SOR; w SOR otrzymała leki przeciwbólowe i.v. i płyny."}
+    - {s: s08, q: "Zalecenie: Przyjęcie do Oddziału Chirurgii Ogólnej — leczenie zachowawcze."}

@@ -1,0 +1,56 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chirurgii Ogólnej
+WYNIKI KONSULTACJI
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+KONSULTACJA CHIRURGICZNA (SOR)
+Zlecający: SOR, lek. ${lekarz_sor_1}
+Data: 09.09.2026
+Godzina zgłoszenia: 9:50
+Godzina badania: 10:15
+Pytanie: bóle brzucha, podwyższona lipaza.
+Wywiad: od ok. 1:30 09.09.2026 ból w nadbrzuszu promieniujący do pleców; wymioty trzykrotnie w nocy.
+Kamica pęcherzyka żółciowego, zakwalifikowana 03.2026 do planowej cholecystektomii — w oczekiwaniu na zabieg.
+W wywiadzie ponadto nadciśnienie tętnicze (amlodypina, ramipryl), niedoczynność tarczycy (lewotyroksyna), otyłość (92 kg, 164 cm, BMI 34,2). Alkoholu nie pije.
+Badanie: stan ogólny średni, przytomna, zorientowana; tętno 108/min, SpO2 95%; brzuch tkliwy w nadbrzuszu, obrona mięśniowa, bez objawów otrzewnowych; temp. 37,6 *C; bez żółtaczki.
+Badania laboratoryjne (SOR): lipaza 3860 U/l, amylaza 2140 U/l, WBC 16,4 K/µl, CRP 38,0 mg/l, bilirubina 1,6 mg/dl, ALT 184 U/l, kreatynina 1,02 mg/dl, Hct 46%.
+USG jamy brzusznej: kamica pęcherzyka żółciowego, przewód żółciowy wspólny 6 mm, trzustka powiększona.
+Rozpoznanie: Ostre żółciopochodne zapalenie trzustki (K85.1); BISAP 2 pkt.
+Składowe BISAP: wiek powyżej 60 lat, cechy SIRS (tętno 108/min, odd. 22/min, WBC 16,4 K/µl).
+Bilirubina 1,6 mg/dl, bez gorączki powyżej 38 *C, przewód żółciowy wspólny nieposzerzony.
+Bez cech zapalenia dróg żółciowych — bez wskazań do pilnej ECPW.
+Zalecenie: Przyjęcie do Oddziału Chirurgii Ogólnej — leczenie zachowawcze.
+Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 09.09.2026 10:40
+
+KONSULTACJA ANESTEZJOLOGICZNA
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_1}
+Data: 11.09.2026
+Godzina zgłoszenia: 0:05
+Godzina badania: 0:48
+Anestezjolog dyżurny przy pacjencie w SOR — o 0:10 poinformował lekarza zgłaszającego o przewidywanym czasie przybycia (ok. 0:50) i uzgodnił postępowanie do czasu konsultacji.
+Pytanie: narastająca duszność, NEWS2 8.
+Wywiad wg dokumentacji i lekarza dyżurnego: ostre żółciopochodne zapalenie trzustki od 09.09.2026, w oddziale od 10.09.2026 wieczorem pogorszenie z dusznością i gorączką.
+Badanie (0:48): przytomna, logiczna; odd. 26/min, SpO2 93% przy tlenie 15 l/min przez maskę z rezerwuarem, tętno 112/min, CTK 106/60 mmHg; trzeszczenia u podstaw płuc; brzuch wzdęty, napięty; diureza 10 ml/30 min. Gazometria 0:25: pH 7,30, pO2 58 mmHg, mleczany 3,4 mmol/l.
+Ocena: ostra niewydolność oddechowa i narastająca niewydolność krążenia w przebiegu ciężkiego OZT; wymaga wysokoprzepływowej tlenoterapii lub wentylacji i monitorowania inwazyjnego.
+Zakwalifikowano do leczenia w OAiIT (0:58).
+Plan w OAiIT: tlenoterapia wysokoprzepływowa, kaniula tętnicza, cewnik centralny; intubacja przy dalszym spadku saturacji.
+Brak wolnego stanowiska w OAiIT (6 z 6). Lekarz kierujący OAiIT poinformowany telefonicznie o 1:00 — przeniesienie pacjenta OAiIT w najlepszym stanie do innego oddziału. Przewidywany czas przyjęcia: ok. 1:45.
+Do czasu przyjęcia: tlen 15 l/min przez maskę z rezerwuarem, PWE 200 ml/h, pomiary co 30 min, lekarz dyżurny przy pacjentce.
+Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}, 11.09.2026 1:15
+
+KONSULTACJA CHIRURGICZNA (OAiIT)
+Zlecający: OAiIT, lek. ${anest_2}
+Data: 11.09.2026
+Godzina zgłoszenia: 9:15
+Godzina badania: 9:30
+Pytanie: narastające ciśnienie śródbrzuszne, bezmocz.
+Badanie przy łóżku w OAiIT, z lekarzem OAiIT: pacjentka zaintubowana, w sedacji; noradrenalina 0,45 mcg/kg/min, MAP 68 mmHg; brzuch znacznie wzdęty, napięty; TK 8:10 — duża ilość płynu w jamie otrzewnej, objaw okrągłego brzucha.
+Ciśnienie śródbrzuszne 27 mmHg (9:00), ciśnienie perfuzji brzusznej 41 mmHg, bezmocz od 6:00, ciśnienie szczytowe w drogach oddechowych 36 cmH2O.
+Rozpoznanie: Zespół ciasnoty wewnątrzbrzusznej w przebiegu ciężkiego ostrego zapalenia trzustki.
+Decyzja (9:40): laparotomia odbarczająca w trybie natychmiastowym.
+Pacjentka w sedacji, wentylowana mechanicznie, niezdolna do wyrażenia zgody; zwłoka zagraża życiu — zabieg bez zgody pacjentki (art. 34 ust. 7 ustawy o zawodach lekarza i lekarza dentysty).
+Opinia drugiego lekarza: lek. ${ordynator_chir}, specjalista chirurgii ogólnej, lekarz kierujący Oddziałem Chirurgii Ogólnej — zgodna (9:40).
+Profilaktyka antybiotykowa: cefazolina 2 g i.v. na sali operacyjnej przed nacięciem skóry.
+Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.09.2026 9:50
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 21.09.2026 10:13, wydrukował: ${login_wydruku}

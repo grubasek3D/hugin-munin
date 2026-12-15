@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Run one command for the explorer's frontend, in app/frontend, with Node 26 from
+# /opt/node first on PATH (user decisions D92 to D94, 2026-11-13). No network: npm runs
+# offline from the repository's cache, vendor/npm-cache/, so a package missing there fails
+# instead of being fetched.
+#
+#   scripts/fe npm test
+#   scripts/fe npm run build
+#   scripts/fe npx ng version
+#
+# npm's audit, fund and update checks are off, no package's install script runs, and the
+# Angular CLI neither asks about analytics nor offers to edit the shell's rc file; the
+# caller's npm_config_ and PLAYWRIGHT_ variables are dropped, Playwright looks for its
+# browsers in vendor/ms-playwright/ and never downloads one at install time
+# (scripts/lib/frontend-env.sh; scripts/fetch-playwright.sh fetches them). It refuses to
+# run when /opt/node/bin/node is missing or not Node 26 (scripts/install-node.sh installs
+# it), or when app/frontend does not exist (scripts/fetch-explorer-deps.sh creates it).
+# The exit status is the command's.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo="$(cd "$here/.." && pwd)"
+# shellcheck source=lib/frontend-env.sh
+source "$here/lib/frontend-env.sh"
+
+fail() { echo "${0##*/}: $*" >&2; exit 1; }
+
+(($#)) || { echo "usage: ${0##*/} COMMAND [ARGS...]" >&2; exit 64; }
+frontend_env || exit 1
+[[ -d "$FRONTEND_DIR" ]] \
+  || fail "$FRONTEND_DIR does not exist: scripts/fetch-explorer-deps.sh creates it"
+cd "$FRONTEND_DIR"
+exec "$@"

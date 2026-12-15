@@ -1,0 +1,25 @@
+SZPITAL TESTOWY                                              Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+OAiIT — WPISY LEKARSKIE
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Nr historii choroby: ${nr_historii}/2026
+--------------------------------------------------------------------------
+PRZYJĘCIE DO OAiIT 12.02.2026 3:45
+Przekazany z: Oddział Chirurgii Ogólnej.
+Przyczyna przyjęcia: wstrząs septyczny w przebiegu podejrzenia nieszczelności zespolenia jelitowego, 2. doba po resekcji jelita krętego.
+Wywiad: wg dokumentacji i przekazania ustnego (lekarz dyżurny Oddziału Chirurgii Ogólnej). 76-letni pacjent, 10.02.2026 laparotomia, uwolnienie zrostów, resekcja odcinkowa jelita krętego z zespoleniem bok do boku z powodu niedrożności zrostowej z niedokrwieniem. W nocy 11/12.02 gorączka, duszność, spadek saturacji, hipotensja; z drenu treść mętna, brunatna. Gazometria na oddziale: mleczany 4,6 mmol/l. W wywiadzie nadciśnienie tętnicze, cukrzyca typu 2, przewlekła choroba nerek. Bez alergii.
+Na oddziale 2000 ml krystaloidów, meropenem 1 g o 2:40.
+Stan przy przyjęciu: GCS 13 (E3V4M6), CTK 78/44 mmHg, AS 136/min, SpO2 90% przy tlenie 15 l/min przez maskę z rezerwuarem, odd. 32/min, temp. 38,6 *C. Skóra spocona, kończyny chłodne. Brzuch wzdęty, bolesny, obrona mięśniowa. Diureza skąpa.
+Rozp.: Wstrząs septyczny. Zapalenie otrzewnej, podejrzenie nieszczelności zespolenia jelitowego. Ostra niewydolność oddechowa.
+Plan: intubacja, wentylacja mechaniczna, kaniulacja żyły centralnej i tętnicy, posiewy, noradrenalina, konsultacja chirurgiczna w sprawie relaparotomii.
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.02.2026 5:40
+
+12.02.2026 4:40  Wpis lekarski
+Intubowany o 4:10 (szybka indukcja), wentylacja SIMV, FiO2 0,8, PEEP 8. Cewnik do żyły szyjnej wewnętrznej prawej i kaniula tętnicy promieniowej lewej o 4:25. Pobrano posiewy krwi (2 zestawy) o 4:25. Sedacja: propofol 100 mg/h. Noradrenalina 0,3 mcg/kg/min, ABP 84/46 mmHg (MAP 58 mmHg), AS 132/min. Gazometria z 4:30: pH 7,19, mleczany 6,2 mmol/l. Telefonicznie konsultowano z ordynatorem Oddziału Chirurgii Ogólnej — relaparotomia po wstępnej stabilizacji.
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.02.2026 5:45
+
+12.02.2026 6:12  Wpis lekarski
+Narastająca hipotensja mimo noradrenaliny 0,8 mcg/kg/min, mleczany 9,8 mmol/l o 6:00. Bezmocz. Godz. 6:12 NZK w mechanizmie PEA. Podjęto RKO wg wytycznych ERC, adrenalina 1 mg i.v. wielokrotnie. Mimo prowadzonej RKO brak powrotu spontanicznego krążenia. Godz. 6:52 zakończono RKO, stwierdzono zgon.
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.02.2026 7:15
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:27, wydrukował: ${login_wydruku}

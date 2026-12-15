@@ -1,0 +1,22 @@
+SZPITAL TESTOWY                                              Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+HISTORIA CHOROBY — ZGON
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Nr historii choroby: ${nr_historii}/2026
+--------------------------------------------------------------------------
+ZGON
+Data i godzina zgonu: 12.02.2026 6:55
+Przyczyny zgonu (opis słowny wraz z odstępami czasu):
+  a) przyczyna wyjściowa: niedrożność zrostowa jelita cienkiego z niedokrwieniem jelita, operowana 10.02.2026 (K56.5), ok. 5 dni
+  b) przyczyna wtórna: zapalenie otrzewnej w przebiegu podejrzenia nieszczelności zespolenia (K65.0), ok. 12 godz.
+  c) przyczyna bezpośrednia: wstrząs septyczny (A41.9), ok. 6 godz.
+Rozpoznanie kliniczne: Wstrząs septyczny w przebiegu zapalenia otrzewnej, podejrzenie nieszczelności zespolenia jelitowego po resekcji odcinkowej jelita krętego z powodu niedrożności zrostowej z niedokrwieniem (K65.0)
+Pobranie komórek, tkanek lub narządów: nie dotyczy
+Rodzina poinformowana telefonicznie.
+
+Epikryza:
+76-letni pacjent przyjęty 09.02.2026 w trybie nagłym przez SOR z powodu niedrożności mechanicznej jelita cienkiego, prawdopodobnie zrostowej, rozpoznanej w TK jamy brzusznej. W wywiadzie nadciśnienie tętnicze, cukrzyca typu 2, przewlekła choroba nerek, stan po appendektomii. Prowadzono leczenie zachowawcze (zgłębnik żołądkowy, płynoterapia, dieta ścisła), bez poprawy. W dniu 10.02.2026 wykonano w trybie pilnym laparotomię, uwolnienie zrostów i resekcję odcinkową ok. 40 cm jelita krętego z powodu niedokrwienia w zadzierzgnięciu przez pasmo zrostowe, z zespoleniem bok do boku. Po operacji antybiotykoterapia, płynoterapia, leczenie przeciwbólowe; w 2. dobie po operacji objawy zapalenia otrzewnej i wstrząsu septycznego, z podejrzeniem nieszczelności zespolenia. Zastosowano płynoterapię, tlenoterapię i meropenem. W dniu 12.02.2026 pacjent przeniesiony do OAiIT; intubowany, wentylowany mechanicznie, wlew noradrenaliny; planowano relaparotomię po wstępnej stabilizacji. Pomimo intensywnego leczenia stan pacjenta ulegał pogorszeniu; w dniu 12.02.2026 o godz. 6:55 stwierdzono zgon.
+
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.02.2026 7:28
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:28, wydrukował: ${login_wydruku}

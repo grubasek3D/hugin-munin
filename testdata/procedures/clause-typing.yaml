@@ -1,0 +1,517 @@
+# Clause typing of the procedures of the synthetic hospital (typing_format 1; design note
+# tech/candidates-v1.md, section 2). Package 1.7, step A2, drafted on 2026-12-13 from the
+# procedures (ST-*.md), hospital-setup.yaml, the vocabularies and the case model's fact kinds
+# and statuses only: no case, key, stored run or extracted statement was read.
+#
+# The reasoning for every code-typed clause, the stem sets and the clauses that were hard to
+# type: .ai/logs/poc/night-2026-12-13/01-a2-typing-draft.md. The review table rendered from this
+# file: .ai/logs/poc/night-2026-12-13/01-a2-typing-review-table.md.
+#
+# Changed after the independent review (.ai/logs/poc/night-2026-12-13/01-a2r-typing-review.md)
+# on 2026-12-13: two new events for ST-PR-03.2.3 and ST-PR-04.3.2, stem fixes, not_checked lines,
+# three clauses to not_checkable and the grid document filter; the table of changes is in the
+# step's log, section "After the independent review".
+#
+# Words without a number (limit_from: interpretation): one number per word for the whole
+# corpus, never varied clause by clause: natychmiast 15 min; niezwłocznie 60 min;
+# bezzwłocznie 60 min; jak najszybciej 60 min.
+#
+# Each text_sha256 is clause_text_sha256 of the clause (hugin.deviations.typing_loader). The
+# "pragma: allowlist secret" comment after each hash tells detect-secrets that the hex string
+# is a content hash: the hook's exclude rule in .pre-commit-config.yaml lets through only the
+# keys sha256 and content_sha256.
+
+typing_format: 1
+
+events:
+  # --- Observations: cells of the grids, read by the parser --------------------------------
+  ev.news2_5_6:
+    label: wynik NEWS2 5–6
+    observations: {parameter_id: par.news2, min: 5, max: 6}
+  ev.news2_7_plus:
+    label: wynik NEWS2 7 lub więcej
+    observations: {parameter_id: par.news2, min: 7}
+  ev.news2_recorded:
+    label: wpis wyniku NEWS2 w karcie obserwacji
+    observations: {parameter_id: par.news2, min: 0}
+  ev.incision:
+    label: nacięcie skóry
+    observations:
+      parameter_id: par.zdarzenie
+      stems:
+        - [cięci, cieci, nacię, nacie, incyz]
+
+  # --- Facts: deterioration and escalation (ST-PR-01, ST-PR-03) ------------------------------
+  ev.return_from_recovery:
+    label: powrót pacjenta z sali pooperacyjnej do oddziału
+    facts:
+      kinds: [transfer, admission, handover]
+      statuses: [done, unknown]
+      stems:
+        - [pooperac, wybudz, aldret]
+        - [powr, wróci, wroci, przyję, przyjet, przekaz, przenies, przewiez, przywiez]
+        - [oddzia]
+  ev.call_doctor:
+    label: powiadomienie lekarza
+    facts:
+      kinds: [escalation_call, consultation, deterioration_sign, documentation_act]
+      statuses: [done, unknown]
+      stems:
+        - [lekarz, lekark]
+        - [powiadom, poinform, informow, informuj, zawiadom, wezw, wzyw, telefon, zadzwon, dzwon, zgłos, zglos, sbar]
+  ev.doctor_assessment:
+    label: ocena pacjenta przez lekarza przy łóżku
+    facts:
+      kinds: [consultation, observation, escalation_call, deterioration_sign, procedure, other]
+      statuses: [done, unknown]
+      stems:
+        - [lekarz, lekars, lekark]
+        - [zbada, badanie, badaniu, ocenił, oceniła, oceniono, ocenia, przybył, przybyl, przyszed, przyszł, przyszl, łóżk, lozk, wizyt]
+  ev.call_anaesthetist:
+    label: wezwanie anestezjologa dyżurnego
+    facts:
+      kinds: [escalation_call, consultation, deterioration_sign, documentation_act, resuscitation]
+      statuses: [done, ordered, unknown]
+      stems:
+        - [anest, '333', oait, oaiit, intensywn]
+        - [powiadom, poinform, informow, informuj, zawiadom, wezw, wzyw, telefon, zadzwon, dzwon, zgłos, zglos, prośb, prosb, sbar]
+  ev.urgent_call_anaesthetist:
+    label: wezwanie anestezjologa dyżurnego do pacjenta
+    facts:
+      kinds: [escalation_call, resuscitation]
+      statuses: [done, ordered, unknown]
+      stems:
+        - [anest, '333', oait, oaiit, intensywn]
+        - [powiadom, poinform, informow, informuj, zawiadom, wezw, wzyw, telefon, zadzwon, dzwon, zgłos, zglos, prośb, prosb, sbar]
+  ev.anaesthetist_assessment:
+    label: badanie pacjenta przez anestezjologa
+    facts:
+      kinds: [consultation, observation, procedure, transfer, other]
+      statuses: [done, unknown]
+      stems:
+        - [anest, oait, oaiit, intensywn]
+        - [zbada, badanie, badaniu, ocenił, oceniła, oceniono, ocenia, przybył, przybyl, przyszed, przyszł, przyszl, łóżk, lozk, zakwalifik, niezakwalif]
+  ev.oait_qualified:
+    label: kwalifikacja do leczenia w OAiIT
+    facts:
+      kinds: [consultation, transfer, order, procedure, other]
+      statuses: [done, planned, ordered, unknown]
+      stems:
+        - [zakwalifik]
+        - [oait, oaiit, intensywn]
+
+  # --- Facts: sepsis (ST-PR-02) ---------------------------------------------------------------
+  ev.septic_shock_recognised:
+    label: rozpoznanie albo podejrzenie wstrząsu septycznego
+    facts:
+      kinds: [deterioration_sign, complication, consultation, observation, escalation_call, documentation_act, other]
+      statuses: [done, unknown]
+      stems:
+        - [wstrząs, wstrzas]
+        - [septycz, seps]
+  ev.blood_cultures:
+    label: pobranie posiewów krwi
+    facts:
+      kinds: [procedure, order, result, administration, observation, other]
+      statuses: [done, unknown]
+      stems:
+        - [posiew, hodowl, hemokult]
+  ev.broad_antibiotic_given:
+    label: podanie antybiotyku o szerokim spektrum
+    facts:
+      kinds: [administration]
+      statuses: [done]
+      stems:
+        - [spektr, karbapenem, meropenem, meronem, imipenem, tienam, ertapenem, piperacyl, tazobakt, tazocin, ceftriakson, cefotaksym, ceftazydym, cefepim, cefoperazon, sulperazon, tygecyklin]
+  ev.antibiotic_given:
+    label: podanie antybiotyku
+    facts:
+      kinds: [administration]
+      statuses: [done, unknown]
+      stems:
+        - [antybiot, spektr, karbapenem, meropenem, meronem, imipenem, tienam, ertapenem, piperacyl, tazobakt, tazocin, ceftriakson, cefotaksym, ceftazydym, cefepim, cefoperazon, sulperazon, tygecyklin, cyproflok, ciproflok, lewoflok, amikac]
+
+  # --- Facts: transfers and handover (ST-PR-04) -----------------------------------------------
+  ev.transfer_to_oait:
+    label: przeniesienie pacjenta do OAiIT
+    facts:
+      kinds: [transfer, admission]
+      statuses: [done, unknown]
+      stems:
+        - [przenies, przewiez, przyję, przyjet, przekaz, transport]
+        - [oait, oaiit, intensywn, oiom]
+  ev.handover_card:
+    label: wypełnienie karty przekazania pacjenta
+    facts:
+      kinds: [documentation_act, handover, transfer]
+      statuses: [done, unknown]
+      stems:
+        - [kart]
+        - [przekazani, sbar]
+
+  # --- Facts: theatre (ST-PR-06) --------------------------------------------------------------
+  ev.cefazolin_given:
+    label: podanie cefazoliny
+    facts:
+      kinds: [administration, anaesthesia, procedure]
+      statuses: [done]
+      stems:
+        - [cefazol, biofazolin, tarfazolin]
+  ev.transport_to_theatre:
+    label: przewiezienie pacjenta na blok operacyjny
+    facts:
+      kinds: [transfer, admission, procedure, anaesthesia, other]
+      statuses: [done, unknown]
+      stems:
+        - [blok, operac]
+        - [przewiez, przewoz, transport, przekaz, przyję, przyjet, zawiez, przenies]
+
+  # --- Facts: the family and the death (ST-PR-07, ST-PR-08) -----------------------------------
+  ev.family_notified:
+    label: powiadomienie osoby upoważnionej albo bliskiej
+    facts:
+      kinds: [communication_with_family, documentation_act, other]
+      statuses: [done, unknown]
+      stems:
+        - [powiadom, poinform, informow, informac, rozmow, zawiadom, wiadomo]
+        - [rodzin, córk, cork, córc, corc, syn, żon, zon, mąż, męż, maz, mez, małżon, malzon, brat, siostr, matk, ojc, blisk, upoważn, upowazn, opiekun, krewn, wnuk, wnucz, partner]
+  ev.death:
+    label: stwierdzenie zgonu
+    facts:
+      kinds: [death]
+      statuses: [done, unknown]
+
+clauses:
+  # --- ST-PR-01 Rozpoznawanie pogorszenia stanu pacjenta i reagowanie na nie (NEWS2) ----------
+  ST-PR-01.1.1: {text_sha256: 582e4dcda1736a5ca876e75735a8a15189794224cca655a4bd411a1f3fdb1ddf, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-01.1.2: {text_sha256: 4b530c83d8e462f33bc19c4ecdd40c187b3aab4a1e986045543987deccc87149, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-01.2.1: {text_sha256: 05ecf7cb5cbe5482d80340bd5eef1a20a896fab801a064f9a3efff504562ffa7, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-01.2.2: {text_sha256: 5ca96b269c9c0acf21a4ab696c0159f6ea346e333b3904fa3dae5eb4bc79181e, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-01.2.3: {text_sha256: 146cdb13914acae310df0de5cdf8d1551f65dae477eb849ae830b20588813e69, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-01.2.4: {text_sha256: 08129e47f70e563230cc7a8a7aa5b459cb09a871ec5cbf05a577c058585d9b3f, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-01.3.1: {text_sha256: 717d3e24f84f446a8a04187e1ab207bb7322a725c8c455e304199867ae85e228, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-01.3.2: {text_sha256: 659072920c996000102ea0bd8b331fe5bd54769fce01ed139acf9fb5c5e4183d, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-01.3.3: {text_sha256: 85a6e28f0bc25e5b4724d596ba06dcb1640f250f7c2f47866d25fa0d33cbee5a, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-01.4.1:
+    text_sha256: 016782c69ee6baa6b51f7264a59cf09a4831ab2fc825d85dc6cef96fbe8be163  # pragma: allowlist secret
+    kind: grid
+    finding: missed_round
+    document_types: [doc.karta_obserwacji]
+    not_checked:
+      - "częstość co najmniej co 4 godziny w pierwszych 48 godzinach po zabiegu albo po przyjęciu w trybie nagłym"
+      - "częstość co najmniej dwa razy na dobę u pozostałych pacjentów"
+      - "zgodność częstości z karty obserwacji ze zleceniem w karcie zleceń"
+      - "zakres: karta obserwacji Oddziału Chirurgii Ogólnej i Oddziału Chorób Wewnętrznych"
+      - "karta obserwacji bez linii zleconej częstości pomiarów"
+  ST-PR-01.4.2:
+    text_sha256: 64a233688bf23b035c7b6b644b9acd0256579fd5dfa4f0f4b0e0acff7fe80bb5  # pragma: allowlist secret
+    kind: presence
+    trigger: ev.return_from_recovery
+    expect: ev.news2_recorded
+    within_minutes: 60
+    limit_from: clause
+    not_checked:
+      - "kolejne rundy co godzinę do upływu 4 godzin od powrotu"
+      - "rundy co 4 godziny po pierwszych 4 godzinach"
+      - "inna częstość zlecona przez lekarza"
+      - "powrót z sali pooperacyjnej do OAiIT"
+      - "godzina z wykazu chorych oddziału jest godziną wpisu"
+  ST-PR-01.4.3: {text_sha256: bba1600aadace68da552b4618576fe22feb7a5058858ceb6611597dffc59e57d, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-01.4.4:
+    text_sha256: fcb91666d7d67830df680fbc7ee0d5b7d73abe005bb909450310b4c464d89dd8  # pragma: allowlist secret
+    kind: frequency
+    parameter_id: par.news2
+    bands:
+      - {min: 5, max: 6, within_minutes: 60}
+      - {min: 7, within_minutes: 30}
+    limit_from: clause
+    not_checked:
+      - "3 punkty w jednym elemencie NEWS2"
+      - "przeniesienie pacjenta"
+      - "decyzja lekarza o innej częstości zapisana w karcie zleceń"
+      - "zgon albo podjęta resuscytacja"
+  ST-PR-01.4.5:
+    text_sha256: 6c2398a7c164c257e1af18f1b08282a5329d326c9fa55df7afa0941e9ba39a18  # pragma: allowlist secret
+    kind: grid
+    finding: entry_delay
+    within_minutes: 60
+    limit_from: clause
+    document_types: [doc.karta_obserwacji]
+    not_checked:
+      - "wpis pomiarów z pamięci po zakończeniu dyżuru"
+      - "zakres: karta obserwacji Oddziału Chirurgii Ogólnej i Oddziału Chorób Wewnętrznych"
+  ST-PR-01.5.1: {text_sha256: fc1fa104905387044e92f674710816d5fe85c472628bc6fab7f7efb881540e9b, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-01.5.2:
+    text_sha256: 8b838fff6b7a765acb8f609bd5b5b2704e97d2a4d552e4de5857f0b23bd93d84  # pragma: allowlist secret
+    kind: interval
+    trigger: ev.news2_5_6
+    from: ev.call_doctor
+    to: ev.doctor_assessment
+    within_minutes: 30
+    limit_from: clause
+    not_checked:
+      - "3 punkty w jednym elemencie NEWS2"
+      - "niezwłoczne powiadomienie lekarza dyżurnego po wyniku"
+      - "ocena przy łóżku pacjenta, a nie przez telefon"
+  ST-PR-01.5.3:
+    text_sha256: b4a7c660edea110ad111f32e1b8179e77d87d3cdeff318bcec83a371fb705f78  # pragma: allowlist secret
+    kind: interval
+    from: ev.news2_7_plus
+    to: ev.call_anaesthetist
+    within_minutes: 15
+    limit_from: interpretation
+    limit_word: natychmiast
+    not_checked:
+      - "wezwanie lekarza dyżurnego"
+      - "wezwanie przez pielęgniarkę pod numer 333"
+      - "kolejne epizody NEWS2 7 lub więcej"
+  ST-PR-01.5.4:
+    text_sha256: 35d151fd601beea65b2284121c2e3cc87cfce80cccab02409e72ceda51b5cf49  # pragma: allowlist secret
+    kind: interval
+    trigger: ev.news2_7_plus
+    from: ev.call_doctor
+    to: ev.doctor_assessment
+    within_minutes: 15
+    limit_from: clause
+    not_checked:
+      - "ocena przy łóżku pacjenta, a nie przez telefon"
+  ST-PR-01.5.5: {text_sha256: b41ac5dbae57c3195eba690532eeec27c1e2d8a3d6aabea587d777b8451ac4b1, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-01.5.6: {text_sha256: 7936b7df1ac3886ca9725c3221b459ddd728ecbed9ad752354b86d57e4df3419, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-01.5.7: {text_sha256: 503b157218bb7f64387c3ed29fac8a8987fdfc8d5d9254fc87418d429e55148c, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-01.6.1: {text_sha256: b4672cf6866aab2f465615c37336e4f811ddcafc4a3e52dc2a61b543565936dd, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-01.6.2: {text_sha256: 6c58dc566f8f48c6f84476bd12a81664f985c8f3323476dbbb606b1448a7dfa0, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-01.6.3: {text_sha256: 91a8d5eacf615c71963ef82fe79845efb6f96bf95859ece735f18b9d9311b652, kind: needs_reading}  # pragma: allowlist secret
+
+  # --- ST-PR-02 Postępowanie we wstrząsie septycznym (SOP) ------------------------------------
+  ST-PR-02.1.1: {text_sha256: 28a76966c1b5e19097da94d88c6ad0e9c48437abb0d0b65ac08697a51c13d116, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-02.1.2: {text_sha256: 0ee4167b3cc2c585fb7a18d414fc58347f62f51d0a252cfc8ec53ecb46497be5, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-02.2.1: {text_sha256: 7df405091be3fd4f4298ece6dd2c06d94722066db029f4ecb6fc9dc90dae31fe, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-02.2.2: {text_sha256: 102c9c389b4e6828168206eacc890dd48eb815175deb5d9553bdb26cad6d3dfb, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-02.2.3: {text_sha256: 1ceb420ce9411ae38e1b9645c835a3bf99ba735c3cd6f51161bb854b162d16b8, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-02.3.1: {text_sha256: 72f7bf4ffb31d8a29882f34dbfad24f44216a4bef49b8176ed585354bc5ee5bc, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-02.3.2:
+    text_sha256: b6de855c57ff459b4d3ed9525da73f93dc38a5770d4b27cb5fdf758cdb76ae31  # pragma: allowlist secret
+    kind: order
+    first: ev.blood_cultures
+    then: ev.broad_antibiotic_given
+    not_checked:
+      - "co najmniej dwa zestawy posiewów krwi"
+      - "wyjątek: pobranie opóźniłoby podanie antybiotyku o więcej niż 45 minut"
+      - "czy podany antybiotyk był pierwszą dawką leczenia sepsy"
+  ST-PR-02.3.3:
+    text_sha256: a5a2fecc02198f70c21f5caec25493d0ab1d308c7bfcac48c83b7b288e7bd012  # pragma: allowlist secret
+    kind: interval
+    from: ev.septic_shock_recognised
+    to: ev.antibiotic_given
+    within_minutes: 60
+    limit_from: clause
+    not_checked:
+      - "podejrzenie sepsy bez wstrząsu, z terminem 3 godzin"
+      - "podanie dożylne"
+      - "szerokie spektrum działania podanego antybiotyku"
+      - "antybiotyk podany przed czasem rozpoznania"
+      - "podejrzenie wypowiedziane, a nie zapisane"
+      - "podejrzenie zapisane przez zespół ratownictwa, a nie przez lekarza"
+  ST-PR-02.3.4: {text_sha256: aeb0b83362d531586a90eb470db2157f2de97747aaf5cb6c721852b95dd25690, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-02.3.5: {text_sha256: 432d03d71e0b83e2ccde03ff1ce4e64ddc8b0c551636815bf873c5621f07bad7, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-02.4.1: {text_sha256: 827dfd33110080758ea7f8b90ab924b6afe37168e6f5b0700ac134536bf7f1fa, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-02.4.2: {text_sha256: 0eaab27dd0849da719951e0da66aaa3662055fa7f5f5c7b29409e916decc6dae, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-02.5.1: {text_sha256: 24f9268dc28b1f9da5eeb2bd1644321eb77d529c4ec635d6939d1aa8a4ad3328, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-02.6.1: {text_sha256: 813909289cafcb15ae30bf4a1cbd10aa5c489c06312801741ffb67bc9b607744, kind: needs_reading}  # pragma: allowlist secret
+
+  # --- ST-PR-03 Kwalifikacja i przyjęcie do OAiIT ----------------------------------------------
+  ST-PR-03.1.1: {text_sha256: 89f83e0301b32664d70cb5f75cbfdf8e24d504c2e50a2df17a46229f67f00a84, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-03.2.1: {text_sha256: 88b859c03ec375d3a09799b5f6b8f512f93cbce66d1df04cdf72b33e9c0f3df8, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-03.2.2: {text_sha256: fede9bb515b1e6948bf38b707a71176acb036220149cfe75ce65e7e2319425bc, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-03.2.3:
+    text_sha256: 33b4628e5ab4f707c7149a8a93b321b1f02a69ec0936ece60f51f614f04bf46f  # pragma: allowlist secret
+    kind: interval
+    from: ev.urgent_call_anaesthetist
+    to: ev.anaesthetist_assessment
+    within_minutes: 30
+    limit_from: clause
+    not_checked:
+      - "stan bezpośredniego zagrożenia życia"
+      - "anestezjolog udzielający świadczeń innemu pacjentowi (pkt 2.4)"
+      - "zgłoszenie zapisane jako konsultacja albo zlecenie, a nie jako wezwanie"
+      - "kolejne wezwania po pierwszym"
+  ST-PR-03.2.4: {text_sha256: 7fbf96999a47bd339aa26f45493f195a5a6ac0bc71538086f7ac3615d5608db6, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-03.2.5: {text_sha256: 045198809c4df7aa966d78eb30b1ab8fbd66b728ae359d538eba90d962e51676, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-03.3.1: {text_sha256: f9535f05783f26328465da949ab2ecc283f6a0fe90a43f2bff7e177ce9f6b4cb, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-03.3.2: {text_sha256: 2b3ac4b55192f26c00c63407e6a955d5e7ad22eca33bc62af3a0bbbacd3e3513, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-03.3.3: {text_sha256: f8fd7cae9a17d03cf4a749996c364870fb61ad9d1c6b363fed31d11550c52766, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-03.4.1: {text_sha256: c6dc600f862b3b0d19449ec0427e822e2519ef0d5532ea22ae48a0af0458fb4b, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-03.4.2: {text_sha256: af7cd67ef6f048ebe9abf1d4bd9b677e3e4cb84b4854f52e0726e2b3e9338bb2, kind: needs_reading}  # pragma: allowlist secret
+
+  # --- ST-PR-04 Przekazywanie pacjenta między oddziałami ---------------------------------------
+  ST-PR-04.1.1: {text_sha256: 21ac528a55641d22d237ca89631b71339f9e0db20c25423f7a45b4a8276ea0dd, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-04.2.1: {text_sha256: ef5da7a51bfd8eb983bfd14cb70cef83a305a5630cbc68431ead60c86821214d, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-04.2.2: {text_sha256: 63176c298874205a27a34bc9fae84bd636936097d69a9a690802189c5fb8f0a9, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-04.3.1: {text_sha256: 283dc47fb4e21784a68460a538ca1b4bbc4bfdb9d5e89c3948582d2edcd5910a, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-04.3.2:
+    text_sha256: 2280e696e1cd38ee7e87311a8c714d7959d41ff0c41806158410d57f66cce077  # pragma: allowlist secret
+    kind: interval
+    direction: before
+    from: ev.transfer_to_oait
+    to: ev.handover_card
+    within_minutes: 60
+    horizon_minutes: 1440
+    limit_from: clause
+    not_checked:
+      - "stan nagły, w którym kartę wolno wypełnić po przeniesieniu"
+      - "ustne przekazanie informacji"
+      - "brak karty przekazania"
+      - "czy godzina karty jest godziną wypełnienia przez lekarza przekazującego"
+      - "przeniesienia inne niż do OAiIT"
+  ST-PR-04.3.3: {text_sha256: 4ca05e6ebc29e2974f3e98995709f80f08fc1c721d33f7c1ab6d2434f47ca7e1, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-04.4.1: {text_sha256: e2412626e340ff063b76833982ea41083966921cba1d7f0d06a603fcae7a22ed, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-04.5.1: {text_sha256: 7a3579b4daab089c9a60e78abf3b9734b67d20f7395b84d117617c5cb3b7a9e0, kind: needs_reading}  # pragma: allowlist secret
+
+  # --- ST-PR-05 Zlecanie i podawanie leków; zlecenia ustne -------------------------------------
+  ST-PR-05.1.1: {text_sha256: 47a366ed77793947d15714de01ec0ebe2bda8d20162f3a801e6867b1c01a80cc, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-05.2.1: {text_sha256: 4cc9c2467d234f9e5e8699761268606372631c6ed9f5a333c35c1122e48d3949, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-05.2.2: {text_sha256: dfa5999e223eec4970a1cc9d057116016f2dd0e8c9b1eb2b4cb575edd9af6fc1, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-05.2.3: {text_sha256: e28462d3121cec403c23933f3c8fec606046f893332ba1c2023127b69415e088, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-05.2.4: {text_sha256: c1c5debed79d6904a6bb4dbef52007d3499ad755e7556b25622e000cb6a2e0a0, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-05.3.1:
+    text_sha256: a149359c527a49fac011a67227f1eb7f06b10181e6e898613d5a12c69fba38cf  # pragma: allowlist secret
+    kind: grid
+    finding: not_executed
+    document_types: [doc.karta_zlecen_lekarskich]
+    not_checked:
+      - "podpis przy każdej dawce"
+      - "godzina przy każdej dawce"
+      - "wykonanie poza okresem zlecenia"
+      - "wykonanie zlecenia jednorazowego więcej niż raz"
+      - "dawki należne po zgonie, po przeniesieniu albo w czasie pobytu poza oddziałem"
+  ST-PR-05.3.2:
+    text_sha256: 391f970ca5128b6abceee91b63e9a7f14728d94474cb6d60d4867b555c9a54df  # pragma: allowlist secret
+    kind: grid
+    finding: recorded_not_given
+    document_types: [doc.karta_zlecen_lekarskich]
+    not_checked:
+      - "poinformowanie lekarza o niepodaniu dawki"
+  ST-PR-05.3.3: {text_sha256: 0e8af79ece7c5095f67fb7418c2b2da74debe8296656bfcb95d2eec282ebc24a, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-05.4.1: {text_sha256: 8bc91f7dc47892f5607bf98fbfe8e11cbbb7fcdbd07d7146cc030f2a1fbcb8b4, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-05.4.2: {text_sha256: 0617e03e54ebdc66d56106a60d9e260b1f88b444fe20f5c5223d959c3f5f187a, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-05.4.3:
+    text_sha256: 9b5ed23e3efe8d57842b5b6ce7f1c6f8bd3917744767d64eaf95d171c701ebf7  # pragma: allowlist secret
+    kind: grid
+    finding: verbal_order
+    within_minutes: 60
+    limit_from: clause
+    document_types: [doc.karta_zlecen_lekarskich]
+    not_checked:
+      - "zlecenie ustne wpisane bez adnotacji „ustnie”"
+      - "podpis lekarza przy zleceniu ustnym"
+      - "ustanie stanu nagłego"
+  ST-PR-05.4.4: {text_sha256: 7d57fc8ed4e66c6228f28a85b0c0a27eee315d10eb2d91529e83f89c3cebee3c, kind: needs_reading}  # pragma: allowlist secret
+
+  # --- ST-PR-06 Bezpieczeństwo okołooperacyjne: OKK i profilaktyka antybiotykowa ---------------
+  ST-PR-06.1.1: {text_sha256: d6238b0662ca60c46ea32a512fd2a276d4b0a7dd4bb79718816e10cabf3419cd, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-06.2.1: {text_sha256: 72437df07ab1fd517b38a67de3feb81bec3e8e9a8af3c2db0eb7a09cbb0dba11, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-06.2.2: {text_sha256: 61da06bdc7c305cc4462a90d8ada3b3418dbc5f2a16188d5b377af9426215262, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-06.2.3: {text_sha256: e78ef975f7606db422670cee6e8777d8bfec820905214e8bdabcb095d171ebcf, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-06.2.4: {text_sha256: d30b23a1cdfc5a7454f51a3d0b9c1453a53e932070cfea1117f0e02d9b1b4e2c, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-06.2.5: {text_sha256: b457fe886bddb62f889dc5c87441e91896d0ffc5a1fd8d8abef9196a595d46d1, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-06.3.1: {text_sha256: 043be1d9d2ff8e2938e024b4488e38d61425443130be188f604b75da88a7af9a, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-06.3.2:
+    text_sha256: 90e703f34c5c7a85ad4a17fc253a6dd5d27708d4a215ba5c25c46be293906d7b  # pragma: allowlist secret
+    kind: interval
+    direction: before
+    from: ev.cefazolin_given
+    to: ev.incision
+    within_minutes: 60
+    horizon_minutes: 1440
+    limit_from: clause
+    not_checked:
+      - "antybiotyk profilaktyczny inny niż cefazolina"
+      - "podanie przez zespół anestezjologiczny na sali operacyjnej"
+      - "podanie po nacięciu skóry"
+      - "zapis godziny podania w karcie przebiegu znieczulenia"
+  ST-PR-06.3.3: {text_sha256: 2514aff35923a6b7f50be629f55eea6a914868d54e7cf9545bd2ef18455ba441, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-06.3.4:
+    text_sha256: 35b260845fbbf9f2d7142fe9177049c3a91897bf79261a33d03aaefbfe076afb  # pragma: allowlist secret
+    kind: order
+    first: ev.transport_to_theatre
+    then: ev.cefazolin_given
+    not_checked:
+      - "antybiotyk profilaktyczny inny niż cefazolina"
+      - "pisemne zlecenie anestezjologa na podanie w oddziale"
+  ST-PR-06.4.1: {text_sha256: 0a284638adfa586fb797b95096346bdcab78921f825ee0801a6e11ff1b652ce2, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-06.4.2: {text_sha256: ce8c7e36b2b155e92bf4cb40426075cdb01d21e3d336d881df3d28267a2d8f4c, kind: needs_reading}  # pragma: allowlist secret
+
+  # --- ST-PR-07 Powiadamianie osoby upoważnionej o nagłym pogorszeniu ---------------------------
+  ST-PR-07.1.1: {text_sha256: 01d9f4f78746dcd848fa490004d8ad89a3a47a3ce059726642bbfc7f0b4e45f7, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-07.2.1: {text_sha256: 9c9907bbb988a02fc9adbe468f35a14929f8c1ed9ed18d7d6793b20c20cd95b3, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-07.2.2:
+    text_sha256: 1f4859a4dd09b6489d2f230c5af18d94f5308e84a239a8ea7173b3485c2653a0  # pragma: allowlist secret
+    kind: interval
+    from: ev.oait_qualified
+    to: ev.family_notified
+    within_minutes: 120
+    limit_from: clause
+    not_checked:
+      - "inna znaczna zmiana planu leczenia, w tym decyzja o ponownej operacji"
+      - "powiadomienie przez lekarza dyżurnego albo prowadzącego"
+      - "osoba upoważniona albo bliska z danymi kontaktowymi w dokumentacji"
+      - "nieudane próby powiadomienia"
+  ST-PR-07.2.3: {text_sha256: 0df8577874717a53d60f5e7ab1f4e7ae32de89fb43819e43f91e07e32533c3aa, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-07.2.4: {text_sha256: e2368cd588238af2c1522acb7367df3c72f7934195fcb7f3e46ac0150e1fe932, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-07.2.5:
+    text_sha256: 5209fc18fd701fa1f53f8f71370f2340fd9849a56c4a40c77a1e9f49b75b0a1b  # pragma: allowlist secret
+    kind: presence
+    trigger: ev.death
+    expect: ev.family_notified
+    within_minutes: 60
+    limit_from: interpretation
+    limit_word: niezwłocznie
+    not_checked:
+      - "powiadomienie przez lekarza stwierdzającego zgon albo dyżurnego"
+      - "osoba upoważniona albo bliska z danymi kontaktowymi w dokumentacji"
+      - "nieudane próby powiadomienia"
+      - "rodzina obecna przy zgonie"
+  ST-PR-07.3.1: {text_sha256: 81a93c86ea6908136862f106a85db0de72f5b8c0e2eec927a471ac8cec119397, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-07.3.2: {text_sha256: a7304bcaf55acaf03ee87fc1a101e24509dbe5ba99e370408990962fdb95615c, kind: needs_reading}  # pragma: allowlist secret
+
+  # --- ST-PR-08 Postępowanie po zgonie pacjenta --------------------------------------------------
+  ST-PR-08.1.1: {text_sha256: 95eb8b406dd021f856343b7862c35c8429436dfca8548bd8d2590a86888ba3f2, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-08.2.1: {text_sha256: 886ea6159e30c88a3829ef9de7e252da2b3fd397dc361b17422375a7a2b025dd, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-08.2.2: {text_sha256: 0f4984b50676aad2138627e8b7941d464dab8e5a40f378909cfa6712b53283f3, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-08.2.3: {text_sha256: 51e0846039309699bc6ca4a28356996b43538b5d8f745d248a7e51f9730b72c7, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-08.3.1: {text_sha256: 45308ace5d8bea9f131b806301276e7d312266030e8ded7967a2e6ab2f9d1873, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-08.3.2: {text_sha256: bf452b5f4e80a016f5eeff331785616cc457da801938f34c28c970bc939051de, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-08.3.3: {text_sha256: cc7546c26f08dd9d2823baffee82bda4a81d37ed598dce5fd75a762f6325c604, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-08.3.4: {text_sha256: 5bcb432ad0d83d9b427ef84bebb95d0cbca7d2eeda23c00ae696075e3c50aa8f, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-08.3.5: {text_sha256: ddab55154647cc065f5ca39605a7e85dcd3b25e47694d1ef97c9a1e854d1381e, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-08.4.1: {text_sha256: ef90d656b561eff937b6f0687a699504577f65cda2a8c8a331105a6203acdb31, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-08.4.2: {text_sha256: f5badcb15128e59ea0cdd6f8f9789fc778452f9e38eb6f2ed18ce9378d547c58, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-08.4.3: {text_sha256: 68b60744ad74c2a5ad66e34964c034506d37f7cdccdcb9ba8fdc4b00b7689cc9, kind: not_checkable}  # pragma: allowlist secret
+
+  # --- ST-PR-09 Prowadzenie dokumentacji medycznej w oddziałach --------------------------------
+  ST-PR-09.1.1: {text_sha256: 8a4d5010a3631d6813bbd10ef13e056ffcdfec6cff06a9452530e90e135b1cbd, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-09.2.1: {text_sha256: 7cf56913988de53e2aecf3465b692d25536d33cdbc571752dffd97d400a1dcba, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-09.2.2: {text_sha256: 848e0e02b750718f279a16e65a3f6165625279b1933e7c715fa3342ec425d819, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-09.2.3: {text_sha256: 264adc8fa524cece024da902144cbd228c018fb52ad1d223e74b793c547501a9, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-09.3.1: {text_sha256: 6d66dd630973590c3a8c95be3579996fb96c01a88430a6588891f9f497a614bf, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-09.3.2: {text_sha256: a8e0d828a73acfe4d8d9fca8402cab66342c0466ef962e5de18d69b6f733f2d3, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-09.3.3: {text_sha256: e7e296494236d988bfba674cb222473d37f45fe2e96478ec751fabb1dab3cbe9, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-09.4.1: {text_sha256: be5c21e00395d186692c4c4cac432e453479fa03d4bb163f87193d6502e3b2bd, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-09.4.2: {text_sha256: 3dfce0f987dea79f0a9c887deaf7e6fd74ffc83660b3994742e7be34047aee59, kind: not_checkable}  # pragma: allowlist secret
+  ST-PR-09.5.1: {text_sha256: 7d9b2d7190a7fa34b30164a38f0c2e36d1da6a7091f3bce57c01ffe201df299f, kind: needs_reading}  # pragma: allowlist secret
+  ST-PR-09.5.2: {text_sha256: 3b8445ea25c124f2bad341515ae3c18afa73f9b73c51b1efb6854e3b2684cb39, kind: needs_reading}  # pragma: allowlist secret
+
+  # --- ST-RO-01 Regulamin organizacyjny, wyciąg ------------------------------------------------
+  ST-RO-01.1.1: {text_sha256: ed8c93d07adfd3839cab7bb5506aabafd0991c8664f1032851b39f19d6973409, kind: not_checkable}  # pragma: allowlist secret
+  ST-RO-01.2.1: {text_sha256: 11e6daef5b16c4a5627bbde801b068905aeb77fcb903694d483a2df6ac6b39fd, kind: not_checkable}  # pragma: allowlist secret
+  ST-RO-01.2.2: {text_sha256: 5ac7e91b7a197cb6b13285104fe7ba744833fa2cfcb263c2a3cf87d0d8f3b77d, kind: needs_reading}  # pragma: allowlist secret
+  ST-RO-01.2.3: {text_sha256: 5e9b4d4a81154dd823cf15d44307f363fc3f03ebe4801d029f15931c405b13f3, kind: needs_reading}  # pragma: allowlist secret
+  ST-RO-01.2.4: {text_sha256: 0135b884c05226a08ef081cb3f56c9929c9d49c52d9214354cd9138e78b3f430, kind: needs_reading}  # pragma: allowlist secret
+  ST-RO-01.2.5: {text_sha256: 41f7219c627c6d58dc2cb0397050644bfd12e30b662730408c6957cab0f9c066, kind: not_checkable}  # pragma: allowlist secret
+  ST-RO-01.3.1: {text_sha256: 0cfb07db812270423d4ec72b2d21edfe6b0e9f6b5035201205a27a9aff5fd44a, kind: needs_reading}  # pragma: allowlist secret
+  ST-RO-01.3.2: {text_sha256: 6fef6f18bd24854b36cc976e3148ba08b391a39c68f50ac588b0145d1716fc00, kind: needs_reading}  # pragma: allowlist secret
+  ST-RO-01.3.3: {text_sha256: da3aa9ee32e9f18e31f02209aa8585304fe3c5df6eac1399032730351d553871, kind: not_checkable}  # pragma: allowlist secret
+  ST-RO-01.4.1: {text_sha256: 9a2d0e78351909f70cc961c324b3289b0b7ea93c0982f8afba34ccbf7d02591b, kind: not_checkable}  # pragma: allowlist secret
+  ST-RO-01.4.2: {text_sha256: c2292bf7052bee764ad641045799f9318edac7ff0c5897e5d7e45a960bf95c12, kind: needs_reading}  # pragma: allowlist secret
+  ST-RO-01.4.3: {text_sha256: 9ceabe36e035334ac2f562738680f270a7e7ef60ec1606a16852dc75eaa11c88, kind: not_checkable}  # pragma: allowlist secret
+  ST-RO-01.4.4: {text_sha256: 1bee2c6cd55ff36e988db6498c7455345d3af74dc904bdc12c79e202a2a5eb6f, kind: not_checkable}  # pragma: allowlist secret

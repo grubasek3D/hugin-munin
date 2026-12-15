@@ -1,0 +1,22 @@
+KARTA PRZEBIEGU ZNIECZULENIA                 Data: 14.03.2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+ASA: III   Rodzaj znieczulenia: znieczulenie ogólne dotchawicze
+Zespół: anestezjolog lek. ${anestezjolog_1}; pielęgniarka anestezjologiczna ${piel_anest_1}
+PRZEBIEG
+Data i godz.          | 14.03.2026 8:45                | 14.03.2026 8:50 | 14.03.2026 8:55                              | 14.03.2026 9:00 | 14.03.2026 9:05 | 14.03.2026 9:10 | 14.03.2026 9:25 | 14.03.2026 9:40
+CTK [mmHg]            | 150/90                         | 145/88          | —                                            | 105/65          | 100/60          | 110/70          | 115/70          | 118/72
+AS [/min]             | 96                             | 94              | —                                            | 88              | 86              | 90              | 88              | 84
+SpO2 [%]              | 97                             | 97              | —                                            | 99              | 99              | 99              | 99              | 99
+EtCO2 [mmHg]          | —                              | —               | —                                            | 36              | 35              | 35              | 36              | 35
+FiO2                  | —                              | —               | 1,0                                          | 0,5             | 0,5             | 0,5             | 0,5             | 0,5
+lek: propofol [mg]    | —                              | —               | 150                                          | —               | —               | —               | —               | —
+lek: fentanyl [mg]    | —                              | —               | [skreślono: 0,1] 0,15                        | —               | —               | 0,05            | —               | —
+lek: rokuronium [mg]  | —                              | —               | 50                                           | —               | —               | —               | —               | —
+lek: cefazolina [g]   | —                              | 2               | —                                            | —               | —               | —               | —               | —
+wlew: propofol [mg/h] | —                              | —               | —                                            | 400             | —               | —               | 350             | —
+płyn: PWE [ml]        | 500                            | —               | —                                            | —               | —               | —               | —               | 500
+zdarzenie             | wejście na salę, monitorowanie | —               | indukcja, intubacja, rurka 7,5 bez trudności | —               | —               | cięcie skóry    | —               | —
+Płyny: PWE 1000 ml   RAZEM 1000 ml   Utrata krwi: ok. 300 ml   Diureza: 150 ml
+Początek znieczulenia: 8:55   Koniec znieczulenia: 11:50
+Przekazano do: sala pooperacyjna, godz. 12:05
+Podpis: lek. ${anestezjolog_1}

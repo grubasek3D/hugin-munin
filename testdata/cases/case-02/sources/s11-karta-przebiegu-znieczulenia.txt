@@ -1,0 +1,38 @@
+KARTA PRZEBIEGU ZNIECZULENIA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Oddział kierujący: Oddział Chorób Wewnętrznych     Blok Operacyjny, sala 1
+Data: 09.03.2026     Tryb: pilny
+Rozpoznanie: Martwicze zapalenie powięzi podudzia lewego. Wstrząs septyczny.
+Planowany zabieg: nacięcie i wycięcie tkanek martwiczych podudzia lewego, fasciotomia
+ASA: IV E     Masa ciała: 96 kg     Wzrost: 160 cm
+Drogi oddechowe: Mallampati II, bez przewidywanych trudności; dieta ścisła od 0:35
+Premedykacja: nie stosowano
+Rodzaj znieczulenia: ogólne dotchawicze, szybka indukcja
+Monitorowanie: EKG, SpO2, NIBP, EtCO2; kaniula tętnicza w tętnicy promieniowej lewej od 14:00
+Anestezjolog: lek. ${anest_2}     Pielęgniarka anestezjologiczna: ${piel_anest_1}
+Antybiotyk: w leczeniu meropenem (ostatnia dawka 11:05) i klindamycyna (ostatnia dawka 8:10), na sali nie podawano
+
+PRZEBIEG
+Data i godz.                     | 09.03.2026 13:40               | 09.03.2026 13:45 | 09.03.2026 13:50                             | 09.03.2026 14:00 | 09.03.2026 14:10 | 09.03.2026 14:25 | 09.03.2026 14:40     | 09.03.2026 14:55 | 09.03.2026 15:10           | 09.03.2026 15:25 | 09.03.2026 15:35 | 09.03.2026 15:40
+CTK [mmHg]                       | 86/48                          | 84/46            | 76/40                                        | —                | —                | —                | —                    | —                | —                          | —                | —                | —
+ABP [mmHg]                       | —                              | —                | —                                            | 88/48            | 94/52            | 92/50            | 90/50                | 94/52            | 96/54                      | 98/54            | 96/52            | 94/50
+MAP [mmHg]                       | 61                             | 59               | 52                                           | 61               | 66               | 64               | 63                   | 66               | 68                         | 69               | 67               | 65
+AS [/min]                        | 124                            | 126              | 132                                          | 128              | 124              | 122              | 120                  | 118              | 120                        | 122              | 122              | 120
+SpO2 [%]                         | 94                             | 96               | 99                                           | 99               | 98               | 98               | 98                   | 98               | 98                         | 98               | 98               | 97
+EtCO2 [mmHg]                     | —                              | —                | 36                                           | 38               | 37               | 38               | 37                   | 38               | 37                         | 38               | 38               | 37
+FiO2                             | —                              | 1,0              | 1,0                                          | 0,8              | 0,6              | 0,6              | 0,6                  | 0,6              | 0,6                        | 0,6              | 0,6              | 0,6
+lek: ketamina [mg]               | —                              | —                | 100                                          | —                | —                | —                | —                    | —                | —                          | —                | —                | —
+lek: fentanyl [mg]               | —                              | —                | 0,1                                          | —                | —                | —                | 0,05                 | —                | —                          | —                | —                | —
+lek: rokuronium [mg]             | —                              | —                | 60                                           | —                | —                | —                | —                    | —                | —                          | —                | —                | —
+wlew: noradrenalina [mcg/kg/min] | —                              | —                | 0,1                                          | —                | 0,2              | —                | —                    | 0,3              | —                          | —                | —                | —
+wlew: propofol [mg/h]            | —                              | —                | —                                            | 200              | —                | —                | —                    | —                | —                          | —                | —                | 100
+płyn: PWE [ml]                   | [skreślono: 1000] 500          | —                | —                                            | —                | —                | 500              | —                    | —                | 500                        | —                | —                | —
+zdarzenie                        | wejście na salę, monitorowanie | —                | indukcja, intubacja, rurka 7,0 bez trudności | kaniula tętnicza | cięcie skóry     | —                | nekrektomia podudzia | —                | fasciotomia, płukanie rany | koniec operacji  | —                | koniec znieczulenia, pacjentka zaintubowana
+
+Płyny: PWE 500 ml (13:40), PWE 500 ml (14:25), PWE 500 ml (15:10); RAZEM 1500 ml
+Utrata krwi: ok. 300 ml
+Diureza: 40 ml (cewnik Foleya)
+Znieczulenie: 13:50 - 15:40
+Przekazanie: sala pooperacyjna, 15:45 — pacjentka zaintubowana, wentylowana mechanicznie, noradrenalina 0,3 mcg/kg/min; oczekuje na stanowisko w OAiIT
+Podpis: lek. ${anest_2} [podpis]

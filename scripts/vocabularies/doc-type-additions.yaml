@@ -1,0 +1,22 @@
+# Local doc_type ids for the case schema's own source kinds that the Brief 3 inventory does not
+# list. Read by scripts/build-vocabularies.py, which appends them to the doc_type block after
+# the Brief 3 ids. These are local additions, not research findings: the user accepted them on
+# 2026-10-26 (status: accepted), so that doc_type never needs "other" for a source kind of our
+# own. A new entry starts as status: proposed until the user decides; the build applies
+# proposed and accepted entries alike.
+#
+# Checked against the Brief 3 ids on 2026-10-26: interview_note has src.notatki_z_wywiadow;
+# staff_statement has doc.notatka_sluzbowa, doc.wyjasnienia_pracownika and
+# src.wyjasnienia_pracownikow; quality_record has doc.zgloszenie_zdarzenia_niepozadanego,
+# doc.rejestr_zdarzen_niepozadanych, doc.protokol_z_przegladu_zgonu and
+# src.zgloszenia_i_rejestr_zdarzen_niepozadanych; correspondence and certificate have ids too.
+# Only operator_answer has none (style sheet D-D 2.28: "a PoC source, no inventory id").
+additions:
+- id: src.odpowiedz_operatora
+  status: accepted
+  kind: src
+  source_kind: operator_answer
+  name_pl: Odpowiedź operatora na pozycję listy „do wyjaśnienia”
+  name_en: Operator's written answer to an item of the "to clarify" list
+  reason: The schema treats an operator answer as a source like any other (D-E-schema 2.6, D2),
+    but it is not a hospital document, so Brief 3 has no id for it.

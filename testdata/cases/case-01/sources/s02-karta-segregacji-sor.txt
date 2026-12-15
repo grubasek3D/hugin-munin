@@ -1,0 +1,19 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Szpitalny Oddział Ratunkowy (SOR)
+KARTA SEGREGACJI MEDYCZNEJ
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Nr w rejestrze SOR: ${nr_rejestru_sor}
+Przybycie: 09.02.2026 18:51
+Sposób przybycia: zespół ratownictwa medycznego (P)
+Wywiad: ból brzucha od 2 dni, wymioty, zatrzymanie gazów i stolca.
+Stan świadomości: przytomny, zorientowany
+Ból (0-10): 7
+HR: 106   PR: 106   RR: 22   NIBP: 152/88   SpO2: 94%   Temp.: 37,7
+Tlenoterapia: brak
+Stan psychiczny: spokojny
+Triage ESI 4.0: priorytet 3
+Zakończenie segregacji: 09.02.2026 18:58
+Segregację przeprowadził: rat. med. ${ratownik_sor_1}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:12, wydrukował: ${login_wydruku}

@@ -1,0 +1,26 @@
+ŹRÓDŁO g4 | doc.karta_przebiegu_znieczulenia | record | grid-render-v1
+<<<
+[g4.L1] KARTA PRZEBIEGU ZNIECZULENIA                 Data: 14.03.2026
+[g4.L2] Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[g4.L3] ASA: III   Rodzaj znieczulenia: znieczulenie ogólne dotchawicze
+[g4.L4] Zespół: anestezjolog lek. ${anestezjolog_1}; pielęgniarka anestezjologiczna ${piel_anest_1}
+[g4.L5] PRZEBIEG
+[g4.t1.c1] 14.03.2026 8:45 | CTK 150/90 mmHg; AS 96 /min; SpO2 97 %; EtCO2 „—”; FiO2 „—”; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: cefazolina „—”; wlew: propofol „—”; płyn: PWE 500 ml; zdarzenie wejście na salę, monitorowanie
+[g4.t1.c2] 14.03.2026 8:50 | CTK 145/88 mmHg; AS 94 /min; SpO2 97 %; EtCO2 „—”; FiO2 „—”; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: cefazolina 2 g; wlew: propofol „—”; płyn: PWE „—”; zdarzenie „—”
+[g4.t1.c3] 14.03.2026 8:55 | CTK „—”; AS „—”; SpO2 „—”; EtCO2 „—”; FiO2 1,0; lek: propofol 150 mg; lek: fentanyl [skreślono: 0,1] 0,15 mg; lek: rokuronium 50 mg; lek: cefazolina „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie indukcja, intubacja, rurka 7,5 bez trudności
+[g4.t1.c4] 14.03.2026 9:00 | CTK 105/65 mmHg; AS 88 /min; SpO2 99 %; EtCO2 36 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: cefazolina „—”; wlew: propofol 400 mg/h; płyn: PWE „—”; zdarzenie „—”
+[g4.t1.c5] 14.03.2026 9:05 | CTK 100/60 mmHg; AS 86 /min; SpO2 99 %; EtCO2 35 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: cefazolina „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie „—”
+[g4.t1.c6] 14.03.2026 9:10 | CTK 110/70 mmHg; AS 90 /min; SpO2 99 %; EtCO2 35 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl 0,05 mg; lek: rokuronium „—”; lek: cefazolina „—”; wlew: propofol „—”; płyn: PWE „—”; zdarzenie cięcie skóry
+[g4.t1.c7] 14.03.2026 9:25 | CTK 115/70 mmHg; AS 88 /min; SpO2 99 %; EtCO2 36 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: cefazolina „—”; wlew: propofol 350 mg/h; płyn: PWE „—”; zdarzenie „—”
+[g4.t1.c8] 14.03.2026 9:40 | CTK 118/72 mmHg; AS 84 /min; SpO2 99 %; EtCO2 35 mmHg; FiO2 0,5; lek: propofol „—”; lek: fentanyl „—”; lek: rokuronium „—”; lek: cefazolina „—”; wlew: propofol „—”; płyn: PWE 500 ml; zdarzenie „—”
+[g4.L19] Płyny: PWE 1000 ml   RAZEM 1000 ml   Utrata krwi: ok. 300 ml   Diureza: 150 ml
+[g4.L20] Początek znieczulenia: 8:55   Koniec znieczulenia: 11:50
+[g4.L21] Przekazano do: sala pooperacyjna, godz. 12:05
+[g4.L22] Podpis: lek. ${anestezjolog_1}
+
+[g4.li.ctk] NAJDŁUŻSZY ODSTĘP CTK: 15 min, między [g4.t1.c6] 14.03.2026 9:10 i [g4.t1.c7] 14.03.2026 9:25
+[g4.li.tetno] NAJDŁUŻSZY ODSTĘP AS: 15 min, między [g4.t1.c6] 14.03.2026 9:10 i [g4.t1.c7] 14.03.2026 9:25
+[g4.li.spo2] NAJDŁUŻSZY ODSTĘP SpO2: 15 min, między [g4.t1.c6] 14.03.2026 9:10 i [g4.t1.c7] 14.03.2026 9:25
+[g4.li.etco2] NAJDŁUŻSZY ODSTĘP EtCO2: 15 min, między [g4.t1.c6] 14.03.2026 9:10 i [g4.t1.c7] 14.03.2026 9:25
+[g4.li.fio2] NAJDŁUŻSZY ODSTĘP FiO2: 15 min, między [g4.t1.c6] 14.03.2026 9:10 i [g4.t1.c7] 14.03.2026 9:25
+>>>

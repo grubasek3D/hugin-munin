@@ -1,0 +1,31 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Blok Operacyjny
+WYKAZ ZABIEGÓW BLOKU OPERACYJNEGO — WYCIĄG
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Data: 09.03.2026     Sala operacyjna nr 1
+Kolejność zabiegów na sali w dniu:
+1. 8:05 - 9:55  zabieg planowy (dane pacjenta pominięto w wyciągu)
+2. 10:25 - 13:05  zabieg planowy (dane pacjenta pominięto w wyciągu)
+3. (wpis poniżej)
+
+Historia choroby nr ${nr_historii}/2026
+Oddział kierujący: Oddział Chorób Wewnętrznych
+Kolejność na sali: 3
+Tryb: pilny
+Zabieg: nacięcie i wycięcie tkanek martwiczych podudzia i uda lewego, fasciotomia
+Operator: lek. ${chirurg_1}
+Asysta: lek. ${chirurg_2}
+Anestezjolog: lek. ${anest_2}
+Instrumentariuszka: ${instr_1}
+Pielęgniarka anestezjologiczna: ${piel_anest_1}
+Przyjęcie na blok: 13:40
+Rozpoczęcie znieczulenia: 13:50
+Rozpoczęcie zabiegu: 14:05
+Zakończenie zabiegu: 15:20
+Zakończenie znieczulenia: 15:40
+Wyjazd z bloku: 16:35
+Przekazano do: OAiIT (przez salę pooperacyjną)
+Wpisu dokonała: ${piel_anest_1}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 25.03.2026 9:14, wydrukował: ${login_wydruku}

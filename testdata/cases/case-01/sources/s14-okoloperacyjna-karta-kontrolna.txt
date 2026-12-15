@@ -1,0 +1,37 @@
+OKOŁOOPERACYJNA KARTA KONTROLNA
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Data: 10.02.2026
+Oddział: Oddział Chirurgii Ogólnej
+Sala operacyjna: 2
+Tryb operacji: pilny
+Rodzaj operacji: laparotomia (ewentualna resekcja jelita)
+Operator: lek. ${lekarz_1}   Anestezjolog: lek. ${anest_1}
+
+I. PRZED ZNIECZULENIEM
+  Tożsamość pacjenta potwierdzona (opaska identyfikacyjna, rozmowa z pacjentem): TAK
+  Miejsce operacji oznaczone: NIE DOTYCZY
+  Zgoda na zabieg i znieczulenie: TAK
+  Sprzęt i leki anestezjologiczne sprawdzone: TAK
+  Pulsoksymetr założony i sprawny: TAK
+  Alergie: NIE
+  Trudne drogi oddechowe / ryzyko aspiracji: TAK — szybka indukcja, zgłębnik żołądkowy
+  Ryzyko utraty krwi > 500 ml: NIE
+
+II. PRZED NACIĘCIEM SKÓRY
+  Członkowie zespołu przedstawili się z imienia, nazwiska i funkcji: TAK
+  Potwierdzono tożsamość pacjenta, rodzaj zabiegu i miejsce operacji: TAK
+  Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK
+  Profilaktyka przeciwzakrzepowa: zlecona po zabiegu
+  Omówiono możliwe zdarzenia krytyczne (operator, anestezjolog, pielęgniarki): TAK
+  Wyniki badań obrazowych dostępne na sali: TAK
+
+III. PRZED OPUSZCZENIEM SALI OPERACYJNEJ
+  Potwierdzono nazwę wykonanego zabiegu: TAK
+  Liczba narzędzi, gazików i igieł zgodna: TAK
+  Materiał histopatologiczny opisany i oznakowany: TAK
+  Problemy ze sprzętem: NIE
+  Zalecenia pooperacyjne przekazane: TAK
+  Uwagi: brak
+
+Koordynator karty: pielęgniarka anestezjologiczna ${piel_anest_1} [podpis]

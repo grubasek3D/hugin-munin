@@ -1,0 +1,28 @@
+${osoba_bliska_1}, ${pacjent_adres}, tel. ${osoba_bliska_1_telefon}
+
+16.03.2026
+
+Dyrektor Szpitala Testowego
+
+SKARGA
+
+Piszę jako syn pacjentki ${pacjent_nazwisko} ${pacjent_imie}, mojej mamy, która zmarła 10 marca w Państwa szpitalu, na oddziale intensywnej terapii. Mieszkałem z mamą i w szpitalu byłem wpisany jako osoba upoważniona do informacji. Składam skargę na to, jak mama była leczona przez weekend, i na to, że nikt mnie o niczym nie informował.
+
+Wszystko zaczęło się od drobnej rany: we wtorek 3 marca mama otarła sobie nogę o schody w piwnicy. W czwartek noga była czerwona i spuchnięta, lekarz rodzinny przez telefon przepisał mamie antybiotyk w tabletkach. W piątek mama miała wysoką gorączkę i wieczorem zawiozłem ją na SOR. Czekaliśmy kilka godzin, zanim przyjęli ją na oddział wewnętrzny. Powiedziano nam, że to róża.
+
+W sobotę przyjechałem do mamy około wpół do piątej. Noga poniżej kolana była ciemnofioletowa, z pęcherzami, mamę bardzo bolało. Poprosiłem pielęgniarkę, żeby mamę obejrzał lekarz. Usłyszałem, że lekarz jest w SOR. Kiedy byłem u mamy, żaden lekarz nie przyszedł.
+
+W niedzielę dzwoniłem na oddział dwa razy i rozmawiałem też z mamą. Mama mówiła, że nikt jej nie oglądał, a noga coraz bardziej boli i ciemnieje. Z tego, co wiem, przez całą niedzielę żaden lekarz nie obejrzał mamy.
+
+O tym, że w nocy z niedzieli na poniedziałek stan mamy bardzo się pogorszył i że będzie operowana, dowiedziałem się dopiero w poniedziałek około dziewiątej, kiedy zadzwonił do mnie lekarz z oddziału. Przez całą noc miałem telefon przy sobie i nikt do mnie nie zadzwonił. Wieczorem pojechałem na intensywną terapię. Lekarz powiedział mi, że mama jest po operacji nogi, że jest uśpiona i podłączona do respiratora i że jej stan jest bardzo ciężki.
+
+We wtorek lekarz z intensywnej terapii powiedział mi, że nic więcej nie da się zrobić. Tego samego dnia po szesnastej zadzwoniono do mnie, że mama nie żyje.
+
+Proszę o odpowiedź na pytania, które nie dają mi spokoju:
+1. Dlaczego przez trzy dni leczono mamę na różę, chociaż noga z każdym dniem ciemniała i pojawiały się na niej pęcherze?
+2. Dlaczego żaden chirurg nie obejrzał mamy wcześniej?
+3. Dlaczego nikt nie zadzwonił do mnie w nocy, kiedy mama była w tak ciężkim stanie, skoro byłem osobą upoważnioną i zostawiłem swój numer telefonu?
+
+Mama była osobą samodzielną. Przyjechała do szpitala z raną na nodze, a po czterech dniach już nie żyła. Uważam, że gdyby ktoś wcześniej potraktował poważnie to, co działo się z jej nogą, mama by żyła.
+
+${osoba_bliska_1}

@@ -1,0 +1,24 @@
+ŹRÓDŁO s01 | doc.karta_obserwacji | record | grid-render-v1
+<<<
+[s01.L1] SZPITAL TESTOWY — Oddział Chorób Wewnętrznych                       Strona 1 z 1
+[s01.L2] KARTA OBSERWACJI — 15.03.2026
+[s01.L3] Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[s01.okres] Okres karty: 15.03.2026 06:00 - 15.03.2026 23:59
+[s01.f1] Zlecona częstość pomiarów, zlecenie 1: temp., tętno, CTK, odd., SpO2 co 4 h od 15.03.2026 06:00
+[s01.L6] ---------------------------------------------------------------------------------
+[s01.t1.c1] 15.03.2026 06:00 | temp. 37,4 *C; tętno 92 ud./min; CTK 125/80 mmHg; odd. 18 /min; SpO2 95 %; Podpis piel. ${piel_1_inicjaly}
+[s01.t1.c2] 15.03.2026 10:00 | temp. 37,9 *C; tętno 98 ud./min; CTK 118/76 mmHg; odd. „—”; SpO2 94 %; Podpis piel. ${piel_1_inicjaly}
+[s01.t1.c3] 15.03.2026 14:00 | temp. [zmieniono: 38,2 — data: 15.03.2026 14:10; osoba: piel. ${piel_1_inicjaly}] [zmieniono: 37,8 — powód: pomyłka, wpis w niewłaściwej rubryce; data: 15.03.2026 14:25; osoba: piel. ${piel_1_inicjaly}] 37,2 *C; tętno 104 ud./min; CTK 110/70 mmHg; odd. „—”; SpO2 93 %; Podpis piel. ${piel_1_inicjaly}
+[s01.t1.c4] 15.03.2026 22:00 | temp. 38,9 *C; tętno 118 ud./min; CTK 95/60 mmHg; odd. 28 /min; SpO2 89 %; Podpis piel. ${piel_2_inicjaly}
+[s01.L14] ---------------------------------------------------------------------------------
+[s01.L15] Wydruk z systemu MEDTEST dnia 20.03.2026 10:12, wydrukował: ${login_wydruku}
+
+[s01.nm.odd.202603151000] LUKA not_measured: odd., zlecenie [s01.f1], runda należna 15.03.2026 10:00, okno do 15.03.2026 14:00; w kolumnach okna „—”: [s01.t1.c2] 15.03.2026 10:00
+[s01.nm.odd.202603151400] LUKA not_measured: odd., zlecenie [s01.f1], runda należna 15.03.2026 14:00, okno do 15.03.2026 18:00; w kolumnach okna „—”: [s01.t1.c3] 15.03.2026 14:00
+[s01.mr.f1.202603151800] LUKA missed_round (no_column): zlecenie [s01.f1], runda należna 15.03.2026 18:00, okno do 15.03.2026 22:00, parametry: temp., tętno, CTK, odd., SpO2; sąsiednie kolumny [s01.t1.c3] 15.03.2026 14:00 i [s01.t1.c4] 15.03.2026 22:00
+[s01.li.temp] NAJDŁUŻSZY ODSTĘP temp.: 480 min, między [s01.t1.c3] 15.03.2026 14:00 i [s01.t1.c4] 15.03.2026 22:00
+[s01.li.tetno] NAJDŁUŻSZY ODSTĘP tętno: 480 min, między [s01.t1.c3] 15.03.2026 14:00 i [s01.t1.c4] 15.03.2026 22:00
+[s01.li.ctk] NAJDŁUŻSZY ODSTĘP CTK: 480 min, między [s01.t1.c3] 15.03.2026 14:00 i [s01.t1.c4] 15.03.2026 22:00
+[s01.li.odd] NAJDŁUŻSZY ODSTĘP odd.: 960 min, między [s01.t1.c1] 15.03.2026 06:00 i [s01.t1.c4] 15.03.2026 22:00
+[s01.li.spo2] NAJDŁUŻSZY ODSTĘP SpO2: 480 min, między [s01.t1.c3] 15.03.2026 14:00 i [s01.t1.c4] 15.03.2026 22:00
+>>>

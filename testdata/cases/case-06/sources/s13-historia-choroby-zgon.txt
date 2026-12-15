@@ -1,0 +1,35 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+HISTORIA CHOROBY — CZĘŚĆ DOTYCZĄCA ZGONU
+HISTORIA CHOROBY nr ${nr_historii}/2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+12.09.2026 3:50  Stwierdzenie zgonu
+Pacjentka wentylowana mechanicznie, we wlewie noradrenaliny i wazopresyny, CVVHDF; leczenie bez eskalacji.
+3:44 bradykardia, następnie asystolia na monitorze. Resuscytacji nie podejmowano zgodnie z decyzją z 11.09.2026 21:15.
+Data i godzina zgonu: 12.09.2026 3:50
+Miejsce zgonu: Oddział Anestezjologii i Intensywnej Terapii
+Zgon stwierdził: lek. ${anest_3}.
+
+Przyczyny zgonu:
+a) przyczyna bezpośrednia: wstrząs oporny na leczenie z niewydolnością wielonarządową (R57.8), ok. 24 godzin
+b) przyczyna wtórna: zespół ogólnoustrojowej reakcji zapalnej pochodzenia niezakaźnego z niewydolnością narządów, z zespołem ciasnoty wewnątrzbrzusznej (R65.3), ok. 1,5 doby
+c) przyczyna wyjściowa: ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1), ok. 3 doby
+
+Rozpoznanie kliniczne: Ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1). Zespół ciasnoty wewnątrzbrzusznej — stan po laparotomii odbarczającej (11.09.2026). Niewydolność wielonarządowa: zespół ostrej niewydolności oddechowej (J80), ostre uszkodzenie nerek (N17.9), wstrząs (R57.8). Kamica pęcherzyka żółciowego (K80.2). Nadciśnienie tętnicze (I10). Niedoczynność tarczycy (E03.9). Otyłość (E66.0).
+Pobranie komórek, tkanek lub narządów: nie dotyczy.
+
+3:58 powiadomiono telefonicznie męża pacjentki, ${osoba_bliska_1}, o zgonie.
+Mąż prosi o niewykonywanie sekcji zwłok (prośba ustna, 3:58); sprzeciwu na piśmie nie zgłoszono.
+Decyzję w sprawie sekcji zwłok podejmie lekarz kierujący OAiIT.
+Karta zgonu wystawiona.
+Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 12.09.2026 4:50
+
+14.09.2026 8:40  Decyzja w sprawie sekcji zwłok
+Odstąpiono od sekcji zwłok.
+Zgon w okresie okołozabiegowym (laparotomia odbarczająca 11.09.2026) — sekcję zwłok rozważono.
+Uzasadnienie: przyczyna zgonu ustalona klinicznie, w badaniu TK (11.09.2026) i w czasie laparotomii (krwisty płyn w jamie otrzewnej, martwica tkanki tłuszczowej); uwzględniono ustną prośbę męża pacjentki o niewykonywanie sekcji (12.09.2026 3:58).
+Sprzeciwu wobec sekcji zwłok na piśmie nie zgłoszono.
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 14.09.2026 8:55
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 21.09.2026 10:17, wydrukował: ${login_wydruku}

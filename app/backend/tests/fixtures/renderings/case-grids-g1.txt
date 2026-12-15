@@ -1,0 +1,29 @@
+ŹRÓDŁO g1 | doc.karta_obserwacji | record | grid-render-v1
+<<<
+[g1.L1] [SZPITAL — nazwa fikcyjna]                                   Strona 1 z 1
+[g1.L2] Oddział Chorób Wewnętrznych
+[g1.L3] KARTA OBSERWACJI
+[g1.L4] Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[g1.okres] Okres karty: 15.03.2026 6:00 - 16.03.2026 3:30
+[g1.f1] Zlecona częstość pomiarów, zlecenie 1: temp., tętno, CTK, odd., SpO2 co 4 h od 15.03.2026 6:00 do 15.03.2026 22:00
+[g1.f2] Zlecona częstość pomiarów, zlecenie 2: temp. co 4 h od 15.03.2026 22:00
+[g1.f3] Zlecona częstość pomiarów, zlecenie 3: tętno, CTK, odd., SpO2 co 2 h od 15.03.2026 22:00
+[g1.t1.c1] 15.03.2026 6:00 | temp. 37,4 *C; tętno 92 ud./min; CTK 125/80 mmHg; odd. 18 /min; SpO2 95 %; MEWS 1; uwagi „—”; Wpisano 15.03.2026 6:12 (wpis po 12 min); Podpis piel. ${piel_1_inicjaly}
+[g1.t1.c2] 15.03.2026 10:00 | temp. 37,9 *C; tętno 98 ud./min; CTK 118/76 mmHg; odd. „—”; SpO2 94 %; MEWS 2; uwagi „—”; Wpisano 15.03.2026 10:08 (wpis po 8 min); Podpis piel. ${piel_1_inicjaly}
+[g1.t1.c3] 15.03.2026 14:00 | temp. [zmieniono: 38,3 — data: 15.03.2026 14:20; osoba: piel. ${piel_1_inicjaly}] 37,3 *C; tętno 104 ud./min; CTK 110/70 mmHg; odd. „—”; SpO2 93 %; MEWS 2; uwagi niespokojny; Wpisano 15.03.2026 14:05 (wpis po 5 min); Podpis piel. ${piel_1_inicjaly}
+[g1.t1.c4] 15.03.2026 22:00 | temp. 38,9 *C; tętno 118 ud./min; CTK 95/60 mmHg; odd. 28 /min; SpO2 89 %; MEWS 5; uwagi „—”; Wpisano 16.03.2026 6:50 (wpis po 530 min); Podpis piel. ${piel_2_inicjaly}
+[g1.t1.c5] 16.03.2026 1:00 | temp. „—”; tętno 124 ud./min; CTK „—”; odd. 30 /min; SpO2 89 %; MEWS „—”; uwagi tlen przez wąsy 3 l/min; Wpisano 16.03.2026 1:20 (wpis po 20 min); Podpis piel. ${piel_2_inicjaly}
+[g1.t1.c6] 16.03.2026 3:00 | temp. 39,1 *C; tętno 128 ud./min; CTK 88/52 mmHg; odd. 32 /min; SpO2 87 %; MEWS 6; uwagi lekarz dyżurny poinformowany; Wpisano 16.03.2026 3:10 (wpis po 10 min); Podpis piel. ${piel_2_inicjaly}
+[g1.L18] --------------------------------------------------------------------------
+[g1.L19] Wydruk z systemu [nazwa fikcyjna] dnia 20.03.2026 10:12, wydrukował: ${login_wydruku}
+
+[g1.nm.odd.202603151000] LUKA not_measured: odd., zlecenie [g1.f1], runda należna 15.03.2026 10:00, okno do 15.03.2026 14:00; w kolumnach okna „—”: [g1.t1.c2] 15.03.2026 10:00
+[g1.nm.odd.202603151400] LUKA not_measured: odd., zlecenie [g1.f1], runda należna 15.03.2026 14:00, okno do 15.03.2026 18:00; w kolumnach okna „—”: [g1.t1.c3] 15.03.2026 14:00
+[g1.mr.f1.202603151800] LUKA missed_round (no_column): zlecenie [g1.f1], runda należna 15.03.2026 18:00, okno do 15.03.2026 22:00, parametry: temp., tętno, CTK, odd., SpO2; sąsiednie kolumny [g1.t1.c3] 15.03.2026 14:00 i [g1.t1.c4] 15.03.2026 22:00
+[g1.nm.ctk.202603160000] LUKA not_measured: CTK, zlecenie [g1.f3], runda należna 16.03.2026 0:00, okno do 16.03.2026 2:00; w kolumnach okna „—”: [g1.t1.c5] 16.03.2026 1:00
+[g1.li.temp] NAJDŁUŻSZY ODSTĘP temp.: 480 min, między [g1.t1.c3] 15.03.2026 14:00 i [g1.t1.c4] 15.03.2026 22:00
+[g1.li.tetno] NAJDŁUŻSZY ODSTĘP tętno: 480 min, między [g1.t1.c3] 15.03.2026 14:00 i [g1.t1.c4] 15.03.2026 22:00
+[g1.li.ctk] NAJDŁUŻSZY ODSTĘP CTK: 480 min, między [g1.t1.c3] 15.03.2026 14:00 i [g1.t1.c4] 15.03.2026 22:00
+[g1.li.odd] NAJDŁUŻSZY ODSTĘP odd.: 960 min, między [g1.t1.c1] 15.03.2026 6:00 i [g1.t1.c4] 15.03.2026 22:00
+[g1.li.spo2] NAJDŁUŻSZY ODSTĘP SpO2: 480 min, między [g1.t1.c3] 15.03.2026 14:00 i [g1.t1.c4] 15.03.2026 22:00
+>>>

@@ -1,0 +1,29 @@
+KARTA INTENSYWNEJ TERAPII — OAiIT
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Doba: 11/12.02.2026 (7:00-6:59)
+Kolumny 7:00-3:00 niewypełnione (pacjent przyjęty o 3:45).
+Okres karty: 12.02.2026 3:45 - 12.02.2026 6:55
+Zlecona częstość pomiarów: MAP, tętno, SpO2 co 1 h od 12.02.2026 4:00
+
+Data i godz.                     | 12.02.2026 4:00                                        | 12.02.2026 4:30                                                                | 12.02.2026 5:00      | 12.02.2026 6:00      | 12.02.2026 6:15
+CTK [mmHg]                       | 78/44                                                  | —                                                                              | —                    | —                    | —
+ABP [mmHg]                       | —                                                      | 84/46                                                                          | 80/44                | 68/36                | —
+MAP [mmHg]                       | 55                                                     | 58                                                                             | 56                   | 47                   | —
+tętno [ud./min]                  | 136                                                    | 132                                                                            | 138                  | 148                  | —
+SpO2 [%]                         | 90                                                     | 95                                                                             | 93                   | 88                   | —
+temp. [*C]                       | 38,6                                                   | —                                                                              | 38,9                 | 39,2                 | —
+GCS                              | 13                                                     | —                                                                              | —                    | —                    | —
+wentylacja                       | —                                                      | SIMV                                                                           | SIMV                 | SIMV                 | worek samorozprężalny
+FiO2                             | —                                                      | 0,8                                                                            | 0,8                  | 1,0                  | 1,0
+PEEP [cmH2O]                     | —                                                      | 8                                                                              | 10                   | 10                   | —
+diureza [ml]                     | 10                                                     | —                                                                              | 5                    | 0                    | —
+ScvO2 [%]                        | —                                                      | 62                                                                             | —                    | —                    | —
+wlew: noradrenalina [mcg/kg/min] | 0,1                                                    | 0,3                                                                            | 0,5                  | 0,8                  | —
+wlew: propofol [mg/h]            | —                                                      | 100                                                                            | 100                  | 50                   | 0
+płyn: PWE [ml]                   | 500                                                    | —                                                                              | 500                  | —                    | —
+lek: adrenalina [mg]             | —                                                      | —                                                                              | —                    | —                    | 1
+uwagi                            | przyjęty 3:45, tlen 15 l/min przez maskę z rezerwuarem | intubacja 4:10, cewnik centralny i kaniula tętnicza 4:25, posiewy krwi x2 4:25 | —                    | mleczany 9,8         | NZK 6:10, PEA, RKO
+Podpis                           | piel. ${piel_oait_1}                                   | piel. ${piel_oait_1}                                                           | piel. ${piel_oait_1} | piel. ${piel_oait_1} | piel. ${piel_oait_1}
+Bilans od przyjęcia (3:45-6:55): przyjęto 1250 ml, wydalono 15 ml, bilans +1235 ml
+Podpis lekarza: [pieczątka: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}] [podpis]

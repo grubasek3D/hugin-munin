@@ -1,0 +1,38 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Blok Operacyjny
+PROTOKÓŁ OPERACYJNY
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Data operacji: 11.05.2026
+Godzina rozpoczęcia operacji: 15:15
+Godzina zakończenia operacji: 16:20
+Tryb: pilny
+Operator: lek. ${chirurg_1}
+Asysta: lek. ${chirurg_2}
+Anestezjolog: lek. ${anest_1}
+Pielęgniarka anestezjologiczna: ${piel_anest_1}
+Instrumentariuszka: ${instr_1}
+
+Rozpoznanie przedoperacyjne: Uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego (K42.0)
+Rozpoznanie pooperacyjne: Uwięźnięta przepuklina pępkowa; pętla jelita krętego żywotna po uwolnieniu (K42.0)
+Rodzaj operacji: Plastyka przepukliny pępkowej z wszyciem siatki polipropylenowej (sublay). ICD-9-PL: 53.41
+Znieczulenie: ogólne dotchawicze (trudna intubacja — videolaryngoskop, wg karty przebiegu znieczulenia)
+
+Opis operacji:
+W ułożeniu na plecach, po odkażeniu i obłożeniu pola operacyjnego, cięcie pośrodkowe nad i pod pępkiem z wycięciem pępka.
+Wypreparowano worek przepuklinowy. Wrota przepukliny szerokości ok. 3,5 cm.
+Po otwarciu worka płyn surowiczy; w worku uwięźnięta pętla jelita krętego długości ok. 15 cm, sinoczerwona.
+Poszerzono wrota przepukliny i uwolniono pętlę; ogrzano ją kompresami zwilżonymi ciepłą solą fizjologiczną.
+Po ogrzaniu pętla różowa, perystaltyka obecna, tętnienie krezki zachowane — bez wskazań do resekcji.
+Pętlę odprowadzono do jamy otrzewnej. Wycięto worek przepuklinowy.
+Wszyto siatkę polipropylenową 15 x 15 cm w pozycji sublay, za mięśniami prostymi brzucha.
+Kontrola hemostazy. Liczba gazików i narzędzi zgodna.
+Powłoki zamknięto warstwowo. Opatrunek jałowy.
+
+Materiał do badania histopatologicznego: worek przepuklinowy.
+Utrata krwi: ok. 50 ml.
+Zalecenia: zlecenia pooperacyjne zostaną wpisane do karty zleceń.
+
+Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.05.2026 16:55
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:09, wydrukował: ${login_wydruku}

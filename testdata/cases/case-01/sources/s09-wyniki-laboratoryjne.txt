@@ -1,0 +1,111 @@
+SZPITAL TESTOWY                                               Strona 1 z 2
+Laboratorium
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (1 z 7)
+Zlecający: SOR, lek. ${lekarz_sor_1}
+Pobrano: 09.02.2026 19:15   Przyjęto: 09.02.2026 19:32   Wykonano: 09.02.2026 19:58
+Materiał: krew żylna
+Badanie                Wynik      Jedn.     Zakres ref.
+WBC                    13,8  H    K/µl      4,0 - 10,0
+Hb                     15,9       g/dl      13,5 - 17,5
+PLT                    310        K/µl      150 - 400
+CRP                    38,2  H    mg/l      0,0 - 5,0
+Kreatynina             1,48  H    mg/dl     0,70 - 1,20
+Na                     133   L    mmol/l    136 - 145
+K                      3,4   L    mmol/l    3,5 - 5,1
+Glukoza                214   H    mg/dl     70 - 99
+Mleczany               2,1   H    mmol/l    0,5 - 1,6
+Autoryzował: diagnosta laboratoryjny ${diagnosta_1}, 09.02.2026 20:05
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (2 z 7)
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_1}
+Pobrano: 10.02.2026 5:50   Przyjęto: 10.02.2026 6:20   Wykonano: 10.02.2026 6:40
+Materiał: krew żylna
+Badanie                Wynik      Jedn.     Zakres ref.
+WBC                    15,2  H    K/µl      4,0 - 10,0
+Hb                     15,1       g/dl      13,5 - 17,5
+CRP                    64,5  H    mg/l      0,0 - 5,0
+Kreatynina             1,52  H    mg/dl     0,70 - 1,20
+Na                     135   L    mmol/l    136 - 145
+K                      3,6        mmol/l    3,5 - 5,1
+Glukoza                186   H    mg/dl     70 - 99
+Mleczany               2,8   H    mmol/l    0,5 - 1,6
+Autoryzował: diagnosta laboratoryjny ${diagnosta_2}, 10.02.2026 6:52
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (3 z 7)
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_1}
+Pobrano: 11.02.2026 5:45   Przyjęto: 11.02.2026 6:15   Wykonano: 11.02.2026 6:42
+Materiał: krew żylna
+Badanie                Wynik      Jedn.     Zakres ref.
+WBC                    16,9  H    K/µl      4,0 - 10,0
+Hb                     12,8  L    g/dl      13,5 - 17,5
+CRP                    186,0 H    mg/l      0,0 - 5,0
+Kreatynina             1,61  H    mg/dl     0,70 - 1,20
+Na                     136        mmol/l    136 - 145
+K                      3,9        mmol/l    3,5 - 5,1
+Glukoza                168   H    mg/dl     70 - 99
+Autoryzował: diagnosta laboratoryjny ${diagnosta_2}, 11.02.2026 7:05
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:22, wydrukował: ${login_wydruku}
+SZPITAL TESTOWY                                               Strona 2 z 2
+Laboratorium
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (4 z 7) — GAZOMETRIA KRWI TĘTNICZEJ
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_2}
+Pobrano: 12.02.2026 0:58   Przyjęto: 12.02.2026 1:10   Wykonano: 12.02.2026 1:14
+Materiał: krew tętnicza
+Badanie                Wynik      Jedn.     Zakres ref.
+pH                     7,28  L              7,35 - 7,45
+pCO2                   31    L    mmHg      35 - 45
+pO2                    61    L    mmHg      80 - 100
+HCO3                   14,6  L    mmol/l    22,0 - 26,0
+BE                     -10,8 L    mmol/l    -2,0 - 2,0
+SaO2                   90    L    %         95 - 99
+Mleczany               4,6   H    mmol/l    0,5 - 1,6
+Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 1:22
+Wynik krytyczny — powiadomiono telefonicznie: oddział, godz. 1:24
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (5 z 7) — CITO
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_2}
+Pobrano: 12.02.2026 1:15   Przyjęto: 12.02.2026 1:31   Wykonano: 12.02.2026 1:58
+Materiał: krew żylna
+Badanie                Wynik      Jedn.     Zakres ref.
+WBC                    3,1   L    K/µl      4,0 - 10,0
+Hb                     12,2  L    g/dl      13,5 - 17,5
+PLT                    118   L    K/µl      150 - 400
+CRP                    312,0 H    mg/l      0,0 - 5,0
+PCT                    24,6  H    ng/ml     0,00 - 0,50
+Kreatynina             2,34  H    mg/dl     0,70 - 1,20
+Na                     137        mmol/l    136 - 145
+K                      4,6        mmol/l    3,5 - 5,1
+Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 2:10
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (6 z 7)
+Zlecający: OAiIT, lek. ${anest_2}
+Badanie: Posiew krwi (2 zestawy)
+Pobrano: 12.02.2026 4:25   Przyjęto: 12.02.2026 5:05
+Materiał: krew żylna, 2 zestawy
+Status: w toku
+
+Badanie: Gazometria krwi tętniczej
+Pobrano: 12.02.2026 4:30
+Materiał: krew tętnicza
+Badanie                Wynik      Jedn.     Zakres ref.
+pH                     7,19  L              7,35 - 7,45
+Mleczany               6,2   H    mmol/l    0,5 - 1,6
+Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 4:41
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (7 z 7) — GAZOMETRIA KRWI TĘTNICZEJ
+Zlecający: OAiIT, lek. ${anest_2}
+Pobrano: 12.02.2026 6:00
+Materiał: krew tętnicza
+Badanie                Wynik      Jedn.     Zakres ref.
+pH                     7,08  L              7,35 - 7,45
+Mleczany               9,8   H    mmol/l    0,5 - 1,6
+Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 6:09
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:22, wydrukował: ${login_wydruku}

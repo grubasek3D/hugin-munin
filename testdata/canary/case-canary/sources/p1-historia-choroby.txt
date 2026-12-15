@@ -1,0 +1,13 @@
+SZPITAL TESTOWY
+Oddział Chirurgii Ogólnej
+HISTORIA CHOROBY — PRZEBIEG HOSPITALIZACJI
+Pacjent: ${pacjent}, PESEL: ${pesel}, nr księgi głównej: ${nr_ksiegi_glownej}
+
+11.02.2026 22:20 Wpis lekarski
+Chory zgłasza kłujący ból brzucha, tętno 112/min, temp. 37,4°C. Zlecono morfinę 5 mg s.c.
+lek. ${lekarz_1}
+
+12.02.2026 0:30 Wpis lekarski
+O 0:20 wezwany przez piel. ${piel_1}: gorączka 38,9°C, tętno 124/min. Zlecono posiew krwi i paracetamol 1 g i.v.
+O 0:25 rozmowa telefoniczna z ${osoba_bliska_1} (córka) o pogorszeniu stanu chorego.
+lek. ${lekarz_1}

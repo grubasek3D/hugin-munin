@@ -1,0 +1,18 @@
+ŹRÓDŁO g1i | doc.karta_intensywnej_terapii | record | grid-render-v1
+<<<
+[g1i.L1] KARTA INTENSYWNEJ TERAPII — OAiIT                            Strona 1 z 1
+[g1i.L2] Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[g1i.okres] Okres karty: 16.03.2026 3:45 - 16.03.2026 5:12
+[g1i.f1] Zlecona częstość pomiarów, zlecenie 1: CTK, MAP, tętno, SpO2 co 1 h od 16.03.2026 4:00
+[g1i.t1.c1] 16.03.2026 4:00 | CTK 82/48 mmHg; MAP 59 mmHg; tętno 132 ud./min; SpO2 91 %; wentylacja SIMV; FiO2 0,6; PEEP 8 cmH2O; diureza 15 ml; wlew: noradrenalina 0,2 mcg/kg/min; Podpis piel. ${piel_3_inicjaly}
+[g1i.t1.c2] 16.03.2026 4:30 | CTK 74/40 mmHg; MAP 51 mmHg; tętno „—”; SpO2 „—”; wentylacja „—”; FiO2 „—”; PEEP „—”; diureza „—”; wlew: noradrenalina 0,35 mcg/kg/min; Podpis piel. ${piel_3_inicjaly}
+[g1i.t1.c3] 16.03.2026 5:00 | CTK 78/44 mmHg; MAP 55 mmHg; tętno 140 ud./min; SpO2 88 %; wentylacja SIMV; FiO2 0,8; PEEP 10 cmH2O; diureza „—”; wlew: noradrenalina „—”; Podpis piel. ${piel_3_inicjaly}
+
+[g1i.li.ctk] NAJDŁUŻSZY ODSTĘP CTK: 30 min, między [g1i.t1.c1] 16.03.2026 4:00 i [g1i.t1.c2] 16.03.2026 4:30
+[g1i.li.ctk_srednie] NAJDŁUŻSZY ODSTĘP MAP: 30 min, między [g1i.t1.c1] 16.03.2026 4:00 i [g1i.t1.c2] 16.03.2026 4:30
+[g1i.li.tetno] NAJDŁUŻSZY ODSTĘP tętno: 60 min, między [g1i.t1.c1] 16.03.2026 4:00 i [g1i.t1.c3] 16.03.2026 5:00
+[g1i.li.spo2] NAJDŁUŻSZY ODSTĘP SpO2: 60 min, między [g1i.t1.c1] 16.03.2026 4:00 i [g1i.t1.c3] 16.03.2026 5:00
+[g1i.li.went_tryb] NAJDŁUŻSZY ODSTĘP wentylacja: 60 min, między [g1i.t1.c1] 16.03.2026 4:00 i [g1i.t1.c3] 16.03.2026 5:00
+[g1i.li.fio2] NAJDŁUŻSZY ODSTĘP FiO2: 60 min, między [g1i.t1.c1] 16.03.2026 4:00 i [g1i.t1.c3] 16.03.2026 5:00
+[g1i.li.peep] NAJDŁUŻSZY ODSTĘP PEEP: 60 min, między [g1i.t1.c1] 16.03.2026 4:00 i [g1i.t1.c3] 16.03.2026 5:00
+>>>

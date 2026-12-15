@@ -1,0 +1,27 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chirurgii Ogólnej
+KARTA ZLECEŃ LEKARSKICH
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Okres karty: 11.05.2026 10:45 - 12.05.2026 4:50
+
+Nr   | Zlecenie                                                                                                                           | Godz. podania            | Zlecono                            | Odstawiono                            | 11.05.2026                     | 12.05.2026
+Z-01 | Dieta: nic doustnie                                                                                                                | —                        | 11.05.2026 11:20 lek. ${lekarz_1}  | 11.05.2026 17:15 lek. ${chirurg_1}    | —                              | —
+Z-02 | Zgłębnik żołądkowy, odbarczenie żołądka                                                                                            | jednorazowo              | 11.05.2026 11:20 lek. ${lekarz_1}  | —                                     | 11:35 piel. ${piel_1}          | —
+Z-03 | NaCl 0,9% 1000 ml i.v. we wlewie 125 ml/h                                                                                          | jednorazowo              | 11.05.2026 11:20 lek. ${lekarz_1}  | —                                     | 11:40 piel. ${piel_1}          | —
+Z-04 | Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 4 h oraz NEWS2 przy każdym pomiarze (karta obserwacji)                              | —                        | 11.05.2026 11:20 lek. ${lekarz_1}  | 11.05.2026 13:50 lek. ${lekarz_1}     | —                              | —
+Z-05 | Drotaweryna 40 mg i.v. doraźnie przy bólu, max 3 x dz.                                                                             | doraźnie                 | 11.05.2026 11:20 lek. ${lekarz_1}  | 11.05.2026 13:50 lek. ${lekarz_1}     | 12:30 piel. ${piel_1}          | —
+Z-06 | Amlodypina 10 mg p.o. i perindopryl 8 mg p.o.: wstrzymać                                                                           | —                        | 11.05.2026 11:20 lek. ${lekarz_1}  | —                                     | —                              | —
+Z-07 | Przygotowanie do zabiegu: golenie pola operacyjnego                                                                                | jednorazowo              | 11.05.2026 11:20 lek. ${lekarz_1}  | —                                     | 13:30 piel. ${piel_1}          | —
+Z-08 | Dieta: nic doustnie do rana 12.05, następnie płyny małymi łykami                                                                   | —                        | 11.05.2026 17:15 lek. ${chirurg_1} | —                                     | —                              | —
+Z-09 | Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 1 h przez 4 h, następnie co 4 h, oraz NEWS2 przy każdym pomiarze (karta obserwacji) | —                        | 11.05.2026 17:15 lek. ${chirurg_1} | —                                     | —                              | —
+Z-10 | PWE 1000 ml i.v. we wlewie 100 ml/h                                                                                                | jednorazowo              | 11.05.2026 17:15 lek. ${chirurg_1} | —                                     | 18:05 piel. ${piel_1}          | —
+Z-11 | Paracetamol 1 g w 100 ml roztworu gotowego do stosowania i.v. we wlewie 15 min co 6 h                                              | 0:00, 6:00, 12:00, 18:00 | 11.05.2026 17:15 lek. ${chirurg_1} | —                                     | —; —; —; 18:05 piel. ${piel_1} | 0:05 piel. ${piel_2}; —; —; —
+Z-12 | Ketoprofen 100 mg w 100 ml 0,9% NaCl i.v. we wlewie 30 min co 12 h                                                                 | 8:00, 20:00              | 11.05.2026 17:15 lek. ${chirurg_1} | —                                     | —; 20:05 piel. ${piel_2}       | —
+Z-13 | Morfina 10 mg s.c. doraźnie przy bólu                                                                                              | doraźnie                 | 11.05.2026 17:15 lek. ${chirurg_1} | —                                     | 20:40 piel. ${piel_2}          | 0:50 piel. ${piel_2}
+Z-14 | Ondansetron 4 mg i.v. doraźnie przy nudnościach, max 3 x dz.                                                                       | doraźnie                 | 11.05.2026 17:15 lek. ${chirurg_1} | —                                     | —                              | —
+Z-15 | Enoksaparyna 40 mg s.c. 1 x dz.                                                                                                    | 22:00                    | 11.05.2026 17:15 lek. ${chirurg_1} | —                                     | 22:05 piel. ${piel_2}          | —
+Z-16 | Tlen przez wąsy donosowe 2 l/min                                                                                                   | —                        | 11.05.2026 17:15 lek. ${chirurg_1} | 11.05.2026 21:30 lek. ${lekarz_dyz_1} | —                              | —
+Z-17 | Cewnik Foleya, pomiar diurezy co 4 h                                                                                               | —                        | 11.05.2026 17:15 lek. ${chirurg_1} | —                                     | —                              | —
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:03, wydrukował: ${login_wydruku}

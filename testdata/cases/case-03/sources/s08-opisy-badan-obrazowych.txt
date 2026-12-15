@@ -1,0 +1,66 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Zakład Diagnostyki Obrazowej
+OPISY BADAŃ OBRAZOWYCH
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+TK JAMY BRZUSZNEJ I MIEDNICY Z KONTRASTEM
+Zlecający: SOR, lek. ${lekarz_sor_1}
+Pytanie kliniczne: bolesne, nieodprowadzalne uwypuklenie pępkowe, wymioty — uwięźnięcie przepukliny? niedrożność?
+Data i godzina wykonania badania: 11.05.2026 9:05
+Data i godzina opisu: 11.05.2026 9:40
+Opis:
+Badanie wykonane po dożylnym podaniu środka kontrastowego.
+Przepuklina pępkowa z wrotami szerokości ok. 3,5 cm.
+W worku przepuklinowym pętla jelita cienkiego; w worku płyn.
+Pętle jelita cienkiego proksymalnie od przepukliny poszerzone do 3,6 cm, z poziomami płynów.
+Ściana uwięźniętej pętli wzmacnia się prawidłowo po kontraście.
+Bez wolnego gazu w jamie otrzewnej.
+Wnioski:
+Uwięźnięta przepuklina pępkowa z pętlą jelita cienkiego, z cechami niedrożności; bez cech niedokrwienia ściany jelita.
+Zatwierdził: lek. ${radiolog_1}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_1}, 11.05.2026 9:40
+
+RTG KLATKI PIERSIOWEJ PRZYŁÓŻKOWE (AP)
+Zlecający: OAiIT, lek. ${anest_2}
+Pytanie kliniczne: stan po zatrzymaniu krążenia i intubacji — położenie rurki intubacyjnej, zmiany w płucach?
+Data i godzina wykonania badania: 12.05.2026 5:20
+Data i godzina opisu: 12.05.2026 5:45
+Opis:
+Badanie przyłóżkowe w pozycji leżącej, projekcja AP.
+Rurka intubacyjna w świetle tchawicy.
+Miąższ płucny bez zmian ogniskowych.
+Kąty przeponowo-żebrowe wolne.
+Wnioski:
+Koniec rurki intubacyjnej ok. 3 cm nad rozwidleniem tchawicy. Bez zmian ogniskowych w miąższu płuc. Bez odmy.
+Zatwierdził: lek. ${radiolog_2}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_2}, 12.05.2026 5:45
+
+TK GŁOWY BEZ KONTRASTU
+Zlecający: OAiIT, lek. ${anest_2}
+Pytanie kliniczne: stan po zatrzymaniu krążenia, nieprzytomny — zmiany ostre w obrębie mózgowia?
+Data i godzina wykonania badania: 12.05.2026 6:30
+Data i godzina opisu: 12.05.2026 7:05
+Opis:
+Badanie wykonane bez podania środka kontrastowego.
+Bez ognisk hiperdensyjnych w obrębie mózgowia.
+Granica istoty szarej i białej zachowana.
+Układ komorowy nieposzerzony, nieprzemieszczony. Przestrzenie płynowe przymózgowe prawidłowej szerokości.
+Struktury linii pośrodkowej nieprzemieszczone.
+Wnioski:
+Bez zmian ostrych w obrębie mózgowia; bez cech krwawienia wewnątrzczaszkowego.
+Zatwierdził: lek. ${radiolog_2}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_2}, 12.05.2026 7:05
+
+TK GŁOWY BEZ KONTRASTU — BADANIE KONTROLNE
+Zlecający: OAiIT, lek. ${anest_3}
+Pytanie kliniczne: stan po zatrzymaniu krążenia 12.05.2026, bez wybudzenia — badanie kontrolne.
+Data i godzina wykonania badania: 14.05.2026 11:20
+Data i godzina opisu: 14.05.2026 12:00
+Opis:
+Badanie wykonane bez podania środka kontrastowego, porównano z badaniem z 12.05.2026.
+Obecnie rozlany obrzęk mózgu obu półkul.
+Zatarta granica istoty szarej i białej w obu półkulach mózgu.
+Bruzdy mózgu i przestrzenie płynowe przymózgowe zwężone; układ komorowy wąski.
+Bez cech krwawienia wewnątrzczaszkowego.
+Wnioski:
+Rozlany obrzęk mózgu z zatarciem granicy istoty szarej i białej, zwężenie przestrzeni płynowych.
+Zatwierdził: lek. ${radiolog_1}, specjalista radiologii i diagnostyki obrazowej, PWZ ${pwz_radiolog_1}, 14.05.2026 12:00
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:07, wydrukował: ${login_wydruku}

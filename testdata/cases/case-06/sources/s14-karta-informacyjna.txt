@@ -1,0 +1,46 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+KARTA INFORMACYJNA Z LECZENIA SZPITALNEGO
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Historia choroby nr ${nr_historii}/2026
+Nr księgi głównej: ${nr_ksiegi_glownej}
+Adres: ${pacjent_adres}
+--------------------------------------------------------------------------
+Wiek: 66 lat
+Płeć: kobieta
+Tryb przyjęcia: nagły (SOR)
+Data i godzina przyjęcia: 09.09.2026 10:50
+Data i godzina zgonu: 12.09.2026 3:50
+Przebieg pobytu: SOR 09.09.2026; Oddział Chirurgii Ogólnej 09.09.2026 - 11.09.2026; OAiIT 11.09.2026 - 12.09.2026.
+
+Rozpoznanie kliniczne:
+Ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1).
+Zespół ciasnoty wewnątrzbrzusznej — stan po laparotomii odbarczającej (11.09.2026).
+Niewydolność wielonarządowa: zespół ostrej niewydolności oddechowej (J80), ostre uszkodzenie nerek (N17.9), wstrząs (R57.8).
+Kamica pęcherzyka żółciowego (K80.2).
+Nadciśnienie tętnicze (I10).
+Niedoczynność tarczycy (E03.9).
+Otyłość (E66.0).
+
+Przyczyny zgonu:
+a) przyczyna bezpośrednia: wstrząs oporny na leczenie z niewydolnością wielonarządową (R57.8), ok. 24 godzin
+b) przyczyna wtórna: zespół ogólnoustrojowej reakcji zapalnej pochodzenia niezakaźnego z niewydolnością narządów, z zespołem ciasnoty wewnątrzbrzusznej (R65.3), ok. 1,5 doby
+c) przyczyna wyjściowa: ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1), ok. 3 doby
+
+Wykonane procedury:
+88.76 USG jamy brzusznej (09.09.2026)
+87.44 RTG klatki piersiowej (10.09.2026)
+96.04 Intubacja dotchawicza (11.09.2026)
+96.781 Ciągła mechaniczna wentylacja trwająca mniej niż 96 godzin (11.09.2026 - 12.09.2026)
+88.01 TK jamy brzusznej (11.09.2026)
+54.19 Laparotomia odbarczająca (11.09.2026)
+39.95 Ciągła terapia nerkozastępcza (11.09.2026 - 12.09.2026)
+
+Epikryza:
+66-letnia pacjentka z kamicą pęcherzyka żółciowego, zakwalifikowaną w 03.2026 do planowej cholecystektomii laparoskopowej, z nadciśnieniem tętniczym, niedoczynnością tarczycy i otyłością, przyjęta 09.09.2026 w trybie nagłym przez SOR do Oddziału Chirurgii Ogólnej z powodu ostrego żółciopochodnego zapalenia trzustki (lipaza 3860 U/l; w USG kamica pęcherzyka żółciowego, przewód żółciowy wspólny 6 mm, powiększona trzustka). Bez cech zapalenia dróg żółciowych — bez wskazań do ECPW. Leczona zachowawczo: nawadnianie, leczenie przeciwbólowe, monitorowanie z oceną NEWS2. W dniu 10.09.2026 cechy ciężkiej postaci choroby (CRP 196 mg/l, hematokryt 49%, narastająca kreatynina); wieczorem pogorszenie z dusznością, włączono tlenoterapię. W nocy 10/11.09.2026 ostra niewydolność oddechowa; po konsultacji anestezjologicznej pacjentka przeniesiona 11.09.2026 do OAiIT. W OAiIT tlenoterapia wysokoprzepływowa, następnie intubacja i wentylacja mechaniczna; wstrząs leczony noradrenaliną. Wstrząs oceniono jako następstwo ciężkiego ostrego zapalenia trzustki, bez cech zakażenia (prokalcytonina 0,6 ng/ml); antybiotykoterapii nie stosowano. Narastające ciśnienie śródbrzuszne do 27 mmHg z bezmoczem — zespół ciasnoty wewnątrzbrzusznej; 11.09.2026 wykonano w trybie natychmiastowym laparotomię odbarczającą (ewakuowano ok. 2800 ml krwistego płynu, ogniska martwicy tkanki tłuszczowej) z czasowym zamknięciem powłok opatrunkiem podciśnieniowym. Z powodu ostrego uszkodzenia nerek z hiperkaliemią rozpoczęto ciągłą terapię nerkozastępczą. Wstrząs oporny na noradrenalinę, wazopresynę i hydrokortyzon, z narastającą kwasicą mleczanową i niewydolnością wielonarządową. W dniu 11.09.2026, po rozmowie z rodziną, dwóch specjalistów podjęło decyzję o nieeskalowaniu leczenia i niepodejmowaniu resuscytacji. Zgon nastąpił 12.09.2026.
+
+Sekcja zwłok: nie wykonano — decyzja lekarza kierującego OAiIT z 14.09.2026 (uzasadnienie w historii choroby); uwzględniono ustną prośbę męża.
+
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 14.09.2026 10:30
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 21.09.2026 10:18, wydrukował: ${login_wydruku}

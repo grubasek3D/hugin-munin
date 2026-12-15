@@ -1,0 +1,19 @@
+ŹRÓDŁO g2 | doc.karta_zlecen_lekarskich | record | grid-render-v1
+<<<
+[g2.L1] [SZPITAL — nazwa fikcyjna]                                   Strona 1 z 1
+[g2.L2] Oddział Chorób Wewnętrznych
+[g2.L3] KARTA ZLECEŃ LEKARSKICH
+[g2.L4] Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[g2.okres] Okres karty: 15.03.2026 8:00 - 16.03.2026 3:30
+[g2.t1.r1] Z-07 | Zlecenie: [skreślono: Ceftriakson 1 g i.v. 1 x dz. — powód: pomyłka w dawce; data: 15.03.2026 8:45; osoba: lek. ${lekarz_1}] Ceftriakson 2 g i.v. 1 x dz. | Godz. podania: 10:00 | Zlecono: 15.03.2026 8:40 lek. ${lekarz_1} | Odstawiono: „—” | 15.03.2026: (10:00) 10:05 piel. ${piel_1_inicjaly} | 16.03.2026: „—”
+[g2.t1.r2] Z-08 | Zlecenie: Paracetamol 1 g i.v. co 8 h | Godz. podania: 6:00, 14:00, 22:00 | Zlecono: 15.03.2026 8:40 lek. ${lekarz_1} | Odstawiono: „—” | 15.03.2026: e1 (6:00) „—”; e2 (14:00) 14:05 piel. ${piel_1_inicjaly}; e3 (22:00) „—” | 16.03.2026: „—”
+[g2.t1.r3] Z-09 | Zlecenie: Metamizol 1 g i.v. doraźnie przy temp. > 38,5 *C, max 3 x dz. | Godz. podania: doraźnie | Zlecono: 15.03.2026 8:40 lek. ${lekarz_1} | Odstawiono: „—” | 15.03.2026: 22:10 piel. ${piel_2_inicjaly} | 16.03.2026: „—”
+[g2.t1.r4] Z-12 | Zlecenie: NaCl 0,9% 1000 ml i.v. we wlewie szybkim | Godz. podania: jednorazowo | Zlecono: 16.03.2026 1:35 ustnie, wpisano 16.03.2026 4:05 lek. ${lekarz_dyzurny_1} | Odstawiono: „—” | 15.03.2026: „—” | 16.03.2026: 1:40 piel. ${piel_2_inicjaly}
+[g2.t1.r5] Z-13 | Zlecenie: Gazometria, mleczany, morfologia, CRP (cito) | Godz. podania: jednorazowo | Zlecono: 16.03.2026 1:35 lek. ${lekarz_dyzurny_1} | Odstawiono: „—” | 15.03.2026: „—” | 16.03.2026: „—”
+[g2.L13] --------------------------------------------------------------------------
+[g2.L14] Wydruk z systemu [nazwa fikcyjna] dnia 20.03.2026 10:12, wydrukował: ${login_wydruku}
+
+[g2.ne.t1r2.202603152200] SPRAWDZENIE not_executed: [g2.t1.r2] Z-08, należne 15.03.2026 22:00
+[g2.vo.t1r4.c3] SPRAWDZENIE verbal_order: [g2.t1.r4] Z-12, wpisano 150 min po zleceniu
+[g2.ne.t1r5.202603160135] SPRAWDZENIE not_executed: [g2.t1.r5] Z-13, należne 16.03.2026 1:35
+>>>

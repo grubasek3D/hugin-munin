@@ -1,0 +1,9 @@
+SZPITAL TESTOWY — Oddział Chorób Wewnętrznych
+Notatka pielęgniarska z dyżuru nocnego (dokument syntetyczny, do testów)
+
+Nr księgi głównej: ${record_number}
+Data i godzina: 2026-03-14, 02:40
+
+Pacjent, lat 74, zgłosił narastającą duszność. Saturacja 88% przy tlenoterapii 2 l/min, ciśnienie 95/60 mmHg, tętno 112/min.
+
+O 02:45 powiadomiono telefonicznie lekarza dyżurnego; zgłoszenie zapisano w systemie pod numerem ${event_id}. O 03:05 zwiększono przepływ tlenu do 4 l/min, saturacja 91%. Lekarz dyżurny przybył o 03:20 i zlecił gazometrię.

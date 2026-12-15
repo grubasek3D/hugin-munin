@@ -1,0 +1,43 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chirurgii Ogólnej
+WYNIKI KONSULTACJI
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+KONSULTACJA CHIRURGICZNA
+Zlecający: SOR, lek. ${lekarz_sor_1}
+Konsultujący: lek. ${chirurg_1}, Oddział Chirurgii Ogólnej
+Data i godzina zgłoszenia: 11.05.2026 9:20
+Data i godzina badania: 11.05.2026 9:50
+Pytanie: bolesna, nieodprowadzalna przepuklina pępkowa — kwalifikacja do leczenia chirurgicznego.
+Badanie: W okolicy pępka przepuklina ok. 6 x 5 cm, twarda, bolesna, nieodprowadzalna; skóra nad przepukliną bez zaczerwienienia.
+Brzuch wzdęty, perystaltyka wzmożona.
+TK jamy brzusznej i miednicy: uwięźnięta pętla jelita cienkiego w przepuklinie pępkowej, cechy niedrożności, ściana pętli bez cech niedokrwienia.
+Próba delikatnego odprowadzenia przepukliny — nieskuteczna.
+Rozpoznanie: Uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego.
+Kwalifikacja do pilnego leczenia operacyjnego. Przyjęcie do Oddziału Chirurgii Ogólnej.
+Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.05.2026 10:05
+
+KONSULTACJA ANESTEZJOLOGICZNA PRZEDOPERACYJNA
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${chirurg_1}
+Konsultujący: lek. ${anest_1}, Oddział Anestezjologii i Intensywnej Terapii
+Data i godzina zgłoszenia: 11.05.2026 10:30
+Data i godzina badania: 11.05.2026 11:40
+Pytanie: kwalifikacja do znieczulenia do pilnej operacji uwięźniętej przepukliny pępkowej.
+Konsultacja przy łóżku pacjenta.
+Wywiad: Obturacyjny bezdech senny (AHI 38/h w 2022 r.), CPAP w nocy — aparat w domu.
+Nadciśnienie tętnicze (amlodypina, perindopryl). Bez alergii. Nie pali od 10 lat. Wymioty w nocy, zgłębnik żołądkowy założony w oddziale.
+Badanie: Masa ciała 128 kg, wzrost 176 cm, BMI 41,3. CTK 152/90 mmHg, tętno 100/min, SpO2 94%.
+Mallampati III, obwód szyi 47 cm, rozwarcie ust 3,5 cm — przewidywana trudna intubacja.
+Skala STOP-Bang 7/8.
+Ryzyko aspiracji treści żołądkowej (niedrożność, zgłębnik żołądkowy).
+Ocena: ASA III E.
+Plan: znieczulenie ogólne, szybka indukcja, videolaryngoskop przygotowany.
+Zalecenia pooperacyjne:
+- ciągłe monitorowanie SpO2 przez pierwszą noc po zabiegu
+- CPAP w nocy (aparat własny pacjenta — rodzina dowiezie)
+- opioidy w najmniejszych skutecznych dawkach, w pierwszej kolejności analgezja nieopioidowa
+- pozycja półsiedząca
+Pacjent poinformowany o ryzyku znieczulenia; zgoda na znieczulenie podpisana 11:55.
+Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}, 11.05.2026 12:05
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:08, wydrukował: ${login_wydruku}

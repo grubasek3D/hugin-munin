@@ -1,0 +1,36 @@
+ZGODY I OŚWIADCZENIA PACJENTA
+[Transkrypcja karty papierowej]
+Szpital Testowy, Oddział Chirurgii Ogólnej
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+
+1. OŚWIADCZENIE PACJENTA
+o upoważnieniu do uzyskiwania informacji o stanie zdrowia i do dokumentacji medycznej
+Data: 09.02.2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[X] upoważniam do uzyskiwania informacji o moim stanie zdrowia i o udzielonych mi świadczeniach zdrowotnych: ${osoba_bliska_1}, córka, tel. ${osoba_bliska_1_telefon}
+[X] upoważniam do uzyskiwania dokumentacji medycznej: ${osoba_bliska_1}, córka
+[ ] nie upoważniam nikogo
+Oświadczenie składam na podstawie ustawy o prawach pacjenta i Rzeczniku Praw Pacjenta. Upoważnienie mogę w każdej chwili zmienić lub odwołać.
+[podpis pacjenta]
+Przyjęła: piel. ${piel_4} [podpis]
+
+2. ZGODA NA ZABIEG OPERACYJNY
+Data: 10.02.2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Rozpoznanie: niedrożność mechaniczna jelita cienkiego
+Rodzaj zabiegu: laparotomia, w razie potrzeby resekcja jelita
+Oświadczam, że zostałem(-am) poinformowany(-a) przez lekarza o rozpoznaniu, celu i przebiegu zabiegu, o możliwych powikłaniach (m.in. krwawienie, zakażenie rany, nieszczelność zespolenia, konieczność ponownej operacji, zgon) oraz o innych metodach leczenia. Zostałem(-am) poinformowany(-a), że w trakcie operacji zakres zabiegu może zostać rozszerzony, jeżeli będzie to konieczne dla ratowania mojego życia lub zdrowia. Miałem(-am) możliwość zadawania pytań i otrzymałem(-am) zrozumiałe odpowiedzi.
+[X] wyrażam zgodę na wykonanie zabiegu operacyjnego
+[ ] nie wyrażam zgody
+[podpis pacjenta]
+Lekarz informujący: [pieczątka: lek. ${lekarz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_1}] [podpis]
+
+3. ZGODA NA ZNIECZULENIE
+Data: 10.02.2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Rodzaj znieczulenia: znieczulenie ogólne
+Oświadczam, że zostałem(-am) poinformowany(-a) o rodzaju znieczulenia, sposobie jego przeprowadzenia i możliwych powikłaniach (m.in. zachłyśnięcie, zaburzenia oddychania i krążenia, reakcja na leki, uszkodzenie zębów). Wiem, że w razie potrzeby rodzaj znieczulenia może zostać zmieniony. Zostałem(-am) poinformowany(-a) o zasadach postępowania po znieczuleniu i o konieczności pozostania na czczo. Miałem(-am) możliwość zadawania pytań i otrzymałem(-am) zrozumiałe odpowiedzi.
+[X] wyrażam zgodę na znieczulenie
+[ ] nie wyrażam zgody
+[podpis pacjenta]
+Lekarz anestezjolog: [pieczątka: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}] [podpis]

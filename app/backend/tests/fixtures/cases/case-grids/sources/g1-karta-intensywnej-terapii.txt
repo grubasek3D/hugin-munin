@@ -1,0 +1,16 @@
+KARTA INTENSYWNEJ TERAPII — OAiIT                            Strona 1 z 1
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Okres karty: 16.03.2026 3:45 - 16.03.2026 5:12
+Zlecona częstość pomiarów: CTK, MAP, tętno, SpO2 co 1 h od 16.03.2026 4:00
+
+Data i godz.                     | 16.03.2026 4:00          | 16.03.2026 4:30          | 16.03.2026 5:00
+CTK [mmHg]                       | 82/48                    | 74/40                    | 78/44
+MAP [mmHg]                       | 59                       | 51                       | 55
+tętno [ud./min]                  | 132                      | —                        | 140
+SpO2 [%]                         | 91                       | —                        | 88
+wentylacja                       | SIMV                     | —                        | SIMV
+FiO2                             | 0,6                      | —                        | 0,8
+PEEP [cmH2O]                     | 8                        | —                        | 10
+diureza [ml]                     | 15                       | —                        | —
+wlew: noradrenalina [mcg/kg/min] | 0,2                      | 0,35                     | —
+Podpis                           | piel. ${piel_3_inicjaly} | piel. ${piel_3_inicjaly} | piel. ${piel_3_inicjaly}

@@ -1,0 +1,37 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chorób Wewnętrznych
+WYNIK KONSULTACJI
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+KONSULTACJA CHIRURGICZNA
+Zlecający: lek. ${lekarz_dyz_3}, Oddział Chorób Wewnętrznych (telefonicznie)
+Konsultujący: lek. ${chirurg_dyz}, Oddział Chirurgii Ogólnej
+Prośba o konsultację: 09.03.2026 0:40
+Data i godzina badania: 09.03.2026 1:30
+Pytanie: podejrzenie martwiczego zapalenia powięzi podudzia lewego — kwalifikacja do leczenia chirurgicznego.
+Wywiad: pacjentka z cukrzycą typu 2 i otyłością, w Oddziale Chorób Wewnętrznych leczona z rozpoznaniem róży podudzia lewego.
+Badanie: Pacjentka przytomna, spocona, w kontakcie logicznym.
+Podudzie lewe i dolna 1/3 uda lewego — skóra sinofioletowa, pęcherze z treścią krwistą, trzeszczenia podskórne.
+Bolesność nieproporcjonalna do zmian skórnych, miejscami znieczulica skóry.
+Rozpoznanie: Martwicze zapalenie powięzi podudzia lewego. Wstrząs septyczny.
+Kwalifikacja do pilnego leczenia operacyjnego (nacięcie, wycięcie tkanek martwiczych, fasciotomia) po stabilizacji hemodynamicznej i konsultacji anestezjologicznej.
+Zatwierdził: lek. ${chirurg_dyz}, PWZ ${pwz_chirurg_dyz}, 09.03.2026 1:55
+
+KONSULTACJA ANESTEZJOLOGICZNA
+Zlecający: lek. ${lekarz_dyz_3}, Oddział Chorób Wewnętrznych (tel. 333)
+Konsultujący: lek. ${anest_1}, Oddział Anestezjologii i Intensywnej Terapii
+Prośba o konsultację: 09.03.2026 0:50
+Data i godzina badania: 09.03.2026 3:40
+Pytanie: kwalifikacja do znieczulenia i do leczenia w OAiIT.
+Wywiad: cukrzyca typu 2 leczona insuliną, nadciśnienie tętnicze, otyłość (masa ciała 96 kg, wzrost 160 cm). Bez alergii. Dieta ścisła.
+Badanie: Przytomna, w kontakcie logicznym. CTK 94/56 mmHg, tętno 122/min, SpO2 95% przy tlenie 4 l/min.
+Drogi oddechowe bez cech trudnej intubacji.
+Wyniki: mleczany 4,8 mmol/l; PLT 88 K/µl, INR 1,6; kreatynina 2,62 mg/dl.
+Ocena: Wstrząs septyczny w przebiegu martwiczego zapalenia powięzi podudzia lewego. ASA IV E.
+Zakwalifikowano do leczenia w OAiIT po zabiegu operacyjnym.
+W OAiIT brak wolnego stanowiska (6/6).
+Termin zabiegu do ustalenia z blokiem operacyjnym.
+Zalecenia: kontynuacja płynoterapii, pomiary co 1 h, przygotowanie do znieczulenia ogólnego.
+Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}, 09.03.2026 4:05
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 25.03.2026 9:12, wydrukował: ${login_wydruku}

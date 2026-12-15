@@ -1,0 +1,34 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Blok Operacyjny, sala 1
+PROTOKÓŁ OPERACYJNY
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Data zabiegu: 11.09.2026
+Rozpoczęcie: 10:48     Zakończenie: 11:32
+Tryb: natychmiastowy
+Oddział kierujący: Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+Operator: lek. ${chirurg_1}, specjalista chirurgii ogólnej
+Asysta: lek. ${lekarz_1}
+Instrumentariuszka: ${instr_1}
+Anestezjolog: lek. ${anest_2}
+Pielęgniarka anestezjologiczna: ${piel_anest_1}
+Rodzaj znieczulenia: ogólne dotchawicze
+
+Rozpoznanie przedoperacyjne: Zespół ciasnoty wewnątrzbrzusznej w przebiegu ciężkiego ostrego żółciopochodnego zapalenia trzustki.
+Rozpoznanie pooperacyjne: Zespół ciasnoty wewnątrzbrzusznej. Ciężkie martwicze ostre zapalenie trzustki.
+Rodzaj operacji: Laparotomia odbarczająca; czasowe zamknięcie powłok opatrunkiem podciśnieniowym (ICD-9: 54.19).
+Wskazania: ciśnienie śródbrzuszne 27 mmHg z bezmoczem i narastającym ciśnieniem w drogach oddechowych.
+
+Przebieg operacji:
+W ułożeniu na plecach, po odkażeniu i obłożeniu pola operacyjnego, cięcie pośrodkowe od wyrostka mieczykowatego do poniżej pępka. Po otwarciu otrzewnej ewakuowano ok. 2800 ml krwistego płynu. Ogniska martwicy tkanki tłuszczowej w sieci większej i krezce okrężnicy poprzecznej. Okolica trzustki obrzęknięta, ciemna. Torby sieciowej nie otwierano; okolicy trzustki nie preparowano. Jelita obrzęknięte, żywotne, bez cech niedokrwienia. Hemostaza. Liczba gazików i narzędzi zgodna. Powłoki pozostawiono otwarte — opatrunek podciśnieniowy (-100 mmHg). Ciśnienie śródbrzuszne po zabiegu 11 mmHg.
+
+Utrata krwi: ok. 100 ml.
+Profilaktyka antybiotykowa: cefazolina 2 g i.v. przed nacięciem skóry (karta przebiegu znieczulenia).
+Materiału do badania histopatologicznego nie pobierano. Płyn otrzewnowy na posiew.
+Okołooperacyjnej karty kontrolnej nie wypełniano — zabieg w trybie natychmiastowym.
+Zabieg bez zgody pacjentki — art. 34 ust. 7 ustawy o zawodach lekarza i lekarza dentysty; opinia drugiego lekarza w wyniku konsultacji z 11.09.2026 (9:40).
+Zalecenia: dalsze leczenie w OAiIT; kontrola ciśnienia śródbrzusznego co 4 h; zmiana opatrunku podciśnieniowego za 48-72 h.
+
+Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.09.2026 12:15
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 21.09.2026 10:14, wydrukował: ${login_wydruku}

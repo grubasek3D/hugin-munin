@@ -1,0 +1,213 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Laboratorium
+WYNIKI BADAŃ LABORATORYJNYCH
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (1 z 9)
+Zlecający: SOR, lek. ${lekarz_sor_1}
+Tryb: pilny
+Materiał: krew żylna
+Pobrano: 09.09.2026 8:45
+Przyjęto: 09.09.2026 8:52
+Wykonano: 09.09.2026 9:10
+Morfologia krwi:
+WBC 16,4 K/µl H (4,0 - 10,0)
+Hb 14,1 g/dl (12,0 - 16,0)
+Hct 46% (37 - 47)
+PLT 286 K/µl (150 - 400)
+Badania biochemiczne:
+Lipaza 3860 U/l H (13 - 60)
+Amylaza 2140 U/l H (28 - 100)
+CRP 38,0 mg/l H (0,0 - 5,0)
+Glukoza 182 mg/dl H (70 - 99)
+Kreatynina 1,02 mg/dl (0,50 - 1,10)
+Mocznik 42 mg/dl (17 - 43)
+Na 139 mmol/l (135 - 145)
+K 4,1 mmol/l (3,5 - 5,1)
+Wapń całkowity 2,24 mmol/l (2,15 - 2,55)
+Bilirubina całkowita 1,6 mg/dl H (0,3 - 1,2)
+ALT 184 U/l H (0 - 35)
+AST 162 U/l H (0 - 35)
+ALP 168 U/l H (35 - 105)
+GGTP 310 U/l H (0 - 40)
+LDH 410 U/l H (0 - 247)
+Mleczany 2,1 mmol/l (0,5 - 2,2)
+Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 09.09.2026 9:20
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (2 z 9)
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_1}
+Tryb: rutynowy
+Materiał: krew żylna
+Pobrano: 10.09.2026 6:10
+Przyjęto: 10.09.2026 6:20
+Wykonano: 10.09.2026 6:45
+Morfologia krwi:
+WBC 18,2 K/µl H (4,0 - 10,0)
+Hb 14,8 g/dl (12,0 - 16,0)
+Hct 49% H (37 - 47)
+PLT 241 K/µl (150 - 400)
+Badania biochemiczne:
+CRP 196,0 mg/l H (0,0 - 5,0)
+Kreatynina 1,38 mg/dl H (0,50 - 1,10)
+Mocznik 64 mg/dl H (17 - 43)
+Na 137 mmol/l (135 - 145)
+K 4,4 mmol/l (3,5 - 5,1)
+Wapń całkowity 1,96 mmol/l L (2,15 - 2,55)
+Albumina 3,1 g/dl L (3,5 - 5,2)
+Glukoza 188 mg/dl H (70 - 99)
+Bilirubina całkowita 1,3 mg/dl H (0,3 - 1,2)
+ALT 142 U/l H (0 - 35)
+Lipaza 2960 U/l H (13 - 60)
+LDH 520 U/l H (0 - 247)
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 10.09.2026 7:05
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (3 z 9)
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_1}
+Tryb: pilny
+Materiał: krew żylna
+Pobrano: 10.09.2026 14:10
+Przyjęto: 10.09.2026 14:18
+Wykonano: 10.09.2026 14:28
+Morfologia krwi:
+WBC 19,1 K/µl H (4,0 - 10,0)
+Hct 47% (37 - 47)
+Badania biochemiczne:
+Kreatynina 1,62 mg/dl H (0,50 - 1,10)
+Mocznik 78 mg/dl H (17 - 43)
+Na 136 mmol/l (135 - 145)
+K 4,6 mmol/l (3,5 - 5,1)
+Wapń całkowity 1,88 mmol/l L (2,15 - 2,55)
+Glukoza 196 mg/dl H (70 - 99)
+Mleczany 2,4 mmol/l H (0,5 - 2,2)
+Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 10.09.2026 14:35
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (4 z 9)
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_1}
+Tryb: cito
+Materiał: krew tętnicza
+Tlenoterapia: 2 l/min przez wąsy donosowe
+Pobrano: 10.09.2026 18:40
+Przyjęto: 10.09.2026 18:46
+Wykonano: 10.09.2026 18:49
+Gazometria krwi tętniczej:
+pH 7,38 (7,35 - 7,45)
+pCO2 32 mmHg L (35 - 45)
+pO2 66 mmHg L (75 - 100)
+HCO3 18,9 mmol/l L (22 - 26)
+BE -5,0 mmol/l L (-2 - +2)
+SaO2 93% L (95 - 99)
+Mleczany 2,6 mmol/l H (0,5 - 2,2)
+Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 10.09.2026 18:55
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (5 z 9)
+Zlecający: Oddział Chirurgii Ogólnej, lek. ${lekarz_dyz_1}
+Tryb: cito
+Materiał: krew tętnicza
+Tlenoterapia: 15 l/min przez maskę z rezerwuarem
+Pobrano: 11.09.2026 0:25
+Przyjęto: 11.09.2026 0:31
+Wykonano: 11.09.2026 0:34
+Gazometria krwi tętniczej:
+pH 7,30 L (7,35 - 7,45)
+pCO2 34 mmHg L (35 - 45)
+pO2 58 mmHg L (75 - 100)
+HCO3 16,4 mmol/l L (22 - 26)
+BE -9,0 mmol/l L (-2 - +2)
+SaO2 90% L (95 - 99)
+Mleczany 3,4 mmol/l H (0,5 - 2,2)
+K 4,9 mmol/l (3,5 - 5,1)
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 11.09.2026 0:41
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (6 z 9)
+Zlecający: OAiIT, lek. ${anest_1}
+Tryb: cito
+Materiał: krew żylna
+Pobrano: 11.09.2026 2:10
+Przyjęto: 11.09.2026 2:18
+Wykonano: 11.09.2026 2:40
+Morfologia krwi:
+WBC 21,4 K/µl H (4,0 - 10,0)
+Hb 13,6 g/dl (12,0 - 16,0)
+Hct 44% (37 - 47)
+PLT 168 K/µl (150 - 400)
+Badania biochemiczne:
+CRP 284,0 mg/l H (0,0 - 5,0)
+Prokalcytonina 0,6 ng/ml H (0,0 - 0,5)
+Kreatynina 1,94 mg/dl H (0,50 - 1,10)
+Mocznik 92 mg/dl H (17 - 43)
+Na 135 mmol/l (135 - 145)
+K 5,0 mmol/l (3,5 - 5,1)
+Wapń całkowity 1,74 mmol/l L (2,15 - 2,55)
+Glukoza 214 mg/dl H (70 - 99)
+Bilirubina całkowita 1,4 mg/dl H (0,3 - 1,2)
+Mleczany 3,6 mmol/l H (0,5 - 2,2)
+Układ krzepnięcia:
+INR 1,4 H (0,8 - 1,2)
+APTT 38 s H (25 - 36)
+Fibrynogen 5,8 g/l H (2,0 - 4,0)
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 11.09.2026 2:52
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (7 z 9)
+Zlecający: OAiIT, lek. ${anest_1}
+Tryb: rutynowy
+Materiał: krew tętnicza
+Wentylacja mechaniczna: FiO2 0,8, PEEP 12 cmH2O
+Pobrano: 11.09.2026 6:00
+Przyjęto: 11.09.2026 6:08
+Wykonano: 11.09.2026 6:30
+Gazometria krwi tętniczej:
+pH 7,22 L (7,35 - 7,45)
+pCO2 46 mmHg H (35 - 45)
+pO2 64 mmHg L (75 - 100)
+HCO3 18,4 mmol/l L (22 - 26)
+BE -8,6 mmol/l L (-2 - +2)
+Mleczany 4,2 mmol/l H (0,5 - 2,2)
+Badania biochemiczne:
+Kreatynina 2,46 mg/dl H (0,50 - 1,10)
+Mocznik 108 mg/dl H (17 - 43)
+K 5,6 mmol/l H (3,5 - 5,1)
+Wapń całkowity 1,68 mmol/l L (2,15 - 2,55)
+Morfologia krwi:
+Hct 41% (37 - 47)
+PLT 142 K/µl L (150 - 400)
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 11.09.2026 6:42
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (8 z 9)
+Zlecający: OAiIT, lek. ${anest_2}
+Tryb: cito
+Materiał: krew tętnicza
+Pobrano: 11.09.2026 13:50
+Przyjęto: 11.09.2026 13:56
+Wykonano: 11.09.2026 14:05
+Gazometria krwi tętniczej:
+pH 7,18 L (7,35 - 7,45)
+Mleczany 5,1 mmol/l H (0,5 - 2,2)
+Badania biochemiczne:
+K 6,2 mmol/l H (3,5 - 5,1)
+Kreatynina 2,88 mg/dl H (0,50 - 1,10)
+Mocznik 124 mg/dl H (17 - 43)
+Wapń całkowity 1,62 mmol/l L (2,15 - 2,55)
+Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 11.09.2026 14:12
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (9 z 9)
+Zlecający: OAiIT, lek. ${anest_3}
+Tryb: cito
+Materiał: krew tętnicza
+Pobrano: 11.09.2026 19:00
+Przyjęto: 11.09.2026 19:08
+Wykonano: 11.09.2026 19:25
+Gazometria krwi tętniczej:
+pH 7,09 L (7,35 - 7,45)
+Mleczany 8,4 mmol/l H (0,5 - 2,2)
+Morfologia krwi:
+Hct 38% (37 - 47)
+PLT 96 K/µl L (150 - 400)
+Badania biochemiczne:
+K 5,2 mmol/l H (3,5 - 5,1)
+Układ krzepnięcia:
+INR 1,9 H (0,8 - 1,2)
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 11.09.2026 19:40
+
+H - wynik powyżej zakresu referencyjnego; L - wynik poniżej zakresu referencyjnego.
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 21.09.2026 10:11, wydrukował: ${login_wydruku}

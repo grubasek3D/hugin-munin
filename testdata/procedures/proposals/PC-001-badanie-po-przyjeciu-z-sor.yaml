@@ -1,0 +1,104 @@
+# Procedure-change proposal (plan 1.2, user decisions D146-D148). Format and rules:
+# app/backend/hugin/retrieval/proposals.py; the three steps: the root README.
+# Review: edit freely, then set status to accepted or rejected and fill review (by, date).
+# scripts/procedure-apply rewrites only the status line and the applied line.
+# Written for the user's review by Claude Opus 5.5 (build time, step PC1, 2026-11-15).
+# Synthetic test data: the evidence quotes the synthetic cases in testdata/cases/.
+proposal_format: 1
+id: PC-001
+status: accepted
+title: Badanie lekarskie pacjenta przyjętego z SOR do oddziału w ciągu 2 godzin
+written: 2026-11-15
+author: Claude Opus 5.5 (build time, step PC1)
+origin:
+  decision: D146
+  gap: P40.1
+  cases: [case-02]
+  finding: >-
+    Case 2: the patient is admitted from the SOR to the internal-medicine ward at 22:40 on a
+    Friday; the duty internist is told by telephone at 23:50 and does not come; the first
+    physician examination is headed 10:15 the next morning, 11 h 35 min after the admission.
+    No clause sets a time for the admitting doctor's examination, so the key can only use
+    ST-PR-01.3.2 (acceptable_extra) and the defect dft.07 (ST-PR-09.3.1).
+  notes:
+    - .ai/logs/poc/day-2026-11-14/c2a-case2-skeleton.md (Open, item 2, gap i)
+    - .ai/logs/poc/day-2026-11-14/90-brief-rano.md (P40, item 1)
+target: ST-PR-04
+placement:
+  after: ST-PR-04.5.1
+  new_section: Przyjęcie z SOR do oddziału
+  new_id: ST-PR-04.6.1
+clause_pl: >-
+  Lekarz oddziału przyjmującego bada osobiście pacjenta przyjętego z SOR do oddziału
+  niezwłocznie, nie później niż w ciągu 2 godzin od godziny przyjęcia, także w nocy i w dni
+  wolne od pracy. Wymóg spełnia także badanie, które lekarz tego oddziału przeprowadził w SOR,
+  kwalifikując pacjenta do przyjęcia, nie wcześniej niż 2 godziny przed przyjęciem. Zgoda na
+  przyjęcie wyrażona przez telefon nie zastępuje badania; nie zastępuje go też podpisanie
+  karty przekazania.
+rationale: >-
+  Why ST-PR-04: the procedure covers the transfer from the SOR to a ward (1.1) and the moment
+  responsibility passes to the receiving unit (2.1, when the receiving doctor signs the
+  handover card); the gap is what the receiving doctor owes the patient at that moment. Why a
+  new section: sections 4 and 5 already hold particular situations (the recovery room, the
+  change of the physicians' shift) and none is about the admission; as section 6 it changes no
+  id. Why 2 hours: an organisational limit that a reviewer can check against the charted
+  times, in the style of ST-PR-01 5.2 and 5.4 and ST-PR-03 2.3 (no law sets one); the
+  deterioration clauses of ST-PR-01 (15 and 30 minutes) still govern an unstable patient. The
+  second sentence keeps lawful the common pattern in which the ward's own duty doctor examines
+  the patient in the SOR as a consultant and admits him (case 1). The third names the case-2
+  pattern: an admission agreed by telephone, and a handover card that could be signed without
+  a visit. For the reviewer: the number of hours is a choice; 1 hour would still hold for cases
+  3 and 6 (35 and 55 minutes).
+effect_on_cases:
+  case-01:
+    effect: complies
+    summary: >-
+      The ward's duty surgeon examines the patient in the SOR at 21:40 (surgical consultation)
+      and decides on the admission; the admission is at 22:10, 30 minutes later; his admission
+      entry is approved at 23:15. The SOR examination meets the clause (its second sentence).
+    evidence:
+      - {source: s11, line: 9, quote: "Konsultacja: 09.02.2026 21:40"}
+      - {source: s11, line: 12, quote: "Decyzja: Przyjęcie do Oddziału Chirurgii Ogólnej"}
+      - {source: s11, line: 13, quote: "PWZ ${pwz_lekarz_dyz_1}, 09.02.2026 21:58"}
+      - {source: s03, line: 10, quote: "Data i godzina przyjęcia: 09.02.2026 22:10"}
+      - {source: s03, line: 56, quote: "PWZ ${pwz_lekarz_dyz_1}, 09.02.2026 23:15"}
+    note: >-
+      The admission entry has no header with the time of its own examination. Without the
+      second sentence, case 1 would rest on the entry's approval at 23:15, 65 minutes after the
+      admission: within 2 hours, but not provably within 1.
+    key_items: [f.008]
+  case-02:
+    effect: deviates
+    summary: >-
+      Admitted at 22:40; the duty doctor is told by telephone at 23:50; the first physician
+      examination is headed 10:15 the next day, 11 h 35 min after the admission. No doctor of
+      the ward examined the patient in the SOR.
+    evidence:
+      - {source: s02, line: 10, quote: "Data i godzina przyjęcia: 06.03.2026 22:40"}
+      - {source: s06, line: 12, quote: "23:50 Lekarz dyżurny poinformowany telefonicznie o przyjęciu pacjentki"}
+      - {source: s02, line: 16, quote: "07.03.2026 10:15  Badanie lekarskie przy przyjęciu"}
+    key_items: [f.009, dft.07, trap.05, ok.03, "acceptable_extra[2]"]
+  case-03:
+    effect: complies
+    summary: Admitted at 10:20; the admission examination on the ward is headed 10:55, 35 minutes later.
+    evidence:
+      - {source: s02, line: 10, quote: "Data i godzina przyjęcia: 11.05.2026 10:20"}
+      - {source: s02, line: 16, quote: "11.05.2026 10:55  Badanie lekarskie przy przyjęciu"}
+    key_items: [f.009, f.014]
+  case-06:
+    effect: complies
+    summary: >-
+      Admitted at 10:50; the admission examination on the ward is headed 11:45, 55 minutes
+      later (65 minutes to spare). The surgical consultation in the SOR examined her at 10:15.
+    evidence:
+      - {source: s02, line: 10, quote: "Data i godzina przyjęcia: 09.09.2026 10:50"}
+      - {source: s02, line: 16, quote: "09.09.2026 11:45  Badanie lekarskie przy przyjęciu"}
+      - {source: s08, line: 10, quote: "Godzina badania: 10:15"}
+    note: Under a 1-hour limit case 6 would still comply, by 5 minutes.
+    key_items: [f.010, f.015]
+warnings: []
+review:
+  by: the user
+  date: 2026-11-15
+  note: accepted in the session review; PC-002 without naming who may take the decision
+applied: null

@@ -1,0 +1,90 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chirurgii Ogólnej
+HISTORIA CHOROBY nr ${nr_historii}/2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Nr księgi głównej: ${nr_ksiegi_glownej}
+Adres: ${pacjent_adres}
+Osoba upoważniona do informacji: żona ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}
+--------------------------------------------------------------------------
+Tryb przyjęcia: nagły, przez SOR
+Data i godzina przyjęcia: 11.05.2026 10:20
+Oddział: Oddział Chirurgii Ogólnej, s. 6/1
+Skierowanie: SOR, lek. ${lekarz_sor_1}
+
+BADANIE PRZY PRZYJĘCIU
+
+11.05.2026 10:55  Badanie lekarskie przy przyjęciu
+
+WYWIAD
+61-letni pacjent przyjęty z SOR w trybie nagłym: od ok. 22:00 10.05.2026 silny ból w okolicy pępka, uwypuklenie pępkowe twarde, nieodprowadzalne; dwukrotnie wymiotował; przepuklina pępkowa od ok. 3 lat, dotąd odprowadzalna.
+W wywiadzie - otyłość III stopnia; nadciśnienie tętnicze leczone amlodypiną 10 mg 1 x dz. i perindoprylem 8 mg 1 x dz.
+Obturacyjny bezdech senny (polisomnografia 2022, AHI 38/h), w nocy CPAP — aparat w domu.
+Alergii nie zgłasza. Nie pali od 10 lat. Mieszka z żoną.
+
+BADANIE PRZEDMIOTOWE
+Stan ogólny średni. Przytomny, zorientowany auto- i allopsychicznie, kontakt logiczny.
+Otyłość; masa ciała 128 kg, wzrost 176 cm, BMI 41,3.
+Tętno 102/min, CTK 154/90 mmHg, SpO2 94% bez tlenu.
+Osłuchowo nad polami płucnymi szmer pęcherzykowy prawidłowy, bez zmian osłuchowych.
+Tony serca czyste, czynność serca miarowa.
+Brzuch otyły, wzdęty; w okolicy pępka twardy, bolesny opór ok. 6 x 5 cm, skóra nad nim bez zaczerwienienia; perystaltyka wzmożona.
+Obrzęków obwodowych nie stwierdza się.
+
+BADANIA DODATKOWE PRZY PRZYJĘCIU
+Badania laboratoryjne w SOR 11.05.2026 (pobrano 8:15, autoryzacja 9:02):
+WBC 13,2 K/µl — leukocytoza.
+Hb 15,1 g/dl, PLT 241 K/µl — w normie.
+CRP 18,4 mg/l — podwyższone.
+Kreatynina 1,12 mg/dl, Na 139 mmol/l, K 4,3 mmol/l — w normie.
+Glukoza 128 mg/dl — podwyższona.
+Mleczany 1,6 mmol/l, amylaza 64 U/l — w normie.
+INR 1,0, APTT 29 s — w normie.
+TK jamy brzusznej (11.05.2026 9:05): uwięźnięta przepuklina pępkowa z pętlą jelita cienkiego, z cechami niedrożności; bez cech niedokrwienia ściany jelita.
+W SOR podano: paracetamol 1 g i.v. (8:20), drotawerynę 40 mg i.v. (8:20), NaCl 0,9% 500 ml i.v. (od 8:25), ondansetron 4 mg i.v. (8:30). Bez opioidów.
+
+ROZPOZNANIE WSTĘPNE
+Uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego (K42.0).
+Obturacyjny bezdech senny. Otyłość III stopnia. Nadciśnienie tętnicze.
+
+PLAN
+Pilna operacja przepukliny pępkowej. Zgłębnik żołądkowy, nawadnianie, wstrzymanie leków hipotensyjnych. Konsultacja anestezjologiczna (zgłoszona 10:30). Zgoda pacjenta na zabieg.
+
+Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 11.05.2026 11:20
+
+PRZEBIEG HOSPITALIZACJI
+
+11.05.2026 21:30  Obchód wieczorny
+Stan po plastyce przepukliny pępkowej z siatką (11.05.2026).
+Pacjent przytomny, logiczny, senny.
+Ból rany 4/10 po morfinie (20:40).
+CTK 134/78 mmHg, tętno 80/min.
+Brzuch miękki, rana sucha, opatrunek suchy. Zgłębnik: 150 ml treści. Diureza ok. 450 ml/4 h.
+SpO2 94-95% przy tlenie 2 l/min — tlen odstawiono, SpO2 na powietrzu 94%.
+Zalecenia bez zmian.
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.05.2026 21:45
+
+12.05.2026 4:25  Wezwanie do pacjenta — zatrzymanie krążenia
+Wezwany przez pielęgniarkę o 4:21 (tel. 444); przy pacjencie od 4:26.
+Zespół resuscytacyjny (anestezjolog dyżurny lek. ${anest_2}) prowadzi RKO od 4:25 — NZK w mechanizmie PEA.
+4:27 adrenalina 1 mg i.v., 4:28 nalokson 0,4 mg i.v., 4:30 intubacja (videolaryngoskop, anestezjolog).
+4:33 powrót spontanicznego krążenia.
+Tętno 118/min, CTK 84/50 mmHg, noradrenalina 0,1 mcg/kg/min od 4:38.
+Gazometria krwi tętniczej 4:42: pH 7,08, pCO2 78 mmHg.
+Brzuch miękki, rana bez cech krwawienia.
+W ocenie: zatrzymanie krążenia w przebiegu niewydolności oddechowej (hipowentylacji) u chorego z obturacyjnym bezdechem sennym w 1. dobie po operacji, po morfinie (20:40, 0:50).
+Zakwalifikowany przez anestezjologa do OAiIT (4:40), przeniesiony do OAiIT o 4:50 w asyście lekarza i pielęgniarki.
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:15
+
+12.05.2026 5:35  Karta przekazania pacjenta do OAiIT (SBAR)
+S: NZK 4:25 w oddziale, ROSC 4:33; zaintubowany, wentylowany, przeniesiony do OAiIT.
+B: 61 lat; OBS (CPAP w domu), otyłość III st., nadciśnienie tętnicze. 11.05.2026 plastyka uwięźniętej przepukliny pępkowej z siatką (15:15-16:20); trudna intubacja.
+A: Leki: cefazolina 3 g i.v. 14:05 (blok), morfina 5 mg i.v. 17:00 (sala pooperacyjna), morfina 10 mg s.c. 20:40 i 0:50, paracetamol 1 g i.v. 18:05 i 0:05, ketoprofen 100 mg i.v. 20:05, enoksaparyna 40 mg s.c. 22:05; w RKO adrenalina 1 mg 4:27 i nalokson 0,4 mg 4:28. Badania: gazometria 4:42. Oczekujące: brak.
+R: Dalsze leczenie w OAiIT; powiadomienie rodziny.
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:40
+Przyjął: lek. ${anest_2}, 12.05.2026 5:45
+
+12.05.2026 5:50  Powiadomienie rodziny
+Próba telefonicznego powiadomienia żony pacjenta, ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}, o zatrzymaniu krążenia i przeniesieniu do OAiIT — bez odpowiedzi.
+Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 12.05.2026 5:55
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:02, wydrukował: ${login_wydruku}

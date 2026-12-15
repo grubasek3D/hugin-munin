@@ -1,0 +1,71 @@
+# Test fixture for grid-parser-v1 (package 1.3a): the five worked examples of the style
+# sheet, section 3 (G1 3.3.2, the OAiIT fragment 3.3.3, G2 3.4.5, G3 3.5.2, G4 3.6.2),
+# copied from the code blocks of the research note D-D-style-sheet.md as of 2026-10-27.
+# Invented there, like every example of the sheet. The sheet states what a parser must find
+# in each; tests/test_grid_parser.py holds those results as expectations.
+schema_version: 1
+case_id: case-grids
+title: Przykłady siatek z arkusza stylu
+language: pl
+timezone: Europe/Warsaw
+data_origin: synthetic
+author: Claude Opus (copied from the style sheet's worked examples)
+created: 2026-10-27
+canary_placeholders:
+  - pacjent_nazwisko
+  - pacjent_imie
+  - pesel
+  - piel_1_inicjaly
+  - piel_2_inicjaly
+  - piel_3_inicjaly
+  - login_wydruku
+  - lekarz_1
+  - lekarz_dyzurny_1
+  - anestezjolog_1
+  - piel_anest_1
+sources:
+  - source_id: g1
+    source_kind: record
+    doc_type: doc.karta_obserwacji
+    title_as_written: KARTA OBSERWACJI
+    file: g1-karta-obserwacji.txt
+    content_sha256: bf4ff8255b7ee481811cd665ce64355af882c723c799d21ca62ba1aaaf464238
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: electronic
+  - source_id: g1i
+    source_kind: record
+    doc_type: doc.karta_intensywnej_terapii
+    title_as_written: KARTA INTENSYWNEJ TERAPII — OAiIT
+    file: g1-karta-intensywnej-terapii.txt
+    content_sha256: 770c0dfaf9896579fdad80a7bf4c691107dbb7337041f435acf04f65a7e15d2f
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: electronic
+  - source_id: g2
+    source_kind: record
+    doc_type: doc.karta_zlecen_lekarskich
+    title_as_written: KARTA ZLECEŃ LEKARSKICH
+    file: g2-karta-zlecen.txt
+    content_sha256: 3b3570b7988d233a9359324a5f1dd9058edc24aa034ff5c218f491af30dbc069
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: electronic
+  - source_id: g3
+    source_kind: record
+    doc_type: doc.karta_goraczkowa
+    title_as_written: KARTA GORĄCZKOWA
+    file: g3-karta-goraczkowa.txt
+    content_sha256: 6fd6beca38d717455f9d2233489cde077729795c6f81e70b7ee33c56868db4d5
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: paper
+  - source_id: g4
+    source_kind: record
+    doc_type: doc.karta_przebiegu_znieczulenia
+    title_as_written: KARTA PRZEBIEGU ZNIECZULENIA
+    file: g4-karta-znieczulenia.txt
+    content_sha256: e345993bb633d1d390064f3759dafcd0201bc6e4d147ed6cf85c1fa0a0e6a227
+    text_normalisation: nfc-lf-v1
+    rendering: grid_wide_v1
+    origin_medium: electronic

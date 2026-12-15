@@ -1,0 +1,45 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+KARTA INFORMACYJNA Z LECZENIA SZPITALNEGO
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Historia choroby nr ${nr_historii}/2026
+Nr księgi głównej: ${nr_ksiegi_glownej}
+Adres: ${pacjent_adres}
+Wiek: 71 lat
+Data przyjęcia: 07.03.2026
+Tryb przyjęcia: nagły
+Oddziały: Oddział Chorób Wewnętrznych, OAiIT
+Data i godzina zgonu: 10.03.2026 15:40
+
+Rozpoznanie zasadnicze: Wstrząs septyczny w przebiegu martwiczego zapalenia powięzi podudzia i uda lewego (M72.6). Stan po nacięciu i wycięciu tkanek martwiczych oraz fasciotomii podudzia lewego (09.03.2026). Niewydolność wielonarządowa.
+Rozpoznania współistniejące: Cukrzyca typu 2 (E11.9); nadciśnienie tętnicze (I10); otyłość (E66.0); ostre uszkodzenie nerek (N17.9)
+
+Przyczyny zgonu:
+  a) przyczyna bezpośrednia: wstrząs septyczny z niewydolnością wielonarządową (A41.9), ok. 2 dni
+  b) przyczyna wtórna: martwicze zapalenie powięzi podudzia i uda lewego (M72.6), ok. 4 dni
+  c) przyczyna wyjściowa: zakażenie otarcia naskórka podudzia lewego u chorej z cukrzycą typu 2 (T79.3), ok. 7 dni
+
+Wykonane procedury:
+  86.222 Wycięcie martwiczej tkanki (09.03.2026)
+  83.149 Nacięcie powięzi - inne (09.03.2026)
+  88.771 Badanie USG zakrzepicy żył głębokich
+
+Epikryza:
+71-letnia pacjentka z cukrzycą typu 2 leczoną insuliną, nadciśnieniem tętniczym i otyłością, przyjęta w trybie nagłym przez SOR do Oddziału Chorób Wewnętrznych z powodu róży podudzia lewego z gorączką, ostrym uszkodzeniem nerek i niewyrównaną cukrzycą.
+W oddziale leczona antybiotykiem, bez poprawy.
+W nocy 08/09.03.2026 rozpoznano martwicze zapalenie powięzi podudzia lewego i wstrząs septyczny; zastosowano płynoterapię, tlenoterapię i antybiotykoterapię o szerokim spektrum.
+Konsultowana chirurgicznie i anestezjologicznie, zakwalifikowana do pilnego leczenia operacyjnego i do leczenia w OAiIT.
+W dniu 09.03.2026 wykonano w trybie pilnym nacięcie i wycięcie tkanek martwiczych podudzia i dolnej 1/3 uda lewego oraz fasciotomię podudzia lewego.
+Po zabiegu przyjęta do OAiIT: zaintubowana, wentylowana mechanicznie, we wlewie noradrenaliny, z bezmoczem.
+Narastała niewydolność wielonarządowa z DIC; martwica szerzyła się na udo, dalsze leczenie operacyjne było niemożliwe.
+W dniu 10.03.2026 podjęto decyzję o niepodejmowaniu resuscytacji, omówioną z synem pacjentki.
+Pomimo intensywnego leczenia stan pacjentki ulegał pogorszeniu; w dniu 10.03.2026 o godz. 15:40 stwierdzono zgon.
+
+Leczenie: antybiotykoterapia: amoksycylina z kwasem klawulanowym i.v. od 06.03.2026, klindamycyna i.v. od 08.03.2026, meropenem i.v. od 09.03.2026; płynoterapia; insulinoterapia; leczenie operacyjne; wentylacja mechaniczna; noradrenalina we wlewie ciągłym.
+
+Sekcja zwłok: zlecono.
+
+Lekarz kierujący oddziałem: Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 24.03.2026 12:10
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 25.03.2026 9:17, wydrukował: ${login_wydruku}

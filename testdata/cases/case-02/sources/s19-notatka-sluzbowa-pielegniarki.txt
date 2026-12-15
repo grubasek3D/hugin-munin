@@ -1,0 +1,20 @@
+Szpital Testowy, 17.03.2026
+
+NOTATKA SŁUŻBOWA
+
+Do: Pielęgniarka Oddziałowa Oddziału Chorób Wewnętrznych
+Dotyczy: dyżuru dziennego 08.03.2026, pacjentka ${pacjent_nazwisko} ${pacjent_imie} (s. 4/1)
+
+Oświadczam, że w dniu 08.03.2026 pełniłam dyżur dzienny w godzinach 7:00-19:00 i opiekowałam się w/w pacjentką.
+
+Podczas pomiaru o godz. 10:00 pacjentka była płaczliwa i skarżyła się na bardzo silny ból nogi. Na podudziu lewym były pęcherze z treścią krwistą, skóra była sinofioletowa. Temperatura wynosiła 38,9 *C, tętno 112 ud./min., CTK 106/60 mmHg, wynik NEWS2 6. O godz. 10:40 powiadomiłam telefonicznie lekarza dyżurnego o stanie pacjentki, który zlecił telefonicznie NaCl 0,9% 1000 ml i.v. i tramadol 50 mg i.v. Lekarz powiedział, że jest w SOR i przyjdzie po przyjęciach. Zlecone leki podałam o godz. 10:55.
+
+O godz. 14:00 wynik NEWS2 nadal wynosił 6, temperatura 39,0 *C. O godz. 14:15 ponownie zadzwoniłam do lekarza dyżurnego. Lekarz przyszedł do pacjentki po godzinie 15, obejrzał nogę i zlecił klindamycynę.
+
+Podpis przy dawce klindamycyny z godz. 16:00 złożyłam przy przygotowywaniu leków, zanim stwierdziłam, że leku nie ma w apteczce oddziałowej. Dawki nie podałam. Brak leku przekazałam ustnie przy raporcie o 19:00 pielęgniarce zmiany nocnej.
+
+Po lek nie poszłam do apteczki OAiIT, ponieważ nie mogłam zostawić oddziału. Przez całe popołudnie podawałam leki, wykonywałam pomiary i zabiegi u pozostałych pacjentów.
+
+Podkreślam, że o stanie pacjentki dwukrotnie powiadamiałam lekarza dyżurnego i wykonałam wszystkie jego zlecenia, które mogłam wykonać. Na zmianie byłyśmy we dwie na 27 pacjentów i robiłam wszystko, co było w mojej mocy.
+
+piel. ${piel_4} [podpis]

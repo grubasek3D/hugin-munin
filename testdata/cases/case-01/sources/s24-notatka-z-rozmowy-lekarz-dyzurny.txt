@@ -1,0 +1,23 @@
+NOTATKA Z ROZMOWY
+Sprawa: przegląd zgonu, historia choroby nr ${nr_historii}/2026
+Data i godzina rozmowy: 03.03.2026 13:00-13:45     Forma: osobiście
+Prowadzący: pełnomocnik ds. jakości
+Rozmówca: lekarz dyżurny Oddziału Chirurgii Ogólnej, dyżur 11/12.02.2026
+Czy rozmówca zapoznał się z dokumentacją przed rozmową: tak
+Notatkę sporządzono: 03.03.2026 15:10
+
+- Rozmówca pełnił dyżur 11/12.02.2026 jako jedyny chirurg na miejscu: dla Oddziału Chirurgii Ogólnej i dla konsultacji chirurgicznych w SOR. Lekarz drugiego dyżuru był pod telefonem.
+- Rozmówca pamięta, że wieczorem pielęgniarka dzwoniła w sprawie gorączki pacjenta. Odpowiedział, żeby podać „paracetamol z doraźnych” i obserwować. Dokładnej godziny nie pamięta.
+- P: Czy około 22:30 pielęgniarka dzwoniła ponownie, w związku z wynikiem NEWS2 6? Rozmówca nie przypomina sobie rozmowy o tej godzinie. Dodał, że tej nocy odbierał wiele telefonów i nie wyklucza, że rozmowa była, ale jej nie pamięta.
+- Rozmówca pamięta, że telefon był chyba przed północą. Pielęgniarka mówiła, że pacjent jest duszny i że spada saturacja.
+- W tym czasie był w SOR przy dwóch pacjentach z ostrym brzuchem i przy pacjencie po urazie, z którym był na TK. Powiedział, że nie mógł zostawić pacjenta po urazie.
+- Do pacjenta na oddziale przyszedł, jak tylko skończył w SOR, według niego „około wpół do pierwszej”. Stan pacjenta ocenił jako ciężki, z podejrzeniem nieszczelności zespolenia i wstrząsu septycznego.
+- Krew do gazometrii pobrał sam, zaraz po badaniu pacjenta, i nie wpisał zlecenia do karty zleceń. Pierwsze zlecenia (płyny, badania cito) wydał pielęgniarce ustnie i wpisał je później. „W takiej sytuacji najpierw się działa, a potem pisze.”
+- Telefonicznie poprosił o konsultację anestezjologa dyżurnego, który był wtedy na bloku operacyjnym.
+- P: Dlaczego nie powiadomił lekarza drugiego dyżuru? Rozmówca odpowiedział, że nie dzwonił do lekarza drugiego dyżuru, bo liczył, że ustabilizuje pacjenta płynami i antybiotykiem.
+- Wpisy z nocy w historii choroby uzupełnił rano, po odprawie, „bo w nocy nie było kiedy”.
+- Na zakończenie rozmówca powiedział: „Postępowałem zgodnie z wiedzą medyczną i najlepiej, jak w tych warunkach było można.” Podkreślił, że tej nocy był sam na oddział i SOR.
+
+Ustalenia do weryfikacji:
+- godziny połączeń telefonicznych z Oddziału Chirurgii Ogólnej do lekarza dyżurnego wieczorem 11.02.2026 i w nocy 11/12.02.2026 (rejestr centrali telefonicznej);
+- przekazanie informacji o pacjencie na odprawie o 15:05 w dniu 11.02.2026 (lekarz prowadzący, lekarz dyżurny).

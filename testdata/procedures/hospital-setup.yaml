@@ -1,0 +1,184 @@
+# The fictional hospital of the PoC test cases: its LOCAL choices (style sheet
+# D-D-style-sheet.md, sections 0.2 and 3.2.10) and the organisation the procedures in this
+# directory refer to. Fixed once, and kept identical across cases 1 to 3.
+#
+# Everything here is invented for this repository (synthetic). No real hospital, HIS
+# product, person or telephone number is described. The procedures themselves are the
+# ST-*.md files next to this one; this file is context for the case writers and for a
+# reader of the procedures. The retrieval chunker (package 1.6) reads the ST-*.md files
+# only, never this file.
+#
+# Written overnight on 2026-10-27 (night session, step 4a) for the user's review. Every
+# choice below is provisional until then.
+
+setup_version: 1
+data_origin: synthetic
+written: 2026-10-27
+author: Claude Opus 5.5 (build time, night session 2026-10-27, step 4a)
+
+hospital:
+  name_printed: SZPITAL TESTOWY
+  why_this_name: >-
+    The test fixture case-t01 and the canary document already print "SZPITAL TESTOWY". An
+    invented name that sounds real could match a real hospital; this one cannot, and it
+    tells every reader that the case is synthetic.
+  type: wielospecjalistyczny szpital z SOR i OAiIT (fictional)
+  his:
+    name: TESTHIS
+    why: an invented name that is not a real HIS vendor or product (style sheet 0.3, rule 2)
+    printout_header: |-
+      SZPITAL TESTOWY                                              Strona <k> z <n>
+      <nazwa jednostki>
+      <TYTUŁ DOKUMENTU>
+      Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+    printout_footer: "Wydruk z systemu TESTHIS dnia <DD.MM.RRRR H:MM>, wydrukował: ${login_wydruku}"
+    rule_line: 74 hyphens, before and after the body of a printout
+    approval_line: "Zatwierdził: <tytuł> ${<lekarz>}, <specjalizacja albo 'lekarz w trakcie specjalizacji z ...'>, PWZ ${<pwz>}, <DD.MM.RRRR H:MM>"
+    approval_line_shows_specialisation: true
+    printout_shows_change_history: true   # q.d03: electronic changes print as [zmieniono: ...]
+    observation_chart_prints_wpisano_row: true
+    unapproved_entry_prints: >-
+      An entry that was never approved prints without any approval line (style sheet 1.5,
+      "an unsigned entry: no closing line at all").
+    news2_computed_by: >-
+      the nurse, by hand, and typed into the chart; TESTHIS does not compute it. So a NEWS2
+      written from an incomplete round is possible.
+
+units:
+  - id: unit.sor
+    name: Szpitalny Oddział Ratunkowy (SOR)
+    segment_unit: SOR
+  - id: unit.chirurgia
+    name: Oddział Chirurgii Ogólnej
+    segment_unit: ward
+    beds: 30
+    rooms: "sale 1-10; a bed is written s. <sala>/<łóżko>, e.g. s. 7/2"
+  - id: unit.interna
+    name: Oddział Chorób Wewnętrznych
+    segment_unit: ward
+  - id: unit.blok
+    name: Blok Operacyjny (3 sale operacyjne)
+    segment_unit: theatre
+  - id: unit.sala_pooperacyjna
+    name: Sala pooperacyjna (sala wybudzeń, 4 stanowiska), part of the Blok Operacyjny
+    segment_unit: recovery
+  - id: unit.oait
+    name: Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+    segment_unit: OAiIT
+    beds: "6 stanowisk"
+  - id: unit.laboratorium
+    name: Laboratorium (24 h)
+  - id: unit.diagnostyka_obrazowa
+    name: Zakład Diagnostyki Obrazowej (24 h)
+  - id: unit.apteka
+    name: Apteka szpitalna
+    hours: "dni robocze 7:30-15:05; poza nimi apteczka OAiIT (ST-RO-01 pkt 4.2)"
+
+# The LOCAL choices of the style sheet (section 0.2), fixed for this hospital.
+local_choices:
+  degree_sign: "*C"              # CeZ example 23-1 style, in every document and grid label
+  hours: >-
+    bare hours, H:MM (0:50, 9:20, 22:40), in every printout, grid and paper transcription;
+    the ambulance card gives times to the second, HH:MM:SS, as the dispatch system prints
+    them (17:52:31). People writing by hand or in e-mail write freely ("ok. 23:30").
+  dates: DD.MM.RRRR
+  report_books_kept: >-
+    no. The hospital is electronic (RDM § 12 ust. 2): the nurses' shift report is the
+    "RAPORT PIELĘGNIARSKI" block of the karta indywidualnej opieki pielęgniarskiej, and the
+    physicians' duty notes are entries in the historia choroby. No księga raportów exists.
+  ward_register_kept: >-
+    yes, electronically in TESTHIS (wykaz chorych oddziału, "ruch chorych"), for the
+    statistics department; its time is the time the entry was typed (ST-RO-01 pkt 4.3).
+  okk_coordinator: the anaesthetic nurse of the operation (ST-RO-01 pkt 4.1; q.d06)
+  general_condition_scale: "Stan ogólny: 1 dobry, 2 średni, 3 ciężki, 4 bardzo ciężki"
+  early_warning_score: NEWS2 (ST-PR-01); typed by the nurse into a row of the observation chart
+  ward_round_times: "2:00, 6:00, 10:00, 14:00, 18:00, 22:00 (ST-PR-01 pkt 4.1)"
+  shifts:
+    nurses: "7:00-19:00 and 19:00-7:00"
+    physicians: "ordynacja 7:30-15:05 on working days; dyżur 15:05-7:30"
+  separate_temperature_chart: >-
+    yes: the wards keep a paper karta gorączkowa beside the electronic observation chart
+    (a hybrid, NIK 2024: no audited provider was fully electronic). Its points are copied
+    by hand, so it can disagree with the electronic chart.
+  oait_day_boundary: "7:00"
+  g3_parts_of_day: "rano 5:00-9:59, wieczór 17:00-22:59 (the defaults of D-D-grid-parameters.yaml)"
+  medium_by_document:
+    electronic_printout:
+      - doc.karta_medycznych_czynnosci_ratunkowych   # a printout of the ambulance team's card, received electronically
+      - doc.karta_segregacji_medycznej
+      - doc.historia_choroby
+      - doc.historia_choroby_zgon
+      - doc.karta_zlecen_lekarskich
+      - doc.karta_obserwacji
+      - doc.karta_indywidualnej_opieki_pielegniarskiej
+      - doc.wyniki_badan_laboratoryjnych
+      - doc.opis_badania_diagnostycznego
+      - doc.wynik_konsultacji
+      - doc.protokol_operacyjny
+      - doc.karta_informacyjna_z_leczenia_szpitalnego
+      - doc.wykaz_chorych_oddzialu
+      - "doc.karta_intensywnej_terapii (the OAiIT physician entries only, rendering printout)"
+    paper_transcription:
+      - doc.karta_goraczkowa
+      - doc.karta_przebiegu_znieczulenia
+      - doc.okoloperacyjna_karta_kontrolna
+      - doc.zgody_i_oswiadczenia_pacjenta
+      - "doc.karta_intensywnej_terapii (the OAiIT hourly grid)"
+    outside_the_record:
+      - "staff memo and adverse-event report: typed, printed and signed; written as text with [podpis]"
+      - "e-mail: raw RFC 822 files (decision D11)"
+      - "interview notes: the quality department's own typed notes"
+  printout_for_the_review: >-
+    The quality department prints the electronic record from TESTHIS on one day after the
+    death (for case 1: 20.02.2026). The printout date is a trap (style sheet T10): it is the
+    time of the copy, never a clinical time.
+
+# Who does what at night; the procedures refer to these posts (ST-RO-01).
+duty_cover:
+  chirurgia: >-
+    one lekarz dyżurny for the 30 beds of the ward and for every surgical consultation in the
+    SOR; a second on-call specialist from home (dyżur pod telefonem, 30 minutes to arrive),
+    named in the duty roster.
+  oait: >-
+    one anestezjolog dyżurny for the OAiIT, the anaesthesia of urgent and immediate
+    operations, consultations on the wards and in the SOR, and the early-response function
+    (ZŻ7.2 adapted, see ST-PR-01 adaptations). No second anaesthetist at night.
+  interna: one lekarz dyżurny of its own.
+  starszy_lekarz_dyzurny_szpitala: >-
+    not a post in this hospital. Transfers into the OAiIT are decided by the anestezjolog
+    dyżurny (ST-PR-03).
+
+phones:
+  anestezjolog_dyzurny: "333"
+  zespol_resuscytacyjny: "2222"
+  lekarz_dyzurny_chirurgii: "444 (telefon dyżurowy)"
+  note: internal extension numbers, invented; none is an outside number
+
+antibiotic_policy:
+  surgical_prophylaxis_small_and_large_bowel: "cefazolina 2 g i.v. (3 g above 120 kg), given in theatre by the anaesthesia team within 60 minutes before incision (ST-PR-06)"
+  septic_shock_empirical_after_abdominal_surgery: "meropenem 1 g i.v. co 8 h (ST-PR-02); stocked in the OAiIT cabinet, not on the surgical ward"
+
+abbreviations: >-
+  The master list of the style sheet (section 1.4) is the hospital's list, with these
+  additions: NEWS2 (skala wczesnego ostrzegania), OKK (okołooperacyjna karta kontrolna),
+  SBAR (sytuacja, tło, ocena, zalecenie), ZWR (zespół wczesnego reagowania; in this hospital
+  the anestezjolog dyżurny). "RR" means blood pressure in ward documents and respiratory
+  rate in the SOR triage card (the RR trap of section 1.3).
+
+procedures:
+  file_pattern: "ST-*.md"
+  clause_id_rule: >-
+    <code>.<number>, where <code> is the code in the file's front matter and <number> is
+    the clause's printed number without its final dot: the clause printed "5.2." in ST-PR-01
+    has the id ST-PR-01.5.2.
+  set:
+    - {code: ST-RO-01, title: "Regulamin organizacyjny — wyciąg"}
+    - {code: ST-PR-01, title: "Rozpoznawanie pogorszenia stanu pacjenta i reagowanie (NEWS2)"}
+    - {code: ST-PR-02, title: "Wstrząs, ze szczególnym uwzględnieniem wstrząsu septycznego (SOP)"}
+    - {code: ST-PR-03, title: "Kwalifikacja i przyjęcie do OAiIT"}
+    - {code: ST-PR-04, title: "Przekazywanie pacjenta i odpowiedzialności między oddziałami"}
+    - {code: ST-PR-05, title: "Zlecanie i podawanie leków; zlecenia ustne"}
+    - {code: ST-PR-06, title: "Bezpieczeństwo okołooperacyjne: OKK i profilaktyka antybiotykowa"}
+    - {code: ST-PR-07, title: "Powiadamianie osoby upoważnionej o nagłym pogorszeniu"}
+    - {code: ST-PR-08, title: "Postępowanie po zgonie pacjenta"}
+    - {code: ST-PR-09, title: "Prowadzenie dokumentacji medycznej w oddziałach"}

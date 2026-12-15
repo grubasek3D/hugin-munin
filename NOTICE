@@ -1,0 +1,19 @@
+Hugin Munin demonstrator
+Copyright 2026 Maksymilian Dwornikowski
+
+The code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+The synthetic data and the documentation are licensed under CC BY 4.0 (see LICENSE-DATA.md).
+A few third-party files, listed in LICENSE-DATA.md, keep their own licences.
+
+Third-party models
+
+The repository names two models that it does not ship. Their files are downloaded separately
+and keep their own licences.
+
+- Qwen3-Embedding-0.6B, the embedder, file Qwen3-Embedding-0.6B-Q8_0.gguf from the Hugging
+  Face repository Qwen/Qwen3-Embedding-0.6B-GGUF. config/embedders.toml and
+  scripts/fetch-embedders.sh pin the commit and the file's SHA-256. The pinned file states its
+  licence in its own metadata (general.license): Apache-2.0.
+- Qwen4-35B-A3B, the chat model named in config/models.toml, in the UD-Q4_K_XL quantisation
+  by Unsloth. This repository does not pin its file. Its licence is the one its publisher
+  states.

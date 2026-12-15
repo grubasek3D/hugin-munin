@@ -1,0 +1,12 @@
+# Embedder registry for topology 1, one machine with no network: the embedders of
+# embedders.toml, reached over the unix socket of the jailed router instead of TCP. This file
+# holds no embedder of its own: it names embedders.toml as its base and replaces only the
+# address, of every placement. The field list is in embedders.toml. Selected by
+# HUGIN_EMBEDDER_REGISTRY_PATH; deploy/devbox/jail.conf sets it. Same ids and identities,
+# other address: the compatibility hash is the same, the config version says which address
+# answered.
+base = "embedders.toml"
+
+# Dev model router on devbox (home-llm-server, home-llm-router-jail.service).
+[address]
+socket = "/run/hugin/model/router.sock"

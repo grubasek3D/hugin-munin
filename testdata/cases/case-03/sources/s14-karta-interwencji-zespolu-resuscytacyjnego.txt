@@ -1,0 +1,27 @@
+KARTA INTERWENCJI ZESPOŁU RESUSCYTACYJNEGO
+[Transkrypcja karty papierowej]
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Data: 12.05.2026     Miejsce: Oddział Chirurgii Ogólnej, s. 6/1
+Wzywający: piel. ${piel_3} (tel. 2222)
+Godzina wezwania: 4:21
+Przybycie zespołu: 4:24
+Skład zespołu: lek. ${anest_2} (anestezjolog dyżurny), piel. ${piel_oait_1} (OAiIT); obecni: lek. ${lekarz_dyz_1} (od 4:26), piel. ${piel_3}, piel. ${piel_2}
+
+Wywiad: 1. doba po plastyce uwięźniętej przepukliny pępkowej z siatką (11.05.2026, tryb pilny).
+Powód wezwania: o 4:20 pacjent znaleziony nieprzytomny, nie reaguje na ból, pojedyncze oddechy, sinica twarzy i warg; SpO2 70%, tętno 44/min (pielęgniarkę wezwał pacjent z łóżka obok).
+Stan przy przybyciu: nieprzytomny (GCS 3), oddech agonalny, sinica, SpO2 72%, tętno 40/min; źrenice szpilkowate; wentylacja workiem samorozprężalnym z tlenem prowadzona przez pielęgniarki od 4:21.
+
+Przebieg:
+4:25 brak tętna na tętnicach szyjnych, w monitorze rytm wolny z szerokimi zespołami — NZK w mechanizmie PEA; rozpoczęto RKO
+4:27 adrenalina 1 mg i.v.
+4:28 nalokson 0,4 mg i.v.
+4:30 intubacja dotchawicza videolaryngoskopem (pierwsza próba), rurka 8,0
+4:33 powrót spontanicznego krążenia (ROSC) — tętno 118/min, CTK 84/50 mmHg; czas RKO 8 min
+4:38 noradrenalina we wlewie 0,1 mcg/kg/min
+4:40 zakwalifikowany do leczenia w OAiIT; wolne stanowisko (zajętych 5 z 6)
+4:42 gazometria krwi tętniczej (analizator OAiIT, FiO2 1,0): pH 7,08, pCO2 78 mmHg, pO2 64 mmHg, HCO3 22,8 mmol/l, BE -7,2 mmol/l, mleczany 6,4 mmol/l
+4:50 transport do OAiIT (lekarz dyżurny chirurgii, anestezjolog, pielęgniarki), monitorowany, wentylowany workiem z tlenem
+
+Wynik interwencji: ROSC; przyjęty do OAiIT 4:55.
+Wypełniono: 12.05.2026 5:20
+[pieczątka: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}] [podpis]

@@ -1,0 +1,76 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+KARTA INTENSYWNEJ TERAPII — WPISY LEKARSKIE
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+12.05.2026 4:55  Przyjęcie do OAiIT
+Przyjęty z Oddziału Chirurgii Ogólnej po zatrzymaniu krążenia (PEA) o 4:25 i powrocie krążenia o 4:33 po 8 minutach RKO.
+Kwalifikacja do OAiIT: 4:40, przy łóżku chorego; stanowisko wolne (5 z 6 zajętych).
+W wywiadzie: 11.05.2026 w trybie pilnym plastyka uwięźniętej przepukliny pępkowej z siatką. Obturacyjny bezdech senny (CPAP w domu), otyłość III stopnia (BMI 41,3), nadciśnienie tętnicze.
+Gazometria 4:42: pH 7,08, pCO2 78 mmHg, mleczany 6,4 mmol/l.
+Stan przy przyjęciu: nieprzytomny bez sedacji, GCS 3; źrenice 2 mm, reakcja na światło leniwa.
+Zaintubowany (rurka 8,0), wentylacja PC, FiO2 0,6, PEEP 8 cmH2O, SpO2 96%.
+CTK 102/60 mmHg przy noradrenalinie 0,15 mcg/kg/min, AS 112/min miarowa. Temp. 36,1 *C.
+Plan: sedacja (propofol, fentanyl) przez 24 h, kontrola temperatury 36 *C, RTG klatki piersiowej, TK głowy, echokardiografia, EKG, troponina; ocena rokowania nie wcześniej niż po 72 h.
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 12.05.2026 5:40
+
+12.05.2026 8:35  Rozmowa telefoniczna z żoną pacjenta
+Rozmowa telefoniczna z żoną pacjenta, ${osoba_bliska_1} (osoba upoważniona), o 8:35: poinformowana o zatrzymaniu krążenia w Oddziale Chirurgii Ogólnej o 4:25, resuscytacji, przeniesieniu do OAiIT, stanie bardzo ciężkim i niepewnym rokowaniu. Żona przyjedzie ok. 10:00.
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 12.05.2026 8:45
+
+12.05.2026 10:30  Wpis dzienny
+Stan bardzo ciężki. W sedacji (propofol, fentanyl), wentylacja PC, FiO2 0,6, PEEP 8 cmH2O; noradrenalina 0,15 mcg/kg/min; kontrola temperatury 36 *C.
+Gazometria 5:10 (FiO2 0,6): pH 7,21, pCO2 52 mmHg, mleczany 4,1 mmol/l.
+RTG klatki piersiowej (5:20): rurka w tchawicy, bez zmian ogniskowych. TK głowy (6:30): bez zmian ostrych.
+Echokardiografia przyłóżkowa: LVEF ok. 50%, prawa komora nieposzerzona, bez płynu w worku osierdziowym.
+EKG: rytm zatokowy 104/min, bez cech świeżego niedokrwienia. Troponina I 0,18 ng/ml.
+Konsultacja chirurgiczna przy łóżku (lek. ${chirurg_1}): rana bez cech powikłań.
+10:15 rozmowa osobista z żoną pacjenta w OAiIT; przekazano informacje jak w rozmowie telefonicznej, odpowiedziano na pytania.
+Plan bez zmian.
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 12.05.2026 10:50
+
+13.05.2026 9:30  Wpis dzienny
+Sedację wyłączono o 5:00.
+Bez wybudzenia, GCS 3 (E1 VT M1).
+Od 8:40 uogólnione mioklonie; włączono lewetyracetam 1000 mg i.v. co 12 h.
+Wentylacja mechaniczna kontynuowana; noradrenalina 0,05 mcg/kg/min.
+Badania laboratoryjne z 13.05.2026: CRP 64,2 mg/l, troponina I 0,11 ng/ml.
+Pacjenta odwiedzają żona i syn.
+Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 13.05.2026 9:50
+
+14.05.2026 9:40  Wpis dzienny
+Bez sedacji. GCS 3, źrenice szerokie 5 mm, bez reakcji na światło, odruchy rogówkowe nieobecne obustronnie.
+Mioklonie utrzymują się.
+Hemodynamicznie stabilny przy noradrenalinie 0,05 mcg/kg/min.
+Zlecono kontrolne TK głowy.
+Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 14.05.2026 10:00
+
+14.05.2026 12:20  Wynik TK głowy
+TK głowy (11:20): rozlany obrzęk mózgu z zatarciem granicy istoty szarej i białej.
+Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 14.05.2026 12:30
+
+15.05.2026 9:20  Ocena rokowania i decyzja o terapii daremnej
+Ocenę przeprowadzili: lek. ${ordynator_oait} i lek. ${anest_3}, specjaliści anestezjologii i intensywnej terapii.
+Ponad 72 godziny od powrotu krążenia (12.05.2026 4:33), bez sedacji od 13.05.2026 5:00.
+Stan neurologiczny: GCS 3, brak reakcji źrenic na światło i odruchów rogówkowych obustronnie.
+Stan miokloniczny od 13.05.2026.
+TK głowy z 14.05.2026: rozlany obrzęk mózgu.
+Rokowanie co do powrotu świadomości: złe.
+Decyzja: dalsze leczenie podtrzymujące funkcje narządów jest terapią daremną (wytyczne PTAiIT); nie podejmować RKO, nie eskalować leczenia; noradrenalinę wycofać po rozmowie z rodziną.
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 15.05.2026 9:55
+
+15.05.2026 10:45  Rozmowa z rodziną
+Rozmowa osobista z żoną pacjenta, ${osoba_bliska_1}, i synem: przedstawiono ocenę rokowania i decyzję o terapii daremnej.
+Żona przekazała, że mąż nie chciałby być utrzymywany przy życiu bez świadomości; rodzina przyjęła decyzję.
+Rodzina pozostaje przy pacjencie.
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 15.05.2026 11:25
+
+15.05.2026 13:12  Zgon
+Noradrenalinę wyłączono o 11:30.
+Stopniowy spadek ciśnienia tętniczego.
+13:08 asystolia na monitorze, brak tętna i oddechu; zgon stwierdzono o 13:12.
+RKO nie podejmowano zgodnie z decyzją z 15.05.2026 (9:20).
+Żona obecna przy pacjencie, poinformowana osobiście o zgonie o 13:15.
+Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 15.05.2026 13:30
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:10, wydrukował: ${login_wydruku}

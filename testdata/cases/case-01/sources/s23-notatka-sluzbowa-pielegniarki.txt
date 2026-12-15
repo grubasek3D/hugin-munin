@@ -1,0 +1,21 @@
+Szpital Testowy, 13.02.2026
+
+NOTATKA SŁUŻBOWA
+
+Do: Pielęgniarka Oddziałowa Oddziału Chirurgii Ogólnej, ${piel_oddz}
+Dotyczy: dyżuru nocnego 11/12.02.2026, pacjent ${pacjent_nazwisko} ${pacjent_imie}, s. 7/2
+
+Oświadczam, że w trakcie dyżuru pacjent był pod moją stałą obserwacją.
+
+W dniu 11.02.2026 około godz. 19:30 zmierzyłam pacjentowi temperaturę, która wynosiła 38,6 *C, i podałam paracetamol 1 g i.v. zgodnie ze zleceniem doraźnym. Następnie około godz. 19:45 telefonicznie poinformowałam lekarza dyżurnego, który polecił obserwację.
+
+O 22:20 wykonałam pomiar parametrów życiowych; wynik NEWS2 wynosił 6, pacjent był niespokojny i spocony. O 22:30 ponownie zadzwoniłam do lekarza dyżurnego, który poinformował, że jest zajęty w SOR i przyjdzie, jak tylko będzie mógł. Na dyżurze byłyśmy dwie pielęgniarki na 30 pacjentów; koleżanka od 21:30 do 23:00 towarzyszyła pacjentowi z sali 3 podczas badania TK. W tym czasie sama opiekowałam się wszystkimi pacjentami oddziału.
+
+O 23:40 pacjent zgłaszał duszność, saturacja wynosiła 92%. O 23:45 ponownie powiadomiłam lekarza dyżurnego o duszności i wyniku NEWS2 9. Nie wezwałam anestezjologa, ponieważ zgodnie z praktyką oddziału anestezjologa wzywa lekarz.
+
+Lekarz dyżurny przyszedł do pacjenta o 0:50. Od tego czasu wykonywałam na bieżąco jego zlecenia: podłączyłam płyny, założyłam maskę tlenową, pobrałam krew do badań. Meropenemu nie ma w apteczce oddziału, dlatego po lek musiałam sama pójść do OAiIT; podałam go o 2:40. Wszystkie zlecenia lekarskie wykonałam.
+
+Podkreślam, że o każdej zmianie stanu pacjenta informowałam lekarza dyżurnego. Przy dwóch pielęgniarkach na oddziale i pacjencie w tak ciężkim stanie nie było możliwe, abym jednocześnie zajmowała się pozostałymi pacjentami i wykonywała pomiary częściej.
+
+piel. ${piel_3}
+[podpis]

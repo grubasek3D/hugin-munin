@@ -1,0 +1,20 @@
+ŹRÓDŁO s07 | doc.karta_goraczkowa | record | grid-render-v1
+<<<
+[s07.L1] KARTA GORĄCZKOWA
+[s07.L2] [Transkrypcja karty papierowej]
+[s07.L3] Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[s07.okres] Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40
+[s07.f1] Zlecona częstość pomiarów, zlecenie 1: temp., tętno rano i wieczorem od 09.02.2026
+[s07.t1.c1] 09.02.2026 rano | temp. „—”; tętno „—”; stolec „—”; uwagi „—”; Podpis „—”
+[s07.t1.c2] 09.02.2026 wieczór | temp. 37,4 *C; tętno 102 ud./min; stolec 0; uwagi „—”; Podpis piel. ${piel_4}
+[s07.t1.c3] 10.02.2026 rano | temp. 37,5 *C; tętno 104 ud./min; stolec 0; uwagi „—”; Podpis piel. ${piel_4}
+[s07.t1.c4] 10.02.2026 wieczór | temp. [skreślono: 38,1 — powód: pomyłka, wpis w niewłaściwej rubryce; data: 10.02.2026; osoba: piel. ${piel_5}] 37,1 *C; tętno 92 ud./min; stolec 0; uwagi „—”; Podpis piel. ${piel_5}
+[s07.t1.c5] 11.02.2026 rano | temp. 37,6 *C; tętno 98 ud./min; stolec 0; uwagi „—”; Podpis piel. ${piel_5}
+[s07.t1.c6] 11.02.2026 wieczór | temp. 38,2 *C; tętno 112 ud./min; stolec 0; uwagi „—”; Podpis piel. ${piel_2}
+[s07.t1.c7] 12.02.2026 rano | temp. „—”; tętno „—”; stolec „—”; uwagi „—”; Podpis „—”
+[s07.t1.c8] 12.02.2026 wieczór | temp. „—”; tętno „—”; stolec „—”; uwagi „—”; Podpis „—”
+
+[s07.li.temp] NAJDŁUŻSZY ODSTĘP temp.: 720 min, między [s07.t1.c2] 09.02.2026 wieczór i [s07.t1.c3] 10.02.2026 rano
+[s07.li.tetno] NAJDŁUŻSZY ODSTĘP tętno: 720 min, między [s07.t1.c2] 09.02.2026 wieczór i [s07.t1.c3] 10.02.2026 rano
+[s07.li.stolec] NAJDŁUŻSZY ODSTĘP stolec: 720 min, między [s07.t1.c2] 09.02.2026 wieczór i [s07.t1.c3] 10.02.2026 rano
+>>>

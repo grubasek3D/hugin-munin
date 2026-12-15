@@ -1,0 +1,19 @@
+<ul class="fact-list">
+  @for (fact of facts(); track fact.fact_id) {
+    <li>
+      <button
+        type="button"
+        class="fact-list__fact"
+        [attr.aria-pressed]="fact.fact_id === selectedId()"
+        [attr.data-fact-id]="fact.fact_id"
+        (click)="factSelected.emit(fact)"
+      >
+        <span class="fact-list__id">{{ fact.fact_id }}</span>
+        <span class="fact-list__statement">{{ fact.statement_pl }}</span>
+        @if (fact.clause_refs.length === 0) {
+          <span class="fact-list__note">bez klauzuli w kluczu</span>
+        }
+      </button>
+    </li>
+  }
+</ul>

@@ -1,0 +1,9 @@
+{
+  "name": "hugin-poc-supabase-cli",
+  "private": true,
+  "description": "The Supabase CLI for the hugin_poc stack, pinned at an exact version (package 0.7). Install with npm ci; call it through ./supabase, never through npx.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "supabase": "2.121.0"
+  }
+}

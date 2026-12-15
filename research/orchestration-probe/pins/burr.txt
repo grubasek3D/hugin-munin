@@ -1,0 +1,6 @@
+# Candidate 2, Burr: apache-burr 0.43.0 (D162), no dependencies of its own; the app's
+# psycopg and pydantic (Burr's pydantic serde registers itself when pydantic is there).
+apache-burr==0.43.0
+psycopg==3.3.6
+psycopg-binary==3.3.6
+pydantic==2.14.1

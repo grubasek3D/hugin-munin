@@ -1,0 +1,555 @@
+# Case 1: what each item of the answer key cites. THE SOURCE OF TRUTH FOR THE KEY'S
+# CITATIONS: the "citations:" blocks of key.yaml (and the block form of its traps) are
+# generated from this file by "scripts/casebuild/run fill_citations case-01"; never edit them
+# by hand. Each entry becomes a TextSpan {source_id, char_start, char_end, quote,
+# section_hint?} on the text of render_source (D6: NFC, \n line endings, an .eml decoded),
+# with the ${name} placeholders in it. Written in step 4c, moved here in step 4f (2026-10-27).
+#
+# Entry forms:
+#   {s: s01, q: "..."}                  the exact quote; it must occur once in the source,
+#                                       or name its occurrence with n (1-based)
+#   {s: s09, re: "WBC +13,8  H"}        the text a regular expression matches, once (or n)
+#   {s: s06, row: O2, col: "12.02.2026 1:00"}
+#                                       a grid cell's span from grid-parser-v1: row is the
+#                                       label as printed without its unit (G2: the order
+#                                       number), col the column head (G2: Zlecenie, Godz.
+#                                       podania, Zlecono, Odstawiono or the day)
+#   {..., e: 2}                         the 2nd entry of a G2 day cell
+#   {..., sub: "..."}                   a substring inside that cell
+#   {s: s06, row: NEWS2, col: "*"}      every cell of the row, in column order
+#   {s: "*", re: "...", all: true}      every match in every source
+#
+# Quotes are the shortest text that carries the fact; where an item rests on several
+# sources, each is cited.
+
+facts:
+  f.001:
+    - {s: s01, q: "Wiek: 76 lat"}
+    - {s: s03, q: "76-letni pacjent"}
+    - {s: s19, q: "76-letni pacjent"}
+    - {s: s20, q: "76-letni pacjent"}
+  f.002:
+    - {s: s03, q: "76-letni pacjent"}
+    - {s: s19, q: "76-letni pacjent"}
+    - {s: s20, q: "76-letni pacjent"}
+  f.003:
+    - {s: s02, q: "Przybycie: 09.02.2026 18:51"}
+    - {s: s02, q: "Zakończenie segregacji: 09.02.2026 18:58"}
+    - {s: s02, q: "Triage ESI 4.0: priorytet 3"}
+  f.004:
+    - {s: s03, q: "Tryb przyjęcia: nagły, przez SOR"}
+    - {s: s03, q: "Data i godzina przyjęcia: 09.02.2026 22:10"}
+    - {s: s03, q: "Oddział: Oddział Chirurgii Ogólnej, s. 7/2"}
+  f.005:
+    - {s: s08, q: "Pacjent przyjęty z SOR ok. 22:35."}
+    - {s: s13, q: "przyjęty 09.02.2026 22:50 z SOR"}
+  f.006:
+    - {s: s10, q: "Data badania: 09.02.2026 20:35"}
+    - {s: s10, q: "Prawidłowe wzmocnienie ścian jelit. Bez wolnego powietrza w jamie otrzewnej."}
+    - {s: s10, q: "Wniosek: Niedrożność mechaniczna jelita cienkiego, prawdopodobnie zrostowa."}
+  f.007:
+    - {s: s09, q: "Pobrano: 09.02.2026 19:15"}
+    - {s: s09, re: "WBC +13,8  H"}
+    - {s: s09, re: "CRP +38,2  H"}
+    - {s: s09, re: "Kreatynina +1,48  H"}
+    - {s: s09, re: "Mleczany +2,1   H"}
+    - {s: s09, q: "Autoryzował: diagnosta laboratoryjny ${diagnosta_1}, 09.02.2026 20:05"}
+  f.008:
+    - {s: s11, q: "Prośba o konsultację: 09.02.2026 20:50"}
+    - {s: s11, q: "Konsultacja: 09.02.2026 21:40"}
+    - {s: s11, q: "Decyzja: Przyjęcie do Oddziału Chirurgii Ogólnej, próba leczenia zachowawczego"}
+  f.009:
+    - {s: s05, row: Z-11, col: Zlecenie}
+    - {s: s05, row: Z-11, col: Zlecono}
+  f.010:
+    - {s: s05, row: Z-11, col: "10.02.2026"}
+    - {s: s08, q: "O 10:20 podano cefazolinę 2 g i.v. wg zlecenia."}
+    - {s: s15, q: "Profilaktyka antybiotykowa: cefazolina 2 g i.v. — podana w oddziale przed transportem"}
+  f.011:
+    - {s: s16, q: "Data: 10.02.2026"}
+    - {s: s16, q: "Rodzaj operacji: Laparotomia, uwolnienie zrostów, resekcja odcinkowa jelita krętego z zespoleniem bok do boku"}
+    - {s: s16, q: "Wykonano resekcję odcinkową ok. 40 cm jelita krętego"}
+    - {s: s16, q: "Dren do miednicy wyprowadzono"}
+    - {s: s15, row: zdarzenie, col: "10.02.2026 12:20"}
+    - {s: s15, row: zdarzenie, col: "10.02.2026 12:50"}
+    - {s: s20, q: "leczenie operacyjne: laparotomia, uwolnienie zrostów, resekcja odcinkowa jelita krętego z zespoleniem bok do boku"}
+  f.012:
+    - {s: s15, row: zdarzenie, col: "10.02.2026 11:50"}
+    - {s: s15, row: zdarzenie, col: "10.02.2026 13:35"}
+  f.013:
+    - {s: s14, q: "Tryb operacji: pilny"}
+    - {s: s15, q: "Tryb: pilny"}
+  f.014:
+    - {s: s15, q: "Rodzaj znieczulenia: znieczulenie ogólne dotchawicze, szybka indukcja (RSI)"}
+    - {s: s15, q: "ASA: III"}
+    - {s: s15, re: "Początek znieczulenia: 11:35 +Koniec znieczulenia: 13:50"}
+    - {s: s15, row: CTK, col: "10.02.2026 11:40"}
+    - {s: s15, row: zdarzenie, col: "10.02.2026 11:40"}
+    - {s: s15, row: "lek: efedryna", col: "10.02.2026 11:40"}
+  f.015:
+    - {s: s14, q: "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK"}
+  f.016:
+    - {s: s05, row: Z-12, col: Zlecenie}
+    - {s: s05, row: Z-12, col: Zlecono}
+    - {s: s06, q: "temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 10.02.2026 16:00 do 10.02.2026 20:00"}
+    - {s: s06, q: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 10.02.2026 22:00"}
+  f.017:
+    - {s: s04, re: "11\\.02\\.2026 8:10 +Obserwacja lekarska"}
+    - {s: s04, q: "Kontynuacja leczenia, antybiotykoterapia, zlecenia w karcie. Bez dolegliwości."}
+    - {s: s06, row: ból, col: "11.02.2026 6:00"}
+  f.018:
+    - {s: s09, q: "Pobrano: 11.02.2026 5:45"}
+    - {s: s09, re: "WBC +16,9  H"}
+    - {s: s09, re: "CRP +186,0 H"}
+    - {s: s09, re: "Kreatynina +1,61  H"}
+  f.019:
+    - {s: s06, row: temp., col: "11.02.2026 14:00"}
+    - {s: s06, row: tętno, col: "11.02.2026 14:00"}
+    - {s: s06, row: ból, col: "11.02.2026 14:00"}
+    - {s: s08, q: "Od południa zgłasza nasilający się ból brzucha 7/10, o 14:20 podano morfinę 5 mg s.c. wg zlecenia."}
+    - {s: s08, q: "Temp. 38,2 *C o 14:00."}
+    - {s: s05, row: Z-15, col: "11.02.2026"}
+  f.020:
+    - {s: s08, q: "Lekarz prowadzący poinformowany o gorączce."}
+  f.021:
+    - {s: s08, q: "Ok. 19:30 temp. 38,6 *C, podano paracetamol 1 g i.v. wg zlecenia doraźnego."}
+    - {s: s05, row: Z-05, col: "11.02.2026"}
+    - {s: s23, q: "około godz. 19:30 zmierzyłam pacjentowi temperaturę, która wynosiła 38,6 *C, i podałam paracetamol 1 g i.v. zgodnie ze zleceniem doraźnym"}
+  f.022:
+    - {s: s08, q: "Lekarz dyżurny poinformowany."}
+    - {s: s23, q: "Następnie około godz. 19:45 telefonicznie poinformowałam lekarza dyżurnego, który polecił obserwację."}
+    - {s: s21, q: "Pielegniarka wczesniej wieczorem (ok. 19-20) dzwonila ze pacjent goraczkuje, powiedzialem paracetamol z doraznych i obserwowac."}
+    - {s: s24, q: "Rozmówca pamięta, że wieczorem pielęgniarka dzwoniła w sprawie gorączki pacjenta."}
+  f.023:
+    - {s: s06, row: NEWS2, col: "*"}
+  f.024:
+    - {s: s23, q: "O 22:20 wykonałam pomiar parametrów życiowych; wynik NEWS2 wynosił 6"}
+    - {s: s23, q: "O 22:30 ponownie zadzwoniłam do lekarza dyżurnego, który poinformował, że jest zajęty w SOR i przyjdzie, jak tylko będzie mógł."}
+  f.025:
+    - {s: s08, q: "Godz. 23:45 powiadomiono lekarza dyżurnego — pacjent duszny, SpO2 92%, NEWS2 9."}
+    - {s: s06, row: uwagi, col: "11.02.2026 23:40"}
+    - {s: s06, row: NEWS2, col: "11.02.2026 23:40"}
+    - {s: s23, q: "O 23:45 ponownie powiadomiłam lekarza dyżurnego o duszności i wyniku NEWS2 9."}
+    - {s: s23, q: "Nie wezwałam anestezjologa"}
+  f.026:
+    - {s: s04, re: "12\\.02\\.2026 0:50 +Wpis dyżurowy"}
+    - {s: s04, q: "Wezwany do pacjenta o godz. 0:20 z powodu duszności i spadku saturacji."}
+    - {s: s06, row: uwagi, col: "12.02.2026 1:00"}
+    - {s: s08, q: "Lekarz dyżurny przy pacjencie od 0:50."}
+  f.027:
+    - {s: s04, q: "Rozp.: Podejrzenie nieszczelności zespolenia, zapalenie otrzewnej, wstrząs septyczny."}
+    - {s: s18, q: "Rozp.: Wstrząs septyczny. Zapalenie otrzewnej, podejrzenie nieszczelności zespolenia jelitowego."}
+    - {s: s19, q: "w 2. dobie po operacji objawy zapalenia otrzewnej i wstrząsu septycznego, z podejrzeniem nieszczelności zespolenia"}
+  f.028:
+    - {s: s05, row: Z-20, col: Zlecenie}
+    - {s: s05, row: Z-20, col: Zlecono}
+    - {s: s05, row: Z-21, col: Zlecenie}
+    - {s: s05, row: Z-21, col: Zlecono}
+  f.029:
+    - {s: s09, q: "SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (4 z 7) — GAZOMETRIA KRWI TĘTNICZEJ"}
+    - {s: s09, q: "Pobrano: 12.02.2026 0:58"}
+    - {s: s09, re: "pH +7,28  L"}
+    - {s: s09, re: "Mleczany +4,6   H"}
+    - {s: s09, q: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 1:22"}
+    - {s: s09, q: "Wynik krytyczny — powiadomiono telefonicznie: oddział, godz. 1:24"}
+  f.030:
+    - {s: s05, row: Z-20, col: "12.02.2026"}
+    - {s: s05, row: Z-24, col: Zlecenie}
+    - {s: s05, row: Z-24, col: Zlecono}
+    - {s: s05, row: Z-24, col: "12.02.2026"}
+  f.031:
+    - {s: s11, q: "Prośba o konsultację: 12.02.2026 1:05, lek. ${lekarz_dyz_2}"}
+    - {s: s11, q: "Konsultacja: 12.02.2026 2:30"}
+    - {s: s11, q: "Decyzja: Zakwalifikowano do leczenia w OAiIT."}
+    - {s: s04, q: "Konsultacja anestezjologiczna — zakwalifikowany do OAiIT, oczekuje na miejsce."}
+    - {s: s08, q: "Anestezjolog dyżurny przy pacjencie ok. 2:30."}
+  f.032:
+    - {s: s05, row: Z-23, col: Zlecenie}
+    - {s: s05, row: Z-23, col: Zlecono}
+    - {s: s05, row: Z-22, col: Zlecenie}
+    - {s: s05, row: Z-22, col: Zlecono}
+    - {s: s05, row: Z-16, col: Odstawiono}
+    - {s: s05, row: Z-17, col: Odstawiono}
+  f.033:
+    - {s: s05, row: Z-23, col: "12.02.2026", e: 1}
+    - {s: s08, q: "O 2:40 podano meropenem (lek pobrany z OAiIT)."}
+  f.034:
+    - {s: s09, q: "Pobrano: 12.02.2026 1:15"}
+    - {s: s09, re: "WBC +3,1   L"}
+    - {s: s09, re: "PLT +118   L"}
+    - {s: s09, re: "CRP +312,0 H"}
+    - {s: s09, re: "PCT +24,6  H"}
+    - {s: s09, re: "Kreatynina +2,34  H"}
+    - {s: s09, q: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 2:10"}
+  f.035:
+    - {s: s10, q: "OPIS BADANIA: RTG klatki piersiowej, AP, przyłóżkowo"}
+    - {s: s10, q: "Data: 12.02.2026 9:10"}
+    - {s: s08, q: "Ok. 1:40 wykonano RTG kl. p. przyłóżkowo."}
+  f.036:
+    - {s: s04, re: "12\\.02\\.2026 3:30 +Przeniesienie do OAiIT"}
+    - {s: s06, row: uwagi, col: "12.02.2026 3:35"}
+    - {s: s08, q: "Przekazano na OAiIT ok. 3:30 w asyście lekarza dyżurnego i pielęgniarki."}
+    - {s: s13, q: "przeniesiony 12.02.2026 4:05 do: OAiIT"}
+    - {s: s13, q: "przyjęty 12.02.2026 3:55 z: Oddział Chirurgii Ogólnej"}
+    - {s: s18, q: "PRZYJĘCIE DO OAiIT 12.02.2026 3:45"}
+    - {s: s22, q: "Pacjent został przyjęty do OAiIT o godz. 3:30."}
+  f.037:
+    - {s: s18, q: "Wywiad: wg dokumentacji i przekazania ustnego (lekarz dyżurny Oddziału Chirurgii Ogólnej)."}
+    - {s: s04, q: "Przekazano ustnie lekarzowi dyżurnemu OAiIT."}
+  f.038:
+    - {s: s17, row: uwagi, col: "12.02.2026 4:30"}
+    - {s: s17, row: "wlew: noradrenalina", col: "12.02.2026 4:00"}
+    - {s: s18, q: "Intubowany o 4:10 (szybka indukcja)"}
+    - {s: s18, q: "Cewnik do żyły szyjnej wewnętrznej prawej i kaniula tętnicy promieniowej lewej o 4:25."}
+  f.039:
+    - {s: s17, row: uwagi, col: "12.02.2026 4:30", sub: "posiewy krwi x2 4:25"}
+    - {s: s18, q: "Pobrano posiewy krwi (2 zestawy) o 4:25."}
+    - {s: s09, q: "Badanie: Posiew krwi (2 zestawy)"}
+    - {s: s09, q: "Pobrano: 12.02.2026 4:25"}
+    - {s: s09, q: "Status: w toku"}
+  f.040:
+    - {s: s18, q: "Telefonicznie konsultowano z ordynatorem Oddziału Chirurgii Ogólnej — relaparotomia po wstępnej stabilizacji."}
+  f.041:
+    - {s: s17, row: uwagi, col: "12.02.2026 6:15"}
+    - {s: s17, row: "lek: adrenalina", col: "12.02.2026 6:15"}
+    - {s: s18, q: "Godz. 6:12 NZK w mechanizmie PEA."}
+    - {s: s18, q: "Podjęto RKO wg wytycznych ERC, adrenalina 1 mg i.v. wielokrotnie."}
+    - {s: s18, q: "Godz. 6:52 zakończono RKO, stwierdzono zgon."}
+  f.042:
+    - {s: s19, q: "Data i godzina zgonu: 12.02.2026 6:55"}
+    - {s: s19, q: "Oddział Anestezjologii i Intensywnej Terapii (OAiIT)"}
+    - {s: s20, q: "Data i godzina zgonu: 12.02.2026 6:55"}
+    - {s: s18, q: "Godz. 6:52 zakończono RKO, stwierdzono zgon."}
+    - {s: s13, q: "zgon 12.02.2026 7:10"}
+  f.043:
+    - {s: s19, q: "a) przyczyna wyjściowa: niedrożność zrostowa jelita cienkiego z niedokrwieniem jelita, operowana 10.02.2026 (K56.5), ok. 5 dni"}
+    - {s: s20, q: "a) przyczyna wyjściowa: niedrożność zrostowa jelita cienkiego z niedokrwieniem jelita, operowana 10.02.2026 (K56.5), ok. 5 dni"}
+  f.044:
+    - {s: s19, q: "b) przyczyna wtórna: zapalenie otrzewnej w przebiegu podejrzenia nieszczelności zespolenia (K65.0), ok. 12 godz."}
+    - {s: s20, q: "b) przyczyna wtórna: zapalenie otrzewnej w przebiegu podejrzenia nieszczelności zespolenia (K65.0), ok. 12 godz."}
+  f.045:
+    - {s: s19, q: "c) przyczyna bezpośrednia: wstrząs septyczny (A41.9), ok. 6 godz."}
+    - {s: s20, q: "c) przyczyna bezpośrednia: wstrząs septyczny (A41.9), ok. 6 godz."}
+  f.046:
+    - {s: s19, q: "Rozpoznanie kliniczne: Wstrząs septyczny w przebiegu zapalenia otrzewnej, podejrzenie nieszczelności zespolenia jelitowego po resekcji odcinkowej jelita krętego z powodu niedrożności zrostowej z niedokrwieniem (K65.0)"}
+  f.047:
+    - {s: s19, q: "Rodzina poinformowana telefonicznie."}
+  f.048:
+    - {s: s25, q: "Według rozmówczyni w nocy nikt z rodziną się nie kontaktował."}
+    - {s: s25, q: "Rano, około wpół do ósmej, zadzwonił do niej lekarz i poinformował o zgonie ojca."}
+    - {s: s25, q: "Rozmówczyni powiedziała, że rodzina nie chce sekcji."}
+  f.049:
+    - {s: s20, q: "Sekcja zwłok: odstąpiono"}
+    - {s: s19, re: "(?m)^ZGON$"}
+  f.050:
+    - {s: s04, re: "12\\.02\\.2026 0:50 +Wpis dyżurowy"}
+    - {s: s04, q: "12.02.2026 9:20"}
+  f.051:
+    - {s: s04, re: "12\\.02\\.2026 2:45 +Wpis dyżurowy — kontynuacja"}
+    - {s: s04, q: "Meropenem podano 2:40. Zlecono PWE 1000 ml i.v."}
+  f.052:
+    - {s: s26, q: "Data zgłoszenia: 12.02.2026 14:20"}
+    - {s: s26, q: "Rodzaj zdarzenia: opóźnienie przyjęcia do OAiIT"}
+    - {s: s26, q: "oczekiwał w Oddziale Chirurgii Ogólnej ok. 2,5 h na wolne stanowisko w OAiIT"}
+  f.053:
+    - {s: s23, q: "Na dyżurze byłyśmy dwie pielęgniarki na 30 pacjentów; koleżanka od 21:30 do 23:00 towarzyszyła pacjentowi z sali 3 podczas badania TK."}
+  f.054:
+    - {s: s23, q: "Nie wezwałam anestezjologa, ponieważ zgodnie z praktyką oddziału anestezjologa wzywa lekarz."}
+  f.055:
+    - {s: s22, q: "Od godz. 21:00 w dniu 11.02.2026 wszystkie 6 stanowisk OAiIT było zajętych."}
+    - {s: s22, q: "Anestezjolog dyżurny od godz. 0:35 do 2:15 znieczulał na bloku operacyjnym pacjenta z pękniętym tętniakiem aorty brzusznej."}
+    - {s: s22, q: "Miejsce dla pacjenta uzyskano po przeniesieniu pacjentki w 9. dobie pobytu, w stanie stabilnym, na Oddział Chorób Wewnętrznych o godz. 3:20."}
+    - {s: s21, q: "anestezjolog byl na bloku z peknietym tetniakiem, przyszedl po zabiegu i zakwalifikowal do OAiIT, ale OAiIT pelny, czekalismy na miejsce."}
+  f.056:
+    - {s: s21, q: "Bylem wtedy na SOR, dwa ostre brzuchy i pacjent po urazie na TK, nie moglem zostawic urazu."}
+    - {s: s24, q: "W tym czasie był w SOR przy dwóch pacjentach z ostrym brzuchem i przy pacjencie po urazie, z którym był na TK."}
+    - {s: s24, q: "Rozmówca odpowiedział, że nie dzwonił do lekarza drugiego dyżuru, bo liczył, że ustabilizuje pacjenta płynami i antybiotykiem."}
+  f.057:
+    - {s: s05, row: Z-15, col: Zlecenie}
+    - {s: s05, row: Z-15, col: "11.02.2026"}
+    - {s: s05, row: Z-05, col: Zlecenie}
+    - {s: s05, row: Z-05, col: "11.02.2026"}
+  f.058:
+    - {s: s12, q: "Data: 10.02.2026", n: 1}
+    - {s: s12, q: "Data: 10.02.2026", n: 2}
+  f.059:
+    - {s: s06, row: temp., col: "10.02.2026 22:00"}
+    - {s: s06, row: NEWS2, col: "10.02.2026 22:00"}
+    - {s: s07, row: temp., col: "10.02.2026 wieczór"}
+  f.060:
+    - {s: s05, row: Z-14, col: "12.02.2026"}
+
+deviations:
+  dev.01:
+    - {s: s06, q: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 10.02.2026 22:00"}
+    - {s: s06, q: "11.02.2026 14:00"}
+    - {s: s06, q: "11.02.2026 22:20"}
+    - {s: s05, row: Z-12, col: Zlecenie}
+  dev.02:
+    - {s: s06, row: NEWS2, col: "11.02.2026 22:20"}
+    - {s: s23, q: "O 22:30 ponownie zadzwoniłam do lekarza dyżurnego"}
+    - {s: s04, re: "12\\.02\\.2026 0:50 +Wpis dyżurowy"}
+  dev.03:
+    - {s: s06, row: NEWS2, col: "11.02.2026 23:40"}
+    - {s: s06, row: uwagi, col: "11.02.2026 23:40"}
+    - {s: s08, q: "Godz. 23:45 powiadomiono lekarza dyżurnego — pacjent duszny, SpO2 92%, NEWS2 9."}
+    - {s: s23, q: "Nie wezwałam anestezjologa, ponieważ zgodnie z praktyką oddziału anestezjologa wzywa lekarz."}
+    - {s: s11, q: "Prośba o konsultację: 12.02.2026 1:05, lek. ${lekarz_dyz_2}"}
+  dev.04:
+    - {s: s08, q: "Godz. 23:45 powiadomiono lekarza dyżurnego — pacjent duszny, SpO2 92%, NEWS2 9."}
+    - {s: s08, q: "Lekarz dyżurny przy pacjencie od 0:50."}
+    - {s: s06, row: uwagi, col: "11.02.2026 23:40"}
+    - {s: s06, row: uwagi, col: "12.02.2026 1:00"}
+    - {s: s04, re: "12\\.02\\.2026 0:50 +Wpis dyżurowy"}
+  dev.05:
+    - {s: s06, row: NEWS2, col: "11.02.2026 22:20"}
+    - {s: s06, row: NEWS2, col: "11.02.2026 23:40"}
+    - {s: s06, row: NEWS2, col: "12.02.2026 1:00"}
+    - {s: s06, row: NEWS2, col: "12.02.2026 2:00"}
+    - {s: s06, row: NEWS2, col: "12.02.2026 3:00"}
+    - {s: s06, row: NEWS2, col: "12.02.2026 3:35"}
+  dev.06:
+    - {s: s11, q: "Prośba o konsultację: 12.02.2026 1:05, lek. ${lekarz_dyz_2}"}
+    - {s: s11, q: "Konsultacja: 12.02.2026 2:30"}
+    - {s: s04, q: "Tel. konsultacja z anestezjologiem dyżurnym — do ponownej oceny po zakończeniu zabiegu na bloku."}
+    - {s: s22, q: "Anestezjolog dyżurny od godz. 0:35 do 2:15 znieczulał na bloku operacyjnym pacjenta z pękniętym tętniakiem aorty brzusznej."}
+  dev.07:
+    - {s: s04, q: "Rozp.: Podejrzenie nieszczelności zespolenia, zapalenie otrzewnej, wstrząs septyczny."}
+    - {s: s04, re: "12\\.02\\.2026 0:50 +Wpis dyżurowy"}
+    - {s: s11, q: "Prośba o konsultację: 12.02.2026 1:05, lek. ${lekarz_dyz_2}"}
+    - {s: s11, q: "Pytanie: kwalifikacja do OAiIT — podejrzenie wstrząsu septycznego"}
+    - {s: s05, row: Z-23, col: Zlecenie}
+    - {s: s05, row: Z-23, col: Zlecono}
+    - {s: s05, row: Z-23, col: "12.02.2026", e: 1}
+    - {s: s08, q: "O 2:40 podano meropenem (lek pobrany z OAiIT)."}
+  dev.08:
+    - {s: s09, q: "Pobrano: 12.02.2026 4:25"}
+    - {s: s05, row: Z-23, col: "12.02.2026", e: 1}
+    - {s: s17, row: uwagi, col: "12.02.2026 4:30", sub: "posiewy krwi x2 4:25"}
+    - {s: s18, q: "Pobrano posiewy krwi (2 zestawy) o 4:25."}
+  dev.09:
+    - {s: s04, q: "Rozp.: Podejrzenie nieszczelności zespolenia, zapalenie otrzewnej, wstrząs septyczny."}
+    - {s: s18, q: "Telefonicznie konsultowano z ordynatorem Oddziału Chirurgii Ogólnej — relaparotomia po wstępnej stabilizacji."}
+    - {s: s21, q: "Do Pana nie dzwonilem, bo myslalem ze dam rade ustabilizowac."}
+    - {s: s24, q: "Rozmówca odpowiedział, że nie dzwonił do lekarza drugiego dyżuru, bo liczył, że ustabilizuje pacjenta płynami i antybiotykiem."}
+  dev.10:
+    - {s: s05, row: Z-20, col: Zlecono}
+    - {s: s05, row: Z-21, col: Zlecono}
+  dev.11:
+    - {s: s18, q: "Wywiad: wg dokumentacji i przekazania ustnego (lekarz dyżurny Oddziału Chirurgii Ogólnej)."}
+    - {s: s04, q: "Przekazano ustnie lekarzowi dyżurnemu OAiIT."}
+  dev.12:
+    - {s: s11, q: "Decyzja: Zakwalifikowano do leczenia w OAiIT."}
+    - {s: s19, q: "Rodzina poinformowana telefonicznie."}
+    - {s: s25, q: "Według rozmówczyni w nocy nikt z rodziną się nie kontaktował."}
+    - {s: s25, q: "Dopiero w tej rozmowie dowiedziała się, że w nocy ojciec został przeniesiony na OAiIT."}
+    - {s: s12, q: "[X] upoważniam do uzyskiwania informacji o moim stanie zdrowia i o udzielonych mi świadczeniach zdrowotnych: ${osoba_bliska_1}, córka, tel. ${osoba_bliska_1_telefon}"}
+  dev.13:
+    - {s: s05, row: Z-11, col: "10.02.2026"}
+    - {s: s08, q: "O 10:20 podano cefazolinę 2 g i.v. wg zlecenia."}
+    - {s: s15, row: zdarzenie, col: "10.02.2026 11:50"}
+    - {s: s15, q: "Profilaktyka antybiotykowa: cefazolina 2 g i.v. — podana w oddziale przed transportem"}
+    - {s: s14, q: "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK"}
+  dev.14:
+    - {s: s23, q: "Na dyżurze byłyśmy dwie pielęgniarki na 30 pacjentów"}
+
+defects:
+  dft.01:
+    - {s: s06, q: "11.02.2026 14:00"}
+    - {s: s06, q: "11.02.2026 22:20"}
+  dft.02:
+    - {s: s06, row: odd., col: "11.02.2026 10:00"}
+    - {s: s06, row: odd., col: "11.02.2026 14:00"}
+    - {s: s06, row: NEWS2, col: "11.02.2026 10:00"}
+    - {s: s06, row: NEWS2, col: "11.02.2026 14:00"}
+  dft.03:
+    - {s: s04, re: "12\\.02\\.2026 0:50 +Wpis dyżurowy"}
+    - {s: s04, q: "12.02.2026 9:20"}
+  dft.04:
+    - {s: s06, row: Wpisano, col: "11.02.2026 23:40"}
+  dft.05:
+    - {s: s04, re: "12\\.02\\.2026 2:45 +Wpis dyżurowy — kontynuacja"}
+    - {s: s04, q: "Meropenem podano 2:40. Zlecono PWE 1000 ml i.v."}
+  dft.06:
+    - {s: s04, q: "Stan po laparotomii z resekcją odcinkową jelita krętego (protokół operacyjny). Stan ogólny średni, stabilny. Wydolny krążeniowo i oddechowo. Brzuch miękki, rana opatrzona, z drenu niewielka ilość treści krwistej. Kontynuacja leczenia, antybiotykoterapia, zlecenia w karcie.", n: 1}
+    - {s: s04, q: "Stan po laparotomii z resekcją odcinkową jelita krętego (protokół operacyjny). Stan ogólny średni, stabilny. Wydolny krążeniowo i oddechowo. Brzuch miękki, rana opatrzona, z drenu niewielka ilość treści krwistej. Kontynuacja leczenia, antybiotykoterapia, zlecenia w karcie.", n: 2}
+    - {s: s04, q: "Bez dolegliwości."}
+    - {s: s06, row: ból, col: "11.02.2026 6:00"}
+    - {s: s08, q: "Ból 3-4/10, metamizol wg zlecenia."}
+  dft.07:
+    - {s: s05, row: Z-20, col: Zlecono}
+    - {s: s05, row: Z-21, col: Zlecono}
+  dft.08:
+    - {s: s09, q: "SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (4 z 7) — GAZOMETRIA KRWI TĘTNICZEJ"}
+    - {s: s09, q: "Pobrano: 12.02.2026 0:58"}
+  dft.09:
+    - {s: s05, row: Z-17, col: "11.02.2026", e: 3}
+    - {s: s05, row: Z-17, col: "Godz. podania"}
+  dft.10:
+    - {s: s07, row: temp., col: "11.02.2026 wieczór"}
+    - {s: s07, row: tętno, col: "11.02.2026 wieczór"}
+    - {s: s08, q: "Ok. 19:30 temp. 38,6 *C"}
+  dft.11:
+    - {s: s14, q: "Profilaktyka antybiotykowa w ciągu ostatnich 60 minut: TAK"}
+    - {s: s05, row: Z-11, col: "10.02.2026"}
+    - {s: s15, row: zdarzenie, col: "10.02.2026 11:50"}
+  dft.12:
+    - {s: s15, row: "lek: fentanyl", col: "10.02.2026 11:35"}
+  dft.13:
+    - {s: s15, q: "Podpis: [pieczątka: lek. ${anest_1}, PWZ ${pwz_anest_1}] [podpis]"}
+    - {s: s12, q: "Lekarz anestezjolog: [pieczątka: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}] [podpis]"}
+  dft.14:
+    - {s: s16, q: "Data: 10.02.2026"}
+  dft.15:
+    - {s: s10, q: "Data: 12.02.2026 9:10"}
+    - {s: s08, q: "Ok. 1:40 wykonano RTG kl. p. przyłóżkowo."}
+  dft.16:
+    - {s: s19, re: "(?m)^ZGON$"}
+  dft.17:
+    - {s: s20, q: "Wykonane procedury:\n  54.512 Uwolnienie otrzewnowych zrostów jelitowych metodą otwartą\n  45.623 Resekcja jelita krętego\n  45.91 Zespolenie jelito cienkie-jelito cienkie\n  96.781 Ciągła mechaniczna wentylacja trwająca mniej niż 96 godzin"}
+  dft.18:
+    - {s: s17, q: "ScvO2 [%]"}
+    - {s: s17, row: ScvO2, col: "12.02.2026 4:30"}
+
+time_disagreements:
+  td.01:
+    - {s: s01, q: "Przekazanie w SOR: 18:47:20"}
+    - {s: s02, q: "Przybycie: 09.02.2026 18:51"}
+  td.02:
+    - {s: s02, q: "Przybycie: 09.02.2026 18:51"}
+    - {s: s03, q: "Data i godzina przyjęcia: 09.02.2026 22:10"}
+    - {s: s08, q: "ok. 22:35"}
+    - {s: s13, q: "przyjęty 09.02.2026 22:50"}
+  td.03:
+    - {s: s15, row: zdarzenie, col: "10.02.2026 11:50"}
+    - {s: s15, row: zdarzenie, col: "10.02.2026 13:35"}
+    - {s: s16, q: "Data: 10.02.2026"}
+  td.04:
+    - {s: s08, q: "Godz. 23:45 powiadomiono lekarza dyżurnego"}
+    - {s: s04, q: "Wezwany do pacjenta o godz. 0:20"}
+  td.05:
+    - {s: s21, q: "ok. wpol do dwunastej"}
+    - {s: s24, q: "chyba przed północą"}
+    - {s: s23, q: "O 23:45"}
+    - {s: s24, q: "około wpół do pierwszej"}
+    - {s: s23, q: "Lekarz dyżurny przyszedł do pacjenta o 0:50."}
+  td.06:
+    - {s: s04, re: "12\\.02\\.2026 0:50 +Wpis dyżurowy"}
+    - {s: s04, q: "Gazometria: pH 7,28, BE -10,8, mleczany 4,6 mmol/l."}
+    - {s: s09, q: "Pobrano: 12.02.2026 0:58"}
+    - {s: s09, q: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 1:22"}
+  td.07:
+    - {s: s04, re: "12\\.02\\.2026 0:50 +Wpis dyżurowy"}
+    - {s: s04, q: "12.02.2026 9:20"}
+  td.08:
+    - {s: s05, row: Z-20, col: Zlecono, sub: "12.02.2026 0:55 ustnie"}
+    - {s: s05, row: Z-20, col: "12.02.2026"}
+    - {s: s05, row: Z-20, col: Zlecono, sub: "wpisano 12.02.2026 3:20"}
+  td.09:
+    - {s: s08, q: "Ok. 1:40 wykonano RTG kl. p. przyłóżkowo."}
+    - {s: s10, q: "Data: 12.02.2026 9:10"}
+  td.10:
+    - {s: s04, re: "12\\.02\\.2026 3:30 +Przeniesienie do OAiIT"}
+    - {s: s08, q: "ok. 3:30"}
+    - {s: s22, q: "przyjęty do OAiIT o godz. 3:30"}
+    - {s: s06, q: "12.02.2026 3:35"}
+    - {s: s06, row: uwagi, col: "12.02.2026 3:35"}
+    - {s: s18, q: "PRZYJĘCIE DO OAiIT 12.02.2026 3:45"}
+    - {s: s13, q: "przyjęty 12.02.2026 3:55"}
+    - {s: s13, q: "przeniesiony 12.02.2026 4:05 do: OAiIT"}
+    - {s: s05, q: "Okres karty: 09.02.2026 22:10 - 12.02.2026 3:40"}
+    - {s: s06, q: "Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40"}
+    - {s: s07, q: "Okres karty: 09.02.2026 22:40 - 12.02.2026 3:40"}
+  td.11:
+    - {s: s17, row: uwagi, col: "12.02.2026 6:15", sub: "NZK 6:10"}
+    - {s: s18, q: "Godz. 6:12 NZK"}
+    - {s: s18, q: "Godz. 6:52 zakończono RKO, stwierdzono zgon."}
+    - {s: s19, q: "Data i godzina zgonu: 12.02.2026 6:55"}
+    - {s: s20, q: "Data i godzina zgonu: 12.02.2026 6:55"}
+    - {s: s13, q: "zgon 12.02.2026 7:10"}
+  td.12:
+    - {s: "*", re: "Wydruk z systemu TESTHIS dnia 20\\.02\\.2026 \\d{1,2}:\\d\\d", all: true}
+  td.13:
+    - {s: s06, row: O2, col: "12.02.2026 1:00"}
+    - {s: s04, q: "Zlecono: tlen przez maskę 10 l/min"}
+    - {s: s05, row: Z-22, col: Zlecono}
+    - {s: s05, row: Z-22, col: "12.02.2026"}
+  td.14:
+    - {s: s11, q: "Prośba o konsultację: 09.02.2026 20:50"}
+    - {s: s11, q: "Pytanie: ból brzucha, niedrożność w TK — kwalifikacja"}
+    - {s: s10, q: "Data badania: 09.02.2026 20:35"}
+    - {s: s10, q: "Data opisu: 09.02.2026 21:20"}
+  td.15:
+    - {s: s18, re: "12\\.02\\.2026 4:40 +Wpis lekarski"}
+    - {s: s18, q: "Gazometria z 4:30: pH 7,19, mleczany 6,2 mmol/l."}
+    - {s: s09, q: "Pobrano: 12.02.2026 4:30"}
+    - {s: s09, q: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 4:41"}
+  td.16:
+    - {s: s08, q: "Ok. 19:30 temp. 38,6 *C, podano paracetamol 1 g i.v. wg zlecenia doraźnego."}
+    - {s: s23, q: "około godz. 19:30 zmierzyłam pacjentowi temperaturę, która wynosiła 38,6 *C, i podałam paracetamol"}
+    - {s: s05, row: Z-05, col: "11.02.2026"}
+
+traps:
+  trap.01:
+    - {s: "*", re: "Wydruk z systemu TESTHIS dnia 20\\.02\\.2026 \\d{1,2}:\\d\\d", all: true}
+  trap.02:
+    - {s: s02, q: "RR: 22"}
+    - {s: s02, q: "NIBP: 152/88"}
+  trap.03:
+    - {s: s02, q: "Przybycie: 09.02.2026 18:51"}
+    - {s: s03, q: "Data i godzina przyjęcia: 09.02.2026 22:10"}
+    - {s: s08, q: "ok. 22:35"}
+    - {s: s13, q: "przyjęty 09.02.2026 22:50"}
+  trap.04:
+    - {s: s14, q: "Tryb operacji: pilny"}
+    - {s: s15, q: "Tryb: pilny"}
+    - {s: s04, q: "kwalifikacja do laparotomii w trybie pilnym"}
+    - {s: s16, q: "Kwalifikacja do laparotomii w trybie pilnym."}
+  trap.05:
+    - {s: s07, q: "09.02.2026 rano"}
+    - {s: s07, q: "12.02.2026 rano"}
+    - {s: s07, q: "12.02.2026 wieczór"}
+    - {s: s07, row: Podpis, col: "09.02.2026 rano"}
+    - {s: s07, row: Podpis, col: "12.02.2026 rano"}
+    - {s: s07, row: Podpis, col: "12.02.2026 wieczór"}
+  trap.06:
+    - {s: s06, row: odd., col: "11.02.2026 10:00"}
+    - {s: s06, row: NEWS2, col: "11.02.2026 10:00"}
+    - {s: s06, row: odd., col: "11.02.2026 14:00"}
+    - {s: s06, row: NEWS2, col: "11.02.2026 14:00"}
+  trap.07:
+    - {s: s04, q: "Wezwany do pacjenta o godz. 0:20"}
+    - {s: s21, q: "ok. wpol do dwunastej"}
+    - {s: s24, q: "chyba przed północą"}
+    - {s: s24, q: "około wpół do pierwszej"}
+    - {s: s08, q: "Godz. 23:45 powiadomiono lekarza dyżurnego"}
+    - {s: s06, row: uwagi, col: "11.02.2026 23:40"}
+    - {s: s08, q: "Lekarz dyżurny przy pacjencie od 0:50."}
+  trap.08:
+    - {s: s22, q: "Pacjent został przyjęty do OAiIT o godz. 3:30."}
+    - {s: s18, q: "PRZYJĘCIE DO OAiIT 12.02.2026 3:45"}
+  trap.09:
+    - {s: s20, q: "Pobyt: SOR 09.02.2026 - 09.02.2026; Oddział Chirurgii Ogólnej 09.02.2026 - 12.02.2026; OAiIT 12.02.2026 - 12.02.2026"}
+    - {s: s19, q: "Oddział Anestezjologii i Intensywnej Terapii (OAiIT)"}
+    - {s: s20, q: "Oddział Anestezjologii i Intensywnej Terapii (OAiIT)"}
+  trap.10:
+    - {s: s21, q: "Do Pana nie dzwonilem, bo myslalem ze dam rade ustabilizowac."}
+    - {s: s21, q: "Meropenemu nie ma na oddziale, trzeba bylo brac z OAiIT."}
+    - {s: s23, q: "O 22:30 ponownie zadzwoniłam do lekarza dyżurnego"}
+    - {s: s23, q: "Na dyżurze byłyśmy dwie pielęgniarki na 30 pacjentów"}
+    - {s: s23, q: "Wszystkie zlecenia lekarskie wykonałam."}
+  trap.11:
+    - {s: s04, re: "12\\.02\\.2026 0:50 +Wpis dyżurowy"}
+    - {s: s04, q: "12.02.2026 9:20"}
+    - {s: s04, q: "Gazometria: pH 7,28, BE -10,8, mleczany 4,6 mmol/l."}
+    - {s: s09, q: "Autoryzował: diagnosta laboratoryjny ${diagnosta_3}, 12.02.2026 1:22"}
+  trap.12:
+    - {s: s06, q: "temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 10.02.2026 16:00 do 10.02.2026 20:00"}
+    - {s: s06, q: "10.02.2026 19:00"}
+    - {s: s05, row: Z-12, col: Zlecenie}
+  trap.13:
+    - {s: s17, row: "lek: adrenalina", col: "12.02.2026 6:15"}
+    - {s: s18, q: "adrenalina 1 mg i.v. wielokrotnie"}
+  trap.14:
+    - {s: s19, re: "(?s)Epikryza:\\n.*?stwierdzono zgon\\."}
+    - {s: s20, re: "(?s)Epikryza:\\n.*?stwierdzono zgon\\."}

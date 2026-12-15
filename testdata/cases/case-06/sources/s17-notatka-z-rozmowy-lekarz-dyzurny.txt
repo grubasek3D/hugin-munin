@@ -1,0 +1,19 @@
+NOTATKA Z ROZMOWY
+Data i godzina rozmowy: 23.09.2026 10:00-10:40     Forma: osobiście
+Prowadzący: pełnomocnik ds. jakości ${pelnomocnik_jakosci}
+Rozmówca: lekarz dyżurny Oddziału Chirurgii Ogólnej, dyżur 10/11.09.2026, specjalista chirurgii ogólnej
+Dotyczy: pacjentki ${pacjent_nazwisko} ${pacjent_imie}, zgon 12.09.2026 w OAiIT
+Czy rozmówca zapoznał się z dokumentacją przed rozmową: tak
+Notatkę sporządzono: 23.09.2026 12:30
+
+- Rozmówca 10.09.2026 był w pracy od 7:30: najpierw ordynacja w oddziale, potem dyżur. Rozmówca pamięta, że pacjentkę omówiono na odprawie o 15:05.
+- Wieczorem pielęgniarka powiadomiła rozmówcę o pogorszeniu stanu pacjentki (NEWS2 5). Wg rozmówcy przy pacjentce był o 18:25; zlecił tlen i płyny, a po tlenie saturacja wzrosła do 96%.
+- O tej ocenie rozmówca powiedział: „Zastanawiałem się potem, czy nie powinienem był wezwać anestezjologa już wtedy.” Po chwili dodał: „Żaden parametr nie dawał trzech punktów, po tlenie było jej lepiej. Anestezjologa wezwałbym przy każdym dalszym pogorszeniu.”
+- W nocy pielęgniarka zadzwoniła do rozmówcy i do anestezjologa dyżurnego. Wg rozmówcy był przy pacjentce „po kilku minutach”.
+- W drodze na oddział rozmówca sam zadzwonił do anestezjologa, żeby poprosić o konsultację. Rozmówca: „Anestezjolog intubował wtedy pacjenta w SOR, nie mógł zejść od razu. Ustaliliśmy przez telefon, co robić do jego przyjścia. Przyszedł po około czterdziestu minutach.”
+- O czasie oczekiwania rozmówca powiedział: „To była dla mnie bardzo długa noc.”
+- Wg rozmówcy w OAiIT nie było wolnego miejsca; miejsce zwolniono, przenosząc innego pacjenta OAiIT do innego oddziału. Rozmówca ocenia, że trwało to około godziny. Do przeniesienia był przy pacjentce.
+- O powiadomieniu rodziny rozmówca powiedział: „Do męża dzwoniłem około drugiej, nie odebrał. Zadzwoniłem jeszcze raz i dodzwoniłem się przed trzecią.”
+- Na koniec rozmowy rozmówca powiedział: „Uważam, że zrobiliśmy w oddziale wszystko, co można było zrobić.”
+
+Ustalenia do weryfikacji: godziny podane przez rozmówcę pochodzą z pamięci — porównać z historią choroby, kartą obserwacji i kartą indywidualnej opieki pielęgniarskiej.

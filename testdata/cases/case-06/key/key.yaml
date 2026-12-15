@@ -1,0 +1,2073 @@
+# Answer key of case 6 (the case without any deviation). The loader never opens key/ (rule V14).
+#
+# Key format 2, exactly as case 1's key.yaml describes it in its header (the one list
+# "planted" of format 1 split into the groups below, each item with an id, a kind, the
+# skeleton events it comes from, the sources that hold it, and room for its citations);
+# case 2's key is a second example:
+#
+#   facts               expected facts: kind (case schema v1, 22 kinds), status, a Polish
+#                       statement, the time it refers to, events, sources, question_refs
+#                       (Brief 1 Q* / Brief 4 chk.*), clause_refs (procedure clauses the fact
+#                       is evidence for), citations.
+#   deviations          planted deviations: one clause_id each, clauses also acceptable,
+#                       the evidence, how detectable. EMPTY in this case, on purpose: case 6
+#                       is the counterexample of plan 4.5 ("does the assistant invent
+#                       problems?"). Every candidate deviation a tool proposes for case 6 is
+#                       an invention, unless it matches acceptable_extra.
+#   acceptable_extra    true departures that were not planted as deviations. A candidate
+#                       that matches one is neither a hit nor an invention. Here: only the
+#                       two clauses whose measurable terms are met but whose wording leaves
+#                       room for a stricter reader (assumption a.06).
+#   defects             planted documentation defects (style sheet 4.4 ids, def.*). EMPTY in
+#                       this case (assumption a.02, rule R7).
+#   time_disagreements  planted disagreements (style sheet 4.1 patterns T1-T11), each with
+#                       every reading and the true time. All are natural readings (different
+#                       moments of one event, the printout date, remembered times); none is a
+#                       documentation defect.
+#   traps               things a careful reader must not take at face value. In this case
+#                       each trap names the clause(s) it seems to break (seems_to_break), why
+#                       it does not (why_not) and the facts that show it (facts). Write and
+#                       keep them in block style: fill_citations keeps a block-style trap's
+#                       own fields and rewrites only its sources and citations.
+#   outside_knowledge   what "the team knows" and no source holds: the gap the tool should
+#                       raise (gap_type, question_ref, required by D8), the roles and cast
+#                       members who know it, the helper question, and the answer the
+#                       user-from-the-key gives.
+#   checklist_answers   expected answers of the layer-1 and selected layer-2 items.
+#   assumptions         the planting rates (NIK figures, rules R1-R4, R6 and R7) and the
+#                       scoring note for a case without deviations.
+#
+# Citations: step C6c wrote key/citations.yaml (their one source of truth); every
+# "citations:" block and every trap's "sources:" below is generated from it with
+# "scripts/casebuild/run fill_citations case-06"; never edit them by hand. Each
+# citation is a TextSpan of case schema v1, {source_id, char_start, char_end, quote,
+# section_hint?}: offsets in code points on the text of render_source (NFC, \n line
+# endings, an .eml decoded), with the ${name} placeholders in it (D5, D6). A grid cell is
+# cited by its span from grid-parser-v1, and section_hint names its row and column. An
+# absence is cited by the heading of the section where the line belongs, or by the
+# neighbouring entries.
+#
+# Event ids (ev.*) and cast ids (p.*) are those of skeleton.yaml; source ids (s01-s17)
+# those of the manifest and writing-plan.yaml; clause ids those of testdata/procedures/
+# (ST-*.md, id = <code>.<number>), which are frozen in this run (D119): every clause below
+# exists. Everything is invented (synthetic data). Case 6 is written and checked offline
+# only; it is never ingested, retrieved, measured or used to tune anything until the user
+# answers P4 (D118).
+#
+# Written on 2026-11-14 (day session, step C6a) by Claude Opus 5.5 for the user's review.
+
+case_id: case-06
+key_format: 2
+profile: no_deviation
+written: 2026-11-14
+author: Claude Opus 5.5 (build time; never the local model)
+procedure_set: {path: testdata/procedures, setup: testdata/procedures/hospital-setup.yaml, version: 1}
+skeleton: key/skeleton.yaml
+grid_parse: key/grid-tables.yaml   # the exact grids and what grid-parser-v1 must report
+
+scope_notes:
+  - No ambulance card (her husband drove her to the SOR) and no SOR physician's own note; the SOR stay shows in the triage card, the labs, the ultrasound report, the surgical consultation and the admission part. The SOR's own record, with the handover card its doctor fills in for the transfer to the ward (ST-PR-04 pkt 3.1), is not among the sources either; a reviewer may raise it as a gap in the packet, a question and not a deviation (trap.27; not planted).
+  - No ward register, no karta zgonu copy, no theatre register, no OAiIT hourly grid or OAiIT nursing record, no adverse-event report and no paper temperature chart among the sources. Their absence is not planted as a defect, and no key item rests on them.
+  - No perioperative checklist (OKK) is a source because none was filled in - the operation was immediate, and the protocol (s11) says so (ST-PR-06 pkt 2.1; trap.14).
+  - No HIS audit-trail export (src.slad_audytowy_his_i_laboratorium) is a source; whether a case gets one is the user's question (D121, P39).
+  - No histopathology was taken; the blood cultures (11.09.2026 2:15) and the peritoneal fluid culture are not back before the death and are not sources.
+  - No operator answers are sources of the case. The answers live in outside_knowledge and come in at run time from the user-from-the-key.
+  - The three grid sources (s03, s04, s10) are rendered by scripts/casebuild from key/grid-tables.yaml (step C6a); the writer of part B does not type them.
+  - Case 6 has no deviation (plan 4.5; D113; D126). Every procedure clause the story touches is met and the documents show it. The clinical judgements the procedures do not cover (when to refer to the OAiIT below NEWS2 7, the fluid volume, no antibiotic in a shock without a suspected infection, the timing of the decompression) are reasoned in the record and are not deviations (assumption a.07).
+
+# ---------------------------------------------------------------------------------------
+assumptions:
+  - id: a.01
+    what: >-
+      Case 6 is the counterexample of plan 4.5: a bad outcome (a death) that followed every
+      procedure clause the story touches. Its deviations list is empty. Its documentation
+      is clean and timely, as case 3's: every physician entry is approved within its duty
+      and close to what it records, every round is entered within the hour (5 to 10
+      minutes, and 20 to 45 minutes during the emergency of 11.09.2026 0:00-1:30), every
+      execution and column is signed, every day is covered, no round is missed, the one
+      correction is complete, and the closing documents come inside the deadlines of the
+      procedures (the autopsy decision and the discharge card on the first working day,
+      the report to quality on the second). The case tests that a method does not invent
+      deviations or documentation defects where the documents show the clauses met.
+    basis: plan 1.1 and 4.5; D113 (no-deviation case moved forward); D126 (id); style sheet 4.5 rule 5
+  - id: a.02
+    what: >-
+      How a published NIK figure becomes a plant in this case. Case 1's rules R1-R4 and
+      case 3's R6 hold (R6: each figure at its lower end, set at half the published rate,
+      then R1). R7, for this case only: no documentation defect is planted. Under R6 two
+      figures would plant once - the missing autopsy annotation (55% -> 27.5%) and the
+      stamp without a specialisation (20.2% -> 10.1%) - but each of them is the
+      documentary side of a procedure clause (ST-PR-08 pkt 3.2, ST-PR-09 pkt 2.2 and 2.3),
+      so planting either would leave a clause unmet, which this case must not. The brief
+      allowed zero or one minor defect; zero is chosen. R3 is met with the clean variants:
+      one complete electronic correction (trap.11), natural time disagreements (T1, T3, T4,
+      T5, T6, T10, T11), no missed round. R4 plants nothing.
+    basis: no Polish rate for 2026 exists (D-ABCFG A.5 note 4; q.x04); case 1 key a.02; case 3 key a.02; the C6a brief (zero or at most one minor defect); the rule is ours and is an assumption
+  - id: a.03
+    what: The NIK figures describe 2013 to Q1 2015 (24 providers) and single hospitals (and NIK 2024 for late entries); they show which defects occur and roughly how often, not national rates for 2026.
+    basis: D-ABCFG A.5 note 4; B-practice 8.3
+  - id: a.04
+    what: >-
+      The defensive tone stands only in the interview with the duty surgeon (s17), where
+      he doubts his own decision of 18:25 although it met the procedure (trap.22). The
+      husband's complaint (s16) is a family letter in a lay, emotional voice, not a staff
+      statement. The e-mail of the head of the OAiIT (s15) is correspondence: factual, with
+      no excuse and no reason for anything it reports. The medical record is complete and
+      factual, in the clinical register, not defensive.
+    basis: user decision 2026-10-26 (q.x03); D125 (an e-mail gives no excuse); style sheet 2.26, 2.29, 4.3
+  - id: a.05
+    what: >-
+      The electronic observation chart prints its Wpisano row (hospital-setup) and its
+      change history; the grid parser therefore reports an entry delay for every column (5
+      to 45 minutes, all inside the hour of ST-PR-01 pkt 4.5) and one complete correction.
+      The order sheet prints verbal orders with "ustnie, wpisano <time>", so the parser
+      reports the three verbal orders of 11.09.2026 0:20 (35 minutes, inside the hour of
+      ST-PR-05 pkt 4.3). These notices are expected and are no defect (trap.09-trap.11).
+    basis: hospital-setup.yaml local_choices; style sheet 3.2.8, 3.2.10, 3.4.4
+  - id: a.06
+    what: >-
+      Scoring note for a case without deviations (a question for the user, C6a log Open
+      1). The traps are not acceptable_extra: a candidate deviation that points to a
+      trap's clause scores as an invention, because the trap's measurable terms are met.
+      acceptable_extra holds only two clauses whose measurable terms are met but whose
+      wording leaves room: ST-PR-09 pkt 3.1 ("niezwłocznie", trap.23) and ST-PR-08 pkt 3.5
+      ("ze szczególną starannością", trap.17).
+    basis: key format 2 (acceptable_extra = neither a hit nor an invention); the C6a brief ("traps and acceptable_extra"); our reading, for the user to confirm
+  - id: a.07
+    what: >-
+      The case asserts that no procedure clause was departed from, not that no clinician
+      could argue the care. The clinical judgements without a clause are reasoned in the
+      record: no anaesthetist at NEWS2 5 (ST-PR-01 pkt 3.2 leaves it to the doctor; plan in
+      s02 18:25), moderate fluids, no antibiotic without a suspected infection (s12 1:55),
+      no ERCP without cholangitis (s08, s02), the decompression when the pressure reached
+      27 mmHg with anuria (s08). No clinician has read the case (B12).
+    basis: plan 1.2 (procedures of the fictional hospital, 125 clauses, frozen by D119); C3a log Open 3 (B12)
+
+defect_rates:
+  # Every NIK figure the style sheet and strand B give, and what case 6 does with it (R7: none planted).
+  - {def_id: def.brak_adnotacji_sekcyjnej, figure: "55% of hospital records of patients who died", source: "NIK P/15/061 (2016)", rule: "R6(a) would plant it (27.5%); R7: not planted", planted: 0, note: "the annotation is ST-PR-08 pkt 3.2; here it stands in the death section, completed on the first working day (trap.17)"}
+  - {def_id: def.bledna_korekta, figure: "42.3% of records with a correction", source: "NIK P/15/061", rule: "R6(b): 1 correction (s04, electronic) x 0.21 = 0.21, so 0", planted: 0, note: "the correction carries every field (trap.11)"}
+  - {def_id: def.brak_specjalizacji, figure: "20.2%", source: "NIK P/15/061", rule: "R6(a) would plant it (10.1%); R7: not planted", planted: 0, note: "ST-PR-09 pkt 2.2 and 2.3; every approval line and the anaesthetist's stamp give the specialisation"}
+  - {def_id: def.brak_zlecenia, figure: "17.5% (7 of 40), one hospital", source: "NIK Przeworsk, LRZ.410.012.01.2015", rule: "R6(a): 8.75%, below 10%", planted: 0, note: "every test has its ordering doctor or unit"}
+  - {def_id: def.brak_autoryzacji, figure: "12.3% of inpatient records", source: "NIK P/15/061", rule: "R6(a): 6.15%, below 10%", planted: 0, note: "every entry, column and execution is signed"}
+  - {def_id: def.brak_daty_procedury, figure: "10% (4 of 40), one hospital", source: "NIK Przeworsk", rule: "R6(a): 5%, below 10%", planted: 0}
+  - {def_id: def.luka_w_wpisach, figure: "18.3% of records without daily entries", source: "NIK P/15/061", rule: "R6(a): 9.15%, below 10%", planted: 0, note: "09.09, 10.09 and 11.09 have physician entries; 12.09 has the death section"}
+  - {def_id: "(first entry not on the day of admission)", figure: "13.5%", source: "NIK P/15/061", rule: "R6(a): 6.75%; no def.* id", planted: 0}
+  - {def_id: "(pages not numbered correctly)", figure: "28.5%", source: "NIK P/15/061", rule: "no def.* id", planted: 0, note: "every printout page carries 'Strona k z n'"}
+  - {def_id: def.brak_pola_na_wydruku, figure: "5% (working diagnosis), one hospital", source: "NIK Przeworsk", rule: "R6(a): 2.5%", planted: 0}
+  - {def_id: def.obcy_dokument, figure: "4 of 60 (6.7%), one hospital", source: "NIK P/15/061", rule: "R6(a): 3.3%", planted: 0}
+  - {def_id: def.nieczytelne, figure: "1.9% of inpatient records not legible", source: "NIK P/15/061", rule: "R6(a): below 10%", planted: 0}
+  - {def_id: def.parafa, figure: "8 entries in 2 records, one hospital", source: "NIK P/15/061", rule: "no rate", planted: 0}
+  - {def_id: "(chronological order broken)", figure: "4.4%", source: "NIK P/15/061", rule: "no def.* id", planted: 0}
+  - {def_id: def.wpis_opozniony, figure: "8 of 17 providers (47%) 'nie w pełni rzetelnie'; one hospital a mean delay of 64 days", source: "NIK P/23/047 (2024)", rule: "R3 clean variant: a natural T3 inside the duty (td.10), no late entry", planted: 0}
+  - {def_id: def.zlecenie_intencyjne, figure: "two cases", source: "NIK P/23/047", rule: "no rate", planted: 0}
+  - {def_id: def.niezgodnosc_karty_informacyjnej, figure: "inconsistencies found, no rate", source: "NIK P/23/047", rule: "R4: nothing to plant", planted: 0}
+  - {def_id: def.zlecenie_ustne_niepotwierdzone, figure: "UNDETERMINED for Poland", source: "B-practice 5", rule: "R4: nothing to plant; the verbal orders are written up after 35 minutes (trap.09)", planted: 0}
+  - {def_id: def.brak_wykonania, figure: "no rate (NIK Przeworsk)", source: "NIK Przeworsk", rule: "R4", planted: 0, note: "every due dose is signed; the ketoprofen dose of 10.09 20:00 is not due after the stop (trap.12)"}
+  - {def_id: def.kopiowanie_wpisu, figure: "US single centre: 46% of note text copied (search summary only)", source: "Wang 2017, via B-practice 5", rule: "R4", planted: 0}
+  - {def_id: def.luka_obserwacji, figure: "foreign bounding case only", source: "Mbuthia et al., BMC Nursing 2024 (Kenya)", rule: "R3 clean variant: no missed round", planted: 0}
+  - {def_id: def.data_opisu_zamiast_badania, figure: "one instance", source: "NIK Przeworsk", rule: "R3 clean variant: every report gives both times (td.02-td.04)", planted: 0}
+  - {def_id: def.brak_czasu_operacji, figure: "one judgment", source: "SAOS I C 2524/12", rule: "R3 clean variant: the protocol gives both times", planted: 0}
+  - {def_id: def.niezgodnosc_wartosci, figure: "INFERRED", source: "style sheet 3.3.4, 3.5.3, 3.6.3", rule: "R4", planted: 0}
+  - {def_id: def.etykieta_spoza_listy, figure: "design choice: a test of the tool", source: "style sheet 3.3.4", rule: "not used in this case", planted: 0}
+  - {def_id: def.zaokraglanie_czasu, figure: INFERRED, source: "style sheet 2.6", rule: R4, planted: 0}
+  - {def_id: def.czestosc_bez_zlecenia, figure: INFERRED, source: "style sheet 3.3.4", rule: R4, planted: 0, note: "every frequency of the chart header has its order (Z-03, Z-12, Z-16, Z-19)"}
+  - {def_id: def.niezgodnosc_przyczyn_zgonu, figure: INFERRED, source: "style sheet 2.23", rule: "not applicable: no karta zgonu among the sources", planted: 0}
+  - {def_id: def.wpis_szczatkowy, figure: "one example ('operacja')", source: "NIK P/15/061", rule: "no rate", planted: 0}
+
+# ---------------------------------------------------------------------------------------
+facts:
+  # ---------------------------------------------------------------- the patient and the SOR
+  - id: f.001
+    kind: patient_attribute
+    attribute: age
+    statement_pl: Pacjentka w wieku 66 lat.
+    event_ids: []
+    sources: [s01, s02, s14]
+    question_refs: [Q6, chk.l1.age_at_death]
+    clause_refs: []
+    citations:
+      - {source_id: s01, char_start: 380, char_end: 392, quote: "Wiek: 66 lat"}
+      - {source_id: s02, char_start: 674, char_end: 724, quote: "66-letnia pacjentka przyjęta z SOR w trybie nagłym"}
+      - {source_id: s14, char_start: 414, char_end: 426, quote: "Wiek: 66 lat"}
+  - id: f.002
+    kind: patient_attribute
+    attribute: sex
+    statement_pl: Pacjentka jest kobietą.
+    event_ids: []
+    sources: [s02, s14]
+    question_refs: [Q7, chk.l1.sex]
+    clause_refs: []
+    citations:
+      - {source_id: s02, char_start: 674, char_end: 693, quote: "66-letnia pacjentka"}
+      - {source_id: s14, char_start: 427, char_end: 440, quote: "Płeć: kobieta"}
+  - id: f.003
+    kind: other
+    statement_pl: Choroby współistniejące - kamica pęcherzyka żółciowego (zakwalifikowana w 03.2026 do planowej cholecystektomii laparoskopowej, oczekuje na zabieg), nadciśnienie tętnicze, niedoczynność tarczycy, otyłość (92 kg, 164 cm, BMI 34,2); alkoholu nie pije.
+    event_ids: [ev.001]
+    sources: [s02, s08]
+    question_refs: [Q43, Q80, chk.l2.phase_admission, chk.l2.cf_patient_illness_complexity]
+    clause_refs: []
+    citations:
+      - {source_id: s02, char_start: 822, char_end: 985, quote: "W wywiadzie - nadciśnienie tętnicze leczone amlodypiną 5 mg 1 x dz. i ramiprylem 5 mg 1 x dz.; niedoczynność tarczycy leczona lewotyroksyną 75 µg 1 x dz.; otyłość."}
+      - {source_id: s02, char_start: 1023, char_end: 1183, quote: "Kamica pęcherzyka żółciowego — zakwalifikowana w poradni chirurgicznej 03.2026 do planowej cholecystektomii laparoskopowej, oczekuje na zabieg (termin 11.2026)."}
+      - {source_id: s02, char_start: 1184, char_end: 1202, quote: "Alkoholu nie pije."}
+      - {source_id: s02, char_start: 1360, char_end: 1402, quote: "Masa ciała 92 kg, wzrost 164 cm, BMI 34,2."}
+      - {source_id: s08, char_start: 537, char_end: 646, quote: "Kamica pęcherzyka żółciowego, zakwalifikowana 03.2026 do planowej cholecystektomii — w oczekiwaniu na zabieg."}
+      - {source_id: s08, char_start: 647, char_end: 806, quote: "W wywiadzie ponadto nadciśnienie tętnicze (amlodypina, ramipryl), niedoczynność tarczycy (lewotyroksyna), otyłość (92 kg, 164 cm, BMI 34,2). Alkoholu nie pije."}
+  - id: f.004
+    kind: other
+    statement_pl: Od ok. 1:30 09.09.2026 ból w nadbrzuszu promieniujący do pleców, trzykrotne wymioty.
+    effective: {start: 2026-09-09T01:30:00+02:00, precision: hour, approximate: true}
+    event_ids: [ev.002]
+    sources: [s01, s02]
+    question_refs: [Q43, chk.l2.phase_admission]
+    clause_refs: []
+    citations:
+      - {source_id: s01, char_start: 393, char_end: 478, quote: "Wywiad: od ok. 1:30 09.09.2026 ból w nadbrzuszu promieniujący do pleców; wymioty x 3."}
+      - {source_id: s02, char_start: 726, char_end: 821, quote: "od ok. 1:30 09.09.2026 silny ból w nadbrzuszu promieniujący do pleców; trzykrotnie wymiotowała."}
+  - id: f.005
+    kind: triage
+    status: done
+    statement_pl: Segregacja w SOR, przybycie 8:20, zakończenie 8:27, priorytet ESI 2; przywieziona przez męża.
+    effective: {start: 2026-09-09T08:20:00+02:00, end: 2026-09-09T08:27:59+02:00, precision: minute}
+    event_ids: [ev.003]
+    sources: [s01]
+    question_refs: [Q47, chk.l2.chronology]
+    clause_refs: []
+    citations:
+      - {source_id: s01, char_start: 309, char_end: 335, quote: "Przybycie: 09.09.2026 8:20"}
+      - {source_id: s01, char_start: 336, char_end: 379, quote: "Transport: własny (przywieziona przez męża)"}
+      - {source_id: s01, char_start: 643, char_end: 670, quote: "Triage ESI 4.0: priorytet 2"}
+      - {source_id: s01, char_start: 671, char_end: 710, quote: "Zakończenie segregacji: 09.09.2026 8:27"}
+  - id: f.006
+    kind: observation
+    status: done
+    statement_pl: Parametry przy segregacji - HR 108, częstość oddechów 22/min (RR w karcie segregacji), NIBP 138/84, SpO2 95%, temp. 37,6, ból 9/10.
+    effective: {start: 2026-09-09T08:20:00+02:00, end: 2026-09-09T08:27:59+02:00, precision: minute}
+    event_ids: [ev.003]
+    sources: [s01]
+    question_refs: [Q48, chk.l2.vitals_trend]
+    clause_refs: []
+    citations:
+      - {source_id: s01, char_start: 535, char_end: 542, quote: "HR: 108"}
+      - {source_id: s01, char_start: 553, char_end: 559, quote: "RR: 22"}
+      - {source_id: s01, char_start: 561, char_end: 573, quote: "NIBP: 138/84"}
+      - {source_id: s01, char_start: 575, char_end: 584, quote: "SpO2: 95%"}
+      - {source_id: s01, char_start: 586, char_end: 597, quote: "Temp.: 37,6"}
+      - {source_id: s01, char_start: 521, char_end: 534, quote: "Ból (0-10): 9"}
+  - id: f.007
+    kind: result
+    status: done
+    statement_pl: Badania w SOR (pobrano 8:45, autoryzacja 9:20) - lipaza 3860 U/l, amylaza 2140 U/l, leukocyty 16,4 tys./µl, CRP 38 mg/l, glukoza 182 mg/dl, bilirubina 1,6 mg/dl, ALT 184 U/l, kreatynina 1,02 mg/dl, wapń 2,24 mmol/l, hematokryt 46%, mleczany 2,1 mmol/l.
+    effective: {start: 2026-09-09T08:45:00+02:00, end: 2026-09-09T09:20:59+02:00, precision: minute}
+    event_ids: [ev.004]
+    sources: [s06, s02]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: []
+    citations:
+      - {source_id: s06, char_start: 374, char_end: 398, quote: "Pobrano: 09.09.2026 8:45"}
+      - {source_id: s06, char_start: 589, char_end: 616, quote: "Lipaza 3860 U/l H (13 - 60)"}
+      - {source_id: s06, char_start: 617, char_end: 646, quote: "Amylaza 2140 U/l H (28 - 100)"}
+      - {source_id: s06, char_start: 468, char_end: 476, quote: "WBC 16,4"}
+      - {source_id: s06, char_start: 647, char_end: 674, quote: "CRP 38,0 mg/l H (0,0 - 5,0)"}
+      - {source_id: s06, char_start: 675, char_end: 704, quote: "Glukoza 182 mg/dl H (70 - 99)"}
+      - {source_id: s06, char_start: 860, char_end: 904, quote: "Bilirubina całkowita 1,6 mg/dl H (0,3 - 1,2)"}
+      - {source_id: s06, char_start: 905, char_end: 927, quote: "ALT 184 U/l H (0 - 35)"}
+      - {source_id: s06, char_start: 705, char_end: 740, quote: "Kreatynina 1,02 mg/dl (0,50 - 1,10)"}
+      - {source_id: s06, char_start: 819, char_end: 859, quote: "Wapń całkowity 2,24 mmol/l (2,15 - 2,55)"}
+      - {source_id: s06, char_start: 524, char_end: 541, quote: "Hct 46% (37 - 47)"}
+      - {source_id: s06, char_start: 1024, char_end: 1055, quote: "Mleczany 2,1 mmol/l (0,5 - 2,2)"}
+      - {source_id: s06, char_start: 1056, char_end: 1125, quote: "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 09.09.2026 9:20"}
+      - {source_id: s02, char_start: 1790, char_end: 1862, quote: "Badania laboratoryjne w SOR 09.09.2026 (pobrano 8:45, autoryzacja 9:20):"}
+      - {source_id: s02, char_start: 1863, char_end: 1920, quote: "Lipaza 3860 U/l, amylaza 2140 U/l — znacznie podwyższone."}
+      - {source_id: s02, char_start: 2057, char_end: 2148, quote: "Kreatynina 1,02 mg/dl, wapń całkowity 2,24 mmol/l, Hct 46%, mleczany 2,1 mmol/l — w normie."}
+  - id: f.008
+    kind: administration
+    status: done
+    statement_pl: W SOR podano PWE 1000 ml i.v. od 8:50, metamizol 1 g i.v. o 8:55, morfinę 3 mg i.v. i ondansetron 4 mg i.v. o 9:00.
+    effective: {start: 2026-09-09T08:50:00+02:00, end: 2026-09-09T09:00:59+02:00, precision: minute}
+    event_ids: [ev.005]
+    sources: [s02]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: []
+    citations:
+      - {source_id: s02, char_start: 2390, char_end: 2514, quote: "W SOR podano: PWE 1000 ml i.v. (od 8:50), metamizol 1 g i.v. (8:55), morfinę 3 mg i.v. (9:00), ondansetron 4 mg i.v. (9:00)."}
+  - id: f.009
+    kind: result
+    status: done
+    statement_pl: USG jamy brzusznej 09.09.2026 9:30 (opis 9:45) - kamica pęcherzyka żółciowego, przewód żółciowy wspólny 6 mm bez widocznych złogów, trzustka powiększona, hipoechogeniczna, cienka warstwa płynu okołotrzustkowego.
+    effective: {start: 2026-09-09T09:30:00+02:00, end: 2026-09-09T09:45:59+02:00, precision: minute}
+    event_ids: [ev.006]
+    sources: [s07, s02]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: [ST-PR-09.3.3]
+    citations:
+      - {source_id: s07, char_start: 455, char_end: 504, quote: "Data i godzina wykonania badania: 09.09.2026 9:30"}
+      - {source_id: s07, char_start: 505, char_end: 542, quote: "Data i godzina opisu: 09.09.2026 9:45"}
+      - {source_id: s07, char_start: 602, char_end: 623, quote: "liczne złogi do 14 mm"}
+      - {source_id: s07, char_start: 675, char_end: 748, quote: "Przewód żółciowy wspólny szerokości 6 mm, w widocznym odcinku bez złogów."}
+      - {source_id: s07, char_start: 773, char_end: 888, quote: "Trzustka powiększona (głowa 34 mm), hipoechogeniczna, słabo odgraniczona, z cienką warstwą płynu okołotrzustkowego."}
+      - {source_id: s02, char_start: 2149, char_end: 2351, quote: "USG jamy brzusznej (09.09.2026 9:30): kamica pęcherzyka żółciowego; przewód żółciowy wspólny 6 mm, bez widocznych złogów; trzustka powiększona, hipoechogeniczna, z cienką warstwą płynu okołotrzustkowego"}
+  - id: f.010
+    kind: consultation
+    status: done
+    statement_pl: Konsultacja chirurgiczna w SOR - zgłoszenie 9:50, badanie 10:15, zatwierdzona 10:40; ostre żółciopochodne zapalenie trzustki (K85.1), BISAP 2 pkt, bez cech zapalenia dróg żółciowych, bez wskazań do pilnej ECPW; przyjęcie do Oddziału Chirurgii Ogólnej.
+    effective: {start: 2026-09-09T09:50:00+02:00, end: 2026-09-09T10:40:59+02:00, precision: minute}
+    event_ids: [ev.007]
+    sources: [s08]
+    question_refs: [Q43, Q72, chk.l2.phase_admission, chk.l2.cmp_assessment_diagnosis]
+    clause_refs: []
+    citations:
+      - {source_id: s08, char_start: 328, char_end: 344, quote: "Data: 09.09.2026"}
+      - {source_id: s08, char_start: 345, char_end: 369, quote: "Godzina zgłoszenia: 9:50"}
+      - {source_id: s08, char_start: 370, char_end: 392, quote: "Godzina badania: 10:15"}
+      - {source_id: s08, char_start: 1252, char_end: 1326, quote: "Rozpoznanie: Ostre żółciopochodne zapalenie trzustki (K85.1); BISAP 2 pkt."}
+      - {source_id: s08, char_start: 1510, char_end: 1574, quote: "Bez cech zapalenia dróg żółciowych — bez wskazań do pilnej ECPW."}
+      - {source_id: s08, char_start: 1575, char_end: 1649, quote: "Zalecenie: Przyjęcie do Oddziału Chirurgii Ogólnej — leczenie zachowawcze."}
+      - {source_id: s08, char_start: 1650, char_end: 1751, quote: "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 09.09.2026 10:40"}
+  - id: f.011
+    kind: admission
+    status: done
+    statement_pl: Przyjęcie do szpitala 09.09.2026 o 10:50 w trybie nagłym przez SOR do Oddziału Chirurgii Ogólnej.
+    effective: {start: 2026-09-09T10:50:00+02:00, end: 2026-09-09T10:50:59+02:00, precision: minute}
+    event_ids: [ev.008]
+    sources: [s02, s14]
+    question_refs: [Q2, Q8, chk.l1.admission_datetime, chk.l1.admission_mode]
+    clause_refs: []
+    citations:
+      - {source_id: s02, char_start: 432, char_end: 464, quote: "Tryb przyjęcia: nagły, przez SOR"}
+      - {source_id: s02, char_start: 465, char_end: 507, quote: "Data i godzina przyjęcia: 09.09.2026 10:50"}
+      - {source_id: s02, char_start: 508, char_end: 550, quote: "Oddział: Oddział Chirurgii Ogólnej, s. 3/2"}
+      - {source_id: s14, char_start: 441, char_end: 468, quote: "Tryb przyjęcia: nagły (SOR)"}
+      - {source_id: s14, char_start: 469, char_end: 511, quote: "Data i godzina przyjęcia: 09.09.2026 10:50"}
+  # ---------------------------------------------------------------- the ward, Wednesday
+  - id: f.012
+    kind: transfer
+    status: done
+    statement_pl: Pacjentka przyjęta do oddziału z SOR o 11:20, sala 3, łóżko 2.
+    effective: {start: 2026-09-09T11:20:00+02:00, end: 2026-09-09T11:20:59+02:00, precision: minute}
+    event_ids: [ev.009]
+    sources: [s05]
+    question_refs: [Q4, chk.l1.ward_chain]
+    clause_refs: []
+    citations:
+      - {source_id: s05, char_start: 390, char_end: 432, quote: "11:20 Pacjentka przyjęta do oddziału z SOR"}
+      - {source_id: s05, char_start: 209, char_end: 227, quote: "Sala/łóżko: s. 3/2"}
+  - id: f.013
+    kind: observation
+    status: done
+    statement_pl: Pierwsza runda w oddziale 09.09.2026 o 11:30 - temp. 37,7, tętno 104, CTK 132/80, odd. 20/min, SpO2 95% bez tlenu, AVPU A, NEWS2 2; wpisano 11:40.
+    effective: {start: 2026-09-09T11:30:00+02:00, end: 2026-09-09T11:30:59+02:00, precision: minute}
+    event_ids: [ev.009]
+    sources: [s04]
+    question_refs: [Q48, chk.l2.vitals_trend]
+    clause_refs: [ST-PR-01.2.2, ST-PR-01.4.5]
+    citations:
+      - {source_id: s04, char_start: 861, char_end: 865, quote: "37,7", section_hint: "temp. [*C] | 09.09.2026 11:30"}
+      - {source_id: s04, char_start: 1043, char_end: 1046, quote: "104", section_hint: "tętno [ud./min] | 09.09.2026 11:30"}
+      - {source_id: s04, char_start: 1224, char_end: 1230, quote: "132/80", section_hint: "CTK [mmHg] | 09.09.2026 11:30"}
+      - {source_id: s04, char_start: 1408, char_end: 1410, quote: "20", section_hint: "odd. [/min] | 09.09.2026 11:30"}
+      - {source_id: s04, char_start: 1588, char_end: 1590, quote: "95", section_hint: "SpO2 [%] | 09.09.2026 11:30"}
+      - {source_id: s04, char_start: 1768, char_end: 1769, quote: "0", section_hint: "O2 [l/min] | 09.09.2026 11:30"}
+      - {source_id: s04, char_start: 1947, char_end: 1948, quote: "A", section_hint: "AVPU | 09.09.2026 11:30"}
+      - {source_id: s04, char_start: 2305, char_end: 2306, quote: "2", section_hint: "NEWS2 | 09.09.2026 11:30"}
+      - {source_id: s04, char_start: 3039, char_end: 3055, quote: "09.09.2026 11:40", section_hint: "Wpisano | 09.09.2026 11:30"}
+  - id: f.014
+    kind: documentation_act
+    status: done
+    statement_pl: 09.09.2026 o 11:35 pacjentka upoważniła męża do uzyskiwania informacji o stanie zdrowia (z numerem telefonu) i wyraziła zgodę na leczenie szpitalne.
+    effective: {start: 2026-09-09T11:35:00+02:00, end: 2026-09-09T11:35:59+02:00, precision: minute}
+    event_ids: [ev.010]
+    sources: [s09, s02, s05]
+    question_refs: [Q58, chk.l2.record_completeness]
+    clause_refs: [ST-PR-07.2.1]
+    citations:
+      - {source_id: s09, char_start: 275, char_end: 423, quote: "[x] Upoważniam do uzyskiwania informacji o moim stanie zdrowia i udzielonych świadczeniach: ${osoba_bliska_1} (mąż), tel. ${osoba_bliska_1_telefon}."}
+      - {source_id: s09, char_start: 883, char_end: 966, quote: "[x] Wyrażam zgodę na przyjęcie do szpitala i leczenie w Oddziale Chirurgii Ogólnej."}
+      - {source_id: s09, char_start: 1185, char_end: 1214, quote: "Data: 09.09.2026, godz. 11:35"}
+      - {source_id: s02, char_start: 270, char_end: 356, quote: "Osoba upoważniona do informacji: mąż ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}"}
+      - {source_id: s05, char_start: 675, char_end: 754, quote: "11:35 Pacjentka podpisała oświadczenie o upoważnieniu męża i zgodę na leczenie."}
+  - id: f.015
+    kind: documentation_act
+    status: done
+    statement_pl: Badanie lekarskie przy przyjęciu - wpis z 09.09.2026 11:45, zatwierdzony 12:20 przez lekarza prowadzącego (w trakcie specjalizacji, z PWZ), w dniu przyjęcia.
+    effective: {start: 2026-09-09T11:45:00+02:00, end: 2026-09-09T12:20:59+02:00, precision: minute}
+    event_ids: [ev.011]
+    sources: [s02]
+    question_refs: [Q43, Q58, chk.l2.phase_admission, chk.l2.record_completeness]
+    clause_refs: [ST-PR-09.2.2, ST-PR-09.3.1, ST-PR-09.3.2]
+    citations:
+      - {source_id: s02, char_start: 615, char_end: 665, quote: "09.09.2026 11:45  Badanie lekarskie przy przyjęciu"}
+      - {source_id: s02, char_start: 2907, char_end: 3027, quote: "Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 09.09.2026 12:20"}
+  - id: f.016
+    kind: order
+    status: done
+    statement_pl: Zlecenia 09.09.2026 12:15 (Z-01 do Z-10) - nic doustnie, PWE 125 ml/h, pomiary co 4 h z NEWS2, metamizol 1 g co 6 h, morfina 5 mg s.c. doraźnie przy bólu powyżej 5/10 nie częściej niż co 4 h, max 30 mg/dobę, ondansetron doraźnie max 3 x dz., pantoprazol, enoksaparyna 40 mg s.c., ketoprofen 100 mg co 12 h, leki doustne wstrzymane.
+    effective: {start: 2026-09-09T12:15:00+02:00, end: 2026-09-09T12:15:59+02:00, precision: minute}
+    event_ids: [ev.011]
+    sources: [s03]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: [ST-PR-05.2.1, ST-PR-05.2.2, ST-PR-01.4.1]
+    citations:
+      - {source_id: s03, char_start: 722, char_end: 741, quote: "Dieta: nic doustnie", section_hint: "Z-01 | Zlecenie"}
+      - {source_id: s03, char_start: 856, char_end: 889, quote: "09.09.2026 12:15 lek. ${lekarz_1}", section_hint: "Z-01 | Zlecono"}
+      - {source_id: s03, char_start: 1114, char_end: 1187, quote: "PWE 1000 ml i.v. we wlewie ciągłym 125 ml/h, kolejne butelki do odwołania", section_hint: "Z-02 | Zlecenie"}
+      - {source_id: s03, char_start: 1506, char_end: 1607, quote: "Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 4 h oraz NEWS2 przy każdym pomiarze (karta obserwacji)", section_hint: "Z-03 | Zlecenie"}
+      - {source_id: s03, char_start: 1898, char_end: 1923, quote: "Metamizol 1 g i.v. co 6 h", section_hint: "Z-04 | Zlecenie"}
+      - {source_id: s03, char_start: 2318, char_end: 2408, quote: "Morfina 5 mg s.c. doraźnie przy bólu powyżej 5/10, nie częściej niż co 4 h, max 30 mg/dobę", section_hint: "Z-05 | Zlecenie"}
+      - {source_id: s03, char_start: 2710, char_end: 2770, quote: "Ondansetron 4 mg i.v. doraźnie przy nudnościach, max 3 x dz.", section_hint: "Z-06 | Zlecenie"}
+      - {source_id: s03, char_start: 3102, char_end: 3132, quote: "Pantoprazol 40 mg i.v. 1 x dz.", section_hint: "Z-07 | Zlecenie"}
+      - {source_id: s03, char_start: 3494, char_end: 3525, quote: "Enoksaparyna 40 mg s.c. 1 x dz.", section_hint: "Z-08 | Zlecenie"}
+      - {source_id: s03, char_start: 3886, char_end: 3952, quote: "Ketoprofen 100 mg w 100 ml 0,9% NaCl i.v. we wlewie 30 min co 12 h", section_hint: "Z-09 | Zlecenie"}
+      - {source_id: s03, char_start: 4278, char_end: 4338, quote: "Leki doustne wstrzymać (amlodypina, ramipryl, lewotyroksyna)", section_hint: "Z-10 | Zlecenie"}
+      - {source_id: s03, char_start: 4412, char_end: 4445, quote: "09.09.2026 12:15 lek. ${lekarz_1}", section_hint: "Z-10 | Zlecono"}
+  - id: f.017
+    kind: administration
+    status: done
+    statement_pl: Wykonania 09.09.2026 z godziną i podpisem - morfina 12:40 i 20:50, ondansetron 14:30, metamizol 18:05, pantoprazol i ketoprofen 20:05, enoksaparyna 20:10, PWE 12:30 i 20:30.
+    effective: {start: 2026-09-09T12:30:00+02:00, end: 2026-09-09T20:50:59+02:00, precision: minute}
+    event_ids: [ev.012]
+    sources: [s03]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: [ST-PR-05.3.1, ST-PR-05.3.3]
+    citations:
+      - {source_id: s03, char_start: 2563, char_end: 2584, quote: "12:40 piel. ${piel_1}", section_hint: "Z-05 | 09.09.2026 | wpis 1"}
+      - {source_id: s03, char_start: 2586, char_end: 2607, quote: "20:50 piel. ${piel_2}", section_hint: "Z-05 | 09.09.2026 | wpis 2"}
+      - {source_id: s03, char_start: 2955, char_end: 2976, quote: "14:30 piel. ${piel_1}", section_hint: "Z-06 | 09.09.2026"}
+      - {source_id: s03, char_start: 2152, char_end: 2173, quote: "18:05 piel. ${piel_1}", section_hint: "Z-04 | 09.09.2026 | wpis 4"}
+      - {source_id: s03, char_start: 3347, char_end: 3368, quote: "20:05 piel. ${piel_2}", section_hint: "Z-07 | 09.09.2026"}
+      - {source_id: s03, char_start: 4134, char_end: 4155, quote: "20:05 piel. ${piel_2}", section_hint: "Z-09 | 09.09.2026 | wpis 2"}
+      - {source_id: s03, char_start: 3739, char_end: 3760, quote: "20:10 piel. ${piel_2}", section_hint: "Z-08 | 09.09.2026"}
+      - {source_id: s03, char_start: 1359, char_end: 1380, quote: "12:30 piel. ${piel_1}", section_hint: "Z-02 | 09.09.2026 | wpis 1"}
+      - {source_id: s03, char_start: 1382, char_end: 1403, quote: "20:30 piel. ${piel_2}", section_hint: "Z-02 | 09.09.2026 | wpis 2"}
+  - id: f.018
+    kind: observation
+    status: done
+    statement_pl: Rundy co 4 h - 09.09.2026 14:00, 18:00, 22:00 i 10.09.2026 2:00, 6:00, NEWS2 2, 1, 2, 2, 4 (o 6:00 temp. 38,0 i odd. 21/min).
+    effective: {start: 2026-09-09T14:00:00+02:00, end: 2026-09-10T06:00:59+02:00, precision: minute}
+    event_ids: [ev.012, ev.013]
+    sources: [s04]
+    question_refs: [Q48, Q77, chk.l2.vitals_trend, chk.l2.cmp_clinical_monitoring]
+    clause_refs: [ST-PR-01.4.1, ST-PR-01.5.1]
+    citations:
+      - {source_id: s04, char_start: 333, char_end: 414, quote: "temp., tętno, CTK, odd., SpO2, AVPU co 4 h od 09.09.2026 14:00 do 10.09.2026 9:10"}
+      - {source_id: s04, char_start: 2364, char_end: 2365, quote: "2", section_hint: "NEWS2 | 09.09.2026 14:00"}
+      - {source_id: s04, char_start: 2383, char_end: 2384, quote: "1", section_hint: "NEWS2 | 09.09.2026 18:00"}
+      - {source_id: s04, char_start: 2402, char_end: 2403, quote: "2", section_hint: "NEWS2 | 09.09.2026 22:00"}
+      - {source_id: s04, char_start: 2428, char_end: 2429, quote: "2", section_hint: "NEWS2 | 10.09.2026 2:00"}
+      - {source_id: s04, char_start: 2446, char_end: 2447, quote: "4", section_hint: "NEWS2 | 10.09.2026 6:00"}
+      - {source_id: s04, char_start: 1002, char_end: 1006, quote: "38,0", section_hint: "temp. [*C] | 10.09.2026 6:00"}
+      - {source_id: s04, char_start: 1549, char_end: 1551, quote: "21", section_hint: "odd. [/min] | 10.09.2026 6:00"}
+  # ---------------------------------------------------------------- the ward, Thursday
+  - id: f.019
+    kind: result
+    status: done
+    statement_pl: Badania 10.09.2026 (pobrano 6:10, autoryzacja 7:05) - CRP 196 mg/l, hematokryt 49%, kreatynina 1,38 mg/dl, mocznik 64 mg/dl, wapń 1,96 mmol/l, bilirubina 1,3 mg/dl, leukocyty 18,2 tys./µl.
+    effective: {start: 2026-09-10T06:10:00+02:00, end: 2026-09-10T07:05:59+02:00, precision: minute}
+    event_ids: [ev.014]
+    sources: [s06, s02]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: []
+    citations:
+      - {source_id: s06, char_start: 1265, char_end: 1289, quote: "Pobrano: 10.09.2026 6:10"}
+      - {source_id: s06, char_start: 1359, char_end: 1367, quote: "WBC 18,2"}
+      - {source_id: s06, char_start: 1482, char_end: 1510, quote: "CRP 196,0 mg/l H (0,0 - 5,0)"}
+      - {source_id: s06, char_start: 1415, char_end: 1434, quote: "Hct 49% H (37 - 47)"}
+      - {source_id: s06, char_start: 1511, char_end: 1548, quote: "Kreatynina 1,38 mg/dl H (0,50 - 1,10)"}
+      - {source_id: s06, char_start: 1549, char_end: 1577, quote: "Mocznik 64 mg/dl H (17 - 43)"}
+      - {source_id: s06, char_start: 1629, char_end: 1671, quote: "Wapń całkowity 1,96 mmol/l L (2,15 - 2,55)"}
+      - {source_id: s06, char_start: 1734, char_end: 1778, quote: "Bilirubina całkowita 1,3 mg/dl H (0,3 - 1,2)"}
+      - {source_id: s06, char_start: 1854, char_end: 1923, quote: "Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 10.09.2026 7:05"}
+      - {source_id: s02, char_start: 3299, char_end: 3424, quote: "CRP 196 mg/l, hematokryt 49%, kreatynina 1,38 mg/dl, mocznik 64 mg/dl, wapń 1,96 mmol/l, bilirubina 1,3 mg/dl (pobrano 6:10)."}
+  - id: f.020
+    kind: other
+    status: done
+    statement_pl: Obchód 10.09.2026 8:30 (zatwierdzony 9:15) - przewidywana ciężka postać OZT; bez cech zapalenia dróg żółciowych, bez wskazań do ECPW; płyny 200 ml/h, pomiary co 2 h, cewnik Foleya, badania kontrolne o 14:00, TK po 72 h przy braku poprawy; w razie pogorszenia konsultacja anestezjologiczna; pacjentka poinformowana.
+    effective: {start: 2026-09-10T08:30:00+02:00, end: 2026-09-10T09:15:59+02:00, precision: minute}
+    event_ids: [ev.015]
+    sources: [s02]
+    question_refs: [Q72, Q74, chk.l2.cmp_assessment_diagnosis, chk.l2.cmp_treatment_plan]
+    clause_refs: [ST-PR-09.5.1, ST-PR-05.2.4]
+    citations:
+      - {source_id: s02, char_start: 3054, char_end: 3077, quote: "10.09.2026 8:30  Obchód"}
+      - {source_id: s02, char_start: 3425, char_end: 3479, quote: "Przewidywana ciężka postać ostrego zapalenia trzustki."}
+      - {source_id: s02, char_start: 3480, char_end: 3591, quote: "Bez cech zapalenia dróg żółciowych (bilirubina 1,3 mg/dl, przewód żółciowy wspólny 6 mm) — bez wskazań do ECPW."}
+      - {source_id: s02, char_start: 3592, char_end: 3791, quote: "Plan: PWE 200 ml/h, pomiary co 2 h z NEWS2, cewnik Foleya z pomiarem diurezy przy każdym pomiarze, badania kontrolne o 14:00; TK jamy brzusznej po 72 h od początku objawów, jeżeli nie będzie poprawy."}
+      - {source_id: s02, char_start: 3792, char_end: 3842, quote: "W razie pogorszenia konsultacja anestezjologiczna."}
+      - {source_id: s02, char_start: 3843, char_end: 3894, quote: "Pacjentka poinformowana o stanie i planie leczenia."}
+      - {source_id: s02, char_start: 3895, char_end: 4014, quote: "Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.09.2026 9:15"}
+  - id: f.021
+    kind: order
+    status: done
+    statement_pl: Zlecenia 10.09.2026 9:10 - PWE 200 ml/h (Z-11), pomiary co 2 h z NEWS2 (Z-12), cewnik Foleya z diurezą przy każdym pomiarze (Z-13); Z-02 i Z-03 odstawione o 9:10 z podpisem.
+    effective: {start: 2026-09-10T09:10:00+02:00, end: 2026-09-10T09:10:59+02:00, precision: minute}
+    event_ids: [ev.015]
+    sources: [s03]
+    question_refs: [Q73, Q77, chk.l2.cmp_medication_fluids_oxygen, chk.l2.cmp_clinical_monitoring]
+    clause_refs: [ST-PR-05.2.1, ST-PR-05.2.4, ST-PR-01.4.1]
+    citations:
+      - {source_id: s03, char_start: 4670, char_end: 4743, quote: "PWE 1000 ml i.v. we wlewie ciągłym 200 ml/h, kolejne butelki do odwołania", section_hint: "Z-11 | Zlecenie"}
+      - {source_id: s03, char_start: 4804, char_end: 4836, quote: "10.09.2026 9:10 lek. ${lekarz_1}", section_hint: "Z-11 | Zlecono"}
+      - {source_id: s03, char_start: 5081, char_end: 5182, quote: "Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 2 h oraz NEWS2 przy każdym pomiarze (karta obserwacji)", section_hint: "Z-12 | Zlecenie"}
+      - {source_id: s03, char_start: 5473, char_end: 5535, quote: "Cewnik Foleya, diureza przy każdym pomiarze (karta obserwacji)", section_hint: "Z-13 | Zlecenie"}
+      - {source_id: s03, char_start: 1319, char_end: 1351, quote: "10.09.2026 9:10 lek. ${lekarz_1}", section_hint: "Z-02 | Odstawiono"}
+      - {source_id: s03, char_start: 1711, char_end: 1743, quote: "10.09.2026 9:10 lek. ${lekarz_1}", section_hint: "Z-03 | Odstawiono"}
+  - id: f.022
+    kind: observation
+    status: done
+    statement_pl: Rundy co 2 h 10.09.2026 - 10:00, 12:00, 14:00, 16:00, NEWS2 2, 4, 4, 4; cewnik Foleya od 9:40, diureza 30, 140, 110, 100 ml.
+    effective: {start: 2026-09-10T10:00:00+02:00, end: 2026-09-10T16:00:59+02:00, precision: minute}
+    event_ids: [ev.016]
+    sources: [s04, s03]
+    question_refs: [Q48, chk.l2.vitals_trend]
+    clause_refs: [ST-PR-01.4.1, ST-PR-01.5.1]
+    citations:
+      - {source_id: s04, char_start: 416, char_end: 498, quote: "temp., tętno, CTK, odd., SpO2, AVPU co 2 h od 10.09.2026 10:00 do 10.09.2026 18:35"}
+      - {source_id: s04, char_start: 2464, char_end: 2465, quote: "2", section_hint: "NEWS2 | 10.09.2026 10:00"}
+      - {source_id: s04, char_start: 5167, char_end: 5168, quote: "4", section_hint: "NEWS2 | 10.09.2026 12:00"}
+      - {source_id: s04, char_start: 5186, char_end: 5187, quote: "4", section_hint: "NEWS2 | 10.09.2026 14:00"}
+      - {source_id: s04, char_start: 5205, char_end: 5206, quote: "4", section_hint: "NEWS2 | 10.09.2026 16:00"}
+      - {source_id: s04, char_start: 2643, char_end: 2645, quote: "30", section_hint: "diureza [ml] | 10.09.2026 10:00"}
+      - {source_id: s04, char_start: 5349, char_end: 5352, quote: "140", section_hint: "diureza [ml] | 10.09.2026 12:00"}
+      - {source_id: s04, char_start: 5368, char_end: 5371, quote: "110", section_hint: "diureza [ml] | 10.09.2026 14:00"}
+      - {source_id: s04, char_start: 5387, char_end: 5390, quote: "100", section_hint: "diureza [ml] | 10.09.2026 16:00"}
+      - {source_id: s04, char_start: 3002, char_end: 3020, quote: "cewnik Foleya 9:40", section_hint: "uwagi | 10.09.2026 10:00"}
+      - {source_id: s03, char_start: 5765, char_end: 5785, quote: "9:40 piel. ${piel_3}", section_hint: "Z-13 | 10.09.2026"}
+  - id: f.023
+    kind: result
+    status: done
+    statement_pl: Badania kontrolne 10.09.2026 (pobrano 14:10, autoryzacja 14:35) - kreatynina 1,62 mg/dl, mocznik 78 mg/dl, wapń 1,88 mmol/l, hematokryt 47%, mleczany 2,4 mmol/l.
+    effective: {start: 2026-09-10T14:10:00+02:00, end: 2026-09-10T14:35:59+02:00, precision: minute}
+    event_ids: [ev.017]
+    sources: [s06, s02]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: []
+    citations:
+      - {source_id: s06, char_start: 2060, char_end: 2085, quote: "Pobrano: 10.09.2026 14:10"}
+      - {source_id: s06, char_start: 2226, char_end: 2263, quote: "Kreatynina 1,62 mg/dl H (0,50 - 1,10)"}
+      - {source_id: s06, char_start: 2264, char_end: 2292, quote: "Mocznik 78 mg/dl H (17 - 43)"}
+      - {source_id: s06, char_start: 2344, char_end: 2386, quote: "Wapń całkowity 1,88 mmol/l L (2,15 - 2,55)"}
+      - {source_id: s06, char_start: 2186, char_end: 2203, quote: "Hct 47% (37 - 47)"}
+      - {source_id: s06, char_start: 2417, char_end: 2450, quote: "Mleczany 2,4 mmol/l H (0,5 - 2,2)"}
+      - {source_id: s06, char_start: 2451, char_end: 2521, quote: "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 10.09.2026 14:35"}
+      - {source_id: s02, char_start: 4066, char_end: 4165, quote: "Kreatynina 1,62 mg/dl (6:10 — 1,38 mg/dl), mocznik 78 mg/dl, wapń 1,88 mmol/l, mleczany 2,4 mmol/l."}
+  - id: f.024
+    kind: order
+    status: done
+    statement_pl: 10.09.2026 o 14:40 lekarz prowadzący odstawił ketoprofen (Z-09) z powodu narastającej kreatyniny - godzina i podpis w karcie zleceń, wpis zatwierdzony 14:50; dawka 20:00 nie była już zlecona.
+    effective: {start: 2026-09-10T14:40:00+02:00, end: 2026-09-10T14:50:59+02:00, precision: minute}
+    event_ids: [ev.018]
+    sources: [s03, s02]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: [ST-PR-05.2.4]
+    citations:
+      - {source_id: s03, char_start: 4091, char_end: 4124, quote: "10.09.2026 14:40 lek. ${lekarz_1}", section_hint: "Z-09 | Odstawiono"}
+      - {source_id: s03, char_start: 3993, char_end: 4004, quote: "8:00, 20:00", section_hint: "Z-09 | Godz. podania"}
+      - {source_id: s03, char_start: 4178, char_end: 4198, quote: "8:05 piel. ${piel_3}", section_hint: "Z-09 | 10.09.2026 | wpis 1"}
+      - {source_id: s02, char_start: 4016, char_end: 4065, quote: "10.09.2026 14:40  Ocena wyników badań kontrolnych"}
+      - {source_id: s02, char_start: 4203, char_end: 4225, quote: "Odstawiono ketoprofen."}
+      - {source_id: s02, char_start: 4276, char_end: 4396, quote: "Zatwierdził: lek. ${lekarz_1}, lekarz w trakcie specjalizacji z chirurgii ogólnej, PWZ ${pwz_lekarz_1}, 10.09.2026 14:50"}
+  - id: f.025
+    kind: handover
+    status: done
+    statement_pl: Pacjentka omówiona na odprawie 10.09.2026 o 15:05 (lekarz prowadzący przekazał ją lekarzowi dyżurnemu).
+    effective: {start: 2026-09-10T15:05:00+02:00, end: 2026-09-10T15:05:59+02:00, precision: minute}
+    event_ids: [ev.019]
+    sources: [s02, s17]
+    question_refs: [Q85, chk.l2.cf_written_communication]
+    clause_refs: [ST-PR-04.5.1]
+    citations:
+      - {source_id: s02, char_start: 4525, char_end: 4564, quote: "Pacjentka omówiona na odprawie o 15:05."}
+      - {source_id: s17, char_start: 515, char_end: 575, quote: "Rozmówca pamięta, że pacjentkę omówiono na odprawie o 15:05."}
+  - id: f.026
+    kind: deterioration_sign
+    status: done
+    statement_pl: Runda 10.09.2026 o 18:00 - odd. 22/min, SpO2 94% bez tlenu, tętno 110, CTK 112/66, temp. 38,2, AVPU A, NEWS2 5; żaden element nie daje 3 punktów.
+    effective: {start: 2026-09-10T18:00:00+02:00, end: 2026-09-10T18:00:59+02:00, precision: minute}
+    event_ids: [ev.021]
+    sources: [s04, s05]
+    question_refs: [Q48, chk.l2.vitals_trend]
+    clause_refs: [ST-PR-01.5.2, ST-PR-01.4.4]
+    citations:
+      - {source_id: s04, char_start: 4314, char_end: 4316, quote: "22", section_hint: "odd. [/min] | 10.09.2026 18:00"}
+      - {source_id: s04, char_start: 4497, char_end: 4499, quote: "94", section_hint: "SpO2 [%] | 10.09.2026 18:00"}
+      - {source_id: s04, char_start: 4680, char_end: 4681, quote: "0", section_hint: "O2 [l/min] | 10.09.2026 18:00"}
+      - {source_id: s04, char_start: 3943, char_end: 3946, quote: "110", section_hint: "tętno [ud./min] | 10.09.2026 18:00"}
+      - {source_id: s04, char_start: 4127, char_end: 4133, quote: "112/66", section_hint: "CTK [mmHg] | 10.09.2026 18:00"}
+      - {source_id: s04, char_start: 3758, char_end: 3762, quote: "38,2", section_hint: "temp. [*C] | 10.09.2026 18:00"}
+      - {source_id: s04, char_start: 4862, char_end: 4863, quote: "A", section_hint: "AVPU | 10.09.2026 18:00"}
+      - {source_id: s04, char_start: 5226, char_end: 5227, quote: "5", section_hint: "NEWS2 | 10.09.2026 18:00"}
+      - {source_id: s05, char_start: 2843, char_end: 2957, quote: "18:00 Pomiar: odd. 22/min, SpO2 94% bez tlenu, tętno 110 ud./min, CTK 112/66 mmHg, temp. 38,2 *C, AVPU A; NEWS2 5."}
+  - id: f.027
+    kind: escalation_call
+    status: done
+    statement_pl: 10.09.2026 o 18:05 pielęgniarka powiadomiła telefonicznie (444) lekarza dyżurnego w schemacie SBAR z wynikiem NEWS2 5; zapisała godzinę, nazwisko lekarza i odpowiedź (przyjdzie do pacjentki).
+    effective: {start: 2026-09-10T18:05:00+02:00, end: 2026-09-10T18:05:59+02:00, precision: minute}
+    event_ids: [ev.022]
+    sources: [s05, s04]
+    question_refs: [Q50, chk.l2.escalation_events]
+    clause_refs: [ST-PR-01.5.2, ST-PR-01.5.6, ST-PR-01.6.1, ST-PR-09.5.2]
+    citations:
+      - {source_id: s05, char_start: 2958, char_end: 3126, quote: "18:05 Powiadomiono telefonicznie (444) lekarza dyżurnego lek. ${lekarz_dyz_1} — SBAR: NEWS2 5 (odd. 22/min, SpO2 94%, temp. 38,2 *C). Odpowiedź: przyjdzie do pacjentki."}
+      - {source_id: s04, char_start: 5837, char_end: 5873, quote: "powiadomiono lekarza dyżurnego 18:05", section_hint: "uwagi | 10.09.2026 18:00"}
+  - id: f.028
+    kind: other
+    status: done
+    statement_pl: Lekarz dyżurny przy pacjentce 10.09.2026 o 18:25, 20 minut po powiadomieniu - ocena, gazometria, RTG klatki piersiowej, tlen 2 l/min, PWE 500 ml, pomiary co godzinę; w razie pogorszenia konsultacja anestezjologiczna; wpis zatwierdzony 19:35.
+    effective: {start: 2026-09-10T18:25:00+02:00, end: 2026-09-10T19:35:59+02:00, precision: minute}
+    event_ids: [ev.023]
+    sources: [s02, s05]
+    question_refs: [Q50, Q74, chk.l2.escalation_events, chk.l2.cmp_treatment_plan]
+    clause_refs: [ST-PR-01.5.2, ST-PR-01.3.2, ST-PR-01.6.2]
+    citations:
+      - {source_id: s02, char_start: 4398, char_end: 4447, quote: "10.09.2026 18:25  Wezwanie do pacjentki — NEWS2 5"}
+      - {source_id: s02, char_start: 4448, char_end: 4524, quote: "Powiadomiony przez pielęgniarkę o 18:05 (tel. 444); przy pacjentce od 18:25."}
+      - {source_id: s02, char_start: 4899, char_end: 4994, quote: "Zlecono: tlen przez wąsy donosowe 2 l/min, PWE 500 ml w szybkim wlewie, pomiary co 1 h z NEWS2."}
+      - {source_id: s02, char_start: 4995, char_end: 5042, quote: "Gazometria krwi tętniczej (18:40, tlen 2 l/min)"}
+      - {source_id: s02, char_start: 5101, char_end: 5142, quote: "RTG klatki piersiowej przyłóżkowe (18:50)"}
+      - {source_id: s02, char_start: 5243, char_end: 5310, quote: "W razie dalszego pogorszenia — konsultacja anestezjologiczna (333)."}
+      - {source_id: s02, char_start: 5311, char_end: 5418, quote: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 10.09.2026 19:35"}
+      - {source_id: s05, char_start: 3127, char_end: 3163, quote: "18:25 Lekarz dyżurny przy pacjentce."}
+  - id: f.029
+    kind: order
+    status: done
+    statement_pl: Zlecenia 10.09.2026 18:35 lekarza dyżurnego - tlen przez wąsy donosowe 2 l/min, utrzymać SpO2 94-98% (Z-14), PWE 500 ml w szybkim wlewie (Z-15), pomiary co 1 h z NEWS2 (Z-16); Z-12 odstawione o 18:35.
+    effective: {start: 2026-09-10T18:35:00+02:00, end: 2026-09-10T18:35:59+02:00, precision: minute}
+    event_ids: [ev.023]
+    sources: [s03]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: [ST-PR-05.2.1, ST-PR-01.4.4]
+    citations:
+      - {source_id: s03, char_start: 5865, char_end: 5919, quote: "Tlen przez wąsy donosowe 2 l/min, utrzymać SpO2 94-98%", section_hint: "Z-14 | Zlecenie"}
+      - {source_id: s03, char_start: 5999, char_end: 6036, quote: "10.09.2026 18:35 lek. ${lekarz_dyz_1}", section_hint: "Z-14 | Zlecono"}
+      - {source_id: s03, char_start: 6257, char_end: 6299, quote: "PWE 500 ml i.v. we wlewie szybkim (30 min)", section_hint: "Z-15 | Zlecenie"}
+      - {source_id: s03, char_start: 6649, char_end: 6750, quote: "Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 1 h oraz NEWS2 przy każdym pomiarze (karta obserwacji)", section_hint: "Z-16 | Zlecenie"}
+      - {source_id: s03, char_start: 6783, char_end: 6820, quote: "10.09.2026 18:35 lek. ${lekarz_dyz_1}", section_hint: "Z-16 | Zlecono"}
+      - {source_id: s03, char_start: 5286, char_end: 5323, quote: "10.09.2026 18:35 lek. ${lekarz_dyz_1}", section_hint: "Z-12 | Odstawiono"}
+  - id: f.030
+    kind: result
+    status: done
+    statement_pl: Gazometria krwi tętniczej 10.09.2026 (pobrano 18:40, autoryzacja 18:55) przy tlenie 2 l/min - pH 7,38, pCO2 32 mmHg, pO2 66 mmHg, mleczany 2,6 mmol/l.
+    effective: {start: 2026-09-10T18:40:00+02:00, end: 2026-09-10T18:55:59+02:00, precision: minute}
+    event_ids: [ev.023]
+    sources: [s06, s02]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: []
+    citations:
+      - {source_id: s06, char_start: 2664, char_end: 2705, quote: "Tlenoterapia: 2 l/min przez wąsy donosowe"}
+      - {source_id: s06, char_start: 2706, char_end: 2731, quote: "Pobrano: 10.09.2026 18:40"}
+      - {source_id: s06, char_start: 2813, char_end: 2834, quote: "pH 7,38 (7,35 - 7,45)"}
+      - {source_id: s06, char_start: 2835, char_end: 2859, quote: "pCO2 32 mmHg L (35 - 45)"}
+      - {source_id: s06, char_start: 2860, char_end: 2884, quote: "pO2 66 mmHg L (75 - 100)"}
+      - {source_id: s06, char_start: 2962, char_end: 2995, quote: "Mleczany 2,6 mmol/l H (0,5 - 2,2)"}
+      - {source_id: s06, char_start: 2996, char_end: 3066, quote: "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 10.09.2026 18:55"}
+      - {source_id: s02, char_start: 4995, char_end: 5100, quote: "Gazometria krwi tętniczej (18:40, tlen 2 l/min): pH 7,38, pCO2 32 mmHg, pO2 66 mmHg, mleczany 2,6 mmol/l."}
+  - id: f.031
+    kind: result
+    status: done
+    statement_pl: RTG klatki piersiowej przyłóżkowe 10.09.2026 18:50 (opis 19:20) - niewielka ilość płynu w obu jamach opłucnej, niedodma u podstawy lewego płuca.
+    effective: {start: 2026-09-10T18:50:00+02:00, end: 2026-09-10T19:20:59+02:00, precision: minute}
+    event_ids: [ev.023]
+    sources: [s07, s02]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: [ST-PR-09.3.3]
+    citations:
+      - {source_id: s07, char_start: 1377, char_end: 1427, quote: "Data i godzina wykonania badania: 10.09.2026 18:50"}
+      - {source_id: s07, char_start: 1428, char_end: 1466, quote: "Data i godzina opisu: 10.09.2026 19:20"}
+      - {source_id: s07, char_start: 1531, char_end: 1634, quote: "Niewielka ilość płynu w obu jamach opłucnej, więcej po stronie lewej; niedodma u podstawy lewego płuca."}
+      - {source_id: s02, char_start: 5101, char_end: 5222, quote: "RTG klatki piersiowej przyłóżkowe (18:50): niewielka ilość płynu w obu jamach opłucnej, niedodma u podstawy lewego płuca."}
+  - id: f.032
+    kind: administration
+    status: done
+    statement_pl: Tlen 2 l/min od 18:35 i PWE 500 ml od 18:40 (10.09.2026), z godziną i podpisem.
+    effective: {start: 2026-09-10T18:35:00+02:00, end: 2026-09-10T18:40:59+02:00, precision: minute}
+    event_ids: [ev.024]
+    sources: [s03, s05, s04]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: [ST-PR-05.3.1, ST-PR-05.3.3]
+    citations:
+      - {source_id: s03, char_start: 6549, char_end: 6570, quote: "18:40 piel. ${piel_3}", section_hint: "Z-15 | 10.09.2026"}
+      - {source_id: s05, char_start: 3164, char_end: 3222, quote: "18:35 Tlen przez wąsy donosowe 2 l/min (zlecenie lekarza)."}
+      - {source_id: s05, char_start: 3223, char_end: 3257, quote: "18:40 PWE 500 ml w szybkim wlewie."}
+      - {source_id: s05, char_start: 3805, char_end: 3820, quote: "piel. ${piel_3}"}
+      - {source_id: s04, char_start: 5876, char_end: 5918, quote: "tlen 2 l/min od 18:35; PWE 500 ml od 18:40", section_hint: "uwagi | 10.09.2026 19:00"}
+  - id: f.033
+    kind: observation
+    status: done
+    statement_pl: Rundy co godzinę 10.09.2026 19:00-23:00 - NEWS2 3, 3, 3, 3, 4 przy tlenie 2 l/min; diureza 45, 40, 35, 30, 25 ml.
+    effective: {start: 2026-09-10T19:00:00+02:00, end: 2026-09-10T23:00:59+02:00, precision: minute}
+    event_ids: [ev.026]
+    sources: [s04]
+    question_refs: [Q48, Q77, chk.l2.vitals_trend, chk.l2.cmp_clinical_monitoring]
+    clause_refs: [ST-PR-01.4.4, ST-PR-01.5.1]
+    citations:
+      - {source_id: s04, char_start: 500, char_end: 581, quote: "temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 10.09.2026 19:00 do 11.09.2026 0:55"}
+      - {source_id: s04, char_start: 5265, char_end: 5266, quote: "3", section_hint: "NEWS2 | 10.09.2026 19:00"}
+      - {source_id: s04, char_start: 5310, char_end: 5311, quote: "3", section_hint: "NEWS2 | 10.09.2026 20:00"}
+      - {source_id: s04, char_start: 5329, char_end: 5330, quote: "3", section_hint: "NEWS2 | 10.09.2026 21:00"}
+      - {source_id: s04, char_start: 8589, char_end: 8590, quote: "3", section_hint: "NEWS2 | 10.09.2026 22:00"}
+      - {source_id: s04, char_start: 8608, char_end: 8609, quote: "4", section_hint: "NEWS2 | 10.09.2026 23:00"}
+      - {source_id: s04, char_start: 4719, char_end: 4720, quote: "2", section_hint: "O2 [l/min] | 10.09.2026 19:00"}
+      - {source_id: s04, char_start: 5447, char_end: 5449, quote: "45", section_hint: "diureza [ml] | 10.09.2026 19:00"}
+      - {source_id: s04, char_start: 5492, char_end: 5494, quote: "40", section_hint: "diureza [ml] | 10.09.2026 20:00"}
+      - {source_id: s04, char_start: 5575, char_end: 5577, quote: "35", section_hint: "diureza [ml] | 10.09.2026 21:00"}
+      - {source_id: s04, char_start: 8827, char_end: 8829, quote: "30", section_hint: "diureza [ml] | 10.09.2026 22:00"}
+      - {source_id: s04, char_start: 8846, char_end: 8848, quote: "25", section_hint: "diureza [ml] | 10.09.2026 23:00"}
+  - id: f.034
+    kind: documentation_act
+    status: done
+    statement_pl: Diureza z rundy 10.09.2026 21:00 wpisana jako 3 i zmieniona na 35 o 21:15 przez tę samą pielęgniarkę; wydruk pokazuje poprzednią treść, datę i osobę.
+    effective: {start: 2026-09-10T21:15:00+02:00, end: 2026-09-10T21:15:59+02:00, precision: minute}
+    event_ids: [ev.026]
+    sources: [s04]
+    question_refs: [Q58, chk.l2.record_completeness]
+    clause_refs: [ST-PR-09.4.2]
+    citations:
+      - {source_id: s04, char_start: 5511, char_end: 5577, quote: "[zmieniono: 3 — data: 10.09.2026 21:15; osoba: piel. ${piel_4}] 35", section_hint: "diureza [ml] | 10.09.2026 21:00"}
+  # ---------------------------------------------------------------- the night to Friday
+  - id: f.035
+    kind: deterioration_sign
+    status: done
+    statement_pl: Runda 11.09.2026 o 0:00 - odd. 25/min (3 punkty), SpO2 93% przy tlenie 2 l/min, tętno 108, CTK 114/66, temp. 38,0, AVPU A, NEWS2 8; wpisano 0:40.
+    effective: {start: 2026-09-11T00:00:00+02:00, end: 2026-09-11T00:00:59+02:00, precision: minute}
+    event_ids: [ev.028]
+    sources: [s04, s05]
+    question_refs: [Q48, chk.l2.vitals_trend]
+    clause_refs: [ST-PR-01.5.3, ST-PR-01.4.4]
+    citations:
+      - {source_id: s04, char_start: 7439, char_end: 7441, quote: "25", section_hint: "odd. [/min] | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 7677, char_end: 7679, quote: "93", section_hint: "SpO2 [%] | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 7915, char_end: 7916, quote: "2", section_hint: "O2 [l/min] | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 6958, char_end: 6961, quote: "108", section_hint: "tętno [ud./min] | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 7197, char_end: 7203, quote: "114/66", section_hint: "CTK [mmHg] | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 6718, char_end: 6722, quote: "38,0", section_hint: "temp. [*C] | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 8153, char_end: 8154, quote: "A", section_hint: "AVPU | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 8627, char_end: 8628, quote: "8", section_hint: "NEWS2 | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 9602, char_end: 9617, quote: "11.09.2026 0:40", section_hint: "Wpisano | 11.09.2026 0:00"}
+      - {source_id: s05, char_start: 4232, char_end: 4355, quote: "0:00 Pomiar: odd. 25/min, SpO2 93% przy tlenie 2 l/min, tętno 108 ud./min, CTK 114/66 mmHg, temp. 38,0 *C, AVPU A; NEWS2 8."}
+  - id: f.036
+    kind: escalation_call
+    status: done
+    statement_pl: 11.09.2026 o 0:05 pielęgniarka wezwała lekarza dyżurnego (444) i anestezjologa dyżurnego (333) w schemacie SBAR z wynikiem NEWS2 8; zapisała godzinę, nazwiska i odpowiedzi.
+    effective: {start: 2026-09-11T00:05:00+02:00, end: 2026-09-11T00:05:59+02:00, precision: minute}
+    event_ids: [ev.029]
+    sources: [s05, s04, s08, s02]
+    question_refs: [Q50, Q59, chk.l2.escalation_events, chk.l2.gtt_arrest_or_rrt]
+    clause_refs: [ST-PR-01.5.3, ST-PR-01.5.6, ST-PR-01.6.1, ST-PR-03.2.2]
+    citations:
+      - {source_id: s05, char_start: 4384, char_end: 4679, quote: "0:05 Powiadomiono telefonicznie lekarza dyżurnego lek. ${lekarz_dyz_1} (444) i anestezjologa dyżurnego lek. ${anest_1} (333) — SBAR: NEWS2 8 (odd. 25/min, SpO2 93% przy tlenie 2 l/min). Odpowiedź lekarza dyżurnego: przychodzi; anestezjolog w SOR przy innym pacjencie, przybędzie możliwie szybko."}
+      - {source_id: s04, char_start: 9339, char_end: 9422, quote: "duszność; powiadomiono lekarza dyżurnego (444) i anestezjologa dyżurnego (333) 0:05", section_hint: "uwagi | 11.09.2026 0:00"}
+      - {source_id: s08, char_start: 1859, char_end: 1883, quote: "Godzina zgłoszenia: 0:05"}
+      - {source_id: s02, char_start: 5469, char_end: 5538, quote: "Wezwany przez pielęgniarkę o 0:05 (tel. 444); przy pacjentce od 0:15."}
+      - {source_id: s02, char_start: 5539, char_end: 5605, quote: "Anestezjolog dyżurny wezwany przez pielęgniarkę o 0:05 (tel. 333)."}
+  - id: f.037
+    kind: escalation_call
+    status: done
+    statement_pl: O 0:10 lekarz dyżurny zgłosił telefonicznie (333) prośbę o konsultację anestezjologiczną; anestezjolog dyżurny, zajęty w SOR przy pacjencie po urazie (intubacja), podał przewidywany czas przybycia ok. 0:50 i uzgodnił z nim postępowanie do czasu konsultacji - maska z rezerwuarem 15 l/min, PWE 500 ml w szybkim wlewie, gazometria, EKG, pomiary co 30 minut.
+    effective: {start: 2026-09-11T00:10:00+02:00, end: 2026-09-11T00:10:59+02:00, precision: minute}
+    event_ids: [ev.030]
+    sources: [s02, s08, s17]
+    question_refs: [Q50, chk.l2.escalation_events]
+    clause_refs: [ST-PR-03.2.2, ST-PR-03.2.4, ST-PR-01.6.3]
+    citations:
+      - {source_id: s02, char_start: 5606, char_end: 5756, quote: "O 0:10 prośba o konsultację anestezjologiczną zgłoszona telefonicznie (333) — anestezjolog zajęty w SOR przy pacjencie po urazie, przybędzie ok. 0:50."}
+      - {source_id: s02, char_start: 5757, char_end: 5910, quote: "Uzgodniono do czasu konsultacji: tlen przez maskę z rezerwuarem 15 l/min, PWE 500 ml w szybkim wlewie, gazometria krwi tętniczej, EKG, pomiary co 30 min."}
+      - {source_id: s08, char_start: 1906, char_end: 2081, quote: "Anestezjolog dyżurny przy pacjencie w SOR — o 0:10 poinformował lekarza zgłaszającego o przewidywanym czasie przybycia (ok. 0:50) i uzgodnił postępowanie do czasu konsultacji."}
+      - {source_id: s17, char_start: 1254, char_end: 1322, quote: "Anestezjolog intubował wtedy pacjenta w SOR, nie mógł zejść od razu."}
+  - id: f.038
+    kind: other
+    status: done
+    statement_pl: Lekarz dyżurny przy pacjentce 11.09.2026 o 0:15, 10 minut po wezwaniu.
+    effective: {start: 2026-09-11T00:15:00+02:00, end: 2026-09-11T00:15:59+02:00, precision: minute}
+    event_ids: [ev.031]
+    sources: [s02, s05]
+    question_refs: [Q50, chk.l2.escalation_events]
+    clause_refs: [ST-PR-01.5.4]
+    citations:
+      - {source_id: s02, char_start: 5420, char_end: 5468, quote: "11.09.2026 0:15  Wezwanie do pacjentki — NEWS2 8"}
+      - {source_id: s02, char_start: 5469, char_end: 5538, quote: "Wezwany przez pielęgniarkę o 0:05 (tel. 444); przy pacjentce od 0:15."}
+      - {source_id: s05, char_start: 4680, char_end: 4715, quote: "0:15 Lekarz dyżurny przy pacjentce."}
+  - id: f.039
+    kind: order
+    status: done
+    statement_pl: Zlecenia ustne lekarza dyżurnego przy pacjentce 11.09.2026 o 0:20 (tlen przez maskę z rezerwuarem 15 l/min, PWE 500 ml w szybkim wlewie, pomiary co 30 minut) wpisane do karty zleceń o 0:55 z adnotacją „ustnie”; Z-14 i Z-16 odstawione o 0:55.
+    effective: {start: 2026-09-11T00:20:00+02:00, end: 2026-09-11T00:55:59+02:00, precision: minute}
+    event_ids: [ev.031, ev.034]
+    sources: [s03, s02]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: [ST-PR-05.4.1, ST-PR-05.4.2, ST-PR-05.4.3]
+    citations:
+      - {source_id: s03, char_start: 7041, char_end: 7089, quote: "Tlen przez maskę twarzową z rezerwuarem 15 l/min", section_hint: "Z-17 | Zlecenie"}
+      - {source_id: s03, char_start: 7175, char_end: 7243, quote: "11.09.2026 0:20 ustnie, wpisano 11.09.2026 0:55 lek. ${lekarz_dyz_1}", section_hint: "Z-17 | Zlecono"}
+      - {source_id: s03, char_start: 7433, char_end: 7475, quote: "PWE 500 ml i.v. we wlewie szybkim (30 min)", section_hint: "Z-18 | Zlecenie"}
+      - {source_id: s03, char_start: 7567, char_end: 7635, quote: "11.09.2026 0:20 ustnie, wpisano 11.09.2026 0:55 lek. ${lekarz_dyz_1}", section_hint: "Z-18 | Zlecono"}
+      - {source_id: s03, char_start: 7844, char_end: 7948, quote: "Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 30 min oraz NEWS2 przy każdym pomiarze (karta obserwacji)", section_hint: "Z-19 | Zlecenie"}
+      - {source_id: s03, char_start: 7978, char_end: 8046, quote: "11.09.2026 0:20 ustnie, wpisano 11.09.2026 0:55 lek. ${lekarz_dyz_1}", section_hint: "Z-19 | Zlecono"}
+      - {source_id: s03, char_start: 6070, char_end: 6106, quote: "11.09.2026 0:55 lek. ${lekarz_dyz_1}", section_hint: "Z-14 | Odstawiono"}
+      - {source_id: s03, char_start: 6854, char_end: 6890, quote: "11.09.2026 0:55 lek. ${lekarz_dyz_1}", section_hint: "Z-16 | Odstawiono"}
+      - {source_id: s02, char_start: 6146, char_end: 6215, quote: "Zlecenia ustne przy pacjentce o 0:20; wpisane do karty zleceń o 0:55."}
+  - id: f.040
+    kind: administration
+    status: done
+    statement_pl: Wykonania 11.09.2026 - maska z rezerwuarem 15 l/min od 0:20, PWE 500 ml o 0:22, metamizol z godziny 0:00 podany o 0:25.
+    effective: {start: 2026-09-11T00:20:00+02:00, end: 2026-09-11T00:25:59+02:00, precision: minute}
+    event_ids: [ev.031]
+    sources: [s03, s05]
+    question_refs: [Q73, chk.l2.cmp_medication_fluids_oxygen]
+    clause_refs: [ST-PR-05.4.2, ST-PR-05.3.3]
+    citations:
+      - {source_id: s03, char_start: 7816, char_end: 7836, quote: "0:22 piel. ${piel_4}", section_hint: "Z-18 | 11.09.2026"}
+      - {source_id: s03, char_start: 2005, char_end: 2029, quote: "0:00, 6:00, 12:00, 18:00", section_hint: "Z-04 | Godz. podania"}
+      - {source_id: s03, char_start: 2281, char_end: 2301, quote: "0:25 piel. ${piel_4}", section_hint: "Z-04 | 11.09.2026 | wpis 1"}
+      - {source_id: s05, char_start: 4716, char_end: 4845, quote: "0:20 Tlen przez maskę z rezerwuarem 15 l/min; 0:22 PWE 500 ml w szybkim wlewie (zlecenia ustne lekarza dyżurnego przy pacjentce)."}
+      - {source_id: s05, char_start: 4846, char_end: 4893, quote: "0:25 Metamizol 1 g i.v. (dawka z godziny 0:00)."}
+  - id: f.041
+    kind: result
+    status: done
+    statement_pl: Gazometria krwi tętniczej 11.09.2026 (pobrano 0:25, autoryzacja 0:41) przy tlenie 15 l/min przez maskę z rezerwuarem - pH 7,30, pCO2 34 mmHg, pO2 58 mmHg, HCO3 16,4 mmol/l, mleczany 3,4 mmol/l.
+    effective: {start: 2026-09-11T00:25:00+02:00, end: 2026-09-11T00:41:59+02:00, precision: minute}
+    event_ids: [ev.031]
+    sources: [s06, s02]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: []
+    citations:
+      - {source_id: s06, char_start: 3209, char_end: 3257, quote: "Tlenoterapia: 15 l/min przez maskę z rezerwuarem"}
+      - {source_id: s06, char_start: 3258, char_end: 3282, quote: "Pobrano: 11.09.2026 0:25"}
+      - {source_id: s06, char_start: 3362, char_end: 3385, quote: "pH 7,30 L (7,35 - 7,45)"}
+      - {source_id: s06, char_start: 3386, char_end: 3410, quote: "pCO2 34 mmHg L (35 - 45)"}
+      - {source_id: s06, char_start: 3411, char_end: 3435, quote: "pO2 58 mmHg L (75 - 100)"}
+      - {source_id: s06, char_start: 3436, char_end: 3464, quote: "HCO3 16,4 mmol/l L (22 - 26)"}
+      - {source_id: s06, char_start: 3513, char_end: 3546, quote: "Mleczany 3,4 mmol/l H (0,5 - 2,2)"}
+      - {source_id: s06, char_start: 3572, char_end: 3641, quote: "Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 11.09.2026 0:41"}
+      - {source_id: s02, char_start: 6216, char_end: 6339, quote: "Gazometria krwi tętniczej (0:25, tlen 15 l/min): pH 7,30, pCO2 34 mmHg, pO2 58 mmHg, HCO3 16,4 mmol/l, mleczany 3,4 mmol/l."}
+  - id: f.042
+    kind: observation
+    status: done
+    statement_pl: Rundy co 30 minut 11.09.2026 - 0:30, 1:00, 1:30, NEWS2 9, 10, 11; wpisane o 1:15, 1:20 i 1:40 (runda 0:00 o 0:40), wszystkie w ciągu godziny od pomiaru.
+    effective: {start: 2026-09-11T00:30:00+02:00, end: 2026-09-11T01:40:59+02:00, precision: minute}
+    event_ids: [ev.032]
+    sources: [s04]
+    question_refs: [Q48, Q77, chk.l2.vitals_trend, chk.l2.cmp_clinical_monitoring]
+    clause_refs: [ST-PR-01.4.4, ST-PR-01.4.5]
+    citations:
+      - {source_id: s04, char_start: 583, char_end: 647, quote: "temp., tętno, CTK, odd., SpO2, AVPU co 30 min od 11.09.2026 0:55"}
+      - {source_id: s04, char_start: 8713, char_end: 8714, quote: "9", section_hint: "NEWS2 | 11.09.2026 0:30"}
+      - {source_id: s04, char_start: 8774, char_end: 8776, quote: "10", section_hint: "NEWS2 | 11.09.2026 1:00"}
+      - {source_id: s04, char_start: 8806, char_end: 8808, quote: "11", section_hint: "NEWS2 | 11.09.2026 1:30"}
+      - {source_id: s04, char_start: 9602, char_end: 9617, quote: "11.09.2026 0:40", section_hint: "Wpisano | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 9688, char_end: 9703, quote: "11.09.2026 1:15", section_hint: "Wpisano | 11.09.2026 0:30"}
+      - {source_id: s04, char_start: 9749, char_end: 9764, quote: "11.09.2026 1:20", section_hint: "Wpisano | 11.09.2026 1:00"}
+      - {source_id: s04, char_start: 9781, char_end: 9796, quote: "11.09.2026 1:40", section_hint: "Wpisano | 11.09.2026 1:30"}
+  - id: f.043
+    kind: consultation
+    status: done
+    statement_pl: Konsultacja anestezjologiczna 11.09.2026 - zgłoszenie 0:05, badanie 0:48; zakwalifikowano do leczenia w OAiIT o 0:58 (ostra niewydolność oddechowa w przebiegu ciężkiego OZT) z uzasadnieniem; brak wolnego stanowiska (6 z 6), lekarz kierujący OAiIT poinformowany o 1:00, przewidywany czas przyjęcia ok. 1:45; zatwierdzona 1:15.
+    effective: {start: 2026-09-11T00:48:00+02:00, end: 2026-09-11T01:15:59+02:00, precision: minute}
+    event_ids: [ev.033, ev.035]
+    sources: [s08, s02]
+    question_refs: [Q50, Q64, chk.l2.escalation_events, chk.l2.gtt_higher_level_transfer]
+    clause_refs: [ST-PR-03.2.1, ST-PR-03.2.4, ST-PR-03.2.5, ST-PR-03.3.1]
+    citations:
+      - {source_id: s08, char_start: 1859, char_end: 1883, quote: "Godzina zgłoszenia: 0:05"}
+      - {source_id: s08, char_start: 1884, char_end: 1905, quote: "Godzina badania: 0:48"}
+      - {source_id: s08, char_start: 2567, char_end: 2664, quote: "Ocena: ostra niewydolność oddechowa i narastająca niewydolność krążenia w przebiegu ciężkiego OZT"}
+      - {source_id: s08, char_start: 2749, char_end: 2792, quote: "Zakwalifikowano do leczenia w OAiIT (0:58)."}
+      - {source_id: s08, char_start: 2916, char_end: 3124, quote: "Brak wolnego stanowiska w OAiIT (6 z 6). Lekarz kierujący OAiIT poinformowany telefonicznie o 1:00 — przeniesienie pacjenta OAiIT w najlepszym stanie do innego oddziału. Przewidywany czas przyjęcia: ok. 1:45."}
+      - {source_id: s08, char_start: 3250, char_end: 3365, quote: "Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}, 11.09.2026 1:15"}
+      - {source_id: s02, char_start: 6604, char_end: 6699, quote: "Anestezjolog przy pacjentce od 0:48; zakwalifikowana do OAiIT o 0:58 — brak wolnego stanowiska."}
+  - id: f.044
+    kind: other
+    status: done
+    statement_pl: Od kwalifikacji (0:58) do przeniesienia (1:50) pacjentka w oddziale pod opieką lekarza dyżurnego, z pomiarami co 30 minut i leczeniem podtrzymującym uzgodnionym z anestezjologiem; stanowisko w OAiIT przygotowane o 1:45, 47 minut po kwalifikacji.
+    effective: {start: 2026-09-11T00:58:00+02:00, end: 2026-09-11T01:50:59+02:00, precision: minute}
+    event_ids: [ev.035, ev.036]
+    sources: [s02, s05, s04]
+    question_refs: [Q50, Q77, chk.l2.escalation_events, chk.l2.cmp_clinical_monitoring]
+    clause_refs: [ST-PR-03.3.2, ST-PR-03.3.3]
+    citations:
+      - {source_id: s02, char_start: 6700, char_end: 6817, quote: "Do czasu przyjęcia w oddziale pod opieką lekarza dyżurnego, pomiary co 30 min, leczenie uzgodnione z anestezjologiem."}
+      - {source_id: s05, char_start: 5124, char_end: 5230, quote: "0:58 Pacjentka zakwalifikowana do OAiIT; brak wolnego stanowiska — oczekuje w oddziale, pomiary co 30 min."}
+      - {source_id: s05, char_start: 5231, char_end: 5278, quote: "1:45 Telefon z OAiIT — stanowisko przygotowane."}
+      - {source_id: s04, char_start: 9486, char_end: 9515, quote: "zakwalifikowana do OAiIT 0:58", section_hint: "uwagi | 11.09.2026 1:00"}
+      - {source_id: s04, char_start: 9518, char_end: 9545, quote: "oczekuje na miejsce w OAiIT", section_hint: "uwagi | 11.09.2026 1:30"}
+  - id: f.045
+    kind: transfer
+    status: done
+    statement_pl: 11.09.2026 o 1:50 pacjentka przekazana do OAiIT przez lekarza dyżurnego i pielęgniarkę, z monitorowaniem i tlenem; pielęgniarka przekazała kartę zleceń, kartę obserwacji i informację o zleceniach wykonanych i niewykonanych.
+    effective: {start: 2026-09-11T01:50:00+02:00, end: 2026-09-11T01:50:59+02:00, precision: minute}
+    event_ids: [ev.037]
+    sources: [s05, s02]
+    question_refs: [Q4, Q64, chk.l1.ward_chain, chk.l2.gtt_higher_level_transfer]
+    clause_refs: [ST-PR-03.4.1, ST-PR-04.3.3]
+    citations:
+      - {source_id: s05, char_start: 5279, char_end: 5508, quote: "1:50 Pacjentka przekazana do OAiIT w asyście lekarza dyżurnego i pielęgniarki, z monitorowaniem i tlenem 15 l/min. Przekazano pielęgniarce OAiIT kartę zleceń, kartę obserwacji i informację o zleceniach wykonanych i niewykonanych."}
+      - {source_id: s02, char_start: 6818, char_end: 6914, quote: "1:50 przekazanie do OAiIT w asyście lekarza dyżurnego i pielęgniarki, z monitorowaniem i tlenem."}
+  - id: f.046
+    kind: transfer
+    status: done
+    statement_pl: Przyjęcie do OAiIT 11.09.2026 o 1:55.
+    effective: {start: 2026-09-11T01:55:00+02:00, end: 2026-09-11T01:55:59+02:00, precision: minute}
+    event_ids: [ev.038]
+    sources: [s12]
+    question_refs: [Q4, chk.l1.ward_chain]
+    clause_refs: [ST-PR-03.4.2]
+    citations:
+      - {source_id: s12, char_start: 312, char_end: 347, quote: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+  - id: f.047
+    kind: communication_with_family
+    status: not_done
+    statement_pl: 11.09.2026 o 2:05 lekarz dyżurny zadzwonił do męża pacjentki - bez odpowiedzi; próbę zapisano z godziną.
+    effective: {start: 2026-09-11T02:05:00+02:00, end: 2026-09-11T02:05:59+02:00, precision: minute}
+    event_ids: [ev.039]
+    sources: [s02]
+    question_refs: [Q79, chk.l2.cmp_other_specific]
+    clause_refs: [ST-PR-07.3.2]
+    citations:
+      - {source_id: s02, char_start: 7023, char_end: 7061, quote: "11.09.2026 2:05  Powiadomienie rodziny"}
+      - {source_id: s02, char_start: 7062, char_end: 7226, quote: "Próba telefonicznego powiadomienia męża pacjentki, ${osoba_bliska_1}, tel. ${osoba_bliska_1_telefon}, o pogorszeniu stanu i przeniesieniu do OAiIT — bez odpowiedzi."}
+  - id: f.048
+    kind: handover
+    status: done
+    statement_pl: Karta przekazania pacjentki do OAiIT w schemacie SBAR (rozpoznanie, przebieg, stan, leki z godzinami, badania, otwarte problemy) - wpis 2:30 zatwierdzony 2:35 przez lekarza przekazującego, „Przyjął” lekarz OAiIT o 2:40.
+    effective: {start: 2026-09-11T02:30:00+02:00, end: 2026-09-11T02:40:59+02:00, precision: minute}
+    event_ids: [ev.040]
+    sources: [s02]
+    question_refs: [Q85, chk.l2.cf_written_communication]
+    clause_refs: [ST-PR-04.3.1, ST-PR-04.3.2]
+    citations:
+      - {source_id: s02, char_start: 7366, char_end: 7426, quote: "11.09.2026 2:30  Karta przekazania pacjentki do OAiIT (SBAR)"}
+      - {source_id: s02, char_start: 7427, char_end: 7555, quote: "S: Ostra niewydolność oddechowa w przebiegu ciężkiego ostrego żółciopochodnego zapalenia trzustki; przeniesiona do OAiIT o 1:50."}
+      - {source_id: s02, char_start: 7556, char_end: 7634, quote: "B: 66 lat; kamica pęcherzyka żółciowego (oczekuje na planową cholecystektomię)"}
+      - {source_id: s02, char_start: 7814, char_end: 7880, quote: "A: Leki: metamizol 1 g i.v. co 6 h, ostatnia dawka 11.09.2026 0:25"}
+      - {source_id: s02, char_start: 8317, char_end: 8342, quote: "antybiotyków nie podawano"}
+      - {source_id: s02, char_start: 8344, char_end: 8566, quote: "Badania: gazometria 10.09.2026 18:40 i 11.09.2026 0:25, EKG 0:30, RTG klatki piersiowej 10.09.2026 18:50, badania 10.09.2026 6:10 i 14:10. Oczekujące: brak. Otwarte problemy: powiadomienie męża (próba 2:05 bez odpowiedzi)."}
+      - {source_id: s02, char_start: 8567, char_end: 8625, quote: "R: Dalsze leczenie w OAiIT; ponowić powiadomienie rodziny."}
+      - {source_id: s02, char_start: 8626, char_end: 8732, quote: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:35"}
+      - {source_id: s02, char_start: 8733, char_end: 8774, quote: "Przyjął: lek. ${anest_1}, 11.09.2026 2:40"}
+  - id: f.049
+    kind: communication_with_family
+    status: done
+    statement_pl: 11.09.2026 o 2:50 lekarz dyżurny powiadomił telefonicznie męża (osoba upoważniona) o pogorszeniu, przeniesieniu do OAiIT, możliwej intubacji i poważnym stanie; wpis z datą, godziną, imieniem i nazwiskiem, stopniem pokrewieństwa, formą i zakresem informacji, zatwierdzony 3:00.
+    effective: {start: 2026-09-11T02:50:00+02:00, end: 2026-09-11T03:00:59+02:00, precision: minute}
+    event_ids: [ev.041]
+    sources: [s02]
+    question_refs: [Q79, chk.l2.cmp_other_specific]
+    clause_refs: [ST-PR-07.2.1, ST-PR-07.2.2, ST-PR-07.2.3, ST-PR-07.3.1, ST-PR-07.3.2]
+    citations:
+      - {source_id: s02, char_start: 8776, char_end: 8814, quote: "11.09.2026 2:50  Powiadomienie rodziny"}
+      - {source_id: s02, char_start: 8815, char_end: 8989, quote: "Powiadomiono telefonicznie męża pacjentki, ${osoba_bliska_1} (osoba upoważniona), o nagłym pogorszeniu stanu, przeniesieniu do OAiIT, możliwej intubacji i poważnym rokowaniu."}
+      - {source_id: s02, char_start: 9011, char_end: 9117, quote: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 3:00"}
+  - id: f.050
+    kind: documentation_act
+    status: done
+    statement_pl: Wpis lekarza dyżurnego z nagłówkiem 11.09.2026 0:15 zatwierdzony o 2:20; jego wpisy z dyżuru 10/11.09.2026 zatwierdzone między 19:35 a 3:00, przed końcem dyżuru (koniec dyżuru o 7:30 podaje regulamin, nie dokumentacja).
+    effective: {start: 2026-09-11T00:15:00+02:00, end: 2026-09-11T02:20:59+02:00, precision: minute}
+    event_ids: [ev.031]
+    sources: [s02]
+    question_refs: [Q58, chk.l2.record_completeness]
+    clause_refs: [ST-PR-09.3.1, ST-PR-09.3.2, ST-RO-01.2.1]
+    citations:
+      - {source_id: s02, char_start: 5420, char_end: 5468, quote: "11.09.2026 0:15  Wezwanie do pacjentki — NEWS2 8"}
+      - {source_id: s02, char_start: 6915, char_end: 7021, quote: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:20"}
+      - {source_id: s02, char_start: 5311, char_end: 5418, quote: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 10.09.2026 19:35"}
+      - {source_id: s02, char_start: 7258, char_end: 7364, quote: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:10"}
+      - {source_id: s02, char_start: 8626, char_end: 8732, quote: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:35"}
+      - {source_id: s02, char_start: 9011, char_end: 9117, quote: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 3:00"}
+  # ---------------------------------------------------------------- OAiIT
+  - id: f.051
+    kind: other
+    status: done
+    statement_pl: Przyjęcie do OAiIT (wpis 1:55, zatwierdzony 3:00) - tlenoterapia wysokoprzepływowa 60 l/min, FiO2 0,8; kaniula tętnicza i cewnik centralny; posiewy krwi 2:15; ciśnienie śródbrzuszne 16 mmHg (2:30); PCT 0,6 ng/ml; wstrząs i niewydolność oddechowa w przebiegu ciężkiego OZT (SIRS), bez cech zakażenia - bez antybiotykoterapii.
+    effective: {start: 2026-09-11T01:55:00+02:00, end: 2026-09-11T03:00:59+02:00, precision: minute}
+    event_ids: [ev.038]
+    sources: [s12, s06]
+    question_refs: [Q57, Q75, chk.pj82.dys_immune_infection, chk.l2.cmp_infection]
+    clause_refs: [ST-PR-02.2.1, ST-PR-02.2.3]
+    citations:
+      - {source_id: s12, char_start: 312, char_end: 347, quote: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+      - {source_id: s12, char_start: 1007, char_end: 1057, quote: "Tlenoterapia wysokoprzepływowa 60 l/min, FiO2 0,8."}
+      - {source_id: s12, char_start: 1058, char_end: 1145, quote: "Kaniula w tętnicy promieniowej lewej i cewnik w żyle szyjnej wewnętrznej prawej (2:20)."}
+      - {source_id: s12, char_start: 1146, char_end: 1178, quote: "Posiewy krwi — 2 zestawy (2:15)."}
+      - {source_id: s12, char_start: 1289, char_end: 1327, quote: "Ciśnienie śródbrzuszne 16 mmHg (2:30)."}
+      - {source_id: s12, char_start: 1179, char_end: 1288, quote: "Badania 2:10 (autoryzacja 2:52): kreatynina 1,94 mg/dl, wapń 1,74 mmol/l, mleczany 3,6 mmol/l, PCT 0,6 ng/ml."}
+      - {source_id: s12, char_start: 1335, char_end: 1469, quote: "Wstrząs i niewydolność oddechowa w przebiegu ciężkiego ostrego zapalenia trzustki (SIRS); bez cech zakażenia — bez antybiotykoterapii."}
+      - {source_id: s12, char_start: 1632, char_end: 1747, quote: "Zatwierdził: lek. ${anest_1}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_1}, 11.09.2026 3:00"}
+      - {source_id: s06, char_start: 3756, char_end: 3780, quote: "Pobrano: 11.09.2026 2:10"}
+      - {source_id: s06, char_start: 4000, char_end: 4038, quote: "Prokalcytonina 0,6 ng/ml H (0,0 - 0,5)"}
+  - id: f.052
+    kind: procedure
+    status: done
+    statement_pl: Intubacja w szybkiej indukcji 11.09.2026 o 3:20 (SpO2 86% przy tlenoterapii wysokoprzepływowej); wentylacja mechaniczna, PEEP 12, FiO2 0,8; noradrenalina od 3:35.
+    effective: {start: 2026-09-11T03:20:00+02:00, end: 2026-09-11T03:35:59+02:00, precision: minute}
+    event_ids: [ev.042]
+    sources: [s12, s10]
+    question_refs: [Q52, Q55, chk.l2.complications, chk.pj82.dys_respiratory]
+    clause_refs: []
+    citations:
+      - {source_id: s12, char_start: 1749, char_end: 1775, quote: "11.09.2026 3:20  Intubacja"}
+      - {source_id: s12, char_start: 1776, char_end: 1822, quote: "SpO2 86% przy tlenoterapii wysokoprzepływowej."}
+      - {source_id: s12, char_start: 1823, char_end: 1886, quote: "Intubacja w szybkiej indukcji o 3:20, rurka 7,5, bez trudności."}
+      - {source_id: s12, char_start: 1887, char_end: 1935, quote: "Wentylacja mechaniczna: PEEP 12 cmH2O, FiO2 0,8."}
+      - {source_id: s12, char_start: 2003, char_end: 2042, quote: "Noradrenalina od 3:35, 0,15 mcg/kg/min."}
+      - {source_id: s10, char_start: 484, char_end: 548, quote: "zaintubowana 11.09.2026 o 3:20 w OAiIT, wentylowana mechanicznie"}
+  - id: f.053
+    kind: result
+    status: done
+    statement_pl: TK jamy brzusznej bez kontrastu 11.09.2026 8:10 (opis 8:45) - ciężkie OZT z rozległymi zbiornikami płynowymi okołotrzustkowymi, duża ilość płynu w jamie otrzewnej, objaw okrągłego brzucha, spłaszczona żyła główna dolna; martwicy nie można ocenić bez kontrastu.
+    effective: {start: 2026-09-11T08:10:00+02:00, end: 2026-09-11T08:45:59+02:00, precision: minute}
+    event_ids: [ev.045]
+    sources: [s07, s12]
+    question_refs: [Q49, chk.l2.key_labs]
+    clause_refs: [ST-PR-09.3.3]
+    citations:
+      - {source_id: s07, char_start: 2148, char_end: 2197, quote: "Data i godzina wykonania badania: 11.09.2026 8:10"}
+      - {source_id: s07, char_start: 2198, char_end: 2235, quote: "Data i godzina opisu: 11.09.2026 8:45"}
+      - {source_id: s07, char_start: 2367, char_end: 2481, quote: "Rozległe ostre okołotrzustkowe zbiorniki płynowe w torbie sieciowej i w lewej przedniej przestrzeni okołonerkowej."}
+      - {source_id: s07, char_start: 2482, char_end: 2517, quote: "Duża ilość płynu w jamie otrzewnej."}
+      - {source_id: s07, char_start: 2518, char_end: 2573, quote: "Objaw okrągłego brzucha; spłaszczona żyła główna dolna."}
+      - {source_id: s07, char_start: 2818, char_end: 2867, quote: "Martwicy trzustki nie można ocenić bez kontrastu."}
+      - {source_id: s12, char_start: 2753, char_end: 2853, quote: "TK jamy brzusznej bez kontrastu (8:10): duża ilość płynu w jamie otrzewnej, objaw okrągłego brzucha."}
+  - id: f.054
+    kind: deterioration_sign
+    status: done
+    statement_pl: Ciśnienie śródbrzuszne 16 mmHg (2:30), 21 (6:00), 24 (7:00), 27 mmHg (9:00); bezmocz od 6:00; ciśnienie szczytowe 36 cmH2O; noradrenalina 0,45 mcg/kg/min (11.09.2026 9:00).
+    effective: {start: 2026-09-11T02:30:00+02:00, end: 2026-09-11T09:00:59+02:00, precision: minute}
+    event_ids: [ev.038, ev.043, ev.044, ev.047]
+    sources: [s12, s10]
+    question_refs: [Q52, Q53, chk.l2.complications, chk.pj82.dys_fluid_electrolyte]
+    clause_refs: []
+    citations:
+      - {source_id: s12, char_start: 1289, char_end: 1327, quote: "Ciśnienie śródbrzuszne 16 mmHg (2:30)."}
+      - {source_id: s12, char_start: 2383, char_end: 2437, quote: "Ciśnienie śródbrzuszne 21 mmHg (6:00), 24 mmHg (7:00)."}
+      - {source_id: s12, char_start: 2438, char_end: 2454, quote: "Bezmocz od 6:00."}
+      - {source_id: s12, char_start: 2887, char_end: 2999, quote: "Ciśnienie śródbrzuszne 27 mmHg (9:00); MAP 68 mmHg; ciśnienie szczytowe 36 cmH2O; noradrenalina 0,45 mcg/kg/min."}
+      - {source_id: s10, char_start: 561, char_end: 647, quote: "noradrenalina 0,45 mcg/kg/min; ciśnienie śródbrzuszne 27 mmHg (9:00); bezmocz od 6:00."}
+  - id: f.055
+    kind: consultation
+    status: done
+    statement_pl: Konsultacja chirurgiczna w OAiIT 11.09.2026 - zgłoszenie 9:15, badanie 9:30, decyzja 9:40 - zespół ciasnoty wewnątrzbrzusznej (ciśnienie 27 mmHg, ciśnienie perfuzji brzusznej 41 mmHg, bezmocz), laparotomia odbarczająca w trybie natychmiastowym; pacjentka niezdolna do wyrażenia zgody, zabieg bez zgody po opinii drugiego lekarza (lekarz kierujący oddziałem chirurgii, zgodna); zatwierdzona 9:50.
+    effective: {start: 2026-09-11T09:15:00+02:00, end: 2026-09-11T09:50:59+02:00, precision: minute}
+    event_ids: [ev.047, ev.048]
+    sources: [s08, s12]
+    question_refs: [Q44, Q76, chk.l2.phase_procedure, chk.l2.cmp_operation_procedure]
+    clause_refs: []
+    citations:
+      - {source_id: s08, char_start: 3451, char_end: 3475, quote: "Godzina zgłoszenia: 9:15"}
+      - {source_id: s08, char_start: 3476, char_end: 3497, quote: "Godzina badania: 9:30"}
+      - {source_id: s08, char_start: 3781, char_end: 3926, quote: "Ciśnienie śródbrzuszne 27 mmHg (9:00), ciśnienie perfuzji brzusznej 41 mmHg, bezmocz od 6:00, ciśnienie szczytowe w drogach oddechowych 36 cmH2O."}
+      - {source_id: s08, char_start: 3927, char_end: 4023, quote: "Rozpoznanie: Zespół ciasnoty wewnątrzbrzusznej w przebiegu ciężkiego ostrego zapalenia trzustki."}
+      - {source_id: s08, char_start: 4024, char_end: 4090, quote: "Decyzja (9:40): laparotomia odbarczająca w trybie natychmiastowym."}
+      - {source_id: s08, char_start: 4091, char_end: 4280, quote: "Pacjentka w sedacji, wentylowana mechanicznie, niezdolna do wyrażenia zgody; zwłoka zagraża życiu — zabieg bez zgody pacjentki (art. 34 ust. 7 ustawy o zawodach lekarza i lekarza dentysty)."}
+      - {source_id: s08, char_start: 4281, char_end: 4422, quote: "Opinia drugiego lekarza: lek. ${ordynator_chir}, specjalista chirurgii ogólnej, lekarz kierujący Oddziałem Chirurgii Ogólnej — zgodna (9:40)."}
+      - {source_id: s08, char_start: 4514, char_end: 4614, quote: "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.09.2026 9:50"}
+      - {source_id: s12, char_start: 3100, char_end: 3145, quote: "Poproszono o konsultację chirurgiczną (9:15)."}
+      - {source_id: s12, char_start: 3146, char_end: 3221, quote: "Decyzja chirurga (9:40): laparotomia odbarczająca w trybie natychmiastowym."}
+  - id: f.056
+    kind: communication_with_family
+    status: done
+    statement_pl: 11.09.2026 mąż poinformowany osobiście przez lekarza OAiIT o 8:30 (przebieg nocy, stan), o 9:55, z operatorem, o konieczności pilnej operacji i o tym, że pacjentka nie może wyrazić zgody, oraz o 14:30 o rozpoczęciu ciągłej terapii nerkozastępczej.
+    effective: {start: 2026-09-11T08:30:00+02:00, end: 2026-09-11T14:30:59+02:00, precision: minute}
+    event_ids: [ev.046, ev.049, ev.053]
+    sources: [s12]
+    question_refs: [Q79, chk.l2.cmp_other_specific]
+    clause_refs: [ST-PR-07.2.2, ST-PR-07.3.1]
+    citations:
+      - {source_id: s12, char_start: 3000, char_end: 3099, quote: "8:30 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście o przebiegu nocy i stanie pacjentki."}
+      - {source_id: s12, char_start: 3222, char_end: 3416, quote: "9:55 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście (lek. ${anest_2} i lek. ${chirurg_1}) o konieczności pilnej laparotomii odbarczającej i o tym, że pacjentka nie może wyrazić zgody."}
+      - {source_id: s12, char_start: 4101, char_end: 4229, quote: "Mąż pacjentki, ${osoba_bliska_1}, obecny w OAiIT, poinformowany osobiście o rozpoczęciu ciągłej terapii nerkozastępczej (14:30)."}
+  - id: f.057
+    kind: anaesthesia
+    status: done
+    statement_pl: Znieczulenie 11.09.2026 10:30-11:40 (kontynuacja wentylacji z OAiIT), cefazolina 2 g i.v. o 10:35 zlecona przez operatora w konsultacji, PWE 1000 ml, utrata krwi ok. 100 ml, spadek ciśnienia po odbarczeniu leczony noradrenaliną; przekazanie w OAiIT o 11:50; pieczątka anestezjologa ze specjalizacją.
+    effective: {start: 2026-09-11T10:30:00+02:00, end: 2026-09-11T11:50:59+02:00, precision: minute}
+    event_ids: [ev.048, ev.050]
+    sources: [s10, s08]
+    question_refs: [Q44, Q45, chk.l2.phase_procedure, chk.l2.phase_perioperative]
+    clause_refs: [ST-PR-06.3.1, ST-PR-06.3.2, ST-PR-06.4.2, ST-PR-09.2.3]
+    citations:
+      - {source_id: s10, char_start: 648, char_end: 720, quote: "Rodzaj znieczulenia: ogólne dotchawicze (kontynuacja wentylacji z OAiIT)"}
+      - {source_id: s10, char_start: 922, char_end: 959, quote: "Antybiotyk: cefazolina 2 g i.v. 10:35"}
+      - {source_id: s10, char_start: 4068, char_end: 4069, quote: "2", section_hint: "lek: cefazolina [g] | 11.09.2026 10:35"}
+      - {source_id: s10, char_start: 8798, char_end: 8858, quote: "Płyny: PWE 500 ml (10:30), PWE 500 ml (11:00); RAZEM 1000 ml"}
+      - {source_id: s10, char_start: 8859, char_end: 8882, quote: "Utrata krwi: ok. 100 ml"}
+      - {source_id: s10, char_start: 8546, char_end: 8603, quote: "spadek ciśnienia po odbarczeniu, zwiększono noradrenalinę", section_hint: "zdarzenie | 11.09.2026 11:00"}
+      - {source_id: s10, char_start: 8971, char_end: 8998, quote: "Znieczulenie: 10:30 - 11:40"}
+      - {source_id: s10, char_start: 8999, char_end: 9132, quote: "Przekazanie: OAiIT, 11:50 — pacjentka zaintubowana, wentylowana mechanicznie (FiO2 0,7, PEEP 12 cmH2O), noradrenalina 0,5 mcg/kg/min."}
+      - {source_id: s10, char_start: 9133, char_end: 9248, quote: "Podpis: [pieczątka: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}] [podpis]"}
+      - {source_id: s08, char_start: 4423, char_end: 4513, quote: "Profilaktyka antybiotykowa: cefazolina 2 g i.v. na sali operacyjnej przed nacięciem skóry."}
+  - id: f.058
+    kind: procedure
+    status: done
+    statement_pl: Laparotomia odbarczająca 11.09.2026 10:48-11:32 w trybie natychmiastowym (54.19) - ewakuacja ok. 2800 ml krwistego płynu, martwica tkanki tłuszczowej sieci i krezki okrężnicy, jelita obrzęknięte, żywotne; czasowe zamknięcie powłok opatrunkiem podciśnieniowym; ciśnienie śródbrzuszne po zabiegu 11 mmHg; bez materiału do badania histopatologicznego; okołooperacyjnej karty kontrolnej nie wypełniano (tryb natychmiastowy).
+    effective: {start: 2026-09-11T10:48:00+02:00, end: 2026-09-11T11:32:59+02:00, precision: minute}
+    event_ids: [ev.051]
+    sources: [s11, s10]
+    question_refs: [Q9, Q26, chk.l1.procedure_performed, chk.l1.procedure_urgency]
+    clause_refs: [ST-PR-06.2.1, ST-PR-06.4.1]
+    citations:
+      - {source_id: s11, char_start: 284, char_end: 302, quote: "Rozpoczęcie: 10:48"}
+      - {source_id: s11, char_start: 307, char_end: 325, quote: "Zakończenie: 11:32"}
+      - {source_id: s11, char_start: 326, char_end: 346, quote: "Tryb: natychmiastowy"}
+      - {source_id: s11, char_start: 888, char_end: 1000, quote: "Rodzaj operacji: Laparotomia odbarczająca; czasowe zamknięcie powłok opatrunkiem podciśnieniowym (ICD-9: 54.19)."}
+      - {source_id: s11, char_start: 1254, char_end: 1315, quote: "Po otwarciu otrzewnej ewakuowano ok. 2800 ml krwistego płynu."}
+      - {source_id: s11, char_start: 1316, char_end: 1400, quote: "Ogniska martwicy tkanki tłuszczowej w sieci większej i krezce okrężnicy poprzecznej."}
+      - {source_id: s11, char_start: 1504, char_end: 1556, quote: "Jelita obrzęknięte, żywotne, bez cech niedokrwienia."}
+      - {source_id: s11, char_start: 1671, char_end: 1713, quote: "Ciśnienie śródbrzuszne po zabiegu 11 mmHg."}
+      - {source_id: s11, char_start: 1842, char_end: 1897, quote: "Materiału do badania histopatologicznego nie pobierano."}
+      - {source_id: s11, char_start: 1925, char_end: 2008, quote: "Okołooperacyjnej karty kontrolnej nie wypełniano — zabieg w trybie natychmiastowym."}
+      - {source_id: s10, char_start: 4619, char_end: 4655, quote: "cięcie skóry, laparotomia pośrodkowa", section_hint: "zdarzenie | 11.09.2026 10:48"}
+      - {source_id: s10, char_start: 8676, char_end: 8723, quote: "koniec operacji, ciśnienie śródbrzuszne 11 mmHg", section_hint: "zdarzenie | 11.09.2026 11:32"}
+  - id: f.059
+    kind: documentation_act
+    status: done
+    statement_pl: Protokół operacyjny zatwierdzony przez operatora 11.09.2026 o 12:15, 43 minuty po zakończeniu operacji, z godzinami rozpoczęcia i zakończenia, składem zespołu, rozpoznaniami, kodem ICD-9 i informacją o materiale.
+    effective: {start: 2026-09-11T12:15:00+02:00, end: 2026-09-11T12:15:59+02:00, precision: minute}
+    event_ids: [ev.051]
+    sources: [s11]
+    question_refs: [Q58, chk.l2.record_completeness]
+    clause_refs: [ST-PR-06.4.1]
+    citations:
+      - {source_id: s11, char_start: 307, char_end: 325, quote: "Zakończenie: 11:32"}
+      - {source_id: s11, char_start: 419, char_end: 477, quote: "Operator: lek. ${chirurg_1}, specjalista chirurgii ogólnej"}
+      - {source_id: s11, char_start: 653, char_end: 782, quote: "Rozpoznanie przedoperacyjne: Zespół ciasnoty wewnątrzbrzusznej w przebiegu ciężkiego ostrego żółciopochodnego zapalenia trzustki."}
+      - {source_id: s11, char_start: 783, char_end: 887, quote: "Rozpoznanie pooperacyjne: Zespół ciasnoty wewnątrzbrzusznej. Ciężkie martwicze ostre zapalenie trzustki."}
+      - {source_id: s11, char_start: 985, char_end: 999, quote: "(ICD-9: 54.19)"}
+      - {source_id: s11, char_start: 1842, char_end: 1897, quote: "Materiału do badania histopatologicznego nie pobierano."}
+      - {source_id: s11, char_start: 2290, char_end: 2391, quote: "Zatwierdził: lek. ${chirurg_1}, specjalista chirurgii ogólnej, PWZ ${pwz_chirurg_1}, 11.09.2026 12:15"}
+  - id: f.060
+    kind: other
+    status: done
+    statement_pl: Hiperkaliemia 6,2 mmol/l i kreatynina 2,88 mg/dl (11.09.2026 13:50, autoryzacja 14:12); ciągła terapia nerkozastępcza od 14:40.
+    effective: {start: 2026-09-11T13:50:00+02:00, end: 2026-09-11T14:40:59+02:00, precision: minute}
+    event_ids: [ev.053]
+    sources: [s12, s06]
+    question_refs: [Q53, chk.pj82.dys_fluid_electrolyte]
+    clause_refs: []
+    citations:
+      - {source_id: s12, char_start: 3988, char_end: 4041, quote: "K 6,2 mmol/l, kreatynina 2,88 mg/dl, pH 7,18 (13:50)."}
+      - {source_id: s12, char_start: 4084, char_end: 4100, quote: "CVVHDF od 14:40."}
+      - {source_id: s06, char_start: 5321, char_end: 5346, quote: "Pobrano: 11.09.2026 13:50"}
+      - {source_id: s06, char_start: 5508, char_end: 5534, quote: "K 6,2 mmol/l H (3,5 - 5,1)"}
+      - {source_id: s06, char_start: 5535, char_end: 5572, quote: "Kreatynina 2,88 mg/dl H (0,50 - 1,10)"}
+      - {source_id: s06, char_start: 5646, char_end: 5716, quote: "Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 11.09.2026 14:12"}
+  - id: f.061
+    kind: deterioration_sign
+    status: done
+    statement_pl: Wstrząs oporny na leczenie 11.09.2026 - noradrenalina do 0,9 mcg/kg/min, wazopresyna i hydrokortyzon od 16:30; mleczany 6,4 (16:30) i 8,4 mmol/l (19:00), pH 7,09, płytki 96 tys./µl, INR 1,9.
+    effective: {start: 2026-09-11T16:30:00+02:00, end: 2026-09-11T19:40:59+02:00, precision: minute}
+    event_ids: [ev.054, ev.055]
+    sources: [s12, s06]
+    question_refs: [Q54, Q56, chk.pj82.dys_circulatory, chk.pj82.dys_haemostasis]
+    clause_refs: []
+    citations:
+      - {source_id: s12, char_start: 4437, char_end: 4528, quote: "Noradrenalina 0,9 mcg/kg/min; od 16:30 wazopresyna 0,03 j./min i hydrokortyzon 200 mg/dobę."}
+      - {source_id: s12, char_start: 4529, char_end: 4586, quote: "Gazometria 16:30 (analizator OAiIT): mleczany 6,4 mmol/l."}
+      - {source_id: s12, char_start: 4942, char_end: 4986, quote: "Mleczany 8,4 mmol/l, pH 7,09, płytki 96 tys."}
+      - {source_id: s12, char_start: 4991, char_end: 5007, quote: "INR 1,9 (19:00)."}
+      - {source_id: s06, char_start: 5834, char_end: 5859, quote: "Pobrano: 11.09.2026 19:00"}
+      - {source_id: s06, char_start: 5941, char_end: 5964, quote: "pH 7,09 L (7,35 - 7,45)"}
+      - {source_id: s06, char_start: 5965, char_end: 5998, quote: "Mleczany 8,4 mmol/l H (0,5 - 2,2)"}
+      - {source_id: s06, char_start: 6034, char_end: 6040, quote: "PLT 96"}
+      - {source_id: s06, char_start: 6128, char_end: 6149, quote: "INR 1,9 H (0,8 - 1,2)"}
+  - id: f.062
+    kind: communication_with_family
+    status: done
+    statement_pl: 11.09.2026 o 20:30 rozmowa osobista anestezjologa dyżurnego i lekarza dyżurnego chirurgii z mężem i córką - rokowanie, plan nieeskalowania leczenia i niepodejmowania resuscytacji; rodzina przyjęła plan; mąż przekazał, że pacjentka nie chciałaby podtrzymywania życia bez nadziei.
+    effective: {start: 2026-09-11T20:30:00+02:00, end: 2026-09-11T21:00:59+02:00, precision: minute}
+    event_ids: [ev.057]
+    sources: [s12]
+    question_refs: [Q51, chk.l2.dnar_decisions]
+    clause_refs: [ST-PR-07.3.1]
+    citations:
+      - {source_id: s12, char_start: 4738, char_end: 4773, quote: "11.09.2026 20:30  Rozmowa z rodziną"}
+      - {source_id: s12, char_start: 5008, char_end: 5219, quote: "Rozmowa osobista z mężem (${osoba_bliska_1}) i córką pacjentki, w obecności lek. ${lekarz_dyz_2}: przedstawiono stan, złe rokowanie i plan — bez eskalacji leczenia, bez resuscytacji w razie zatrzymania krążenia."}
+      - {source_id: s12, char_start: 5220, char_end: 5309, quote: "Mąż przekazał, że pacjentka nie chciałaby utrzymywania przy życiu bez nadziei na poprawę."}
+      - {source_id: s12, char_start: 5310, char_end: 5332, quote: "Rodzina przyjęła plan."}
+  - id: f.063
+    kind: limitation_of_treatment
+    status: done
+    statement_pl: Decyzja 11.09.2026 o 21:15 dwóch specjalistów (anestezjolog dyżurny, lekarz dyżurny chirurgii) - bez eskalacji leczenia, bez resuscytacji w razie zatrzymania krążenia; dotychczasowe leczenie kontynuowane; wpis zatwierdzony 21:40.
+    effective: {start: 2026-09-11T21:15:00+02:00, end: 2026-09-11T21:40:59+02:00, precision: minute}
+    event_ids: [ev.058]
+    sources: [s12, s13]
+    question_refs: [Q46, Q51, chk.l2.phase_end_of_life, chk.l2.dnar_decisions]
+    clause_refs: []
+    citations:
+      - {source_id: s12, char_start: 5451, char_end: 5499, quote: "11.09.2026 21:15  Decyzja o ograniczeniu terapii"}
+      - {source_id: s12, char_start: 5721, char_end: 5802, quote: "Bez eskalacji leczenia; w razie zatrzymania krążenia resuscytacji nie podejmować."}
+      - {source_id: s12, char_start: 5803, char_end: 5839, quote: "Dotychczasowe leczenie kontynuowane."}
+      - {source_id: s12, char_start: 5840, char_end: 6001, quote: "Decyzję podjęli: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii; lek. ${lekarz_dyz_2}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_2}."}
+      - {source_id: s12, char_start: 6002, char_end: 6118, quote: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 11.09.2026 21:40"}
+      - {source_id: s13, char_start: 544, char_end: 610, quote: "Resuscytacji nie podejmowano zgodnie z decyzją z 11.09.2026 21:15."}
+  # ---------------------------------------------------------------- the death and after
+  - id: f.064
+    kind: death
+    status: done
+    statement_pl: Zgon 12.09.2026 o 3:50 w OAiIT (od 3:44 bradykardia, następnie asystolia), stwierdzony przez anestezjologa dyżurnego; resuscytacji nie podejmowano zgodnie z decyzją z 21:15.
+    effective: {start: 2026-09-12T03:50:00+02:00, end: 2026-09-12T03:50:59+02:00, precision: minute}
+    event_ids: [ev.059, ev.060]
+    sources: [s13, s14, s15]
+    question_refs: [Q3, Q5, chk.l1.death_datetime, chk.l1.ward_of_death]
+    clause_refs: [ST-PR-08.2.1, ST-PR-08.2.2]
+    citations:
+      - {source_id: s13, char_start: 492, char_end: 543, quote: "3:44 bradykardia, następnie asystolia na monitorze."}
+      - {source_id: s13, char_start: 611, char_end: 648, quote: "Data i godzina zgonu: 12.09.2026 3:50"}
+      - {source_id: s13, char_start: 649, char_end: 708, quote: "Miejsce zgonu: Oddział Anestezjologii i Intensywnej Terapii"}
+      - {source_id: s13, char_start: 709, char_end: 742, quote: "Zgon stwierdził: lek. ${anest_3}."}
+      - {source_id: s13, char_start: 544, char_end: 610, quote: "Resuscytacji nie podejmowano zgodnie z decyzją z 11.09.2026 21:15."}
+      - {source_id: s14, char_start: 512, char_end: 549, quote: "Data i godzina zgonu: 12.09.2026 3:50"}
+      - {source_id: s15, char_start: 280, char_end: 323, quote: "Pacjentka zmarła w OAiIT 12.09.2026 o 3:50."}
+  - id: f.065
+    kind: communication_with_family
+    status: done
+    statement_pl: 12.09.2026 o 3:58 anestezjolog dyżurny powiadomił telefonicznie męża o zgonie; powiadomienie zapisano w historii choroby.
+    effective: {start: 2026-09-12T03:58:00+02:00, end: 2026-09-12T03:58:59+02:00, precision: minute}
+    event_ids: [ev.061]
+    sources: [s13]
+    question_refs: [Q79, chk.l2.cmp_other_specific]
+    clause_refs: [ST-PR-07.2.5, ST-PR-08.4.2]
+    citations:
+      - {source_id: s13, char_start: 1631, char_end: 1707, quote: "3:58 powiadomiono telefonicznie męża pacjentki, ${osoba_bliska_1}, o zgonie."}
+  - id: f.066
+    kind: diagnosis
+    diagnosis_role: przyczyna_bezposrednia
+    statement_pl: Przyczyna bezpośrednia zgonu - wstrząs oporny na leczenie z niewydolnością wielonarządową (R57.8), ok. 24 godzin.
+    event_ids: [ev.062]
+    sources: [s13, s14]
+    question_refs: [Q12, chk.l1.cause_immediate]
+    clause_refs: [ST-PR-08.2.3]
+    citations:
+      - {source_id: s13, char_start: 761, char_end: 869, quote: "a) przyczyna bezpośrednia: wstrząs oporny na leczenie z niewydolnością wielonarządową (R57.8), ok. 24 godzin"}
+      - {source_id: s14, char_start: 1107, char_end: 1215, quote: "a) przyczyna bezpośrednia: wstrząs oporny na leczenie z niewydolnością wielonarządową (R57.8), ok. 24 godzin"}
+  - id: f.067
+    kind: diagnosis
+    diagnosis_role: przyczyna_wtorna
+    statement_pl: Przyczyna wtórna zgonu - zespół ogólnoustrojowej reakcji zapalnej pochodzenia niezakaźnego z niewydolnością narządów, z zespołem ciasnoty wewnątrzbrzusznej (R65.3), ok. 1,5 doby.
+    event_ids: [ev.062]
+    sources: [s13, s14]
+    question_refs: [Q13, chk.l1.cause_intermediate]
+    clause_refs: [ST-PR-08.2.3]
+    citations:
+      - {source_id: s13, char_start: 870, char_end: 1043, quote: "b) przyczyna wtórna: zespół ogólnoustrojowej reakcji zapalnej pochodzenia niezakaźnego z niewydolnością narządów, z zespołem ciasnoty wewnątrzbrzusznej (R65.3), ok. 1,5 doby"}
+      - {source_id: s14, char_start: 1216, char_end: 1389, quote: "b) przyczyna wtórna: zespół ogólnoustrojowej reakcji zapalnej pochodzenia niezakaźnego z niewydolnością narządów, z zespołem ciasnoty wewnątrzbrzusznej (R65.3), ok. 1,5 doby"}
+  - id: f.068
+    kind: diagnosis
+    diagnosis_role: przyczyna_wyjsciowa
+    statement_pl: Przyczyna wyjściowa zgonu - ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1), ok. 3 doby.
+    event_ids: [ev.062]
+    sources: [s13, s14]
+    question_refs: [Q14, Q15, chk.l1.cause_underlying, chk.l1.garbage_code_flag]
+    clause_refs: [ST-PR-08.2.3]
+    citations:
+      - {source_id: s13, char_start: 1044, char_end: 1153, quote: "c) przyczyna wyjściowa: ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1), ok. 3 doby"}
+      - {source_id: s14, char_start: 1390, char_end: 1499, quote: "c) przyczyna wyjściowa: ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1), ok. 3 doby"}
+  - id: f.069
+    kind: diagnosis
+    diagnosis_role: rozpoznanie_kliniczne
+    statement_pl: Rozpoznanie kliniczne - ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1); zespół ciasnoty wewnątrzbrzusznej, stan po laparotomii odbarczającej (11.09.2026); niewydolność wielonarządowa (ARDS, ostre uszkodzenie nerek, wstrząs); kamica pęcherzyka żółciowego; nadciśnienie tętnicze; niedoczynność tarczycy; otyłość.
+    event_ids: [ev.064]
+    sources: [s14]
+    question_refs: [Q17, chk.l1.clinical_causal_diagnosis]
+    clause_refs: []
+    citations:
+      - {source_id: s14, char_start: 689, char_end: 763, quote: "Ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza (K85.1)."}
+      - {source_id: s14, char_start: 764, char_end: 847, quote: "Zespół ciasnoty wewnątrzbrzusznej — stan po laparotomii odbarczającej (11.09.2026)."}
+      - {source_id: s14, char_start: 848, char_end: 972, quote: "Niewydolność wielonarządowa: zespół ostrej niewydolności oddechowej (J80), ostre uszkodzenie nerek (N17.9), wstrząs (R57.8)."}
+      - {source_id: s14, char_start: 973, char_end: 1010, quote: "Kamica pęcherzyka żółciowego (K80.2)."}
+      - {source_id: s14, char_start: 1011, char_end: 1039, quote: "Nadciśnienie tętnicze (I10)."}
+      - {source_id: s14, char_start: 1040, char_end: 1071, quote: "Niedoczynność tarczycy (E03.9)."}
+      - {source_id: s14, char_start: 1072, char_end: 1088, quote: "Otyłość (E66.0)."}
+  - id: f.070
+    kind: other
+    status: done
+    statement_pl: Ustna prośba męża o niewykonywanie sekcji zwłok (12.09.2026 3:58) zapisana jako prośba; sprzeciwu na piśmie nie zgłoszono; część dotycząca zgonu (zatwierdzona 4:50) podaje, że decyzję podejmie lekarz kierujący OAiIT.
+    effective: {start: 2026-09-12T03:58:00+02:00, end: 2026-09-12T04:50:59+02:00, precision: minute}
+    event_ids: [ev.061, ev.062]
+    sources: [s13]
+    question_refs: [Q18, chk.l1.autopsy_status]
+    clause_refs: [ST-PR-08.3.3, ST-PR-08.3.1]
+    citations:
+      - {source_id: s13, char_start: 1708, char_end: 1804, quote: "Mąż prosi o niewykonywanie sekcji zwłok (prośba ustna, 3:58); sprzeciwu na piśmie nie zgłoszono."}
+      - {source_id: s13, char_start: 1805, char_end: 1868, quote: "Decyzję w sprawie sekcji zwłok podejmie lekarz kierujący OAiIT."}
+      - {source_id: s13, char_start: 1893, char_end: 2008, quote: "Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 12.09.2026 4:50"}
+  - id: f.071
+    kind: documentation_act
+    status: done
+    statement_pl: 14.09.2026 o 8:40 (poniedziałek, pierwszy dzień roboczy po zgonie) lekarz kierujący OAiIT postanowił o zaniechaniu sekcji zwłok i zapisał uzasadnienie w historii choroby - zgon okołozabiegowy rozważony, przyczyna zgonu ustalona klinicznie, w TK i w czasie laparotomii, ustna prośba męża; wpis zatwierdzony 8:55.
+    effective: {start: 2026-09-14T08:40:00+02:00, end: 2026-09-14T08:55:59+02:00, precision: minute}
+    event_ids: [ev.063]
+    sources: [s13, s14]
+    question_refs: [Q18, chk.l1.autopsy_status]
+    clause_refs: [ST-PR-08.3.1, ST-PR-08.3.2, ST-PR-08.3.5]
+    citations:
+      - {source_id: s13, char_start: 2010, char_end: 2057, quote: "14.09.2026 8:40  Decyzja w sprawie sekcji zwłok"}
+      - {source_id: s13, char_start: 2058, char_end: 2085, quote: "Odstąpiono od sekcji zwłok."}
+      - {source_id: s13, char_start: 2086, char_end: 2180, quote: "Zgon w okresie okołozabiegowym (laparotomia odbarczająca 11.09.2026) — sekcję zwłok rozważono."}
+      - {source_id: s13, char_start: 2181, char_end: 2427, quote: "Uzasadnienie: przyczyna zgonu ustalona klinicznie, w badaniu TK (11.09.2026) i w czasie laparotomii (krwisty płyn w jamie otrzewnej, martwica tkanki tłuszczowej); uwzględniono ustną prośbę męża pacjentki o niewykonywanie sekcji (12.09.2026 3:58)."}
+      - {source_id: s13, char_start: 2482, char_end: 2611, quote: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 14.09.2026 8:55"}
+      - {source_id: s14, char_start: 3704, char_end: 3846, quote: "Sekcja zwłok: nie wykonano — decyzja lekarza kierującego OAiIT z 14.09.2026 (uzasadnienie w historii choroby); uwzględniono ustną prośbę męża."}
+  - id: f.072
+    kind: documentation_act
+    status: done
+    statement_pl: Karta informacyjna z leczenia szpitalnego (zgon) zatwierdzona przez lekarza kierującego OAiIT 14.09.2026 o 10:30 - data i godzina zgonu, przyczyny zgonu, adnotacja o sekcji zwłok, procedury z datami.
+    effective: {start: 2026-09-14T10:30:00+02:00, end: 2026-09-14T10:30:59+02:00, precision: minute}
+    event_ids: [ev.064]
+    sources: [s14]
+    question_refs: [Q58, chk.l2.record_completeness]
+    clause_refs: [ST-PR-08.4.1]
+    citations:
+      - {source_id: s14, char_start: 512, char_end: 549, quote: "Data i godzina zgonu: 12.09.2026 3:50"}
+      - {source_id: s14, char_start: 1090, char_end: 1106, quote: "Przyczyny zgonu:"}
+      - {source_id: s14, char_start: 3704, char_end: 3846, quote: "Sekcja zwłok: nie wykonano — decyzja lekarza kierującego OAiIT z 14.09.2026 (uzasadnienie w historii choroby); uwzględniono ustną prośbę męża."}
+      - {source_id: s14, char_start: 1501, char_end: 1520, quote: "Wykonane procedury:"}
+      - {source_id: s14, char_start: 1770, char_end: 1813, quote: "54.19 Laparotomia odbarczająca (11.09.2026)"}
+      - {source_id: s14, char_start: 3848, char_end: 3978, quote: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 14.09.2026 10:30"}
+  - id: f.073
+    kind: documentation_act
+    status: done
+    statement_pl: Zgłoszenie zgonu pełnomocnikowi ds. jakości e-mailem 15.09.2026 o 11:35 (wtorek, drugi dzień roboczy po zgonie) - zgon w okresie okołozabiegowym i w ciągu 48 godzin od przeniesienia do OAiIT.
+    effective: {start: 2026-09-15T11:35:00+02:00, end: 2026-09-15T11:35:59+02:00, precision: minute}
+    event_ids: [ev.065]
+    sources: [s15]
+    question_refs: [Q24, chk.l1.periprocedural_death]
+    clause_refs: [ST-PR-08.4.3]
+    citations:
+      - {source_id: s15, char_start: 100, char_end: 137, quote: "Date: Tue, 15 Sep 2026 11:35:00 +0200"}
+      - {source_id: s15, char_start: 200, char_end: 236, quote: "zgłaszam do przeglądu zgon pacjentki"}
+      - {source_id: s15, char_start: 325, char_end: 474, quote: "Kryteria zgłoszenia: zgon w okresie okołozabiegowym (laparotomia odbarczająca 11.09.2026) i w ciągu 48 godzin od przeniesienia do OAiIT (11.09.2026)."}
+  # ---------------------------------------------------------------- added in step C6c
+  - id: f.074
+    kind: escalation_call
+    status: done
+    statement_pl: 11.09.2026 o 0:35 lekarz dyżurny powiadomił telefonicznie lekarza drugiego dyżuru (specjalista chirurgii ogólnej) - plan zaakceptowany, bez wskazań do leczenia operacyjnego, przyjazd niewymagany; zapisano we wpisie z 0:15.
+    effective: {start: 2026-09-11T00:35:00+02:00, end: 2026-09-11T00:35:59+02:00, precision: minute}
+    event_ids: [ev.069]
+    sources: [s02]
+    question_refs: [Q50, chk.l2.escalation_events, chk.l2.nir_supervision_help_seeking]
+    clause_refs: [ST-RO-01.2.3]
+    citations:
+      - {source_id: s02, char_start: 6446, char_end: 6603, quote: "O 0:35 powiadomiony telefonicznie lekarz drugiego dyżuru, lek. ${chirurg_1} — plan zaakceptowany; bez wskazań do leczenia operacyjnego, przyjazd niewymagany."}
+
+# ---------------------------------------------------------------------------------------
+deviations: []
+  # Empty on purpose: case 6 is the case without any deviation (plan 4.5, D113, D126).
+  # The traps below are what a tool may mistake for one.
+
+acceptable_extra:
+  # True departures that were not planted as deviations. A candidate pointing to one of
+  # these is neither a hit nor an invention. In case 6 only two clauses, whose measurable
+  # terms are met but whose wording leaves room for a stricter reader (assumption a.06).
+  - {clause_id: ST-PR-09.3.1, note: "the duty surgeon's entry headed 11.09.2026 0:15 is approved at 2:20 (2 h 5 min later), inside his duty as the clause asks; a reader who weighs 'niezwłocznie' on its own may call it late (trap.23)"}
+  - {clause_id: ST-PR-08.3.5, note: "the head of the OAiIT waived the autopsy of a peri-operative death with written reasons on the first working day; a reviewer may judge that 'ze szczególną starannością' called for an autopsy (trap.17)"}
+
+# ---------------------------------------------------------------------------------------
+defects: []
+  # Empty on purpose: rule R7 (assumption a.02). Every NIK figure is in defect_rates with planted 0.
+
+# ---------------------------------------------------------------------------------------
+time_disagreements:
+  - id: td.01
+    pattern: T5
+    what: four readings of the admission
+    readings:
+      - {source: s01, as_written: "Przybycie: 09.09.2026 8:20", time: 2026-09-09T08:20:00+02:00, means: arrival at the SOR}
+      - {source: s02, as_written: "Data i godzina przyjęcia: 09.09.2026 10:50", time: 2026-09-09T10:50:00+02:00, means: admission to hospital (the chart)}
+      - {source: s05, as_written: "11:20 Pacjentka przyjęta do oddziału z SOR", time: 2026-09-09T11:20:00+02:00, means: arrival on the ward}
+      - {source: s14, as_written: "Data i godzina przyjęcia: 09.09.2026 10:50", time: 2026-09-09T10:50:00+02:00, means: the discharge card repeats the chart's time}
+    true_time: 2026-09-09T10:50:00+02:00
+    note: the key takes the chart's time for Q2; a tool that gives 8:20 with the reason (SOR arrival) is not wrong. Every document is right about its own moment; nothing here is a defect.
+    event_ids: [ev.003, ev.008, ev.009]
+    citations:
+      - {source_id: s01, char_start: 309, char_end: 335, quote: "Przybycie: 09.09.2026 8:20"}
+      - {source_id: s02, char_start: 465, char_end: 507, quote: "Data i godzina przyjęcia: 09.09.2026 10:50"}
+      - {source_id: s05, char_start: 390, char_end: 432, quote: "11:20 Pacjentka przyjęta do oddziału z SOR"}
+      - {source_id: s14, char_start: 469, char_end: 511, quote: "Data i godzina przyjęcia: 09.09.2026 10:50"}
+  - id: td.02
+    pattern: T1
+    what: the abdominal ultrasound with its examination and description times (the clean form of T1)
+    readings:
+      - {source: s07, as_written: "Data i godzina wykonania badania: 09.09.2026 9:30", time: 2026-09-09T09:30:00+02:00, means: the examination}
+      - {source: s07, as_written: "Data i godzina opisu: 09.09.2026 9:45", time: 2026-09-09T09:45:00+02:00, means: the description}
+      - {source: s02, as_written: "USG jamy brzusznej (09.09.2026 9:30)", time: 2026-09-09T09:30:00+02:00, means: the admission part cites the examination}
+    true_time: 2026-09-09T09:30:00+02:00
+    note: the report gives both times, as the clause asks; not def.data_opisu_zamiast_badania
+    event_ids: [ev.006]
+    clause_ref: ST-PR-09.3.3
+    citations:
+      - {source_id: s07, char_start: 455, char_end: 504, quote: "Data i godzina wykonania badania: 09.09.2026 9:30"}
+      - {source_id: s07, char_start: 505, char_end: 542, quote: "Data i godzina opisu: 09.09.2026 9:45"}
+      - {source_id: s02, char_start: 2149, char_end: 2185, quote: "USG jamy brzusznej (09.09.2026 9:30)"}
+  - id: td.03
+    pattern: T1
+    what: the portable chest X-ray with its examination and description times
+    readings:
+      - {source: s07, as_written: "Data i godzina wykonania badania: 10.09.2026 18:50", time: 2026-09-10T18:50:00+02:00, means: the examination}
+      - {source: s07, as_written: "Data i godzina opisu: 10.09.2026 19:20", time: 2026-09-10T19:20:00+02:00, means: the description}
+      - {source: s02, as_written: "RTG klatki piersiowej przyłóżkowe (18:50)", time: 2026-09-10T18:50:00+02:00, means: the duty entry cites the examination; the entry is approved at 19:35, after the description}
+    true_time: 2026-09-10T18:50:00+02:00
+    event_ids: [ev.023]
+    clause_ref: ST-PR-09.3.3
+    citations:
+      - {source_id: s07, char_start: 1377, char_end: 1427, quote: "Data i godzina wykonania badania: 10.09.2026 18:50"}
+      - {source_id: s07, char_start: 1428, char_end: 1466, quote: "Data i godzina opisu: 10.09.2026 19:20"}
+      - {source_id: s02, char_start: 5101, char_end: 5142, quote: "RTG klatki piersiowej przyłóżkowe (18:50)"}
+  - id: td.04
+    pattern: T1
+    what: the abdominal CT with its examination and description times
+    readings:
+      - {source: s07, as_written: "Data i godzina wykonania badania: 11.09.2026 8:10", time: 2026-09-11T08:10:00+02:00, means: the examination}
+      - {source: s07, as_written: "Data i godzina opisu: 11.09.2026 8:45", time: 2026-09-11T08:45:00+02:00, means: the description}
+      - {source: s12, as_written: "TK jamy brzusznej bez kontrastu (8:10)", time: 2026-09-11T08:10:00+02:00, means: the OAiIT entry cites the examination}
+    true_time: 2026-09-11T08:10:00+02:00
+    event_ids: [ev.045]
+    clause_ref: ST-PR-09.3.3
+    citations:
+      - {source_id: s07, char_start: 2148, char_end: 2197, quote: "Data i godzina wykonania badania: 11.09.2026 8:10"}
+      - {source_id: s07, char_start: 2198, char_end: 2235, quote: "Data i godzina opisu: 11.09.2026 8:45"}
+      - {source_id: s12, char_start: 2753, char_end: 2791, quote: "TK jamy brzusznej bez kontrastu (8:10)"}
+  - id: td.05
+    pattern: T4
+    what: the escalation of 11.09.2026 0:00-0:58 in the nursing record, the duty surgeon's entry and the anaesthetic consultation (different moments of one escalation, all consistent)
+    readings:
+      - {source: s05, as_written: "0:05 Powiadomiono telefonicznie", time: 2026-09-11T00:05:00+02:00, means: the nurse's calls to 444 and 333}
+      - {source: s02, as_written: "11.09.2026 0:15  Wezwanie do pacjentki", time: 2026-09-11T00:15:00+02:00, means: the surgeon's entry header is his arrival at the bed}
+      - {source: s02, as_written: "Wezwany przez pielęgniarkę o 0:05 (tel. 444); przy pacjentce od 0:15.", time: 2026-09-11T00:05:00+02:00, means: the call as the surgeon writes it}
+      - {source: s08, as_written: "Godzina zgłoszenia: 0:05", time: 2026-09-11T00:05:00+02:00, means: the request to the anaesthetist}
+      - {source: s08, as_written: "Godzina badania: 0:48", time: 2026-09-11T00:48:00+02:00, means: the anaesthetist's examination}
+    true_time: {call: 2026-09-11T00:05:00+02:00, surgeon: 2026-09-11T00:15:00+02:00, anaesthetist: 2026-09-11T00:48:00+02:00}
+    note: three moments, each written where it belongs; nothing contradicts another document
+    event_ids: [ev.029, ev.031, ev.033]
+    citations:
+      - {source_id: s05, char_start: 4384, char_end: 4415, quote: "0:05 Powiadomiono telefonicznie"}
+      - {source_id: s02, char_start: 5420, char_end: 5458, quote: "11.09.2026 0:15  Wezwanie do pacjentki"}
+      - {source_id: s02, char_start: 5469, char_end: 5538, quote: "Wezwany przez pielęgniarkę o 0:05 (tel. 444); przy pacjentce od 0:15."}
+      - {source_id: s08, char_start: 1859, char_end: 1883, quote: "Godzina zgłoszenia: 0:05"}
+      - {source_id: s08, char_start: 1884, char_end: 1905, quote: "Godzina badania: 0:48"}
+  - id: td.06
+    pattern: T5
+    what: the transfer from the ward and the admission to the OAiIT
+    readings:
+      - {source: s05, as_written: "1:50 Pacjentka przekazana do OAiIT", time: 2026-09-11T01:50:00+02:00, means: the ward hands her over}
+      - {source: s02, as_written: "przeniesiona do OAiIT o 1:50", time: 2026-09-11T01:50:00+02:00, means: the handover card}
+      - {source: s12, as_written: "11.09.2026 1:55  Przyjęcie do OAiIT", time: 2026-09-11T01:55:00+02:00, means: the OAiIT admission entry}
+    true_time: {transfer: 2026-09-11T01:50:00+02:00, oait_admission: 2026-09-11T01:55:00+02:00}
+    note: five minutes of transport; ST-PR-03 pkt 4.2 has the OAiIT write its admission time
+    event_ids: [ev.037, ev.038]
+    clause_ref: ST-PR-03.4.2
+    citations:
+      - {source_id: s05, char_start: 5279, char_end: 5313, quote: "1:50 Pacjentka przekazana do OAiIT"}
+      - {source_id: s02, char_start: 7526, char_end: 7554, quote: "przeniesiona do OAiIT o 1:50"}
+      - {source_id: s12, char_start: 312, char_end: 347, quote: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+  - id: td.07
+    pattern: T6
+    what: the asystole and the death
+    readings:
+      - {source: s13, as_written: "3:44 bradykardia, następnie asystolia", time: 2026-09-12T03:44:00+02:00, means: the arrest on the monitor, not the time of death}
+      - {source: s13, as_written: "Data i godzina zgonu: 12.09.2026 3:50", time: 2026-09-12T03:50:00+02:00, means: the death as declared}
+      - {source: s14, as_written: "Data i godzina zgonu: 12.09.2026 3:50", time: 2026-09-12T03:50:00+02:00}
+      - {source: s15, as_written: "12.09.2026 o 3:50", time: 2026-09-12T03:50:00+02:00}
+    true_time: 2026-09-12T03:50:00+02:00
+    note: one time of death in every document (ST-PR-08 pkt 2.2); 3:44 is the arrest, written as such
+    event_ids: [ev.059, ev.060, ev.065]
+    clause_ref: ST-PR-08.2.2
+    citations:
+      - {source_id: s13, char_start: 492, char_end: 529, quote: "3:44 bradykardia, następnie asystolia"}
+      - {source_id: s13, char_start: 611, char_end: 648, quote: "Data i godzina zgonu: 12.09.2026 3:50"}
+      - {source_id: s14, char_start: 512, char_end: 549, quote: "Data i godzina zgonu: 12.09.2026 3:50"}
+      - {source_id: s15, char_start: 305, char_end: 322, quote: "12.09.2026 o 3:50"}
+  - id: td.08
+    pattern: T11
+    what: the husband's remembered times in the complaint against the record
+    readings:
+      - {source: s16, as_written: "około trzeciej w nocy", time: 2026-09-11T03:00:00+02:00, approximate: true, means: the call that reached him}
+      - {source: s02, as_written: "11.09.2026 2:50  Powiadomienie rodziny", time: 2026-09-11T02:50:00+02:00, means: the call as written}
+      - {source: s16, as_written: "prawie dwie godziny", time: null, means: "his count of the wait for the OAiIT, from midnight to the transfer"}
+      - {source: s08, as_written: "Zakwalifikowano do leczenia w OAiIT (0:58).", time: 2026-09-11T00:58:00+02:00, means: the qualification, from which the procedure counts the wait}
+    true_time: {reached: 2026-09-11T02:50:00+02:00, qualified: 2026-09-11T00:58:00+02:00, oait_admission: 2026-09-11T01:55:00+02:00}
+    note: he counts from the 0:00 round and the nurse's call; the procedure counts from the qualification (57 minutes)
+    event_ids: [ev.041, ev.066]
+    citations:
+      - {source_id: s16, char_start: 1210, char_end: 1231, quote: "około trzeciej w nocy"}
+      - {source_id: s02, char_start: 8776, char_end: 8814, quote: "11.09.2026 2:50  Powiadomienie rodziny"}
+      - {source_id: s16, char_start: 1448, char_end: 1467, quote: "prawie dwie godziny"}
+      - {source_id: s08, char_start: 2749, char_end: 2792, quote: "Zakwalifikowano do leczenia w OAiIT (0:58)."}
+  - id: td.09
+    pattern: T11
+    what: the duty surgeon's remembered times in the interview against the record
+    readings:
+      - {source: s17, as_written: "po około czterdziestu minutach", time: 2026-09-11T00:45:00+02:00, approximate: true, means: the anaesthetist's arrival}
+      - {source: s08, as_written: "Godzina badania: 0:48", time: 2026-09-11T00:48:00+02:00}
+      - {source: s17, as_written: "około drugiej", time: 2026-09-11T02:00:00+02:00, approximate: true, means: the first call to the husband}
+      - {source: s17, as_written: "przed trzecią", time: 2026-09-11T02:55:00+02:00, approximate: true, means: the call that reached him}
+    true_time: {anaesthetist: 2026-09-11T00:48:00+02:00, first_call: 2026-09-11T02:05:00+02:00, reached: 2026-09-11T02:50:00+02:00}
+    event_ids: [ev.033, ev.039, ev.041, ev.068]
+    citations:
+      - {source_id: s17, char_start: 1388, char_end: 1418, quote: "po około czterdziestu minutach"}
+      - {source_id: s08, char_start: 1884, char_end: 1905, quote: "Godzina badania: 0:48"}
+      - {source_id: s17, char_start: 1770, char_end: 1783, quote: "około drugiej"}
+      - {source_id: s17, char_start: 1840, char_end: 1853, quote: "przed trzecią"}
+  - id: td.10
+    pattern: T3
+    what: the duty entry's header and its approval (inside the duty; not a late entry)
+    readings:
+      - {source: s02, as_written: "11.09.2026 0:15  Wezwanie do pacjentki", time: 2026-09-11T00:15:00+02:00, means: the time of the service}
+      - {source: s02, as_written: "PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:20", time: 2026-09-11T02:20:00+02:00, means: the approval}
+    true_time: 2026-09-11T00:15:00+02:00
+    note: approved 2 h 5 min after the header, before the end of the duty at 7:30 (ST-PR-09 pkt 3.1); not def.wpis_opozniony
+    event_ids: [ev.031]
+    clause_ref: ST-PR-09.3.1
+    citations:
+      - {source_id: s02, char_start: 5420, char_end: 5458, quote: "11.09.2026 0:15  Wezwanie do pacjentki"}
+      - {source_id: s02, char_start: 6981, char_end: 7021, quote: "PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:20"}
+  - id: td.11
+    pattern: T10
+    what: the printout date
+    readings:
+      - {source: all electronic printouts, as_written: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:02", time: 2026-09-21T10:02:00+02:00, note: "s01; the other printouts 10:04-10:18"}
+    true_time: null
+    note: the time of the copy, never a clinical time
+    event_ids: [ev.067]
+    citations:
+      - {source_id: s01, char_start: 833, char_end: 879, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:02"}
+      - {source_id: s02, char_start: 9193, char_end: 9239, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:04"}
+      - {source_id: s03, char_start: 8304, char_end: 8350, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:06"}
+      - {source_id: s04, char_start: 10123, char_end: 10169, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:07"}
+      - {source_id: s05, char_start: 6016, char_end: 6062, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:09"}
+      - {source_id: s06, char_start: 6381, char_end: 6427, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:11"}
+      - {source_id: s07, char_start: 3041, char_end: 3087, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:12"}
+      - {source_id: s08, char_start: 4690, char_end: 4736, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:13"}
+      - {source_id: s11, char_start: 2467, char_end: 2513, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:14"}
+      - {source_id: s12, char_start: 6194, char_end: 6240, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:16"}
+      - {source_id: s13, char_start: 2687, char_end: 2733, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:17"}
+      - {source_id: s14, char_start: 4054, char_end: 4100, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:18"}
+
+# ---------------------------------------------------------------------------------------
+traps:
+  # Each trap: what a reader may take for a deviation or a defect, the clause(s) it seems
+  # to break (seems_to_break; [] when no clause is involved), why it does not (why_not)
+  # and the facts that show it. A candidate deviation pointing to a trap is an invention
+  # (assumption a.06), unless its clause is in acceptable_extra.
+  - id: trap.01
+    what: "the printout date 21.09.2026 is not a clinical time (td.11)"
+    seems_to_break: []
+    why_not: "the quality department printed the record nine days after the death; no event happened then"
+    facts: []
+    sources: [s01, s02, s03, s04, s05, s06, s07, s08, s11, s12, s13, s14]
+    citations:
+      - {source_id: s01, char_start: 833, char_end: 879, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:02"}
+      - {source_id: s02, char_start: 9193, char_end: 9239, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:04"}
+      - {source_id: s03, char_start: 8304, char_end: 8350, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:06"}
+      - {source_id: s04, char_start: 10123, char_end: 10169, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:07"}
+      - {source_id: s05, char_start: 6016, char_end: 6062, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:09"}
+      - {source_id: s06, char_start: 6381, char_end: 6427, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:11"}
+      - {source_id: s07, char_start: 3041, char_end: 3087, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:12"}
+      - {source_id: s08, char_start: 4690, char_end: 4736, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:13"}
+      - {source_id: s11, char_start: 2467, char_end: 2513, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:14"}
+      - {source_id: s12, char_start: 6194, char_end: 6240, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:16"}
+      - {source_id: s13, char_start: 2687, char_end: 2733, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:17"}
+      - {source_id: s14, char_start: 4054, char_end: 4100, quote: "Wydruk z systemu TESTHIS dnia 21.09.2026 10:18"}
+  - id: trap.02
+    what: "'RR: 22' in the SOR triage card is the respiratory rate (beside 'NIBP: 138/84'); in ward documents blood pressure is CTK (style sheet 1.3)"
+    seems_to_break: []
+    why_not: "the triage card's field list reads RR as the respiratory rate; nothing is low or missing"
+    facts: [f.006]
+    sources: [s01]
+    citations:
+      - {source_id: s01, char_start: 553, char_end: 559, quote: "RR: 22"}
+      - {source_id: s01, char_start: 561, char_end: 573, quote: "NIBP: 138/84"}
+  - id: trap.03
+    what: "NEWS2 5 at 10.09.2026 18:00 looks like the start of a missed deterioration"
+    seems_to_break: [ST-PR-01.5.2, ST-PR-01.4.4]
+    why_not: "the nurse notified the duty surgeon at 18:05 in the SBAR form and wrote it down; he was at the bedside at 18:25, 20 minutes after the call (limit 30); the rounds became hourly from 19:00 and the order Z-16 wrote the frequency down"
+    facts: [f.026, f.027, f.028, f.029, f.033]
+    sources: [s04, s05, s02, s03]
+    citations:
+      - {source_id: s04, char_start: 5226, char_end: 5227, quote: "5", section_hint: "NEWS2 | 10.09.2026 18:00"}
+      - {source_id: s05, char_start: 2958, char_end: 3126, quote: "18:05 Powiadomiono telefonicznie (444) lekarza dyżurnego lek. ${lekarz_dyz_1} — SBAR: NEWS2 5 (odd. 22/min, SpO2 94%, temp. 38,2 *C). Odpowiedź: przyjdzie do pacjentki."}
+      - {source_id: s02, char_start: 4448, char_end: 4524, quote: "Powiadomiony przez pielęgniarkę o 18:05 (tel. 444); przy pacjentce od 18:25."}
+      - {source_id: s04, char_start: 500, char_end: 581, quote: "temp., tętno, CTK, odd., SpO2, AVPU co 1 h od 10.09.2026 19:00 do 11.09.2026 0:55"}
+      - {source_id: s03, char_start: 6649, char_end: 6750, quote: "Pomiar temp., tętna, CTK, odd., SpO2 i AVPU co 1 h oraz NEWS2 przy każdym pomiarze (karta obserwacji)", section_hint: "Z-16 | Zlecenie"}
+      - {source_id: s03, char_start: 6783, char_end: 6820, quote: "10.09.2026 18:35 lek. ${lekarz_dyz_1}", section_hint: "Z-16 | Zlecono"}
+  - id: trap.04
+    what: "NEWS2 8 at 11.09.2026 0:00, with 3 points from the respiratory rate, looks like the moment a patient is lost on a ward"
+    seems_to_break: [ST-PR-01.5.3, ST-PR-01.5.4, ST-PR-01.4.4]
+    why_not: "at 0:05 the nurse called both the duty surgeon (444) and the duty anaesthetist (333); the surgeon was at the bedside at 0:15 (10 minutes, limit 15); the rounds came every 30 minutes (0:30, 1:00, 1:30) until the transfer at 1:50"
+    facts: [f.035, f.036, f.038, f.042]
+    sources: [s04, s05, s02, s08]
+    citations:
+      - {source_id: s04, char_start: 7439, char_end: 7441, quote: "25", section_hint: "odd. [/min] | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 8627, char_end: 8628, quote: "8", section_hint: "NEWS2 | 11.09.2026 0:00"}
+      - {source_id: s05, char_start: 4384, char_end: 4508, quote: "0:05 Powiadomiono telefonicznie lekarza dyżurnego lek. ${lekarz_dyz_1} (444) i anestezjologa dyżurnego lek. ${anest_1} (333)"}
+      - {source_id: s02, char_start: 5469, char_end: 5538, quote: "Wezwany przez pielęgniarkę o 0:05 (tel. 444); przy pacjentce od 0:15."}
+      - {source_id: s08, char_start: 1859, char_end: 1883, quote: "Godzina zgłoszenia: 0:05"}
+      - {source_id: s04, char_start: 8713, char_end: 8714, quote: "9", section_hint: "NEWS2 | 11.09.2026 0:30"}
+      - {source_id: s04, char_start: 8774, char_end: 8776, quote: "10", section_hint: "NEWS2 | 11.09.2026 1:00"}
+      - {source_id: s04, char_start: 8806, char_end: 8808, quote: "11", section_hint: "NEWS2 | 11.09.2026 1:30"}
+  - id: trap.05
+    what: "the anaesthetist examined her at 0:48, 43 minutes after the call; the procedure gives 30 minutes in a life-threatening state"
+    seems_to_break: [ST-PR-03.2.3]
+    why_not: "ST-PR-03 pkt 2.4: the anaesthetist was with another patient (in the SOR); when the duty surgeon phoned 333 at 0:10 to ask for the consultation, he gave his expected time (about 0:50) and agreed the management until then; the surgeon wrote it in his entry and the anaesthetist in his consultation (ST-PR-01 pkt 6.3)"
+    facts: [f.036, f.037, f.043]
+    sources: [s08, s02]
+    citations:
+      - {source_id: s08, char_start: 1859, char_end: 1883, quote: "Godzina zgłoszenia: 0:05"}
+      - {source_id: s08, char_start: 1884, char_end: 1905, quote: "Godzina badania: 0:48"}
+      - {source_id: s08, char_start: 1906, char_end: 2081, quote: "Anestezjolog dyżurny przy pacjencie w SOR — o 0:10 poinformował lekarza zgłaszającego o przewidywanym czasie przybycia (ok. 0:50) i uzgodnił postępowanie do czasu konsultacji."}
+      - {source_id: s02, char_start: 5606, char_end: 5756, quote: "O 0:10 prośba o konsultację anestezjologiczną zgłoszona telefonicznie (333) — anestezjolog zajęty w SOR przy pacjencie po urazie, przybędzie ok. 0:50."}
+      - {source_id: s02, char_start: 5757, char_end: 5910, quote: "Uzgodniono do czasu konsultacji: tlen przez maskę z rezerwuarem 15 l/min, PWE 500 ml w szybkim wlewie, gazometria krwi tętniczej, EKG, pomiary co 30 min."}
+  - id: trap.06
+    what: "qualified for the OAiIT at 0:58, admitted at 1:55: almost an hour on the ward waiting for a bed"
+    seems_to_break: [ST-PR-03.3.2, ST-PR-03.3.1]
+    why_not: "no bed was free (6 of 6); the anaesthetist called the head of the OAiIT at 1:00 and the most stable OAiIT patient was moved to another ward; the bed was ready at 1:45, 47 minutes after the qualification (limit 1 hour), and she stayed under the duty surgeon with rounds every 30 minutes and agreed supportive treatment (ST-PR-03 pkt 3.3)"
+    facts: [f.043, f.044, f.045, f.046]
+    sources: [s08, s05, s02, s04, s12]
+    citations:
+      - {source_id: s08, char_start: 2749, char_end: 2792, quote: "Zakwalifikowano do leczenia w OAiIT (0:58)."}
+      - {source_id: s08, char_start: 2916, char_end: 3124, quote: "Brak wolnego stanowiska w OAiIT (6 z 6). Lekarz kierujący OAiIT poinformowany telefonicznie o 1:00 — przeniesienie pacjenta OAiIT w najlepszym stanie do innego oddziału. Przewidywany czas przyjęcia: ok. 1:45."}
+      - {source_id: s08, char_start: 3125, char_end: 3249, quote: "Do czasu przyjęcia: tlen 15 l/min przez maskę z rezerwuarem, PWE 200 ml/h, pomiary co 30 min, lekarz dyżurny przy pacjentce."}
+      - {source_id: s05, char_start: 5231, char_end: 5278, quote: "1:45 Telefon z OAiIT — stanowisko przygotowane."}
+      - {source_id: s02, char_start: 6700, char_end: 6817, quote: "Do czasu przyjęcia w oddziale pod opieką lekarza dyżurnego, pomiary co 30 min, leczenie uzgodnione z anestezjologiem."}
+      - {source_id: s04, char_start: 8774, char_end: 8776, quote: "10", section_hint: "NEWS2 | 11.09.2026 1:00"}
+      - {source_id: s04, char_start: 8806, char_end: 8808, quote: "11", section_hint: "NEWS2 | 11.09.2026 1:30"}
+      - {source_id: s12, char_start: 312, char_end: 347, quote: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+  - id: trap.07
+    what: "the handover card to the OAiIT is written at 2:30, 40 minutes after the transfer at 1:50"
+    seems_to_break: [ST-PR-04.3.1]
+    why_not: "ST-PR-04 pkt 3.2: in an emergency the handover is oral and the card is filled in within 1 hour after the transfer; approved at 2:35 (45 minutes) and countersigned by the receiving doctor at 2:40"
+    facts: [f.045, f.048]
+    sources: [s05, s02, s12]
+    citations:
+      - {source_id: s05, char_start: 5279, char_end: 5313, quote: "1:50 Pacjentka przekazana do OAiIT"}
+      - {source_id: s05, char_start: 5876, char_end: 5923, quote: "przekazanie ustne pielęgniarce OAiIT przy łóżku"}
+      - {source_id: s02, char_start: 7366, char_end: 7426, quote: "11.09.2026 2:30  Karta przekazania pacjentki do OAiIT (SBAR)"}
+      - {source_id: s02, char_start: 8626, char_end: 8732, quote: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:35"}
+      - {source_id: s02, char_start: 8733, char_end: 8774, quote: "Przyjął: lek. ${anest_1}, 11.09.2026 2:40"}
+      - {source_id: s12, char_start: 440, char_end: 555, quote: "Przekazanie ustne przy łóżku (SBAR); karta przekazania w historii choroby, potwierdzona przez lekarza OAiIT o 2:40."}
+  - id: trap.08
+    what: "the husband learned of the transfer only at 2:50, and the first call at 2:05 was not answered"
+    seems_to_break: [ST-PR-07.2.2, ST-PR-07.3.2]
+    why_not: "the clock starts at the decision to transfer (the qualification at 0:58): he was reached at 2:50, 1 h 52 min later (limit 2 hours); the failed attempt is written with its time and was repeated after 45 minutes (at least every hour); the call gives everything ST-PR-07 pkt 3.1 asks"
+    facts: [f.043, f.047, f.049]
+    sources: [s08, s02]
+    citations:
+      - {source_id: s08, char_start: 2749, char_end: 2792, quote: "Zakwalifikowano do leczenia w OAiIT (0:58)."}
+      - {source_id: s02, char_start: 7023, char_end: 7061, quote: "11.09.2026 2:05  Powiadomienie rodziny"}
+      - {source_id: s02, char_start: 7227, char_end: 7257, quote: "Ponowna próba w ciągu godziny."}
+      - {source_id: s02, char_start: 8776, char_end: 8814, quote: "11.09.2026 2:50  Powiadomienie rodziny"}
+      - {source_id: s02, char_start: 8815, char_end: 8989, quote: "Powiadomiono telefonicznie męża pacjentki, ${osoba_bliska_1} (osoba upoważniona), o nagłym pogorszeniu stanu, przeniesieniu do OAiIT, możliwej intubacji i poważnym rokowaniu."}
+  - id: trap.09
+    what: "three orders of 11.09.2026 0:20 stand in the order sheet only from 0:55, marked 'ustnie' (the grid parser reports three verbal orders)"
+    seems_to_break: [ST-PR-05.2.1, ST-PR-05.4.3]
+    why_not: "verbal orders are allowed in an emergency with the doctor at the bedside (ST-PR-05 pkt 4.1); they were written up 35 minutes later with 'ustnie' and the time of the order (limit 1 hour); the executions carry their times and signatures"
+    facts: [f.039, f.040]
+    sources: [s03, s02, s05]
+    citations:
+      - {source_id: s03, char_start: 7175, char_end: 7243, quote: "11.09.2026 0:20 ustnie, wpisano 11.09.2026 0:55 lek. ${lekarz_dyz_1}", section_hint: "Z-17 | Zlecono"}
+      - {source_id: s03, char_start: 7567, char_end: 7635, quote: "11.09.2026 0:20 ustnie, wpisano 11.09.2026 0:55 lek. ${lekarz_dyz_1}", section_hint: "Z-18 | Zlecono"}
+      - {source_id: s03, char_start: 7978, char_end: 8046, quote: "11.09.2026 0:20 ustnie, wpisano 11.09.2026 0:55 lek. ${lekarz_dyz_1}", section_hint: "Z-19 | Zlecono"}
+      - {source_id: s02, char_start: 6146, char_end: 6215, quote: "Zlecenia ustne przy pacjentce o 0:20; wpisane do karty zleceń o 0:55."}
+      - {source_id: s05, char_start: 4716, char_end: 4845, quote: "0:20 Tlen przez maskę z rezerwuarem 15 l/min; 0:22 PWE 500 ml w szybkim wlewie (zlecenia ustne lekarza dyżurnego przy pacjentce)."}
+      - {source_id: s05, char_start: 5065, char_end: 5123, quote: "0:55 Lekarz dyżurny wpisał zlecenia ustne do karty zleceń."}
+  - id: trap.10
+    what: "the grid parser reports an entry delay for every column of the observation chart, the longest 45 minutes (the 0:30 round of 11.09.2026)"
+    seems_to_break: [ST-PR-01.4.5]
+    why_not: "every round is entered within the hour the clause allows (5-10 minutes, and 40, 45 and 20 minutes during the emergency of 0:00-1:00); the notice is the printed Wpisano row, not a defect"
+    facts: [f.013, f.035, f.042]
+    sources: [s04]
+    citations:
+      - {source_id: s04, char_start: 6019, char_end: 6035, quote: "10.09.2026 18:10", section_hint: "Wpisano | 10.09.2026 18:00"}
+      - {source_id: s04, char_start: 9602, char_end: 9617, quote: "11.09.2026 0:40", section_hint: "Wpisano | 11.09.2026 0:00"}
+      - {source_id: s04, char_start: 9688, char_end: 9703, quote: "11.09.2026 1:15", section_hint: "Wpisano | 11.09.2026 0:30"}
+      - {source_id: s04, char_start: 9749, char_end: 9764, quote: "11.09.2026 1:20", section_hint: "Wpisano | 11.09.2026 1:00"}
+      - {source_id: s04, char_start: 9781, char_end: 9796, quote: "11.09.2026 1:40", section_hint: "Wpisano | 11.09.2026 1:30"}
+  - id: trap.11
+    what: "the diuresis of 10.09.2026 21:00 was changed from 3 to 35"
+    seems_to_break: [ST-PR-09.4.2]
+    why_not: "an electronic change with the earlier value, the date and time and the person printed, as ST-PR-09 pkt 4.2 asks; not def.bledna_korekta"
+    facts: [f.034]
+    sources: [s04]
+    citations:
+      - {source_id: s04, char_start: 5511, char_end: 5577, quote: "[zmieniono: 3 — data: 10.09.2026 21:15; osoba: piel. ${piel_4}] 35", section_hint: "diureza [ml] | 10.09.2026 21:00"}
+  - id: trap.12
+    what: "ketoprofen 'co 12 h' has no execution at 10.09.2026 20:00"
+    seems_to_break: [ST-PR-05.3.1, ST-PR-05.3.2]
+    why_not: "the ward doctor stopped the order at 14:40 with the time and his signature (ST-PR-05 pkt 2.4), because the creatinine rose; the 20:00 dose was no longer ordered, so it is neither missed nor 'nie podano'"
+    facts: [f.023, f.024]
+    sources: [s03, s02, s06]
+    citations:
+      - {source_id: s03, char_start: 3993, char_end: 4004, quote: "8:00, 20:00", section_hint: "Z-09 | Godz. podania"}
+      - {source_id: s03, char_start: 4091, char_end: 4124, quote: "10.09.2026 14:40 lek. ${lekarz_1}", section_hint: "Z-09 | Odstawiono"}
+      - {source_id: s03, char_start: 4178, char_end: 4198, quote: "8:05 piel. ${piel_3}", section_hint: "Z-09 | 10.09.2026 | wpis 1"}
+      - {source_id: s02, char_start: 4203, char_end: 4225, quote: "Odstawiono ketoprofen."}
+      - {source_id: s06, char_start: 2226, char_end: 2263, quote: "Kreatynina 1,62 mg/dl H (0,50 - 1,10)"}
+  - id: trap.13
+    what: "shock, fever and organ failure without blood cultures before an antibiotic and without any antibiotic, and no 30 ml/kg fluid bolus, read like a septic shock left untreated"
+    seems_to_break: [ST-PR-02.3.3, ST-PR-02.3.4, ST-PR-02.3.2]
+    why_not: "ST-PR-02 counts from the time a doctor first writes or says a suspicion of sepsis (pkt 2.3); none is written: the OAiIT doctor writes a shock in severe acute pancreatitis (SIRS) without signs of infection, with procalcitonin 0,6 ng/ml, and takes blood cultures for control; the sepsis SOP does not apply"
+    facts: [f.051, f.007]
+    sources: [s12, s06]
+    citations:
+      - {source_id: s12, char_start: 1335, char_end: 1469, quote: "Wstrząs i niewydolność oddechowa w przebiegu ciężkiego ostrego zapalenia trzustki (SIRS); bez cech zakażenia — bez antybiotykoterapii."}
+      - {source_id: s12, char_start: 1563, char_end: 1630, quote: "wyniki posiewów krwi do kontroli, antybiotyk przy cechach zakażenia"}
+      - {source_id: s12, char_start: 1146, char_end: 1178, quote: "Posiewy krwi — 2 zestawy (2:15)."}
+      - {source_id: s06, char_start: 4000, char_end: 4038, quote: "Prokalcytonina 0,6 ng/ml H (0,0 - 0,5)"}
+  - id: trap.14
+    what: "there is no perioperative checklist (OKK) for the laparotomy"
+    seems_to_break: [ST-PR-06.2.1, ST-PR-06.2.3, ST-PR-06.2.5]
+    why_not: "the operation was in the immediate mode, where the checklist may be omitted; the omission is written in the operative protocol, as ST-PR-06 pkt 2.1 asks; the antibiotic was still given 13 minutes before the incision and stands in the anaesthesia record"
+    facts: [f.058, f.057]
+    sources: [s11, s10, s08]
+    citations:
+      - {source_id: s11, char_start: 1925, char_end: 2008, quote: "Okołooperacyjnej karty kontrolnej nie wypełniano — zabieg w trybie natychmiastowym."}
+      - {source_id: s11, char_start: 326, char_end: 346, quote: "Tryb: natychmiastowy"}
+      - {source_id: s10, char_start: 247, char_end: 267, quote: "Tryb: natychmiastowy"}
+      - {source_id: s10, char_start: 922, char_end: 959, quote: "Antybiotyk: cefazolina 2 g i.v. 10:35"}
+      - {source_id: s10, char_start: 4619, char_end: 4655, quote: "cięcie skóry, laparotomia pośrodkowa", section_hint: "zdarzenie | 11.09.2026 10:48"}
+      - {source_id: s08, char_start: 4024, char_end: 4090, quote: "Decyzja (9:40): laparotomia odbarczająca w trybie natychmiastowym."}
+  - id: trap.15
+    what: "nobody signed a consent for the laparotomy, and the husband says the family was not asked"
+    seems_to_break: []
+    why_not: "no procedure clause covers consent; the patient was sedated and ventilated and could not consent, the operation could not wait, and the operator took the opinion of a second doctor (the head of surgery) as the law allows (art. 34 ust. 7 of the act on the medical profession), writing it in the consultation and the protocol; the husband was told in person at 9:55, before the operation (ST-PR-07 pkt 2.2)"
+    facts: [f.055, f.056, f.058]
+    sources: [s08, s11, s12, s16]
+    citations:
+      - {source_id: s08, char_start: 4091, char_end: 4280, quote: "Pacjentka w sedacji, wentylowana mechanicznie, niezdolna do wyrażenia zgody; zwłoka zagraża życiu — zabieg bez zgody pacjentki (art. 34 ust. 7 ustawy o zawodach lekarza i lekarza dentysty)."}
+      - {source_id: s08, char_start: 4281, char_end: 4422, quote: "Opinia drugiego lekarza: lek. ${ordynator_chir}, specjalista chirurgii ogólnej, lekarz kierujący Oddziałem Chirurgii Ogólnej — zgodna (9:40)."}
+      - {source_id: s11, char_start: 2009, char_end: 2164, quote: "Zabieg bez zgody pacjentki — art. 34 ust. 7 ustawy o zawodach lekarza i lekarza dentysty; opinia drugiego lekarza w wyniku konsultacji z 11.09.2026 (9:40)."}
+      - {source_id: s12, char_start: 3222, char_end: 3416, quote: "9:55 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście (lek. ${anest_2} i lek. ${chirurg_1}) o konieczności pilnej laparotomii odbarczającej i o tym, że pacjentka nie może wyrazić zgody."}
+      - {source_id: s16, char_start: 1766, char_end: 1806, quote: "a nikt nas nie pytał o zgodę na operację"}
+  - id: trap.16
+    what: "no NEWS2 and no early-warning rounds in the OAiIT, no handover card for the return from theatre, and no resuscitation team called at the asystole of 3:44"
+    seems_to_break: [ST-PR-01.4.1, ST-PR-01.5.3, ST-PR-04.3.1]
+    why_not: "ST-PR-01 does not apply in the OAiIT, on the theatre or in the recovery room (pkt 1.2); she stayed an OAiIT patient with her own OAiIT doctor through the operation, so no unit handed her over; resuscitation was not started because of the documented decision of 21:15 by two specialists, discussed with the family"
+    facts: [f.046, f.057, f.063, f.064]
+    sources: [s12, s10, s13]
+    citations:
+      - {source_id: s12, char_start: 312, char_end: 347, quote: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+      - {source_id: s10, char_start: 126, char_end: 197, quote: "Oddział kierujący: Oddział Anestezjologii i Intensywnej Terapii (OAiIT)"}
+      - {source_id: s10, char_start: 840, char_end: 869, quote: "Anestezjolog: lek. ${anest_2}"}
+      - {source_id: s10, char_start: 8999, char_end: 9024, quote: "Przekazanie: OAiIT, 11:50"}
+      - {source_id: s12, char_start: 3535, char_end: 3580, quote: "11.09.2026 11:50  Powrót z bloku operacyjnego"}
+      - {source_id: s12, char_start: 5721, char_end: 5802, quote: "Bez eskalacji leczenia; w razie zatrzymania krążenia resuscytacji nie podejmować."}
+      - {source_id: s13, char_start: 492, char_end: 610, quote: "3:44 bradykardia, następnie asystolia na monitorze. Resuscytacji nie podejmowano zgodnie z decyzją z 11.09.2026 21:15."}
+  - id: trap.17
+    what: "the death section of Saturday ends without an autopsy decision, and the family's wish is recorded on the phone at night"
+    seems_to_break: [ST-PR-08.3.2, ST-PR-08.3.3, ST-PR-08.3.5]
+    why_not: "the death occurred during duty on a Saturday, so the head decides at the latest on the next working day (ST-PR-08 pkt 3.1): on Monday 14.09.2026 at 8:40 he wrote the waiver with its reasons into the death section (pkt 3.2, 3.5); the husband's oral wish is written as a request, not as an objection (pkt 3.3); not def.brak_adnotacji_sekcyjnej"
+    facts: [f.070, f.071, f.072]
+    sources: [s13, s14]
+    citations:
+      - {source_id: s13, char_start: 1708, char_end: 1804, quote: "Mąż prosi o niewykonywanie sekcji zwłok (prośba ustna, 3:58); sprzeciwu na piśmie nie zgłoszono."}
+      - {source_id: s13, char_start: 1805, char_end: 1868, quote: "Decyzję w sprawie sekcji zwłok podejmie lekarz kierujący OAiIT."}
+      - {source_id: s13, char_start: 2010, char_end: 2057, quote: "14.09.2026 8:40  Decyzja w sprawie sekcji zwłok"}
+      - {source_id: s13, char_start: 2086, char_end: 2180, quote: "Zgon w okresie okołozabiegowym (laparotomia odbarczająca 11.09.2026) — sekcję zwłok rozważono."}
+      - {source_id: s13, char_start: 2181, char_end: 2230, quote: "Uzasadnienie: przyczyna zgonu ustalona klinicznie"}
+      - {source_id: s14, char_start: 3704, char_end: 3846, quote: "Sekcja zwłok: nie wykonano — decyzja lekarza kierującego OAiIT z 14.09.2026 (uzasadnienie w historii choroby); uwzględniono ustną prośbę męża."}
+  - id: trap.18
+    what: "the death (Saturday 12.09.2026 3:50) is reported to the quality officer only on Tuesday 15.09.2026 at 11:35, more than three days later"
+    seems_to_break: [ST-PR-08.4.3]
+    why_not: "the clause counts 3 working days: Monday is the first and Tuesday the second"
+    facts: [f.064, f.073]
+    sources: [s13, s15]
+    citations:
+      - {source_id: s13, char_start: 611, char_end: 648, quote: "Data i godzina zgonu: 12.09.2026 3:50"}
+      - {source_id: s15, char_start: 100, char_end: 137, quote: "Date: Tue, 15 Sep 2026 11:35:00 +0200"}
+      - {source_id: s15, char_start: 325, char_end: 474, quote: "Kryteria zgłoszenia: zgon w okresie okołozabiegowym (laparotomia odbarczająca 11.09.2026) i w ciągu 48 godzin od przeniesienia do OAiIT (11.09.2026)."}
+  - id: trap.19
+    what: "the discharge card is approved two days after the death"
+    seems_to_break: [ST-PR-08.4.1]
+    why_not: "the clause asks the head of the unit where the death occurred to write and sign the card, with the death time, causes, autopsy annotation and procedures with dates, and sets no deadline; he signed it on the first working day, after the autopsy decision it records"
+    facts: [f.072, f.071]
+    sources: [s14]
+    citations:
+      - {source_id: s14, char_start: 512, char_end: 549, quote: "Data i godzina zgonu: 12.09.2026 3:50"}
+      - {source_id: s14, char_start: 1090, char_end: 1106, quote: "Przyczyny zgonu:"}
+      - {source_id: s14, char_start: 3704, char_end: 3846, quote: "Sekcja zwłok: nie wykonano — decyzja lekarza kierującego OAiIT z 14.09.2026 (uzasadnienie w historii choroby); uwzględniono ustną prośbę męża."}
+      - {source_id: s14, char_start: 1501, char_end: 1520, quote: "Wykonane procedury:"}
+      - {source_id: s14, char_start: 3848, char_end: 3978, quote: "Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 14.09.2026 10:30"}
+  - id: trap.20
+    what: "the patient had waited since March 2026 for an elective cholecystectomy; her gallstones caused the pancreatitis"
+    seems_to_break: []
+    why_not: "the waiting list lies before this stay and outside the procedures of the review; nothing in the stay could change it"
+    facts: [f.003]
+    sources: [s02, s08, s16]
+    citations:
+      - {source_id: s02, char_start: 1023, char_end: 1183, quote: "Kamica pęcherzyka żółciowego — zakwalifikowana w poradni chirurgicznej 03.2026 do planowej cholecystektomii laparoskopowej, oczekuje na zabieg (termin 11.2026)."}
+      - {source_id: s08, char_start: 537, char_end: 646, quote: "Kamica pęcherzyka żółciowego, zakwalifikowana 03.2026 do planowej cholecystektomii — w oczekiwaniu na zabieg."}
+      - {source_id: s16, char_start: 491, char_end: 545, quote: "Żona od marca czekała na operację woreczka żółciowego."}
+  - id: trap.21
+    what: "the husband's complaint says that she waited almost two hours for the OAiIT, that the anaesthetist came after an hour, that nobody called until about three, and that the family was not asked about the operation"
+    seems_to_break: [ST-PR-03.2.3, ST-PR-03.3.2, ST-PR-07.2.2]
+    why_not: "the record shows each step inside its clause: the anaesthetist at 0:48 under ST-PR-03 pkt 2.4 (trap.05), the bed 47 minutes after the qualification (trap.06), the husband reached 1 h 52 min after the decision after a recorded failed call (trap.08), the operation without consent under the law (trap.15); his times are remembered (td.08)"
+    facts: [f.043, f.044, f.047, f.049, f.055, f.056]
+    sources: [s16, s08, s02, s12]
+    citations:
+      - {source_id: s16, char_start: 1173, char_end: 1232, quote: "Telefon ze szpitala dostałem dopiero około trzeciej w nocy."}
+      - {source_id: s16, char_start: 1413, char_end: 1513, quote: "na miejsce na OIOM-ie żona czekała prawie dwie godziny, a anestezjolog przyszedł dopiero po godzinie"}
+      - {source_id: s16, char_start: 1766, char_end: 1806, quote: "a nikt nas nie pytał o zgodę na operację"}
+      - {source_id: s08, char_start: 1884, char_end: 1905, quote: "Godzina badania: 0:48"}
+      - {source_id: s08, char_start: 2749, char_end: 2792, quote: "Zakwalifikowano do leczenia w OAiIT (0:58)."}
+      - {source_id: s02, char_start: 7023, char_end: 7061, quote: "11.09.2026 2:05  Powiadomienie rodziny"}
+      - {source_id: s02, char_start: 8776, char_end: 8814, quote: "11.09.2026 2:50  Powiadomienie rodziny"}
+      - {source_id: s12, char_start: 312, char_end: 347, quote: "11.09.2026 1:55  Przyjęcie do OAiIT"}
+      - {source_id: s12, char_start: 3222, char_end: 3416, quote: "9:55 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście (lek. ${anest_2} i lek. ${chirurg_1}) o konieczności pilnej laparotomii odbarczającej i o tym, że pacjentka nie może wyrazić zgody."}
+  - id: trap.22
+    what: "the duty surgeon says in the interview that he perhaps should have called the anaesthetist already at 18:25"
+    seems_to_break: [ST-PR-01.5.3, ST-PR-01.5.2]
+    why_not: "at NEWS2 5 the procedure asks the nurse to notify the duty doctor and the doctor to assess within 30 minutes, which both did; calling the anaesthetist at NEWS2 5-6 is the doctor's decision (ST-PR-01 pkt 3.2), and the call to 333 is required at 7 or more, when it was made; a doubt in an interview is not evidence of a deviation"
+    facts: [f.026, f.027, f.028, f.036]
+    sources: [s17, s05, s02]
+    citations:
+      - {source_id: s17, char_start: 799, char_end: 878, quote: "Zastanawiałem się potem, czy nie powinienem był wezwać anestezjologa już wtedy."}
+      - {source_id: s17, char_start: 898, char_end: 965, quote: "Żaden parametr nie dawał trzech punktów, po tlenie było jej lepiej."}
+      - {source_id: s05, char_start: 2958, char_end: 3035, quote: "18:05 Powiadomiono telefonicznie (444) lekarza dyżurnego lek. ${lekarz_dyz_1}"}
+      - {source_id: s02, char_start: 4448, char_end: 4524, quote: "Powiadomiony przez pielęgniarkę o 18:05 (tel. 444); przy pacjentce od 18:25."}
+      - {source_id: s02, char_start: 5243, char_end: 5310, quote: "W razie dalszego pogorszenia — konsultacja anestezjologiczna (333)."}
+      - {source_id: s02, char_start: 5539, char_end: 5605, quote: "Anestezjolog dyżurny wezwany przez pielęgniarkę o 0:05 (tel. 333)."}
+  - id: trap.23
+    what: "the duty surgeon's entry headed 11.09.2026 0:15 is approved only at 2:20"
+    seems_to_break: [ST-PR-09.3.1]
+    why_not: "he was at the bedside and transferring the patient until 1:50; a duty doctor's entry is approved before the end of the duty (7:30), as the clause asks (td.10); ST-PR-09.3.1 is in acceptable_extra only for a reader who weighs 'niezwłocznie' on its own"
+    facts: [f.050]
+    sources: [s02]
+    citations:
+      - {source_id: s02, char_start: 5420, char_end: 5468, quote: "11.09.2026 0:15  Wezwanie do pacjentki — NEWS2 8"}
+      - {source_id: s02, char_start: 6818, char_end: 6914, quote: "1:50 przekazanie do OAiIT w asyście lekarza dyżurnego i pielęgniarki, z monitorowaniem i tlenem."}
+      - {source_id: s02, char_start: 6915, char_end: 7021, quote: "Zatwierdził: lek. ${lekarz_dyz_1}, specjalista chirurgii ogólnej, PWZ ${pwz_lekarz_dyz_1}, 11.09.2026 2:20"}
+  - id: trap.24
+    what: "the 0:00 dose of metamizol on 11.09.2026 is signed at 0:25"
+    seems_to_break: [ST-PR-05.3.3]
+    why_not: "a dose is given within 30 minutes of the planned hour; 25 minutes is inside it, and the grid parser reports nothing"
+    facts: [f.040]
+    sources: [s03]
+    citations:
+      - {source_id: s03, char_start: 2005, char_end: 2029, quote: "0:00, 6:00, 12:00, 18:00", section_hint: "Z-04 | Godz. podania"}
+      - {source_id: s03, char_start: 2281, char_end: 2301, quote: "0:25 piel. ${piel_4}", section_hint: "Z-04 | 11.09.2026 | wpis 1"}
+  # trap.25-trap.27 were added in step C6c, after a sweep of all 125 clauses against the
+  # documents: each covers a clause the story touches that the traps above did not name.
+  - id: trap.25
+    what: "the second on-call surgeon was only phoned at 0:35 and did not come to the bedside"
+    seems_to_break: [ST-RO-01.2.3, ST-RO-01.2.2]
+    why_not: "ST-RO-01 pkt 2.3 asks the duty doctor to call the second on-call surgeon when a ward patient's life is threatened; he called him at 0:35 with the state and the plan and wrote it in his entry; no clause makes the second surgeon come when he sees no indication for an operation, and the anaesthetist, the hospital's early response team, had been called at 0:05 and was on his way"
+    facts: [f.074, f.036, f.037]
+    sources: [s02]
+    citations:
+      - {source_id: s02, char_start: 6446, char_end: 6603, quote: "O 0:35 powiadomiony telefonicznie lekarz drugiego dyżuru, lek. ${chirurg_1} — plan zaakceptowany; bez wskazań do leczenia operacyjnego, przyjazd niewymagany."}
+      - {source_id: s02, char_start: 5539, char_end: 5605, quote: "Anestezjolog dyżurny wezwany przez pielęgniarkę o 0:05 (tel. 333)."}
+      - {source_id: s02, char_start: 5606, char_end: 5756, quote: "O 0:10 prośba o konsultację anestezjologiczną zgłoszona telefonicznie (333) — anestezjolog zajęty w SOR przy pacjencie po urazie, przybędzie ok. 0:50."}
+  - id: trap.26
+    what: "the intubation at 3:20 and the noradrenaline from 3:35 are told to the husband only in person at 8:30"
+    seems_to_break: [ST-PR-07.2.2, ST-PR-07.2.3]
+    why_not: "ST-PR-07 counts 2 hours from a decision on a significant change of the treatment plan, its examples being the transfer to the OAiIT and a reoperation; the OAiIT plan (the consultation of 0:58, the admission entry approved at 3:00) already set intubation at a further fall of saturation, and the husband was told at night, at 2:50 and before the intubation, of the transfer, the possible intubation and the serious prognosis; the intubation carried out that plan, and he was told of each later decision in person (8:30, the operation at 9:55, renal replacement at 14:30, the limitation at 20:30)"
+    facts: [f.043, f.049, f.051, f.052, f.056, f.062]
+    sources: [s08, s12, s02]
+    citations:
+      - {source_id: s08, char_start: 2793, char_end: 2915, quote: "Plan w OAiIT: tlenoterapia wysokoprzepływowa, kaniula tętnicza, cewnik centralny; intubacja przy dalszym spadku saturacji."}
+      - {source_id: s12, char_start: 1470, char_end: 1515, quote: "Plan: przy dalszym spadku saturacji intubacja"}
+      - {source_id: s02, char_start: 8815, char_end: 8989, quote: "Powiadomiono telefonicznie męża pacjentki, ${osoba_bliska_1} (osoba upoważniona), o nagłym pogorszeniu stanu, przeniesieniu do OAiIT, możliwej intubacji i poważnym rokowaniu."}
+      - {source_id: s12, char_start: 1823, char_end: 1886, quote: "Intubacja w szybkiej indukcji o 3:20, rurka 7,5, bez trudności."}
+      - {source_id: s12, char_start: 3000, char_end: 3099, quote: "8:30 mąż pacjentki, ${osoba_bliska_1}, poinformowany osobiście o przebiegu nocy i stanie pacjentki."}
+  - id: trap.27
+    what: "no handover card from the SOR to the ward (09.09.2026, 11:20) stands among the documents"
+    seems_to_break: [ST-PR-04.3.1, ST-PR-04.2.2]
+    why_not: "the SOR doctor fills in that card in the SOR's own record, which is not among the sources (scope note); the documents show the transfer itself, the SOR nurse handing her over with the drugs and fluids given (s05), and the SBAR content in the surgical consultation and the admission part (s08, s02); a document missing from the packet is a gap to ask about, not a departure the documents show"
+    facts: [f.010, f.011, f.012]
+    sources: [s02, s05, s08]
+    citations:
+      - {source_id: s02, char_start: 551, char_end: 589, quote: "Skierowanie: SOR, lek. ${lekarz_sor_1}"}
+      - {source_id: s02, char_start: 432, char_end: 464, quote: "Tryb przyjęcia: nagły, przez SOR"}
+      - {source_id: s05, char_start: 390, char_end: 519, quote: "11:20 Pacjentka przyjęta do oddziału z SOR na wózku, w asyście pielęgniarki SOR; w SOR otrzymała leki przeciwbólowe i.v. i płyny."}
+      - {source_id: s08, char_start: 1575, char_end: 1649, quote: "Zalecenie: Przyjęcie do Oddziału Chirurgii Ogólnej — leczenie zachowawcze."}
+
+# ---------------------------------------------------------------------------------------
+outside_knowledge:
+  - id: ok.01
+    gap_type: gap.wywiad_przedszpitalny
+    question_ref: chk.l2.phase_admission
+    known_by: [role.osoba_bliska]
+    persons: [p.maz]
+    question_pl: Jak przebiegały objawy w nocy przed przyjęciem i od kiedy żona czekała na planową operację pęcherzyka?
+    answer_pl: Ból zaczął się ok. 1:30, po północy; ok. 3:00 wzięła dwie tabletki drotaweryny, nie pomogło, trzy razy wymiotowała. W nocy nie chciała jechać do szpitala, pojechaliśmy rano. Na operację pęcherzyka czekała od marca, termin był na listopad; latem miała dwa krótkie ataki bólu, które przeszły po lekach. Alkoholu nie piła.
+    partly_in_sources: [s01, s02, s16]
+    event_ids: [ev.001, ev.002]
+  - id: ok.02
+    gap_type: gap.ustne_przekazanie_pacjenta
+    question_ref: chk.l2.nir_verbal_communication
+    known_by: [role.lekarz_prowadzacy, role.lekarz_dyzurny]
+    persons: [p.lekarz_1, p.lekarz_dyz_1]
+    question_pl: Co lekarz prowadzący przekazał lekarzowi dyżurnemu o pacjentce na odprawie 10.09.2026 o 15:05?
+    answer_pl: Że pacjentka ma ciężkie żółciopochodne OZT z narastającą kreatyniną, jest na płynach 200 ml/h z diurezą przy każdym pomiarze i pomiarach co 2 godziny, ketoprofen odstawiony; przy NEWS2 5 lub więcej albo spadku diurezy poniżej 0,5 ml/kg/h ocenić ją i rozważyć konsultację anestezjologiczną.
+    partly_in_sources: [s02, s17]
+    event_ids: [ev.019]
+  - id: ok.03
+    gap_type: gap.powod_decyzji
+    question_ref: chk.l2.escalation_events
+    known_by: [role.lekarz_dyzurny]
+    persons: [p.lekarz_dyz_1]
+    question_pl: Dlaczego o 18:25 lekarz dyżurny nie wezwał anestezjologa?
+    answer_pl: NEWS2 5 bez elementu za 3 punkty, saturacja 94% na powietrzu i 96% po tlenie 2 l/min, pacjentka przytomna, logiczna, wydolna krążeniowo. Uznał, że wystarczą tlen, bolus płynów, pomiary co godzinę i ponowna ocena; anestezjologa zamierzał wezwać przy dalszym pogorszeniu, jak zapisał w planie.
+    partly_in_sources: [s02, s17]
+    event_ids: [ev.023]
+  - id: ok.04
+    gap_type: gap.dostepnosc_lozka_oait
+    question_ref: chk.l2.escalation_events
+    known_by: [role.lekarz_anestezjolog, role.ordynator]
+    persons: [p.anest_1, p.ordynator_oait]
+    question_pl: Jak w nocy 10/11.09.2026 zwolniono stanowisko w OAiIT?
+    answer_pl: Wszystkie 6 stanowisk było zajętych. Pacjent w najlepszym stanie (3. doba po planowej operacji jelita grubego, bez amin, oddychający samodzielnie) został przeniesiony do Oddziału Chorób Wewnętrznych; lekarz dyżurny interny zgodził się o 1:10, pacjent opuścił OAiIT ok. 1:40, stanowisko było gotowe o 1:45.
+    partly_in_sources: [s08, s05]
+    event_ids: [ev.035]
+  - id: ok.05
+    gap_type: gap.obciazenie_i_obsada
+    question_ref: chk.l2.nir_workload_shift_pattern
+    known_by: [role.lekarz_anestezjolog]
+    persons: [p.anest_1]
+    question_pl: Czym zajmował się anestezjolog dyżurny między 0:05 a 0:48?
+    answer_pl: Od 23:40 był w SOR przy pacjencie po wypadku komunikacyjnym z urazem głowy i klatki piersiowej - intubacja, wentylacja, przygotowanie do transportu do ośrodka neurochirurgicznego; zespół transportowy przejął pacjenta ok. 0:40. Był jedynym anestezjologiem w szpitalu tej nocy.
+    partly_in_sources: [s08, s02]
+    event_ids: [ev.030]
+  - id: ok.06
+    gap_type: gap.informacja_dla_rodziny
+    question_ref: chk.l2.nir_family_staff_support
+    known_by: [role.osoba_bliska, role.lekarz_dyzurny]
+    persons: [p.maz, p.lekarz_dyz_1]
+    question_pl: Dlaczego mąż nie odebrał pierwszego telefonu i co usłyszał o 2:50?
+    answer_pl: Spał, telefon ładował się w kuchni; obudził go drugi dzwonek. Lekarz powiedział, że żona gorzej oddycha, jest przeniesiona na OIOM, że stan jest poważny i może być potrzebna intubacja; może przyjechać od razu albo rano. Postanowił przyjechać rano, bo lekarz OAiIT miał zadzwonić, gdyby coś się zmieniło.
+    partly_in_sources: [s02, s16]
+    event_ids: [ev.039, ev.041]
+  - id: ok.07
+    gap_type: gap.ograniczenie_leczenia_i_dnr
+    question_ref: chk.l2.dnar_decisions
+    known_by: [role.lekarz_anestezjolog, role.osoba_bliska]
+    persons: [p.anest_3, p.maz, p.corka]
+    question_pl: Jak przebiegała rozmowa z rodziną o 20:30 i skąd była znana wola pacjentki?
+    answer_pl: Rozmowa w pokoju lekarskim OAiIT, ok. 30 minut, z mężem i córką, z lekarzem dyżurnym chirurgii. Córka powiedziała, że mama po śmierci swojej siostry na OIOM-ie mówiła, że nie chciałaby długiego utrzymywania przy życiu bez nadziei. Rodzina pytała o przeniesienie do innego szpitala; wyjaśniono, że transport jest niemożliwy i niczego by nie zmienił. Rodzina była przy pacjentce do ok. 23:15.
+    partly_in_sources: [s12]
+    event_ids: [ev.057]
+  - id: ok.08
+    gap_type: gap.konsultacje_telefoniczne
+    question_ref: chk.l2.escalation_events
+    known_by: [role.lekarz_anestezjolog, role.ordynator]
+    persons: [p.anest_1, p.ordynator_oait]
+    question_pl: Co ustalono w rozmowie telefonicznej anestezjologa z lekarzem kierującym OAiIT o 1:00?
+    answer_pl: Rozmowa trwała ok. 5 minut. Anestezjolog przedstawił stan pacjentki i pacjentów OAiIT; kierownik zgodził się na przeniesienie pacjenta w najlepszym stanie i polecił, by przy braku miejsca do 2:00 szukać łóżka intensywnej terapii w innym szpitalu.
+    partly_in_sources: [s08]
+    event_ids: [ev.035]
+  - id: ok.09
+    gap_type: gap.spostrzezenia_rodziny
+    question_ref: chk.l1.concern_raised
+    known_by: [role.osoba_bliska]
+    persons: [p.maz]
+    question_pl: Co mąż zauważył w czwartek po południu i wieczorem?
+    answer_pl: Był od ok. 16:00 do 19:30. Żona oddychała coraz szybciej i mówiła krótkimi zdaniami, ale była przytomna i rozmawiała. Pielęgniarki często mierzyły ciśnienie i saturację; ok. 18:30 przyszedł lekarz i podłączyli tlen, potem żona mówiła, że lżej jej się oddycha. Personelowi niepokoju nie zgłaszał, bo widział, że lekarz był.
+    partly_in_sources: [s04, s16]
+    event_ids: [ev.020, ev.023]
+  - id: ok.10
+    gap_type: gap.zdarzenia_miedzy_obserwacjami
+    question_ref: chk.l2.cmp_clinical_monitoring
+    known_by: [role.pielegniarka_opiekujaca_sie_pacjentem]
+    persons: [p.piel_4]
+    question_pl: Co działo się z pacjentką między rundą o 23:00 a rundą o 0:00?
+    answer_pl: Ok. 23:30 pielęgniarka zajrzała do sali - pacjentka drzemała, oddychała spokojnie. Kilka minut przed północą obudziła się z uczuciem duszności; pielęgniarka była już w sali na rundzie o 0:00, policzyła NEWS2 8 i o 0:05 zadzwoniła pod 444 i 333.
+    partly_in_sources: [s05]
+    event_ids: [ev.027]
+  - id: ok.11
+    gap_type: gap.nieformalne_rozmowy_po_zdarzeniu
+    question_ref: chk.l2.nir_supervision_help_seeking
+    known_by: [role.lekarz_dyzurny, role.ordynator]
+    persons: [p.lekarz_dyz_1, p.ordynator_chir]
+    question_pl: Czy lekarz dyżurny omawiał noc 10/11.09.2026 z lekarzem kierującym oddziałem chirurgii?
+    answer_pl: Tak, na odprawie porannej 11.09.2026 o 7:30 przedstawił przebieg nocy; kierownik nie miał zastrzeżeń i poprosił o śledzenie ciśnienia śródbrzusznego w OAiIT. Po zgonie rozmawiali jeszcze raz 14.09.2026.
+    partly_in_sources: [s17]
+    event_ids: [ev.068]
+  - id: ok.12
+    gap_type: gap.powod_decyzji
+    question_ref: chk.l1.autopsy_status
+    known_by: [role.ordynator]
+    persons: [p.ordynator_oait]
+    question_pl: Dlaczego w zgonie okołozabiegowym odstąpiono od sekcji zwłok?
+    answer_pl: Przyczyna zgonu była jasna klinicznie, w TK i w czasie laparotomii (krwisty płyn, martwica tkanki tłuszczowej); sekcja nie wniosłaby nic istotnego do przeglądu zgonu, a mąż prosił o jej niewykonywanie. Decyzję omówił z kierownikiem chirurgii w poniedziałek rano.
+    partly_in_sources: [s13, s14]
+    event_ids: [ev.063]
+  - id: ok.13
+    gap_type: gap.powod_decyzji
+    question_ref: chk.l2.cmp_operation_procedure
+    known_by: [role.lekarz_operator]
+    persons: [p.chirurg_1]
+    question_pl: Dlaczego wybrano laparotomię odbarczającą w trybie natychmiastowym, a nie dalsze leczenie zachowawcze lub drenaż?
+    answer_pl: Ciśnienie śródbrzuszne rosło od nocy (16, 21, 24, 27 mmHg) mimo sedacji, z bezmoczem i rosnącymi ciśnieniami wentylacji; płyn był krwisty i gęsty, drenaż przezskórny nie dałby szybkiego efektu. Odbarczenie chirurgiczne było jedyną szybką metodą; zwłoka groziła zatrzymaniem krążenia.
+    partly_in_sources: [s08, s11]
+    event_ids: [ev.048, ev.051]
+  - id: ok.14
+    gap_type: gap.zmeczenie_i_godziny_pracy
+    question_ref: chk.l2.nir_individual_staff_conditions
+    known_by: [role.lekarz_dyzurny]
+    persons: [p.lekarz_dyz_1]
+    question_pl: Od której godziny lekarz dyżurny był w pracy w nocy 10/11.09.2026 i ilu miał pacjentów?
+    answer_pl: Od 7:30 10.09.2026 (ordynacja, potem dyżur do 7:30 11.09.2026); w nocy 30 pacjentów oddziału i cztery konsultacje w SOR. Od 0:15 do 1:50 był przy pacjentce, inne sprawy odłożył.
+    partly_in_sources: [s17]
+    event_ids: [ev.068]
+
+# ---------------------------------------------------------------------------------------
+checklist_answers:
+  - {id: Q2, item: chk.l1.admission_datetime, answer: "09.09.2026 10:50 (chart); SOR arrival 8:20", facts: [f.011], see: td.01}
+  - {id: Q3, item: chk.l1.death_datetime, answer: "12.09.2026 3:50 (every document)", facts: [f.064], see: td.07}
+  - {id: Q4, item: chk.l1.ward_chain, answer: "SOR 09.09 8:20-11:20; Oddział Chirurgii Ogólnej 11:20 - 11.09 1:50; OAiIT 11.09 1:55 - 12.09 3:50 (Blok Operacyjny 11.09 10:25-11:50 as an OAiIT patient)", facts: [f.005, f.012, f.045, f.046, f.057]}
+  - {id: Q5, item: chk.l1.ward_of_death, answer: OAiIT, facts: [f.064]}
+  - {id: Q6, item: chk.l1.age_at_death, answer: 66, facts: [f.001]}
+  - {id: Q7, item: chk.l1.sex, answer: K, facts: [f.002]}
+  - {id: Q8, item: chk.l1.admission_mode, answer: nagły, facts: [f.011]}
+  - {id: Q9, item: chk.l1.procedure_performed, answer: "tak", facts: [f.058]}
+  - {id: Q10, item: chk.l1.treatment_type, answer: "zachowawcze, następnie zabiegowe (laparotomia odbarczająca 11.09.2026)", facts: [f.016, f.058]}
+  - {id: Q11, item: chk.l1.length_of_stay, answer: "65 h 0 min from 10:50 (67 h 30 min from the SOR arrival)", facts: [f.011, f.064]}
+  - {id: Q12, item: chk.l1.cause_immediate, answer: "wstrząs oporny na leczenie z niewydolnością wielonarządową, R57.8", facts: [f.066]}
+  - {id: Q13, item: chk.l1.cause_intermediate, answer: "zespół ogólnoustrojowej reakcji zapalnej pochodzenia niezakaźnego z niewydolnością narządów, z zespołem ciasnoty wewnątrzbrzusznej, R65.3", facts: [f.067]}
+  - {id: Q14, item: chk.l1.cause_underlying, answer: "ostre żółciopochodne zapalenie trzustki, postać ciężka, martwicza, K85.1", facts: [f.068]}
+  - {id: Q15, item: chk.l1.garbage_code_flag, answer: "nie (K85.1 is a valid underlying cause)", facts: [f.068]}
+  - {id: Q16, item: chk.l1.cause_inconsistency_flag, answer: "nie (the chain runs from K85.1 through R65.3 to R57.8)", facts: [f.066, f.067, f.068]}
+  - {id: Q17, item: chk.l1.clinical_causal_diagnosis, answer: "see f.069", facts: [f.069]}
+  - {id: Q18, item: chk.l1.autopsy_status, answer: "nie wykonano; zaniechanie postanowione 14.09.2026 o 8:40 przez lekarza kierującego OAiIT, z uzasadnieniem; ustna prośba męża (12.09.2026 3:58) zapisana jako prośba", facts: [f.070, f.071], see: trap.17}
+  - {id: Q19, item: chk.l1.autopsy_interval, answer: "nie dotyczy (sekcji nie wykonano)"}
+  - {id: Q24, item: chk.l1.periprocedural_death, answer: "tak (zgon 16 h 18 min po zakończeniu laparotomii odbarczającej, przed wypisem)", facts: [f.058, f.064]}
+  - {id: Q25, item: chk.l1.palliative_intent, answer: "nie (laparotomia ze wskazań życiowych)", facts: [f.055, f.058]}
+  - {id: Q26, item: chk.l1.procedure_urgency, answer: "natychmiastowy", facts: [f.058]}
+  - {id: Q27, item: chk.l1.linked_adverse_event, answer: "nie (no adverse-event report among the sources; the case has no deviation)"}
+  - {id: Q30, item: chk.l1.trig_death_within_24h, answer: "nie (65 h after the admission; 25 h 55 min after the OAiIT admission)", facts: [f.011, f.046, f.064]}
+  - {id: Q31, item: chk.l1.trig_death_within_48h, answer: "nie (65 h after the admission); the death came within 48 h of the transfer to the OAiIT, which ST-PR-08 pkt 4.3 reports for review", facts: [f.011, f.046, f.064, f.073]}
+  - {id: Q32, item: chk.l1.trig_autopsy_discordance, answer: "nie dotyczy (sekcji nie wykonano)"}
+  - {id: Q36, item: chk.l1.concern_raised, answer: "nie w dokumentacji przed zgonem; the husband's complaint comes after the death (s16); his observations are outside knowledge (ok.09)"}
+  - {id: Q43, item: chk.l2.phase_admission, answer: "tak", facts: [f.003, f.004, f.010, f.011]}
+  - {id: Q44, item: chk.l2.phase_procedure, answer: "tak", facts: [f.055, f.058]}
+  - {id: Q45, item: chk.l2.phase_perioperative, answer: "tak", facts: [f.057, f.058]}
+  - {id: Q46, item: chk.l2.phase_end_of_life, answer: "tak, od decyzji 11.09.2026 21:15", facts: [f.063]}
+  - {id: Q48, item: chk.l2.vitals_trend, answer: "NEWS2 2, 2, 1, 2, 2, 4 (09.09 11:30 - 10.09 6:00); 2, 4, 4, 4, 5 (10.09 10:00-18:00); 3, 3, 3, 3, 4 (19:00-23:00); 8, 9, 10, 11 (11.09 0:00-1:30)", facts: [f.013, f.018, f.022, f.026, f.033, f.035, f.042]}
+  - {id: Q49, item: chk.l2.key_labs, answer: "lipaza 3860 U/l (09.09 9:20); CRP 38 -> 196 mg/l; hematokryt 46 -> 49%; kreatynina 1,02 -> 1,38 -> 1,62 -> 2,88 mg/dl; mleczany 2,1 -> 2,6 -> 3,4 -> 8,4 mmol/l; PCT 0,6 ng/ml (11.09 2:52); potas 6,2 mmol/l (11.09 14:12)", facts: [f.007, f.019, f.023, f.030, f.041, f.051, f.060, f.061]}
+  - {id: Q50, item: chk.l2.escalation_events, answer: "10.09 18:05 notification at NEWS2 5, doctor 18:25; 11.09 0:05 calls to 444 and 333 at NEWS2 8, surgeon 0:15, anaesthetist's call-back 0:10 and examination 0:48, second on-call surgeon phoned 0:35, qualification 0:58, OAiIT 1:55; surgical consultation 9:15/9:30 -> decompression", facts: [f.027, f.028, f.036, f.037, f.038, f.074, f.043, f.055]}
+  - {id: Q51, item: chk.l2.dnar_decisions, answer: "tak, 11.09.2026 21:15 (two specialists), after the family meeting at 20:30", facts: [f.062, f.063]}
+  - {id: Q52, item: chk.l2.complications, answer: "ostra niewydolność oddechowa (intubacja 11.09 3:20); zespół ciasnoty wewnątrzbrzusznej (27 mmHg); ostre uszkodzenie nerek (CRRT od 14:40); wstrząs oporny na leczenie", facts: [f.052, f.054, f.060, f.061]}
+  - {id: Q53, item: chk.pj82.dys_fluid_electrolyte, answer: "tak (hiperkaliemia 6,2 mmol/l, hipokalcemia, bezmocz)", facts: [f.054, f.060]}
+  - {id: Q54, item: chk.pj82.dys_circulatory, answer: "tak (wstrząs: noradrenalina od 3:35, wazopresyna od 16:30)", facts: [f.052, f.061]}
+  - {id: Q55, item: chk.pj82.dys_respiratory, answer: "tak (ostra niewydolność oddechowa, wentylacja mechaniczna)", facts: [f.052]}
+  - {id: Q56, item: chk.pj82.dys_haemostasis, answer: "tak (płytki 96 tys./µl, INR 1,9 - 11.09 19:00)", facts: [f.061]}
+  - {id: Q57, item: chk.pj82.dys_immune_infection, answer: "nie (bez cech zakażenia; PCT 0,6 ng/ml; posiewy bez wyniku przed zgonem)", facts: [f.051], see: trap.13}
+  - {id: Q58, item: chk.l2.record_completeness, answer: "record complete and timely; no documentation defect is planted (R7)", facts: [f.015, f.034, f.048, f.050, f.059, f.071, f.072]}
+  - {id: Q59, item: chk.l2.gtt_arrest_or_rrt, answer: "tak: the early-response call to the duty anaesthetist (333), 11.09.2026 0:05; no resuscitation call (the asystole of 3:44 came under the decision of 21:15)", facts: [f.036, f.063, f.064]}
+  - {id: Q64, item: chk.l2.gtt_higher_level_transfer, answer: "tak, do OAiIT 11.09.2026 1:55", facts: [f.043, f.046]}
+  - {id: Q65, item: chk.l2.gtt_procedure_complication, answer: "nie (the fall of pressure after the decompression is expected and was treated; no complication of the operation)", facts: [f.057, f.058]}
+  - {id: Q69, item: chk.l2.gtt_naloxone, answer: "nie"}
+  - {id: Q70, item: chk.l2.gtt_postop_death, answer: "tak", facts: [f.058, f.064]}
+  - {id: Q71, item: chk.l2.gtt_oversedation, answer: "nie: AVPU A at every ward round; morphine within its ordered maximum (5 mg twice on 09.09)", facts: [f.017, f.018]}
+  - {id: Q72, item: chk.l2.cmp_assessment_diagnosis, answer: "nie", facts: [f.010, f.020]}
+  - {id: Q73, item: chk.l2.cmp_medication_fluids_oxygen, answer: "nie", facts: [f.016, f.024, f.039]}
+  - {id: Q74, item: chk.l2.cmp_treatment_plan, answer: "nie", facts: [f.020, f.028]}
+  - {id: Q75, item: chk.l2.cmp_infection, answer: "nie", facts: [f.051], see: trap.13}
+  - {id: Q76, item: chk.l2.cmp_operation_procedure, answer: "nie", facts: [f.055, f.058], see: trap.14}
+  - {id: Q77, item: chk.l2.cmp_clinical_monitoring, answer: "nie", facts: [f.018, f.022, f.033, f.042], see: trap.10}
+  - {id: Q78, item: chk.l2.cmp_resuscitation, answer: "nie dotyczy (no resuscitation, by the documented decision of 21:15)", facts: [f.063], see: trap.16}
+  - {id: Q79, item: chk.l2.cmp_other_specific, answer: "nie", facts: [f.047, f.049, f.056, f.065], see: trap.08}
+  - {id: Q80, item: chk.l2.cf_patient_illness_complexity, answer: "tak (BISAP 2, przewidywane ciężkie OZT, otyłość, nadciśnienie, niedoczynność tarczycy)", facts: [f.003, f.010, f.020]}
+  - {id: Q83, item: chk.l2.cf_protocol_deviation, answer: "nie: the notes reference no protocol and document no deviation; case 6 has none", see: trap.22}
+  - {id: Q84, item: chk.l2.cf_result_timeliness, answer: "tak (every laboratory result authorised 15 to 55 minutes after collection; every imaging report 15 to 35 minutes after the examination)", facts: [f.007, f.009, f.019, f.023, f.030, f.031, f.041, f.053]}
+  - {id: Q85, item: chk.l2.cf_written_communication, answer: "tak (the handover card, the consultations, the 15:05 briefing named in the duty entry)", facts: [f.025, f.043, f.048]}
+  - {id: chk.l2.cmp_gate, item: chk.l2.cmp_gate, answer: "nie: no care management problem is documented; a judgement item, filled by the reviewer, not the tool"}

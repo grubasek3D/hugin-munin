@@ -1,0 +1,26 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+HISTORIA CHOROBY — CZĘŚĆ DOTYCZĄCA ZGONU
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+HISTORIA CHOROBY nr ${nr_historii}/2026
+--------------------------------------------------------------------------
+ZGON
+Data i godzina zgonu: 15.05.2026 13:12
+Miejsce zgonu: Oddział Anestezjologii i Intensywnej Terapii
+Zgon stwierdził: lek. ${anest_3}
+
+Przyczyny zgonu (opis słowny wraz z odstępami czasu):
+  a) przyczyna bezpośrednia: obrzęk mózgu w przebiegu niedotlenieniowo-niedokrwiennego uszkodzenia mózgu po zatrzymaniu krążenia (G93.1), ok. 3 dni
+  b) przyczyna wtórna: ostra niewydolność oddechowa z zatrzymaniem krążenia w 1. dobie po operacji u chorego z obturacyjnym bezdechem sennym (J96.0), ok. 3,5 dnia
+  c) przyczyna wyjściowa: uwięźnięta przepuklina pępkowa z niedrożnością jelita cienkiego, operowana 11.05.2026 (K42.0), ok. 5 dni
+
+Rozpoznanie kliniczne: Niedotlenieniowo-niedokrwienne uszkodzenie mózgu po nagłym zatrzymaniu krążenia (G93.1). Ostra niewydolność oddechowa w 1. dobie po operacji (J96.0). Stan po plastyce uwięźniętej przepukliny pępkowej z siatką (11.05.2026). Obturacyjny bezdech senny (G47.3). Otyłość III stopnia (E66.0). Nadciśnienie tętnicze (I10).
+Karta zgonu: wystawiona 15.05.2026
+Pobranie komórek, tkanek lub narządów: nie dotyczy
+
+Epikryza:
+Pacjent lat 61 z obturacyjnym bezdechem sennym leczonym CPAP, otyłością III stopnia i nadciśnieniem tętniczym, przyjęty 11.05.2026 w trybie nagłym przez SOR do Oddziału Chirurgii Ogólnej z powodu uwięźniętej przepukliny pępkowej z niedrożnością jelita cienkiego. W dniu 11.05.2026 w trybie pilnym wykonano plastykę przepukliny pępkowej z siatką; uwięźnięta pętla jelita krętego po uwolnieniu żywotna. W nocy 11/12.05.2026 w Oddziale Chirurgii Ogólnej nagłe zatrzymanie krążenia w mechanizmie PEA w przebiegu ostrej niewydolności oddechowej; skuteczna resuscytacja, przeniesiony do OAiIT. W OAiIT wentylowany mechanicznie, w sedacji przez 24 h, z kontrolą temperatury, we wlewie noradrenaliny. Po wyłączeniu sedacji 13.05.2026 bez wybudzenia, z uogólnionymi miokloniami; w TK głowy 14.05.2026 rozlany obrzęk mózgu. W dniu 15.05.2026, po ocenie rokowania przez dwóch specjalistów, podjęto decyzję o terapii daremnej, przyjętą przez rodzinę. W dniu 15.05.2026 o godz. 13:12 stwierdzono zgon.
+
+Zatwierdził: lek. ${anest_3}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_3}, 15.05.2026 13:45
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:11, wydrukował: ${login_wydruku}

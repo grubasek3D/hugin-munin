@@ -1,0 +1,35 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Szpitalny Oddział Ratunkowy (SOR)
+KARTA MEDYCZNYCH CZYNNOŚCI RATUNKOWYCH                 Nr: ${nr_kmcr}
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Dokument zewnętrzny: wydruk karty zespołu ratownictwa medycznego otrzymanej drogą elektroniczną.
+
+Zespół: P
+Przyjęcie zgłoszenia: 09.02.2026 17:52:31
+Wyjazd: 17:53:40   Przybycie na miejsce: 18:09:05   Przekazanie w SOR: 18:47:20
+Miejsce zdarzenia: mieszkanie, ${pacjent_adres}
+Wiek: 76 lat
+
+Wywiad (wg córki): Od 2 dni bóle brzucha. Wymioty od wczoraj. Bez gazów i stolca od wczoraj.
+W wywiadzie: nadciśnienie tętnicze, cukrzyca t. 2, st. po appendektomii. Alergii nie zgłasza.
+
+Badanie:
+GCS 15 (E4 V5 M6). AS 108/min, miarowa. CTK 150/85 mmHg. Odd. 20/min. SpO2 94%.
+Glikemia 212 mg/dl. Temp. 37,6 *C.
+Skóra blada, sucha. Brzuch wzdęty, bolesny rozlanie, perystaltyka niesłyszalna.
+
+Rozpoznanie: R10.0 Ostry brzuch
+
+Medyczne czynności ratunkowe: badanie fizykalne, monitorowanie (EKG, SpO2, CTK), pomiar glikemii, dostęp do żyły obwodowej, płynoterapia, leczenie przeciwbólowe i przeciwwymiotne.
+
+Leki:
+NaCl 0,9% 500 ml i.v., godz. 18:21
+Metamizol 1 g i.v., godz. 18:22
+Ondansetron 4 mg i.v., godz. 18:23
+
+Transport: w pozycji półsiedzącej, z monitorowaniem.
+Przekazano do: SOR Szpital Testowy   Lekarz przyjmujący:
+Skład zespołu: kierownik rat. med. ${ratownik_1}; rat. med. ${ratownik_2}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 20.02.2026 10:11, wydrukował: ${login_wydruku}

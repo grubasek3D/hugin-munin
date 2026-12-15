@@ -1,0 +1,38 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Anestezjologii i Intensywnej Terapii (OAiIT)
+KARTA INTENSYWNEJ TERAPII — WPISY LEKARSKIE
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+Historia choroby nr ${nr_historii}/2026
+
+09.03.2026 16:20  Przyjęcie do OAiIT
+Pacjentka przyjęta z sali pooperacyjnej po zwolnieniu stanowiska w OAiIT. Przekazana z Bloku Operacyjnego; wcześniej w Oddziale Chorób Wewnętrznych.
+Wywiad wg dokumentacji i przekazania ustnego: od 0:20 dnia 09.03.2026 wstrząs septyczny w przebiegu martwiczego zapalenia powięzi podudzia lewego; w dniu 09.03.2026 w trybie pilnym nacięcie i wycięcie tkanek martwiczych podudzia i dolnej 1/3 uda lewego, fasciotomia.
+W wywiadzie cukrzyca typu 2 leczona insuliną, nadciśnienie tętnicze, otyłość. Bez alergii.
+Stan przy przyjęciu: zaintubowana, w sedacji, wentylacja mechaniczna SIMV, FiO2 0,6, PEEP 8. Noradrenalina 0,5 mcg/kg/min, MAP 62 mmHg, tętno 124/min. Bezmocz.
+Gazometria: mleczany 6,2 mmol/l (16:40).
+Rozp.: Wstrząs septyczny. Martwicze zapalenie powięzi podudzia i uda lewego, stan po nekrektomii i fasciotomii. Ostre uszkodzenie nerek.
+Plan: kontynuacja meropenemu i klindamycyny, wyrównanie wolemii, ocena rany przez chirurga rano, hemodializa do rozważenia.
+17:30 Syn pacjentki ${osoba_bliska_1} poinformowany osobiście o stanie zdrowia.
+Zatwierdził: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}, 09.03.2026 17:40
+
+10.03.2026 8:40  Obserwacja lekarska
+Stan bardzo ciężki. Niewydolność wielonarządowa w przebiegu wstrząsu septycznego.
+Noradrenalina 0,8 mcg/kg/min. Wentylacja mechaniczna SIMV. Bezmocz.
+DIC: PLT 41 K/µl, INR 2,1.
+Ocena chirurgiczna: martwica szerzy się na udo; dalsze leczenie operacyjne (amputacja) niemożliwe w tym stanie.
+Rokowanie złe.
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 10.03.2026 9:10
+
+10.03.2026 12:30  Decyzja o niepodejmowaniu resuscytacji
+W związku z narastającą niewydolnością wielonarządową w przebiegu wstrząsu septycznego podjęto decyzję o niepodejmowaniu resuscytacji krążeniowo-oddechowej w razie zatrzymania krążenia. Decyzję omówiono z synem pacjentki.
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 10.03.2026 12:50
+
+10.03.2026 15:35  Zgon
+Asystolia o godz. 15:35.
+Zgodnie z decyzją z godz. 12:30 nie podejmowano resuscytacji.
+Zgon stwierdzono o godz. 15:40.
+Syn pacjentki powiadomiony telefonicznie o zgonie o godz. 16:10.
+Zatwierdził: lek. ${ordynator_oait}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_ordynator_oait}, 10.03.2026 16:15
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 25.03.2026 9:15, wydrukował: ${login_wydruku}

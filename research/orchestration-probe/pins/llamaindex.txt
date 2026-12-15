@@ -1,0 +1,5 @@
+# Candidate 3, LlamaIndex Workflows 2.26.1 (D162); its own dependencies resolve
+# (llama-index-instrumentation, deprecated, wrapt), pydantic at the app's version.
+llama-index-workflows==2.26.1
+psycopg==3.3.6
+psycopg-binary==3.3.6

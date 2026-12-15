@@ -1,0 +1,21 @@
+TESTHIS — DZIENNIK ZDARZEŃ (ŚLAD AUDYTOWY) — WYCIĄG
+Szpital Testowy, dział informatyki
+Na wniosek: ${pelnomocnik_jakosci}, pełnomocnik ds. jakości, z dnia 25.03.2026
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}     Historia choroby nr ${nr_historii}/2026
+Zakres: rekordy wskazane we wniosku, zdarzenia od 06.03.2026 do 24.03.2026.
+Wpisy, zlecenia i kolumny karty obserwacji: wszystkie zdarzenia (utworzenie, zmiana, anulowanie, podpis, zatwierdzenie).
+Wyniki i opisy badań: autoryzacja lub zatwierdzenie oraz pierwsze otwarcie przez lekarza.
+Czas zdarzenia;Rola;Użytkownik;Rekord;Zdarzenie
+07.03.2026 6:45;pielęgniarka;${piel_1};Karta obserwacji, kolumna 06.03.2026 23:40;zapis wartości i podpis
+07.03.2026 7:40;diagnosta laboratoryjny;${diagnosta_2};Wynik laboratoryjny, pobrano 07.03.2026 5:50 (morfologia, CRP, kreatynina, mocznik, Na, K, glukoza, CK);autoryzacja
+07.03.2026 14:28;lekarz;${lekarz_dyz_2};Wynik laboratoryjny, pobrano 07.03.2026 5:50 (morfologia, CRP, kreatynina, mocznik, Na, K, glukoza, CK);pierwsze otwarcie przez lekarza
+08.03.2026 10:50;pielęgniarka;${piel_4};Karta obserwacji, kolumna 08.03.2026 10:00;zapis wartości, bez podpisu
+08.03.2026 16:05;pielęgniarka;${piel_4};Karta zleceń, Z-14 klindamycyna 600 mg i.v., dawka 08.03.2026 16:00;potwierdzenie podania, godzina podania 16:05
+08.03.2026 20:05;pielęgniarka;${piel_4};Karta obserwacji, kolumna 08.03.2026 18:00;zapis wartości i podpis
+09.03.2026 0:46;diagnosta laboratoryjny;${diagnosta_3};Zlecenie laboratoryjne: gazometria krwi żylnej (cito), próbka pobrana 09.03.2026 0:40;rejestracja w laboratorium bez zlecenia z karty zleceń, zlecający wpisany przez laboratorium: lek. ${lekarz_dyz_3}
+09.03.2026 8:40;lekarz radiolog;${radiolog_1};Opis badania: USG Doppler żył kończyny dolnej lewej;zapis i zatwierdzenie opisu
+11.03.2026 7:12;lekarz;${lekarz_dyz_3};Historia choroby, wpis 09.03.2026 0:20 „Wpis dyżurowy”;utworzenie wpisu (pierwszy zapis)
+11.03.2026 7:45;lekarz;${lekarz_dyz_3};Historia choroby, wpis 09.03.2026 0:20 „Wpis dyżurowy”;zatwierdzenie wpisu
+24.03.2026 11:52;lekarz;${ordynator_oait};Opis badania: USG Doppler żył kończyny dolnej lewej;pierwsze otwarcie przez lekarza
+Liczba zdarzeń w wyciągu: 11
+Wygenerowano: 27.03.2026 10:14, administrator systemu TESTHIS. Czas zdarzeń według zegara serwera TESTHIS.

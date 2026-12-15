@@ -1,0 +1,268 @@
+#!/usr/bin/env bash
+# Run one command in the app's network jail on devbox (settings in jail.conf next to this
+# script): a transient systemd user unit with no network, which reaches the model only
+# through the jailed router's unix socket, and the graph store and the database only
+# through a bridge each.
+#
+#   deploy/devbox/hugin-jail python -m hugin ping
+#   deploy/devbox/hugin-jail pytest -m egress
+#   deploy/devbox/hugin-jail --serve 54680 python -m hugin api --run RUN_ID \
+#     --uds /run/hugin/api/api.sock
+#
+# The command runs in app/backend of this checkout, with its .venv first on PATH. HUGIN_
+# variables from the caller's environment are passed in and win over jail.conf; nothing
+# else is. Model keys come from app/backend/.env through the app's secret source. The exit
+# status is the command's.
+#
+# The graph store's Bolt port (package 1.3a) and Postgres's port (retrieval step 5): in the
+# jail 127.0.0.1 is the jail's own loopback, so each port gets a bridge, as in
+# supabase-jail: on the host, socat from a unix socket to
+# 127.0.0.1:PORT; in the jail, socat from 127.0.0.1:PORT to that socket. No other port of
+# the host is in reach. The bridges live as long as the command.
+#
+# The file system is read-only in the jail (jail.conf, security audit F1) except the
+# checkout's var/, which this script makes writable because its path is known only here, as
+# the bridges' is; the host-side records under var/ (HOST_STATE below) stay read-only. For
+# the same reason this script hides everything beside the checkout (user decision D133,
+# 2026-11-15): the checkout's parent directory becomes an empty read-only tmpfs in the jail,
+# with the checkout bound back read-only, so no other directory needs a name in jail.conf.
+# It refuses a checkout directly under /, whose parent cannot be hidden. Inside,
+# JAIL_CHECKOUT names the checkout the jail protects (tests/test_jail.py checks it).
+#
+# --serve PORT, the one way in (the explorer API, step EX-API): the command listens on a unix
+# socket in /run/hugin/api, a directory of its own bound writable into the jail, and the
+# host's $XDG_RUNTIME_DIR/hugin-api-PORT.sock reaches it through systemd-socket-proxyd,
+# socket-activated in a transient user unit: systemd listens on that socket, mode 0600, so
+# only the user (and root) can connect (user decision D134, 2026-11-15, security audit SA2
+# G1; a TCP port on the host's loopback answered every local account and process), and hands
+# each connection to the proxy, which runs with no network and behind the same walls as the
+# jail (jail.conf, without the model's socket and the app's variables; the checkout's parent
+# empty, the checkout not bound back), with only that directory bound in, read-only. PORT
+# names the instance and the socket; scripts/explorer-view.sh bridges it on the host. The
+# jail could swap its socket for a symbolic link; the proxy resolves it behind those walls,
+# where no daemon's socket is in reach, so the link leads nowhere (a socat on the host would
+# follow it to the docker or session bus socket). No TCP listener: anything that listens on
+# a port is the user's decision. The serving unit gets no way to the model and no bridge to
+# the graph store, only the database's (user decision D136, 2026-11-15, SA2 G3): the API
+# lists the store's ready indexes once at start and calls no model.
+#
+# The jailed command runs in a named unit that is stopped when this script exits: a Ctrl-C
+# ends systemd-run but not the unit it started, which would keep running without its bridges.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo="$(cd "$here/../.." && pwd)"
+backend="$(cd "$repo/app/backend" && pwd)"
+parent="$(dirname "$repo")"
+# Written by host-side tools, read back by them, by their containers at the next start, or by
+# the user (the graph store's configuration, data and password file; the Supabase CLI's home;
+# the browser download's hash list and the package files from before it, which its failure
+# message tells the user to copy back; the evidence of the offline checks): a write from the
+# jail there would act outside it, or make a past check look green (security audit SA2 G4,
+# user decision D137, 2026-11-15). var/check-embed-router too since its jailed probe prints
+# the embedders' vectors and the host writes them (user decision D151, 2026-11-15). Each one
+# is made here before the unit starts when it is missing: ReadOnlyPaths= of a path that does
+# not exist would leave it to the jail to make, writable.
+HOST_STATE=(var/neo4j var/supabase-cli var/fetch var/check-supabase var/check-neo4j
+  var/evidence-0.7 var/check-embed-router)
+PORTS=(54630 54622)
+# What a --serve run bridges: the database alone (D136).
+SERVE_PORTS=(54622)
+BRIDGES=/run/hugin/ports
+# The model router's socket directory in the jail (jail.conf), left out of a --serve run.
+MODEL_DIR=/run/hugin/model
+# Where a --serve command listens, inside the jail (its socket: $API_DIR/api.sock).
+API_DIR=/run/hugin/api
+PROXY=/usr/lib/systemd/systemd-socket-proxyd
+
+fail() { echo "${0##*/}: $*" >&2; exit 1; }
+
+[[ "$parent" != / ]] \
+  || fail "the checkout $repo is directly under /: its parent cannot be hidden in the jail"
+
+if [[ "${1:-}" == --in-jail ]]; then
+  shift
+  # socat would listen on the host's loopback if systemd had dropped PrivateNetwork= (0.5),
+  # before the app's own check runs.
+  interfaces="$(awk -F: 'NR > 2 { gsub(/ /, "", $1); printf "%s ", $1 }' /proc/self/net/dev)"
+  [[ "$interfaces" == "lo " ]] || fail "not in the network jail, interfaces: $interfaces"
+  # The same for ProtectSystem= and ReadWritePaths=: a jailed process must not write what
+  # the host runs later, and the app must be able to write its stores.
+  [[ ! -w "$repo" && ! -w "$here" ]] || fail "not in the read-only jail: $repo is writable"
+  [[ -w "$repo/var" ]] || fail "$repo/var is not writable in the jail"
+  for state in "${HOST_STATE[@]}"; do
+    # Missing, it could be made here, writable.
+    [[ -d "$repo/$state" ]] || fail "not in the read-only jail: $repo/$state is missing"
+    [[ ! -w "$repo/$state" ]] || fail "not in the read-only jail: $repo/$state is writable"
+  done
+  # And for the empty parent (D133): the checkout alone, whatever the host holds beside it.
+  # Counted, not named: the names beside the checkout are none of the jail's business.
+  beside=()
+  for entry in "$parent"/* "$parent"/.*; do
+    [[ -e "$entry" || -L "$entry" ]] || continue
+    case "${entry##*/}" in . | ..) continue ;; esac
+    [[ "$entry" == "$repo" ]] || beside+=("$entry")
+  done
+  ((${#beside[@]} == 0)) \
+    || fail "not in the jail's file system: $parent holds ${#beside[@]} entries beside $repo"
+  export JAIL_CHECKOUT="$repo"
+  pids=()
+  bridged=()
+  trap 'kill "${pids[@]}" 2>/dev/null || true' EXIT
+  # The ports whose host side hugin-jail bound in: a --serve run has the database's alone.
+  for port in "${PORTS[@]}"; do
+    [[ -S "$BRIDGES/$port.sock" ]] || continue
+    socat -d0 "TCP-LISTEN:$port,bind=127.0.0.1,fork,reuseaddr" \
+      "UNIX-CONNECT:$BRIDGES/$port.sock" &
+    pids+=($!)
+    bridged+=("$port")
+  done
+  for port in "${bridged[@]}"; do
+    hex="$(printf '%04X' "$port")"
+    for _ in $(seq 50); do
+      awk -v p=":$hex" '$2 ~ p"$" && $4 == "0A" { found = 1 } END { exit !found }' \
+        /proc/net/tcp && break
+      sleep 0.1
+    done
+  done
+  status=0
+  # A stop from outside (systemctl --user stop, a shutdown) sends TERM to every process of the
+  # unit, and systemd counts a main process killed by HUP, INT, TERM or PIPE as a clean exit:
+  # systemd-run --wait then reported 0 for a command that never finished (review F2,
+  # 2026-11-17). Exit with the shell's code for the signal instead (143 for TERM); bash runs
+  # the trap once the command, which got the same signal, has ended.
+  for signal in HUP INT PIPE TERM; do
+    # shellcheck disable=SC2064 # the code is fixed when the trap is set, on purpose
+    trap "exit $((128 + $(kill -l "$signal")))" "$signal"
+  done
+  "$@" || status=$?
+  exit "$status"
+fi
+
+serve=""
+if [[ "${1:-}" == --serve ]]; then
+  [[ "${2:-}" =~ ^[1-9][0-9]{3,4}$ ]] && ((10#$2 <= 65535)) \
+    || fail "--serve takes a port, 1000 to 65535"
+  serve="$2"
+  shift 2
+fi
+(($#)) || { echo "usage: ${0##*/} [--serve PORT] COMMAND [ARGS...]" >&2; exit 64; }
+[[ -n "${XDG_RUNTIME_DIR:-}" ]] || fail "XDG_RUNTIME_DIR is not set"
+type -P socat >/dev/null || fail "socat not found"
+[[ -z "$serve" || -x "$PROXY" ]] || fail "$PROXY not found"
+
+props=()
+proxy_props=()
+while IFS= read -r line || [[ -n "$line" ]]; do
+  [[ -z "$line" || "$line" == \#* || "$line" == \[* ]] && continue
+  # The serving unit gets no way to the model (D136).
+  [[ -n "$serve" && "$line" == BindReadOnlyPaths=*:"$MODEL_DIR" ]] \
+    || props+=(-p "${line//%t/$XDG_RUNTIME_DIR}")
+  # The proxy of --serve gets the walls, not the way to the model or the app's variables.
+  [[ "$line" == BindReadOnlyPaths=* || "$line" == Environment=* ]] && continue
+  proxy_props+=(-p "${line//%t/$XDG_RUNTIME_DIR}")
+done <"$here/jail.conf"
+# Nothing beside the checkout (D133): an empty read-only tmpfs on its parent, the checkout
+# bound back read-only (the source is the host's, so the tmpfs does not hide it). The proxy
+# needs nothing of the checkout.
+props+=(-p "TemporaryFileSystem=$parent:ro" -p "BindReadOnlyPaths=$repo")
+proxy_props+=(-p "TemporaryFileSystem=$parent:ro")
+# The one writable tree of the checkout (no leading -: a path systemd cannot find stops the
+# unit), made here when missing, the owner's alone as the app's stores are: refused when
+# group or others may use it (user decision 11 of 2026-12-12; scripts/lib/private-var.sh and
+# hugin/core/private_dirs.py do the same, this script stands alone).
+[[ -e "$repo/var" || -L "$repo/var" ]] || mkdir -m 0700 "$repo/var"
+[[ -d "$repo/var" && ! -L "$repo/var" ]] || fail "$repo/var is not a directory"
+mode="$(stat -c %a "$repo/var")"
+if ((8#$mode & 8#077)); then
+  fail "$repo/var is open to other users (mode $mode): chmod 700 $repo/var"
+fi
+props+=(-p "ReadWritePaths=$repo/var")
+# The host-side records, each a directory of its own before the unit starts, made here when
+# missing (closed to others, as var/ is): with ReadOnlyPaths=- systemd would skip a missing
+# one and a jailed process could make it, writable (SEC2 test). No leading - any more: a path
+# systemd cannot find stops the unit. A symbolic link there is refused: the host's tools would
+# write where it points.
+for state in "${HOST_STATE[@]}"; do
+  [[ ! -L "$repo/$state" ]] || fail "$repo/$state is a symbolic link, not a directory"
+  if [[ ! -d "$repo/$state" ]]; then
+    [[ ! -e "$repo/$state" ]] || fail "$repo/$state is not a directory"
+    mkdir -m 0700 "$repo/$state"
+  fi
+  props+=(-p "ReadOnlyPaths=$repo/$state")
+done
+
+passed=()
+while IFS= read -r name; do
+  case "$name" in
+    # Set by jail.conf and never by the caller (security review L6, 2026-11-17): a caller's
+    # value would turn the app's own network check off or widen its allow-list in the jail.
+    HUGIN_REQUIRE_NO_NETWORK | HUGIN_EGRESS_ALLOW)
+      echo "${0##*/}: $name of the calling shell is not passed into the jail" >&2
+      continue
+      ;;
+  esac
+  passed+=(-E "$name")
+done < <(compgen -e | grep '^HUGIN_' || true)
+
+# systemd-run looks a bare name up on the caller's PATH, so resolve it on the jail's here.
+jail_path="$backend/.venv/bin:/usr/local/bin:/usr/bin:/bin"
+cmd="$(PATH="$jail_path"; hash -r; type -P -- "$1")" \
+  || { echo "${0##*/}: $1: not found on $jail_path" >&2; exit 127; }
+shift
+
+ports=("${PORTS[@]}")
+[[ -z "$serve" ]] || ports=("${SERVE_PORTS[@]}")
+bridges="$(mktemp -d "$XDG_RUNTIME_DIR/hugin-ports.XXXXXX")"
+unit="hugin-jail-$$-${bridges##*.}"
+api=""
+pids=()
+units=("$unit.service")
+cleanup() {
+  systemctl --user stop "${units[@]}" 2>/dev/null || true
+  kill "${pids[@]}" 2>/dev/null || true
+  rm -rf "$bridges" ${api:+"$api"}
+}
+trap cleanup EXIT
+for port in "${ports[@]}"; do
+  # Quiet: with the store down each connection would print "Connection refused" into the
+  # command's output; the client reports the failure itself.
+  socat -d0 "UNIX-LISTEN:$bridges/$port.sock,fork,mode=0600" "TCP:127.0.0.1:$port" \
+    2>/dev/null &
+  pids+=($!)
+done
+for port in "${ports[@]}"; do
+  for _ in $(seq 50); do
+    [[ -S "$bridges/$port.sock" ]] && break
+    sleep 0.1
+  done
+  [[ -S "$bridges/$port.sock" ]] || fail "the bridge for port $port did not start"
+done
+
+if [[ -n "$serve" ]]; then
+  api="$(mktemp -d "$XDG_RUNTIME_DIR/hugin-api.XXXXXX")"
+  props+=(-p "BindPaths=$api:$API_DIR")
+  proxy="hugin-api-bridge-$serve"
+  # The host's way in: the user's runtime directory is 0700 already; the socket is 0600 as
+  # well, and systemd removes it when the socket unit stops.
+  way_in="$XDG_RUNTIME_DIR/hugin-api-$serve.sock"
+  systemd-run --user --quiet --collect --unit="$proxy" \
+    --description="hugin-jail --serve: $way_in to the jail's $API_DIR/api.sock" \
+    --socket-property="ListenStream=$way_in" \
+    --socket-property=SocketMode=0600 \
+    --socket-property=RemoveOnStop=yes \
+    "${proxy_props[@]}" -p "BindReadOnlyPaths=$api:$API_DIR" \
+    -- "$PROXY" "$API_DIR/api.sock" \
+    || fail "the bridge on $way_in did not start (another --serve on $serve?)"
+  # Only once started: a unit of that name from another --serve is not this run's to stop.
+  units+=("$proxy.socket" "$proxy.service")
+fi
+
+status=0
+systemd-run --user --pipe --wait --collect --quiet --unit="$unit" \
+  --description="hugin-jail ${cmd##*/}" \
+  --working-directory="$backend" \
+  -E PATH="$jail_path" \
+  "${props[@]}" -p "BindReadOnlyPaths=$bridges:$BRIDGES" "${passed[@]}" \
+  -- /bin/bash "$here/${0##*/}" --in-jail "$cmd" "$@" || status=$?
+exit "$status"

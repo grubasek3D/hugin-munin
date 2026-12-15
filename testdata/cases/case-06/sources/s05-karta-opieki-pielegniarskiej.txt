@@ -1,0 +1,94 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Oddział Chirurgii Ogólnej
+KARTA INDYWIDUALNEJ OPIEKI PIELĘGNIARSKIEJ
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+Sala/łóżko: s. 3/2
+Okres karty: 09.09.2026 11:20 - 11.09.2026 1:50
+--------------------------------------------------------------------------
+09.09.2026 zmiana dzienna (7:00-19:00)
+11:20 Pacjentka przyjęta do oddziału z SOR na wózku, w asyście pielęgniarki SOR; w SOR otrzymała leki przeciwbólowe i.v. i płyny. Przytomna, w kontakcie logicznym; ból w nadbrzuszu 6/10; przekazana z wkłuciem obwodowym. Ułożona w s. 3/2, dzwonek w zasięgu ręki.
+11:30 Pomiar: NEWS2 2.
+11:35 Pacjentka podpisała oświadczenie o upoważnieniu męża i zgodę na leczenie.
+11:45 Badanie lekarskie przy przyjęciu.
+12:15 Zlecenia lekarskie w karcie zleceń.
+12:30 PWE 125 ml/h.
+12:40 Morfina 5 mg s.c. — ból 6/10.
+14:00 Pomiar: NEWS2 2. Pacjentka zgłasza nudności.
+14:30 Ondansetron 4 mg i.v. — nudności.
+18:00 Pomiar: NEWS2 1.
+18:05 Metamizol 1 g i.v.
+RAPORT PIELĘGNIARSKI:
+Pacjentka przyjęta z SOR z ostrym zapaleniem trzustki. Stan ogólny średni, przytomna, w kontakcie logicznym. Ból w nadbrzuszu po lekach zmniejszył się do 4/10; nudności ustąpiły po ondansetronie. Nic doustnie, pacjentka poinformowana o zakazie przyjmowania płynów i pokarmów; leki doustne wstrzymane wg zlecenia. Wkłucie obwodowe drożne, bez cech zapalenia; PWE we wlewie ciągłym wg zlecenia. Zalecenia lekarskie wykonane.
+piel. ${piel_1}
+
+09/10.09.2026 zmiana nocna (19:00-7:00)
+19:00 Przejęcie pacjentki od zmiany dziennej, raport przy łóżku.
+20:05 Pantoprazol 40 mg i.v.; ketoprofen 100 mg i.v.
+20:10 Enoksaparyna 40 mg s.c.
+20:30 Kolejna butelka PWE 1000 ml, 125 ml/h.
+20:50 Morfina 5 mg s.c. — ból 6/10.
+22:00 Pomiar: NEWS2 2.
+0:05 Metamizol 1 g i.v.
+2:00 Pomiar: NEWS2 2.
+4:30 Kolejna butelka PWE 1000 ml, 125 ml/h.
+6:00 Pomiar: temp. 38,0 *C, odd. 21/min; NEWS2 4.
+6:05 Metamizol 1 g i.v.
+6:10 Pobrano krew do badań laboratoryjnych wg zlecenia.
+RAPORT PIELĘGNIARSKI:
+Pacjentka spała z przerwami, budziła się z powodu bólu w nadbrzuszu. Po morfinie ból zmniejszył się do 3/10. Nad ranem temp. 38,0 *C, oddech nieco przyspieszony, NEWS2 4. Nic doustnie, płyny i.v. wg zlecenia, wkłucie drożne. Leki podane wg karty zleceń.
+piel. ${piel_2}
+
+10.09.2026 zmiana dzienna (7:00-19:00)
+8:05 Ketoprofen 100 mg i.v.
+8:30 Obchód lekarski.
+9:10 Nowe zlecenia lekarza prowadzącego w karcie zleceń: PWE 200 ml/h, pomiary co 2 h, cewnik Foleya.
+9:20 PWE 200 ml/h wg nowego zlecenia.
+9:40 Założono cewnik Foleya.
+10:00 Pomiar: NEWS2 2.
+12:00 Pomiar: NEWS2 4.
+12:05 Metamizol 1 g i.v.
+14:00 Pomiar: NEWS2 4.
+14:10 Pobrano krew do badań kontrolnych wg zlecenia.
+14:20 Kolejna butelka PWE 1000 ml, 200 ml/h.
+14:40 Lekarz prowadzący odstawił ketoprofen.
+16:00 Pomiar: NEWS2 4.
+16:00 Mąż przy pacjentce.
+18:00 Pomiar: odd. 22/min, SpO2 94% bez tlenu, tętno 110 ud./min, CTK 112/66 mmHg, temp. 38,2 *C, AVPU A; NEWS2 5.
+18:05 Powiadomiono telefonicznie (444) lekarza dyżurnego lek. ${lekarz_dyz_1} — SBAR: NEWS2 5 (odd. 22/min, SpO2 94%, temp. 38,2 *C). Odpowiedź: przyjdzie do pacjentki.
+18:25 Lekarz dyżurny przy pacjentce.
+18:35 Tlen przez wąsy donosowe 2 l/min (zlecenie lekarza).
+18:40 PWE 500 ml w szybkim wlewie.
+18:50 RTG klatki piersiowej przyłóżkowe wykonane w sali.
+RAPORT PIELĘGNIARSKI:
+Raport przekazany przy łóżku pacjentki o 19:00. Stan ogólny średni, przytomna, logiczna. Od południa temp. 38,0-38,2 *C. Od 18:00 duszność przy mówieniu, NEWS2 5 — lekarz dyżurny powiadomiony i obecny przy pacjentce; tlen 2 l/min przez wąsy donosowe, PWE 500 ml w szybkim wlewie, lekarz pobrał gazometrię, wykonano RTG klatki piersiowej. Pomiary co godzinę wg nowego zlecenia. Diureza przez cewnik Foleya ok. 40 ml/h. Ketoprofen odstawiony przez lekarza prowadzącego.
+piel. ${piel_3}
+
+10/11.09.2026 zmiana nocna (19:00-7:00)
+19:00 Przejęcie pacjentki przy łóżku.
+19:00 Pomiar: NEWS2 3; diureza 45 ml.
+19:20 Kolejna butelka PWE 1000 ml, 200 ml/h.
+20:00 Pomiar: NEWS2 3; diureza 40 ml.
+20:05 Pantoprazol 40 mg i.v.
+20:10 Enoksaparyna 40 mg s.c.
+21:00 Pomiar: NEWS2 3; diureza 35 ml.
+22:00 Pomiar: NEWS2 3; diureza 30 ml.
+23:00 Pomiar: NEWS2 4; diureza 25 ml.
+23:30 Pacjentka śpi, oddech spokojny.
+0:00 Pomiar: odd. 25/min, SpO2 93% przy tlenie 2 l/min, tętno 108 ud./min, CTK 114/66 mmHg, temp. 38,0 *C, AVPU A; NEWS2 8. Pacjentka zgłasza duszność.
+0:05 Powiadomiono telefonicznie lekarza dyżurnego lek. ${lekarz_dyz_1} (444) i anestezjologa dyżurnego lek. ${anest_1} (333) — SBAR: NEWS2 8 (odd. 25/min, SpO2 93% przy tlenie 2 l/min). Odpowiedź lekarza dyżurnego: przychodzi; anestezjolog w SOR przy innym pacjencie, przybędzie możliwie szybko.
+0:15 Lekarz dyżurny przy pacjentce.
+0:20 Tlen przez maskę z rezerwuarem 15 l/min; 0:22 PWE 500 ml w szybkim wlewie (zlecenia ustne lekarza dyżurnego przy pacjentce).
+0:25 Metamizol 1 g i.v. (dawka z godziny 0:00).
+0:25 Lekarz dyżurny pobrał krew tętniczą do gazometrii.
+0:30 Wykonano EKG.
+0:30, 1:00, 1:30 Pomiary co 30 min (NEWS2 9, 10, 11).
+0:48 Anestezjolog dyżurny przy pacjentce.
+0:55 Lekarz dyżurny wpisał zlecenia ustne do karty zleceń.
+0:58 Pacjentka zakwalifikowana do OAiIT; brak wolnego stanowiska — oczekuje w oddziale, pomiary co 30 min.
+1:45 Telefon z OAiIT — stanowisko przygotowane.
+1:50 Pacjentka przekazana do OAiIT w asyście lekarza dyżurnego i pielęgniarki, z monitorowaniem i tlenem 15 l/min. Przekazano pielęgniarce OAiIT kartę zleceń, kartę obserwacji i informację o zleceniach wykonanych i niewykonanych.
+RAPORT PIELĘGNIARSKI:
+Do 23:00 stan stabilny przy tlenie 2 l/min, NEWS2 3-4, diureza 25-45 ml/h. O północy duszność i NEWS2 8 — wezwano lekarza dyżurnego i anestezjologa dyżurnego. Zlecenia ustne lekarza dyżurnego wykonane, pomiary co 30 min. Duszność narastała, diureza 5-10 ml/30 min. Leki i płyny jak w karcie zleceń. Pacjentka przekazana do OAiIT z dokumentacją; przekazanie ustne pielęgniarce OAiIT przy łóżku.
+piel. ${piel_4}
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 21.09.2026 10:09, wydrukował: ${login_wydruku}

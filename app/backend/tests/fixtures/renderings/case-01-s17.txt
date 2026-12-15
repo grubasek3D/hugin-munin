@@ -1,0 +1,27 @@
+ŹRÓDŁO s17 | doc.karta_intensywnej_terapii | record | grid-render-v1
+<<<
+[s17.L1] KARTA INTENSYWNEJ TERAPII — OAiIT
+[s17.L2] [Transkrypcja karty papierowej]
+[s17.L3] Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+[s17.L4] Doba: 11/12.02.2026 (7:00-6:59)
+[s17.L5] Kolumny 7:00-3:00 niewypełnione (pacjent przyjęty o 3:45).
+[s17.okres] Okres karty: 12.02.2026 3:45 - 12.02.2026 6:55
+[s17.f1] Zlecona częstość pomiarów, zlecenie 1: MAP, tętno, SpO2 co 1 h od 12.02.2026 4:00
+[s17.t1.c1] 12.02.2026 4:00 | CTK 78/44 mmHg; ABP „—”; MAP 55 mmHg; tętno 136 ud./min; SpO2 90 %; temp. 38,6 *C; GCS 13; wentylacja „—”; FiO2 „—”; PEEP „—”; diureza 10 ml; ScvO2 „—”; wlew: noradrenalina 0,1 mcg/kg/min; wlew: propofol „—”; płyn: PWE 500 ml; lek: adrenalina „—”; uwagi przyjęty 3:45, tlen 15 l/min przez maskę z rezerwuarem; Podpis piel. ${piel_oait_1}
+[s17.t1.c2] 12.02.2026 4:30 | CTK „—”; ABP 84/46 mmHg; MAP 58 mmHg; tętno 132 ud./min; SpO2 95 %; temp. „—”; GCS „—”; wentylacja SIMV; FiO2 0,8; PEEP 8 cmH2O; diureza „—”; ScvO2 62 %; wlew: noradrenalina 0,3 mcg/kg/min; wlew: propofol 100 mg/h; płyn: PWE „—”; lek: adrenalina „—”; uwagi intubacja 4:10, cewnik centralny i kaniula tętnicza 4:25, posiewy krwi x2 4:25; Podpis piel. ${piel_oait_1}
+[s17.t1.c3] 12.02.2026 5:00 | CTK „—”; ABP 80/44 mmHg; MAP 56 mmHg; tętno 138 ud./min; SpO2 93 %; temp. 38,9 *C; GCS „—”; wentylacja SIMV; FiO2 0,8; PEEP 10 cmH2O; diureza 5 ml; ScvO2 „—”; wlew: noradrenalina 0,5 mcg/kg/min; wlew: propofol 100 mg/h; płyn: PWE 500 ml; lek: adrenalina „—”; uwagi „—”; Podpis piel. ${piel_oait_1}
+[s17.t1.c4] 12.02.2026 6:00 | CTK „—”; ABP 68/36 mmHg; MAP 47 mmHg; tętno 148 ud./min; SpO2 88 %; temp. 39,2 *C; GCS „—”; wentylacja SIMV; FiO2 1,0; PEEP 10 cmH2O; diureza 0 ml; ScvO2 „—”; wlew: noradrenalina 0,8 mcg/kg/min; wlew: propofol 50 mg/h; płyn: PWE „—”; lek: adrenalina „—”; uwagi mleczany 9,8; Podpis piel. ${piel_oait_1}
+[s17.t1.c5] 12.02.2026 6:15 | CTK „—”; ABP „—”; MAP „—”; tętno „—”; SpO2 „—”; temp. „—”; GCS „—”; wentylacja worek samorozprężalny; FiO2 1,0; PEEP „—”; diureza „—”; ScvO2 „—”; wlew: noradrenalina „—”; wlew: propofol 0 mg/h; płyn: PWE „—”; lek: adrenalina 1 mg; uwagi NZK 6:10, PEA, RKO; Podpis piel. ${piel_oait_1}
+[s17.L28] Bilans od przyjęcia (3:45-6:55): przyjęto 1250 ml, wydalono 15 ml, bilans +1235 ml
+[s17.L29] Podpis lekarza: [pieczątka: lek. ${anest_2}, specjalista anestezjologii i intensywnej terapii, PWZ ${pwz_anest_2}] [podpis]
+
+[s17.li.ctk_inwazyjne] NAJDŁUŻSZY ODSTĘP ABP: 60 min, między [s17.t1.c3] 12.02.2026 5:00 i [s17.t1.c4] 12.02.2026 6:00
+[s17.li.ctk_srednie] NAJDŁUŻSZY ODSTĘP MAP: 60 min, między [s17.t1.c3] 12.02.2026 5:00 i [s17.t1.c4] 12.02.2026 6:00
+[s17.li.tetno] NAJDŁUŻSZY ODSTĘP tętno: 60 min, między [s17.t1.c3] 12.02.2026 5:00 i [s17.t1.c4] 12.02.2026 6:00
+[s17.li.spo2] NAJDŁUŻSZY ODSTĘP SpO2: 60 min, między [s17.t1.c3] 12.02.2026 5:00 i [s17.t1.c4] 12.02.2026 6:00
+[s17.li.temp] NAJDŁUŻSZY ODSTĘP temp.: 60 min, między [s17.t1.c1] 12.02.2026 4:00 i [s17.t1.c3] 12.02.2026 5:00
+[s17.li.went_tryb] NAJDŁUŻSZY ODSTĘP wentylacja: 60 min, między [s17.t1.c3] 12.02.2026 5:00 i [s17.t1.c4] 12.02.2026 6:00
+[s17.li.fio2] NAJDŁUŻSZY ODSTĘP FiO2: 60 min, między [s17.t1.c3] 12.02.2026 5:00 i [s17.t1.c4] 12.02.2026 6:00
+[s17.li.peep] NAJDŁUŻSZY ODSTĘP PEEP: 60 min, między [s17.t1.c3] 12.02.2026 5:00 i [s17.t1.c4] 12.02.2026 6:00
+[s17.li.diureza] NAJDŁUŻSZY ODSTĘP diureza: 60 min, między [s17.t1.c1] 12.02.2026 4:00 i [s17.t1.c3] 12.02.2026 5:00
+>>>

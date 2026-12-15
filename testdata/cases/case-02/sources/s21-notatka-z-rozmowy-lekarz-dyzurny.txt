@@ -1,0 +1,19 @@
+NOTATKA Z ROZMOWY
+Data rozmowy: 31.03.2026, 10:00-10:50
+Rozmówca: lek. ${lekarz_dyz_3}, lekarz dyżurny Oddziału Chorób Wewnętrznych 08/09.03.2026
+Prowadząca: ${pelnomocnik_jakosci}, pełnomocnik ds. jakości
+Dotyczy: pacjentka ${pacjent_nazwisko} ${pacjent_imie}, historia choroby nr ${nr_historii}/2026
+Forma: rozmowa osobista; rozmówca zapoznał się wcześniej z dokumentacją.
+Notatkę sporządzono: 31.03.2026 12:05
+
+- Rozmówca opisał obciążenie na dyżurze: „W niedzielę miałem sześć przyjęć z SOR. Byłem sam na cały oddział i SOR.” Według rozmówcy większą część dnia i wieczoru spędził w SOR.
+- Rozmówca pamięta telefon z oddziału przed południem: „Pielęgniarka mówiła o gorączce, zleciłem płyny i lek przeciwbólowy.” Dokładnej godziny telefonu nie pamięta. Powiedział pielęgniarce, że przyjdzie po przyjęciach w SOR. Rozmówca przyznał, że nie wskazał nikogo, kto mógłby przyjść zamiast niego.
+- Według rozmówcy pacjentkę obejrzał po południu: „Na oddziale byłem u pacjentki około 14, obejrzałem nogę i dołożyłem klindamycynę.” Badanie trwało kilka minut, bo w SOR czekali kolejni pacjenci.
+- Zapytany, dlaczego utrzymał rozpoznanie róży, odpowiedział: „Tak to wyglądało, pęcherze bywają w róży.”
+- O wieczorze rozmówca powiedział: „Wieczorem byłem w SOR, a zadzwoniono do mnie dopiero przed północą. Przyszedłem, jak tylko mogłem zostawić SOR.” Dodał: „Nikt nie powiedział mi, że jest tak źle.”
+- Zapytany o zlecenia wydane przez telefon w niedzielę, rozmówca odpowiedział: „Wszystkie zlecenia telefoniczne potem wpisałem. Tak robię zawsze, kiedy przychodzę na oddział.”
+- Przy pacjentce w nocy rozmówca rozpoznał martwicze zapalenie powięzi i wstrząs septyczny. Płyny i tlen zlecił ustnie przy łóżku, pozostałe zlecenia wpisał do karty zleceń. Poprosił o konsultację chirurgiczną i anestezjologiczną. Według rozmówcy anestezjolog był wtedy na bloku operacyjnym i nie mógł przyjść.
+- Rozmówca podkreślił, że tej nocy robił to, co w tych warunkach było możliwe: „Na całym dyżurze byłem jedynym internistą, a pacjentka wymagała stałej obecności lekarza.”
+- Zapytany o czas zatwierdzenia wpisu z nocy, rozmówca odpowiedział: „Wpis z nocy zatwierdziłem w środę rano, bo w poniedziałek i wtorek miałem wolne po dyżurze.”
+
+Ustalenia do weryfikacji z dokumentacją.

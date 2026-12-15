@@ -1,0 +1,81 @@
+# Embedder registry (retrieval, design note tech/retrieval-v1.md section 4.1): one [[embedders]]
+# table per embedding model, with the places it can be reached, and [roles], the id the app
+# uses for each role. The only place where an embedder's name, address and key reference
+# live, and where the embedder is chosen (.ai/rules/backend.md). HUGIN_ACTIVE_EMBEDDER
+# (environment or app/backend/.env) overrides [roles] retrieval for one run; it does not
+# belong in the repository. HUGIN_EMBED_BUILD_PLACEMENT and HUGIN_EMBED_QUERY_PLACEMENT pick
+# the placement for index builds and for queries.
+#
+# Identity, hashed into compat_hash: an index built under another hash refuses the vectors.
+#   id                 what the app, [roles], HUGIN_ACTIVE_EMBEDDER and the index rows call
+#                      the model
+#   revision           <repository>@<commit> the model file came from
+#   file_sha256        SHA-256 of the model file (scripts/fetch-embedders.sh pins it)
+#   quant              quantisation of the file
+#   dimensions         length of every vector
+#   pooling            cls, mean or last: what the router preset sets
+#   normalisation      l2 or none: what the server returns; the adapter checks l2
+#   passage_prefix     put before every passage by the adapter
+#   max_input_tokens   the longest text a chunker may hand over, in the model's tokens,
+#                      special tokens not counted
+#   truncation         refuse: a longer text is an error, never cut (the only value)
+# Query side, recorded with every index and printed by the retrieval sheet, not hashed:
+#   query_prefix       put before every query by the adapter
+# Serving, not hashed; the config version (SHA-256 of the whole entry) in the call log
+# covers it:
+#   file               the model file's name under vendor/models/embed/
+#   adapter            openai_compat_embeddings (the only one)
+#   [embedders.placements.cpu], [embedders.placements.gpu]
+#     served_name      the model name the server expects (the router preset)
+#     endpoint|socket  base URL ending in /v1, or the absolute path of a unix socket; one of
+#                      the two. Its address must also be in HUGIN_EGRESS_ALLOW.
+#     key_ref          name of the key in the secret source, never the key; optional
+#     max_batch        texts per call
+#     connect_timeout_s, read_timeout_s
+#                      read covers a model switch on the router (about 6 s each way)
+#
+# The router holds one model at a time: a call to an embedder unloads the chat model, and
+# the next chat call loads it back. Commands that embed take --allow-evict.
+
+# The embedder the app uses, by role: one registry id per role. The only role is retrieval:
+# every index build and every query. Stored vectors belong to one embedder, so a switch is
+# more than this value: the new entry, its vector table (a migration and a line in
+# VECTOR_TABLES, app/backend/hugin/retrieval/store.py), its file and pin
+# (scripts/fetch-embedders.sh) and its indexes built, then this value.
+[roles]
+retrieval = "qwen3-embedding-0.6b"
+
+# Qwen3-Embedding-0.6B, Q8_0, the authors' own GGUF (decision 2026-10-27). Pooling, the
+# end-of-text token (the file adds it) and the input cap: retrieval-v1 sections 3.1 and 3.2.
+# The query instruction is in English, as the model card advises.
+[[embedders]]
+id = "qwen3-embedding-0.6b"
+revision = "Qwen/Qwen3-Embedding-0.6B-GGUF@370f27d7550e0def9b39c1f16d3fbaa13aa67728"  # pragma: allowlist secret (a Hugging Face commit id)
+file_sha256 = "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439"  # pragma: allowlist secret (the file's SHA-256 pin)
+quant = "Q8_0"
+dimensions = 1024
+pooling = "last"
+normalisation = "l2"
+passage_prefix = ""
+max_input_tokens = 512
+truncation = "refuse"
+query_prefix = "Instruct: Given a statement of fact from a hospital case record, retrieve the hospital procedure clauses that apply to it\nQuery:"
+file = "Qwen3-Embedding-0.6B-Q8_0.gguf"
+adapter = "openai_compat_embeddings"
+
+# Dev model router on devbox (home-llm-server), the same address as the chat models.
+[embedders.placements.cpu]
+served_name = "qwen3-embedding-0.6b-cpu"
+endpoint = "http://127.0.0.1:8081/v1"
+key_ref = "LLAMA_API_KEY"
+max_batch = 32
+connect_timeout_s = 5
+read_timeout_s = 60
+
+[embedders.placements.gpu]
+served_name = "qwen3-embedding-0.6b-gpu"
+endpoint = "http://127.0.0.1:8081/v1"
+key_ref = "LLAMA_API_KEY"
+max_batch = 32
+connect_timeout_s = 5
+read_timeout_s = 60

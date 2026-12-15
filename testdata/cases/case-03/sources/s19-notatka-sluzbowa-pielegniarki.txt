@@ -1,0 +1,26 @@
+Szpital Testowy, 12.05.2026
+
+NOTATKA SŁUŻBOWA
+
+Do: Pielęgniarka Oddziałowa Oddziału Chirurgii Ogólnej
+Dotyczy: dyżuru nocnego 11/12.05.2026, pacjent ${pacjent_nazwisko} ${pacjent_imie}, s. 6/1
+
+Oświadczam, że w dniu 11/12.05.2026 pełniłam dyżur nocny w godzinach 19:00-7:00 i opiekowałam się pacjentami sal 5-8, w tym w/w pacjentem po operacji przepukliny pępkowej.
+
+Wieczorem i w nocy pacjent skarżył się na ból rany i prosił o zastrzyk przeciwbólowy. Morfinę podałam o godz. 20:40 i o godz. 0:50, za każdym razem na prośbę pacjenta.
+
+W nocy wykonałam u pacjenta pomiary około drugiej. Pacjent spał, budził się na głos i odpowiadał logicznie, wynik NEWS2 wynosił 4, czyli poniżej progu powiadomienia lekarza. Wynik pomiaru wpisałam do karty obserwacji.
+
+Od około 2:40 zajmowałam się pacjentem z krwawieniem z rany pooperacyjnej w sali 3, a następnie przyjmowałam do oddziału pacjenta z SOR.
+
+Do sali 6 wezwała mnie chwilę po czwartej koleżanka z dyżuru, która znalazła pacjenta nieprzytomnego. Pomagałam prowadzić wentylację workiem samorozprężalnym do przybycia zespołu resuscytacyjnego i w czasie resuscytacji.
+
+Aparat CPAP pacjenta był w szafce przy łóżku. Aparatu CPAP nie zakładałam, ponieważ nie było zlecenia lekarskiego, a pacjent spał.
+
+Morfinę podawałam zgodnie ze zleceniem lekarskim, gdy pacjent zgłaszał ból.
+
+Na zmianie były trzy pielęgniarki na 29 pacjentów, w tym sześciu po zabiegach operacyjnych.
+
+Uważam, że postępowałam zgodnie ze zleceniami lekarskimi i obowiązującą procedurą.
+
+piel. ${piel_2} [podpis]

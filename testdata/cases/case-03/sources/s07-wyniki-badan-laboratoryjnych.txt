@@ -1,0 +1,106 @@
+SZPITAL TESTOWY                                               Strona 1 z 1
+Laboratorium
+WYNIKI BADAŃ LABORATORYJNYCH
+Pacjent: ${pacjent_nazwisko} ${pacjent_imie}     PESEL: ${pesel}
+--------------------------------------------------------------------------
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (1 z 5)
+Zlecający: SOR, lek. ${lekarz_sor_1}
+Tryb: pilny
+Materiał: krew żylna (krew pełna EDTA, surowica, osocze cytrynianowe)
+Pobrano: 11.05.2026 8:15
+Przyjęto: 11.05.2026 8:24
+Wykonano: 11.05.2026 8:48
+Morfologia krwi:
+WBC 13,2 K/µl H (4,0 - 10,0)
+Hb 15,1 g/dl (13,5 - 17,5)
+PLT 241 K/µl (150 - 400)
+Badania biochemiczne:
+CRP 18,4 mg/l H (0,0 - 5,0)
+Kreatynina 1,12 mg/dl (0,70 - 1,20)
+Na 139 mmol/l (135 - 145)
+K 4,3 mmol/l (3,5 - 5,1)
+Glukoza 128 mg/dl H (70 - 99)
+Mleczany 1,6 mmol/l (0,5 - 2,2)
+Amylaza 64 U/l (28 - 100)
+Układ krzepnięcia:
+INR 1,0 (0,8 - 1,2)
+APTT 29 s (25 - 36)
+Autoryzował: ${diagnosta_1}, diagnosta laboratoryjny, 11.05.2026 9:02
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (2 z 5)
+Gazometria krwi tętniczej (analizator OAiIT)
+Zlecający: OAiIT, lek. ${anest_2}
+Tryb: cito
+Materiał: krew tętnicza
+FiO2 1,0
+Pobrano: 12.05.2026 4:42
+Wykonano: 12.05.2026 4:46
+pH 7,08 L (7,35 - 7,45)
+pCO2 78 mmHg H (35 - 45)
+pO2 64 mmHg
+HCO3 22,8 mmol/l (22 - 26)
+BE -7,2 mmol/l L (-2 - +2)
+Mleczany 6,4 mmol/l H (0,5 - 2,2)
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 12.05.2026 4:48
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (3 z 5)
+Gazometria krwi tętniczej (analizator OAiIT)
+Zlecający: OAiIT, lek. ${anest_2}
+Tryb: cito
+Materiał: krew tętnicza
+FiO2 0,6
+Pobrano: 12.05.2026 5:10
+Wykonano: 12.05.2026 5:14
+pH 7,21 L (7,35 - 7,45)
+pCO2 52 mmHg H (35 - 45)
+pO2 98 mmHg
+HCO3 20,4 mmol/l L (22 - 26)
+BE -6,8 mmol/l L (-2 - +2)
+Mleczany 4,1 mmol/l H (0,5 - 2,2)
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 12.05.2026 5:16
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (4 z 5)
+Zlecający: OAiIT, lek. ${anest_2}
+Tryb: cito
+Materiał: krew żylna (krew pełna EDTA, surowica, osocze cytrynianowe)
+Pobrano: 12.05.2026 5:15
+Przyjęto: 12.05.2026 5:22
+Wykonano: 12.05.2026 5:58
+Morfologia krwi:
+WBC 14,8 K/µl H (4,0 - 10,0)
+Hb 14,2 g/dl (13,5 - 17,5)
+PLT 228 K/µl (150 - 400)
+Badania biochemiczne:
+CRP 22,6 mg/l H (0,0 - 5,0)
+Kreatynina 1,34 mg/dl H (0,70 - 1,20)
+Na 141 mmol/l (135 - 145)
+K 4,9 mmol/l (3,5 - 5,1)
+Glukoza 186 mg/dl H (70 - 99)
+Troponina I 0,18 ng/ml H (< 0,04)
+CK 410 U/l H (39 - 308)
+Układ krzepnięcia:
+INR 1,1 (0,8 - 1,2)
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 12.05.2026 6:20
+
+SPRAWOZDANIE Z BADANIA LABORATORYJNEGO (5 z 5)
+Zlecający: OAiIT, lek. ${anest_3}
+Tryb: rutynowy
+Materiał: krew żylna (krew pełna EDTA, surowica)
+Pobrano: 13.05.2026 6:00
+Przyjęto: 13.05.2026 6:10
+Wykonano: 13.05.2026 6:45
+Morfologia krwi:
+WBC 12,1 K/µl H (4,0 - 10,0)
+Hb 13,4 g/dl L (13,5 - 17,5)
+PLT 196 K/µl (150 - 400)
+Badania biochemiczne:
+CRP 64,2 mg/l H (0,0 - 5,0)
+Kreatynina 1,22 mg/dl H (0,70 - 1,20)
+Na 143 mmol/l (135 - 145)
+K 4,1 mmol/l (3,5 - 5,1)
+Troponina I 0,11 ng/ml H (< 0,04)
+Autoryzował: ${diagnosta_2}, diagnosta laboratoryjny, 13.05.2026 7:05
+
+H - wynik powyżej zakresu referencyjnego; L - wynik poniżej zakresu referencyjnego.
+--------------------------------------------------------------------------
+Wydruk z systemu TESTHIS dnia 26.05.2026 9:06, wydrukował: ${login_wydruku}
